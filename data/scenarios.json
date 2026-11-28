@@ -1311,7 +1311,7 @@
           {
             "kind": "event",
             "eventId": "V011",
-            "weight": 10
+            "weight": 5
           }
         ]
       },
@@ -1321,7 +1321,7 @@
           {
             "kind": "event",
             "eventId": "V011",
-            "weight": 10
+            "weight": 5
           },
           {
             "kind": "event",
@@ -1410,7 +1410,12 @@
           },
           {
             "kind": "enemy",
-            "enemyId": "E004",
+            "enemyId": "E021",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E020",
             "weight": 10
           }
         ]
