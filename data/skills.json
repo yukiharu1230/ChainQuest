@@ -1,5 +1,57 @@
 [
   {
+    "id": "K203",
+    "name": "ドスコーイ！",
+    "description": "",
+    "rank": "C",
+    "gachaWeight": 10,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "always",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "inflictChance": 50,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "armor_pierce",
+        "target": "self",
+        "stat": "atk",
+        "amount": 5,
+        "attackCount": 1,
+        "chance": 100,
+        "duration": 3,
+        "trigger": "on_use"
+      }
+    ],
+    "levels": {
+      "2": {
+        "effects": []
+      },
+      "3": {
+        "effects": []
+      }
+    },
+    "seVolume": 45,
+    "se": "assets/se/K006.mp3"
+  },
+  {
     "id": "K107",
     "name": "女王命ずる十連突",
     "description": "光の残像とともに解き放つ一撃必殺の高速連続突き。\n紫色の衝撃波が敵の装甲を粉砕・貫通し、いかなる強敵をも一瞬で打ち倒す。",
@@ -497,15 +549,15 @@
   },
   {
     "id": "K005",
-    "name": "瞬迅の獣性",
-    "description": "獲物を逃さぬ獣の反応速度。",
-    "rank": "B",
-    "gachaWeight": 25,
+    "name": "クイックムーブ",
+    "description": "それはもう目にもとまらぬ程クイック。",
+    "rank": "C",
+    "gachaWeight": 60,
     "skillType": "active",
-    "usesPerAdventure": 3,
+    "usesPerAdventure": 1,
     "successRate": 100,
     "accuracyBonus": 0,
-    "excludeFromGacha": true,
+    "excludeFromGacha": false,
     "availability": {
       "gacha": {
         "type": "always",
@@ -526,6 +578,7 @@
         "percent": 10,
         "cleanseType": "poison",
         "inflictChance": 100,
+        "attackCount": 1,
         "type": "extra_turn",
         "target": "self",
         "stat": "atk",
@@ -546,6 +599,7 @@
             "percent": 10,
             "cleanseType": "poison",
             "inflictChance": 100,
+            "attackCount": 1,
             "type": "extra_turn",
             "target": "self",
             "stat": "atk",
@@ -555,7 +609,7 @@
             "trigger": "on_use"
           }
         ],
-        "usesPerAdventure": 3,
+        "usesPerAdventure": 2,
         "accuracyBonus": 0
       },
       "3": {
@@ -568,15 +622,18 @@
             "percent": 10,
             "cleanseType": "poison",
             "inflictChance": 100,
+            "attackCount": 1,
             "type": "extra_turn",
             "target": "self",
             "stat": "atk",
-            "amount": 3,
+            "amount": 2,
             "chance": 100,
             "duration": 0,
             "trigger": "on_use"
           }
-        ]
+        ],
+        "usesPerAdventure": 3,
+        "accuracyBonus": 0
       }
     }
   },
@@ -697,8 +754,10 @@
         "target": "self",
         "stat": "atk",
         "amount": 0,
+        "attackCount": 1,
         "chance": 100,
-        "duration": 3,
+        "inflictChance": 100,
+        "duration": 2,
         "trigger": "on_use"
       },
       {
@@ -707,12 +766,14 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
-        "amountMode": "fixed",
+        "amountMode": "percent",
         "type": "heal",
         "target": "self",
         "stat": "atk",
-        "amount": 20,
+        "amount": 50,
+        "attackCount": 1,
         "chance": 100,
+        "inflictChance": 100,
         "duration": 0,
         "trigger": "on_use"
       }
@@ -727,12 +788,14 @@
             "percent": 10,
             "cleanseType": "poison",
             "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100,
             "type": "sleep",
             "target": "self",
             "stat": "atk",
             "amount": 0,
             "chance": 100,
-            "duration": 3,
+            "duration": 2,
             "trigger": "on_use"
           },
           {
@@ -741,16 +804,20 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
-            "amountMode": "fixed",
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100,
             "type": "heal",
             "target": "self",
             "stat": "atk",
-            "amount": 30,
+            "amount": 75,
             "chance": 100,
             "duration": 0,
             "trigger": "on_use"
           }
-        ]
+        ],
+        "usesPerAdventure": 2,
+        "accuracyBonus": 0
       },
       "3": {
         "effects": [
@@ -765,8 +832,10 @@
             "target": "self",
             "stat": "atk",
             "amount": 0,
+            "attackCount": 1,
             "chance": 100,
-            "duration": 3,
+            "inflictChance": 100,
+            "duration": 1,
             "trigger": "on_use"
           },
           {
@@ -779,12 +848,16 @@
             "type": "heal",
             "target": "self",
             "stat": "atk",
-            "amount": 40,
+            "amount": 100,
+            "attackCount": 1,
             "chance": 100,
+            "inflictChance": 100,
             "duration": 0,
             "trigger": "on_use"
           }
-        ]
+        ],
+        "usesPerAdventure": 3,
+        "accuracyBonus": 0
       }
     }
   },
@@ -874,12 +947,12 @@
   },
   {
     "id": "K004",
-    "name": "新規スキル",
-    "description": "",
+    "name": "ドレインパンチ",
+    "description": "拳からこうズズィっと。",
     "rank": "C",
     "gachaWeight": 10,
     "skillType": "active",
-    "usesPerAdventure": 1,
+    "usesPerAdventure": 3,
     "successRate": 100,
     "accuracyBonus": 0,
     "excludeFromGacha": false,
@@ -896,11 +969,14 @@
     "randomEffectGroups": [],
     "effects": [
       {
-        "type": "heal",
+        "type": "lifesteal",
         "target": "self",
         "stat": "atk",
-        "amount": 1,
+        "amount": 2,
+        "attackCount": 1,
+        "amountMode": "fixed",
         "chance": 100,
+        "inflictChance": 100,
         "duration": 0,
         "immunityKind": "both",
         "charges": 0,
@@ -912,10 +988,50 @@
     ],
     "levels": {
       "2": {
-        "effects": []
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "lifesteal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 3,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "on_use"
+          }
+        ],
+        "usesPerAdventure": 3,
+        "accuracyBonus": 0
       },
       "3": {
-        "effects": []
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "lifesteal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 4,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "on_use"
+          }
+        ],
+        "usesPerAdventure": 3,
+        "accuracyBonus": 0
       }
     }
   },
@@ -948,13 +1064,14 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
+        "amountMode": "fixed",
+        "inflictChance": 100,
         "type": "damage",
         "target": "self",
         "stat": "atk",
         "amount": 100,
-        "amountMode": "fixed",
+        "attackCount": 1,
         "chance": 100,
-        "inflictChance": 100,
         "duration": 0,
         "trigger": "on_use"
       },
@@ -964,13 +1081,14 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
+        "amountMode": "fixed",
+        "inflictChance": 100,
         "type": "damage",
         "target": "enemy",
         "stat": "atk",
         "amount": 100,
-        "amountMode": "fixed",
+        "attackCount": 1,
         "chance": 100,
-        "inflictChance": 100,
         "duration": 0,
         "trigger": "on_use"
       }
@@ -984,13 +1102,14 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "amountMode": "fixed",
+            "inflictChance": 100,
             "type": "damage",
             "target": "self",
             "stat": "atk",
             "amount": 150,
-            "amountMode": "fixed",
+            "attackCount": 1,
             "chance": 100,
-            "inflictChance": 100,
             "duration": 0,
             "trigger": "on_use"
           },
@@ -1000,13 +1119,14 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "amountMode": "fixed",
+            "inflictChance": 100,
             "type": "damage",
             "target": "enemy",
             "stat": "atk",
             "amount": 150,
-            "amountMode": "fixed",
+            "attackCount": 1,
             "chance": 100,
-            "inflictChance": 100,
             "duration": 0,
             "trigger": "on_use"
           }
@@ -1020,13 +1140,14 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "amountMode": "fixed",
+            "inflictChance": 100,
             "type": "damage",
             "target": "self",
             "stat": "atk",
             "amount": 200,
-            "amountMode": "fixed",
+            "attackCount": 1,
             "chance": 100,
-            "inflictChance": 100,
             "duration": 0,
             "trigger": "on_use"
           },
@@ -1036,13 +1157,14 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "amountMode": "fixed",
+            "inflictChance": 100,
             "type": "damage",
             "target": "enemy",
             "stat": "atk",
             "amount": 200,
-            "amountMode": "fixed",
+            "attackCount": 1,
             "chance": 100,
-            "inflictChance": 100,
             "duration": 0,
             "trigger": "on_use"
           }
@@ -1081,25 +1203,62 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
+        "amountMode": "fixed",
+        "inflictChance": 100,
         "type": "poison",
         "target": "enemy",
         "stat": "atk",
         "amount": 3,
-        "amountMode": "fixed",
+        "attackCount": 1,
         "chance": 100,
-        "inflictChance": 100,
-        "duration": 3,
+        "duration": 2,
         "trigger": "on_use"
       }
     ],
     "levels": {
       "2": {
         "usesPerAdventure": 2,
-        "effects": []
+        "effects": [
+          {
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "attackCount": 1,
+            "type": "poison",
+            "target": "enemy",
+            "stat": "atk",
+            "amount": 3,
+            "chance": 100,
+            "duration": 3,
+            "trigger": "on_use"
+          }
+        ]
       },
       "3": {
         "usesPerAdventure": 3,
-        "effects": []
+        "effects": [
+          {
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "attackCount": 1,
+            "type": "poison",
+            "target": "enemy",
+            "stat": "atk",
+            "amount": 4,
+            "chance": 100,
+            "duration": 3,
+            "trigger": "on_use"
+          }
+        ]
       }
     },
     "seVolume": 50
@@ -1198,13 +1357,31 @@
         "percent": 10,
         "cleanseType": "poison",
         "amountMode": "fixed",
-        "type": "damage",
+        "inflictChance": 100,
+        "type": "armor_pierce",
         "target": "enemy",
         "stat": "atk",
         "amount": 4,
+        "attackCount": 1,
         "chance": 100,
-        "inflictChance": 100,
         "duration": 0,
+        "trigger": "on_use"
+      },
+      {
+        "type": "burn",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "attackCount": 1,
+        "amountMode": "fixed",
+        "chance": 20,
+        "inflictChance": 100,
+        "duration": 2,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
         "trigger": "on_use"
       }
     ],
@@ -1225,10 +1402,84 @@
     "randomEffectGroups": [],
     "levels": {
       "2": {
-        "effects": []
+        "effects": [
+          {
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "attackCount": 1,
+            "type": "armor_pierce",
+            "target": "enemy",
+            "stat": "atk",
+            "amount": 4,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "on_use"
+          },
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "burn",
+            "target": "self",
+            "stat": "atk",
+            "amount": 1,
+            "chance": 25,
+            "duration": 2,
+            "trigger": "on_use"
+          }
+        ],
+        "usesPerAdventure": 2,
+        "accuracyBonus": 0
       },
       "3": {
-        "effects": []
+        "effects": [
+          {
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "attackCount": 1,
+            "type": "armor_pierce",
+            "target": "enemy",
+            "stat": "atk",
+            "amount": 5,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "on_use"
+          },
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "burn",
+            "target": "self",
+            "stat": "atk",
+            "amount": 1,
+            "chance": 30,
+            "duration": 2,
+            "trigger": "on_use"
+          }
+        ],
+        "usesPerAdventure": 3,
+        "accuracyBonus": 0
       }
     },
     "se": "assets/se/K002.mp3",
@@ -1249,12 +1500,14 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
+        "amountMode": "fixed",
         "type": "stat_up",
         "target": "self",
         "stat": "atk",
         "amount": 3,
-        "amountMode": "fixed",
+        "attackCount": 1,
         "chance": 100,
+        "inflictChance": 100,
         "duration": 2,
         "trigger": "on_use"
       }
@@ -1283,13 +1536,15 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "amountMode": "fixed",
             "type": "stat_up",
             "target": "self",
             "stat": "atk",
-            "amount": 2,
-            "amountMode": "fixed",
+            "amount": 3,
+            "attackCount": 1,
             "chance": 100,
-            "duration": 2,
+            "inflictChance": 100,
+            "duration": 3,
             "trigger": "on_use"
           }
         ],
@@ -1304,12 +1559,14 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "amountMode": "fixed",
             "type": "stat_up",
             "target": "self",
             "stat": "atk",
-            "amount": 3,
-            "amountMode": "fixed",
+            "amount": 4,
+            "attackCount": 1,
             "chance": 100,
+            "inflictChance": 100,
             "duration": 3,
             "trigger": "on_use"
           }

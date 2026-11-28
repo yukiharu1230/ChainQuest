@@ -2,7 +2,7 @@
   {
     "id": "G011",
     "name": "紫雲しあ（ギャゥ）",
-    "description": "行動前、時々攻撃無効化。\n沈黙耐性50％UP。",
+    "description": "行動前、時々攻撃無効化。",
     "supportMessage": "{guest}の支援！ {effects}",
     "activeSkill": {},
     "trapDisarm": 0,
@@ -137,7 +137,7 @@
   {
     "id": "G010",
     "name": "紫雲しあ",
-    "description": "行動後、時々沈黙を付与。\n沈黙耐性50％UP。",
+    "description": "行動後、時々沈黙を付与。",
     "supportMessage": "{guest}の支援！ {effects}",
     "activeSkill": {},
     "trapDisarm": 0,
@@ -322,7 +322,7 @@
         "trigger": "turn_start",
         "target": "self",
         "stat": "atk",
-        "amount": 10,
+        "amount": 30,
         "chance": 30,
         "duration": 0
       }
@@ -342,15 +342,15 @@
             "type": "heal",
             "target": "self",
             "stat": "atk",
-            "amount": 20,
-            "chance": 40,
+            "amount": 35,
+            "chance": 35,
             "duration": 0,
             "trigger": "turn_start"
           }
         ],
         "hpBonus": 3,
         "atkBonus": 0,
-        "defBonus": 1,
+        "defBonus": 2,
         "spdBonus": 0
       },
       "3": {
@@ -367,15 +367,15 @@
             "type": "heal",
             "target": "self",
             "stat": "atk",
-            "amount": 30,
-            "chance": 50,
+            "amount": 40,
+            "chance": 40,
             "duration": 0,
             "trigger": "turn_start"
           }
         ],
         "hpBonus": 4,
         "atkBonus": 0,
-        "defBonus": 2,
+        "defBonus": 3,
         "spdBonus": 0
       }
     },
@@ -412,7 +412,7 @@
     "defBonus": 0,
     "spdBonus": 1,
     "accuracyBonus": 5,
-    "affectionEventId": "",
+    "affectionEventId": "V092",
     "affectionBonus": {
       "hpBonus": 5,
       "spdBonus": 2
@@ -526,7 +526,7 @@
   {
     "id": "G007",
     "name": "星飴あゆき（団子）",
-    "description": "行動後、時々毒を付与。\n毒耐性50％UP。",
+    "description": "行動後、時々毒を付与。",
     "supportMessage": "{guest}の支援！ {effects}",
     "activeSkill": {},
     "trapDisarm": 0,
@@ -539,7 +539,7 @@
     "defBonus": 0,
     "spdBonus": 0,
     "accuracyBonus": 5,
-    "affectionEventId": "",
+    "affectionEventId": "V092",
     "affectionBonus": {
       "hpBonus": 5,
       "defBonus": 2
@@ -666,7 +666,7 @@
     "defBonus": 1,
     "spdBonus": 0,
     "accuracyBonus": 5,
-    "affectionEventId": "",
+    "affectionEventId": "V092",
     "affectionBonus": {
       "hpBonus": 5,
       "chestRateBonus": 5
@@ -703,6 +703,7 @@
         "target": "self",
         "stat": "atk",
         "amount": 20,
+        "attackCount": 1,
         "chance": 20,
         "duration": 1
       }
@@ -722,6 +723,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 25,
+            "attackCount": 1,
             "chance": 25,
             "duration": 1,
             "trigger": "turn_start"
@@ -746,6 +748,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 30,
+            "attackCount": 1,
             "chance": 30,
             "duration": 1,
             "trigger": "turn_start"
@@ -1105,11 +1108,11 @@
               "stealMode": "temporary",
               "percent": 10,
               "cleanseType": "poison",
+              "attackCount": 1,
               "type": "extra_turn",
               "target": "self",
               "stat": "atk",
               "amount": 2,
-              "attackCount": 1,
               "chance": 100,
               "duration": 0,
               "trigger": "on_use"
@@ -1126,11 +1129,11 @@
               "stealMode": "temporary",
               "percent": 10,
               "cleanseType": "poison",
+              "attackCount": 1,
               "type": "extra_turn",
               "target": "self",
               "stat": "atk",
               "amount": 3,
-              "attackCount": 1,
               "chance": 100,
               "duration": 0,
               "trigger": "on_use"
@@ -1149,22 +1152,22 @@
           "stealMode": "temporary",
           "percent": 10,
           "cleanseType": "poison",
+          "attackCount": 1,
           "type": "extra_turn",
           "target": "self",
           "stat": "atk",
           "amount": 2,
-          "attackCount": 1,
           "chance": 100,
           "duration": 0,
           "trigger": "on_use"
         }
       ]
     },
-    "trapDisarm": 20,
-    "trapResist": 20,
+    "trapDisarm": 30,
+    "trapResist": 30,
     "rank": "A",
-    "dropRateBonus": 10,
-    "chestRateBonus": 5,
+    "dropRateBonus": 15,
+    "chestRateBonus": 10,
     "hpBonus": 0,
     "atkBonus": 0,
     "defBonus": 0,
@@ -1173,7 +1176,8 @@
     "affectionEventId": "",
     "affectionBonus": {
       "hpBonus": 10,
-      "dropRateBonus": 10
+      "dropRateBonus": 10,
+      "chestRateBonus": 5
     },
     "availability": {
       "gacha": {
@@ -1202,12 +1206,12 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
+        "attackCount": 1,
         "type": "steal_item",
         "trigger": "after_player_action",
         "target": "self",
         "stat": "atk",
         "amount": 1,
-        "attackCount": 1,
         "chance": 30,
         "duration": 0
       }
@@ -1223,11 +1227,11 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "attackCount": 1,
             "type": "steal_item",
             "target": "self",
             "stat": "atk",
             "amount": 1,
-            "attackCount": 1,
             "chance": 35,
             "duration": 0,
             "trigger": "after_player_action"
@@ -1248,11 +1252,11 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "attackCount": 1,
             "type": "steal_item",
             "target": "self",
             "stat": "atk",
             "amount": 1,
-            "attackCount": 1,
             "chance": 40,
             "duration": 0,
             "trigger": "after_player_action"
@@ -1297,7 +1301,7 @@
     "defBonus": 0,
     "spdBonus": 1,
     "accuracyBonus": 0,
-    "affectionEventId": "",
+    "affectionEventId": "V093",
     "affectionBonus": {
       "hpBonus": 5,
       "dropRateBonus": 5
@@ -1334,6 +1338,7 @@
         "target": "self",
         "stat": "atk",
         "amount": 1,
+        "attackCount": 1,
         "chance": 20,
         "duration": 0
       }
@@ -1353,6 +1358,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 1,
+            "attackCount": 1,
             "chance": 25,
             "duration": 0,
             "trigger": "after_player_action"
@@ -1377,6 +1383,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 1,
+            "attackCount": 1,
             "chance": 30,
             "duration": 0,
             "trigger": "after_player_action"

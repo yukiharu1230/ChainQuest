@@ -34,6 +34,8 @@ function cqSetVoiceVolume(percent){
 }
 
 let state=null,screen='title',busy=false,bubbleTimer=null,voice=null,previous=-1,shopType='items',pickType=null;
+let recallOriginal=null;
+const recallEventAudio=new Set();
 let catalog={equipment:[],items:[],guests:[],skills:[],enemies:[],scenarios:[],events:[]};let collectionConfig={portrait:'',background:'',requests:[],voices:{},shopSE:{},shopRandomVoices:{}};let collectionTab='all',collectionSelected=null;let characterRows=[];
 // Stage 58: music controller; retains playback position for each track across battles.
 const music={settings:{home:'',adventure:'',battle:''},volume:0.5,muted:false,active:null,tracks:new Map(),fadeToken:0,unlocked:false,eventOverride:null,fadeMs:500,keepAfterEvent:false,eventVolume:1};
@@ -120,7 +122,7 @@ function restoreEventBgm(force=false){
  console.info('[ChainQuest BGM] イベント終了・シナリオ復帰', {target:musicTarget(),scenarioId:state?.adventure?.scenarioId});
  music.fadeMs=500;
 }
-function eventSeStep(step){const path=String(step.path||'');if(!/^assets\/(?:audio\/)?se\/[\w.-]+\.mp3$/.test(path)){console.warn('イベントSEのパスが不正です',path);return}try{const audio=new Audio(path);audio.volume=Math.max(0,Math.min(1,seVolume*Number(step.volume??100)/100));audio.play().catch(()=>{})}catch(e){console.warn('イベントSEの再生失敗',e)}}
+function eventSeStep(step){const path=String(step.path||'');if(!/^assets\/(?:audio\/)?se\/[\w.-]+\.mp3$/.test(path)){console.warn('イベントSEのパスが不正です',path);return}try{const audio=new Audio(path);if(recallOriginal){recallEventAudio.add(audio);audio.addEventListener('ended',()=>recallEventAudio.delete(audio),{once:true})}audio.volume=Math.max(0,Math.min(1,seVolume*Number(step.volume??100)/100));audio.play().catch(()=>{})}catch(e){console.warn('イベントSEの再生失敗',e)}}
 function musicUnlock(){music.unlocked=true;musicSync()}
 document.addEventListener('pointerdown',musicUnlock,{once:true});document.addEventListener('keydown',musicUnlock,{once:true});
 fetch('data/bgm.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(v=>{music.settings={...(v||{}),...Object.fromEntries(Object.entries(commonAssets.bgm||{}).filter(([,p])=>!!p))};musicSync()}).catch(e=>console.warn('BGM設定読込失敗',e));
@@ -438,7 +440,7 @@ function syncCollectionBook(){
  return changed;
 }
 // Only stable home/base state may be persisted. Never capture in-flight events or battles.
-function saveSafe(){return !!state&&!state.adventure&&!state.eventProgress&&!state.eventBattlePending&&!battle&&!state.battle&&screen!=='battle'&&screen!=='novel'&&['home','shop','status','items-page','collection','adventure','select'].includes(screen)}
+function saveSafe(){return !recallOriginal&&!!state&&!state.adventure&&!state.eventProgress&&!state.eventBattlePending&&!battle&&!state.battle&&screen!=='battle'&&screen!=='novel'&&['home','shop','status','items-page','collection','adventure','select'].includes(screen)}
 function auto(){if(saveSafe()){syncCollectionBook();write(AUTO)}}
 // Portable backup includes both normal save slots and their recovery snapshots.
 async function exportSaves(){
@@ -555,7 +557,7 @@ function equippedItemIds(){return equippedIds('item')}
 function guestBondUnlocked(){return equippedGuestIds().some(id=>Number(state.guestAffection?.[id]||0)>=10)}
 function guestBondData(){return equippedGuestIds().filter(id=>Number(state.guestAffection?.[id]||0)>=10).map(id=>item('guests',id)?.affectionBonus||{})}
 function bonus(stat){const field=(stat==='maxHp'?'hp':stat)+'Bonus';return [...equippedEquipmentIds().map(id=>item('equipment',id)),...equippedGuestIds().map(id=>item('guests',id)),...guestBondData()].reduce((sum,row)=>sum+(Number(row?.[field])||0),0)}
-function effective(stat){return Number(state.player[stat]||0)+bonus(stat)}
+function effective(stat){return Math.max(stat==='maxHp'?1:0,Number(state.player[stat]||0)+bonus(stat))}
 function upgradeCost(stat){const n=stat==='hp'?state.upgrades.hp:state.player.level-1;return Math.max(1,Math.floor(n/5)+1)}
 function update(){if(!state){$('continue').disabled=!load(AUTO)&&!load(MANUAL);return}$('coin').innerHTML=currencyHTML();renderStatus();renderShop();renderGacha();renderItemPage();renderEnemyPicker();renderAdventure();renderCollection();refreshSharedBackButtons();$('continue').disabled=!load(AUTO)&&!load(MANUAL)}
 function coinIconHTML(n){return `<span class="inline-coin"><img src="${commonImgSrc('assets/ui/coin.png')}" alt="" onerror="this.style.display='none'">${n}</span>`}
@@ -642,8 +644,29 @@ function collectionOwned(r){const ids=collectionTargets(r);return ids.length>0&&
 function collectionRows(){return (collectionConfig.requests||[]).filter(r=>r.enabled!==false&&collectionAvailable(r)).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)||String(a.id).localeCompare(String(b.id)))}
 function applyCollectionBackground(){const node=$('collection');if(!node)return;const path=collectionConfig.background||'';if(path){node.style.backgroundImage=`url("${path.replaceAll('\"','%22')}")`;node.style.backgroundPosition='center';node.style.backgroundSize='cover'}else node.style.removeProperty('background-image')}
 function renderCollectionPortrait(){const portrait=$('collection-portrait');if(portrait){const path=collectionExpression||collectionConfig.portrait||'';portrait.style.backgroundImage='none';swapPortraitImage(portrait,path,'collection-portrait-layer');const height=Math.max(30,Math.min(200,Number(collectionConfig.portraitHeight)||100));const x=Math.max(-500,Math.min(500,Number(collectionConfig.portraitX)||0));const bottom=Math.max(-300,Math.min(300,Number(collectionConfig.portraitBottom)||0));portrait.style.backgroundSize=`auto ${height}%`;portrait.style.left=`calc(3% + ${x}px)`;portrait.style.bottom=`${bottom}px`}}
-function renderCollection(){if(!state)return;syncCollectionBook();renderCollectionPortrait();if(collectionPage==='book'){renderCollectionBook();return}const bookPane=$('collection-book-pane'),requestsPane=$('collection-requests-pane');if(bookPane)bookPane.hidden=true;if(requestsPane)requestsPane.hidden=false;syncCollectionModeButtons();applyCollectionBackground();const homeButton=$('collection-home-button');if(homeButton)homeButton.hidden=!collectionUnlocked();const list=$('collection-list');if(!list)return;const rows=collectionRows(),reported=rows.filter(r=>state.collectionReports?.[r.id]).length;$('collection-progress').textContent=`達成状況 ${reported} / ${(collectionConfig.requests||[]).filter(r=>r.enabled!==false).length}`;document.querySelectorAll('[data-collection-tab]').forEach(b=>b.classList.toggle('active',b.dataset.collectionTab===collectionTab));const filtered=rows.filter(r=>collectionTab==='all'||(collectionTab==='done'?!!state.collectionReports?.[r.id]:!state.collectionReports?.[r.id]));if(!filtered.some(r=>r.id===collectionSelected))collectionSelected=filtered[0]?.id||null;list.replaceChildren();for(const r of filtered){const b=document.createElement('button');b.classList.toggle('active',r.id===collectionSelected);b.textContent=(state.collectionReports?.[r.id]?'✓ ':collectionOwned(r)?'！ ':'○ ')+(r.title||r.name||r.id);b.onclick=()=>{collectionSelected=r.id;renderCollection()};list.append(b)}if(!filtered.length)list.textContent='表示する依頼はありません。';const row=rows.find(r=>r.id===collectionSelected);const detail=$('collection-detail');detail.replaceChildren();if(row){const title=document.createElement('h3');title.textContent=row.title||row.name;const desc=document.createElement('p');desc.textContent=String(row.description||'').replace(/^(?:[\t ]*\r?\n)+|(?:\r?\n[\t ]*)+$/g,'');const target=document.createElement('p');const targets=collectionTargets(row);target.textContent='対象装備：'+(targets.length?targets.map(id=>{const owned=!!state?.flags?.['obtained:'+id]||!!state?.inventory?.equipment?.includes(id);return (owned?'✓ ':'○ ')+(row.hideItemName&&!owned?'？？？':item('equipment',id)?.name||id)}).join(' ／ '):'未設定');const reward=document.createElement('p');reward.textContent='報酬：'+(Number(row.rewardCoins)||0)+'コイン';const status=document.createElement('p');status.textContent=state.collectionReports?.[row.id]?'達成済み':collectionOwned(row)?'報告待ち！':'未達成';detail.append(desc,target,reward,status)}else detail.textContent='依頼を選択してください。';const possible=rows.filter(r=>!state.collectionReports?.[r.id]&&collectionOwned(r));$('collection-report').disabled=!possible.length;$('collection-report').textContent=possible.length?`まとめて報告（${possible.length}件）`:'まとめて報告'}
-let collectionPage='requests',collectionBookKind='equipment',collectionBookSelected=null;
+function renderCollection(){if(!state)return;syncCollectionBook();renderCollectionPortrait();$('collection-report').hidden=collectionPage!=='requests';$('collection-recall-pane').hidden=collectionPage!=='recall';if(collectionPage==='recall'){renderRecall();return}if(collectionPage==='book'){renderCollectionBook();return}const bookPane=$('collection-book-pane'),requestsPane=$('collection-requests-pane');if(bookPane)bookPane.hidden=true;if(requestsPane)requestsPane.hidden=false;syncCollectionModeButtons();applyCollectionBackground();const homeButton=$('collection-home-button');if(homeButton)homeButton.hidden=!collectionUnlocked();const list=$('collection-list');if(!list)return;const rows=collectionRows(),reported=rows.filter(r=>state.collectionReports?.[r.id]).length;$('collection-progress').textContent=`達成状況 ${reported} / ${(collectionConfig.requests||[]).filter(r=>r.enabled!==false).length}`;document.querySelectorAll('[data-collection-tab]').forEach(b=>b.classList.toggle('active',b.dataset.collectionTab===collectionTab));const filtered=rows.filter(r=>collectionTab==='all'||(collectionTab==='done'?!!state.collectionReports?.[r.id]:!state.collectionReports?.[r.id]));if(!filtered.some(r=>r.id===collectionSelected))collectionSelected=filtered[0]?.id||null;list.replaceChildren();for(const r of filtered){const b=document.createElement('button');b.classList.toggle('active',r.id===collectionSelected);b.textContent=(state.collectionReports?.[r.id]?'✓ ':collectionOwned(r)?'！ ':'○ ')+(r.title||r.name||r.id);b.onclick=()=>{collectionSelected=r.id;renderCollection()};list.append(b)}if(!filtered.length)list.textContent='表示する依頼はありません。';const row=rows.find(r=>r.id===collectionSelected);const detail=$('collection-detail');detail.replaceChildren();if(row){const title=document.createElement('h3');title.textContent=row.title||row.name;const desc=document.createElement('p');desc.textContent=String(row.description||'').replace(/^(?:[\t ]*\r?\n)+|(?:\r?\n[\t ]*)+$/g,'');const target=document.createElement('p');const targets=collectionTargets(row);target.textContent='対象装備：'+(targets.length?targets.map(id=>{const owned=!!state?.flags?.['obtained:'+id]||!!state?.inventory?.equipment?.includes(id);return (owned?'✓ ':'○ ')+(row.hideItemName&&!owned?'？？？':item('equipment',id)?.name||id)}).join(' ／ '):'未設定');const reward=document.createElement('p');reward.textContent='報酬：'+(Number(row.rewardCoins)||0)+'コイン';const status=document.createElement('p');status.textContent=state.collectionReports?.[row.id]?'達成済み':collectionOwned(row)?'報告待ち！':'未達成';detail.append(desc,target,reward,status)}else detail.textContent='依頼を選択してください。';const possible=rows.filter(r=>!state.collectionReports?.[r.id]&&collectionOwned(r));$('collection-report').disabled=!possible.length;$('collection-report').textContent=possible.length?`まとめて報告（${possible.length}件）`:'まとめて報告'}
+function renderRecall(){
+ $('collection-requests-pane').hidden=true;$('collection-book-pane').hidden=true;syncCollectionModeButtons();
+ const root=$('collection-recall-pane');root.replaceChildren();
+ for(const c of [...catalog.scenarios].sort((a,b)=>a.id.localeCompare(b.id))){
+  const group=document.createElement('details');const title=document.createElement('summary');title.textContent=c.name;group.append(title);let count=0;
+  for(const d of DIFFICULTIES){const section=document.createElement('div');const label=document.createElement('h3');label.textContent=d;section.append(label);let n=0;
+   scenarioAreas(c,d).forEach((a,i)=>{const ev=item('events',a.eventId);if(a.mode!=='EVENT'||!ev?.steps?.some(x=>x.type==='NOVEL')||!state.flags?.['event-viewed:'+ev.id])return;
+    const b=document.createElement('button');b.className='pick-entry';b.textContent=`エリア ${i+1}：${ev.name||ev.id}`;b.onclick=()=>startRecall(ev,c,d);section.append(b);n++;count++});if(n)group.append(section);
+  }if(count)root.append(group);
+ }if(!root.children.length)root.textContent='回想できるイベントはまだありません。';
+}
+function startRecall(ev,c,d){if(recallOriginal||state.eventProgress||busy)return;recallOriginal=state;$('recall-exit').hidden=false;state=structuredClone(state);state.adventure=null;novelResetHistory();$('novel-stage-art').replaceChildren();clearEventStepImage();restoreEventBgm(true);state.eventProgress={id:ev.id,index:0,returnTo:'collection',recall:true,scenarioId:c.id,difficulty:d};advanceEvent()}
+function finishRecall(){if(!recallOriginal)return;
+ $('recall-exit').hidden=true;novelInputSuspended=true;novelOnComplete=null;novelChoiceEventNext=null;novelSteps=[];novelIndex=0;
+ clearNovelDialogueForTransition();clearEventStepImage(true);clearEventDarkWait();eventVisualFxToken++;
+ document.querySelectorAll('.event-color-flash-overlay').forEach(el=>el.remove());
+ $('stage').getAnimations().forEach(a=>a.cancel());
+ novelStopVoice();novelResetHistory();for(const audio of recallEventAudio){audio.pause();audio.currentTime=0}recallEventAudio.clear();
+ state=recallOriginal;recallOriginal=null;restoreEventBgm();collectionPage='recall';go('collection');
+}
+$('recall-exit').onclick=finishRecall;
+let collectionPage='requests' ,collectionBookKind='equipment',collectionBookSelected=null;
 function syncCollectionModeButtons(){document.querySelectorAll('[data-collection-mode]').forEach(b=>b.classList.toggle('active',b.dataset.collectionMode===collectionPage))}
 function characterUnlocked(row){return row.unlockMode==='initial'||(row.unlockMode==='event'&&!!row.eventId&&!!state?.flags?.['event-viewed:'+row.eventId])}
 function renderCollectionBook(){if(syncCollectionBook())write(AUTO);
@@ -692,7 +715,7 @@ $('gacha-equipment').onclick=()=>rollGacha('equipment');$('gacha-skills').onclic
 function renderStatus(){if(!state)return;const p=state.player;$('status-level').innerHTML=`<span>Lv.${p.level}</span><span class="status-coin-balance">${coinIconHTML(String(p.coins).padStart(3,'0'))}</span>`;const stats=$('stats');stats.replaceChildren();for(const [k,label] of [['hp','最大HP'],['atk','攻撃'],['def','防御'],['spd','素早さ']]){const cost=upgradeCost(k),row=document.createElement('div');row.className='stat-row';const val=k==='hp'?`${effective('maxHp')} / ${effective('maxHp')}`:`${effective(k)}${bonus(k)?`（装備補正 ${bonus(k)>0?'+':''}${bonus(k)}）`:''}`;row.innerHTML=`<span>${label}</span><strong>${val}</strong><span class="cost">${coinIconHTML(cost)}</span>`;const b=document.createElement('button');b.className='small-btn';b.textContent='＋';b.disabled=p.coins<cost;b.classList.toggle('unaffordable',p.coins<cost);b.onclick=()=>{if(p.coins<cost)return;p.coins-=cost;p.level++;if(k==='hp'){p.maxHp+=3;p.hp+=3;state.upgrades.hp++}else{p[k]++ ;state.upgrades[k]++}auto();update()};row.append(b);stats.append(row)}
 const slots=$('slots');slots.replaceChildren();for(const [kind,label,index] of [['equipment','装備①',-1],['equipment','装備②',-2],['items','アイテム①',-1],['items','アイテム②',-2],['guests','ゲスト①',-1],['guests','ゲスト②',-2],['skills','スキル①',0],['skills','スキル②',1],['skills','スキル③',2]]){const key=kind==='items'?'item':kind==='guests'?'guest':kind;const second=index===-2,unlocked=!second||state.slotUnlocks[key],id=index>=0?state.equipped.skills[index]:(unlocked?state.equipped[key+(second?'2':'')]:null),record=item(kind,id);const b=document.createElement('button');b.className='slot';b.innerHTML=second&&!unlocked?`<span>${label}</span>${commonAssets.images?.slotLocked?`<img class="locked-slot-art" alt="" src="${escape(commonAssets.images.slotLocked)}">`:''}<strong>解放 ${slotCost(key)}コイン</strong>`:index<0?(record?`<div class="slot-image">${imgHTML(kind,record)}</div>`:`<span>${label}</span><strong>未設定</strong>`):`<span>${label}</span><strong>${escape(record?.name||'未設定')}${record&&kind==='skills'?'  Lv.'+ownedLevel(kind,id):''}</strong>`;b.onclick=()=>{if(second&&!unlocked){const cost=slotCost(key);if(state.player.coins<cost){notice('コインが不足しています');return}modal(`${label}を${cost}コインで解放しますか？`,()=>{if(state.player.coins<cost)return;state.player.coins-=cost;state.slotUnlocks[key]=true;auto();update()});return}openPicker(kind,index)};slots.append(b)}}
 // Editorの効果タイプと同じ表示名を使用する（内部IDは表示しない）。
-const DETAIL_EFFECT_NAMES={heal:'HP回復',regen_heal:'継続HP回復',damage:'ダメージ',attack_multiplier:'攻撃力倍率ダメージ',stat_up:'能力値上昇',stat_down:'能力値低下',damage_multiplier:'与ダメージ増加率',damage_reduction:'被ダメージ軽減率',crit:'クリティカル',extra_attack:'追加攻撃',extra_turn:'追加行動',accuracy:'命中率補正',poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り',cleanse:'状態異常解除',dispel_buff:'強化効果解除',dispel_debuff:'弱体効果解除',dispel_all:'能力変化解除',armor_pierce:'防御貫通',lifesteal:'吸収',action_immunity:'攻撃・スキル無効化',bonus_coins:'勝利時追加コイン',restore_item_uses:'アイテム使用回数回復',steal_coins:'コイン強奪',steal_item:'アイテム窃盗'};
+const DETAIL_EFFECT_NAMES={heal:'HP回復',regen_heal:'継続HP回復',damage:'ダメージ',attack_multiplier:'攻撃力倍率ダメージ',stat_up:'能力値上昇',stat_down:'能力値低下',damage_multiplier:'与ダメージ増加率',damage_reduction:'被ダメージ軽減率',guest_auto_rate_up:'ゲスト自動スキル発動率アップ',crit:'クリティカル',extra_attack:'追加攻撃',extra_turn:'追加行動',accuracy:'命中率補正',poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り',cleanse:'状態異常解除',dispel_buff:'強化効果解除',dispel_debuff:'弱体効果解除',dispel_all:'能力変化解除',armor_pierce:'防御貫通',lifesteal:'吸収',action_immunity:'攻撃・スキル無効化',bonus_coins:'勝利時追加コイン',restore_item_uses:'アイテム使用回数回復',steal_coins:'コイン強奪',steal_item:'アイテム窃盗'};
 const DETAIL_STATUS_NAMES={poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り'};
 function detailEffectText(e){
  if(typeof e==='string')return DETAIL_EFFECT_NAMES[e]||e;
@@ -700,12 +723,12 @@ function detailEffectText(e){
  if(e.description||e.name||e.label)return e.description||e.name||e.label;
  const name=DETAIL_EFFECT_NAMES[e.type]||e.type||'効果';
  const amount=Number(e.amount),chance=Number(e.chance),duration=Number(e.duration);
- const amountTypes=new Set(['heal','regen_heal','damage','attack_multiplier','stat_up','stat_down','damage_multiplier','damage_reduction','crit','extra_attack','accuracy','poison','paralysis','burn','blind','silence','curse','sleep','armor_pierce','lifesteal','bonus_coins','restore_item_uses']);
+ const amountTypes=new Set(['heal','regen_heal','damage','attack_multiplier','stat_up','stat_down','damage_multiplier','damage_reduction','guest_auto_rate_up','crit','extra_attack','accuracy','poison','paralysis','burn','blind','silence','curse','sleep','armor_pierce','lifesteal','bonus_coins','restore_item_uses']);
  let result=name;
  if(['stat_up','stat_down'].includes(e.type))result+=`（${{hp:'HP',atk:'攻撃',def:'防御',spd:'素早さ'}[e.stat]||e.stat||'能力'}）`;
  if(e.type==='cleanse'&&e.cleanseType)result+=`（${DETAIL_STATUS_NAMES[e.cleanseType]|| (e.cleanseType==='all'?'すべて':e.cleanseType)}）`;
  if(e.type==='extra_turn'&&Number.isFinite(amount)&&amount>0)result+=` +${Math.floor(amount)}回`;
- if(amountTypes.has(e.type)&&Number.isFinite(amount)&&amount!==0)result+=`${amount}${e.amountMode==='percent'||['damage_multiplier','damage_reduction','crit','accuracy'].includes(e.type)?'％':''}`;
+ if(amountTypes.has(e.type)&&Number.isFinite(amount)&&amount!==0)result+=`${amount}${e.amountMode==='percent'||['damage_multiplier','damage_reduction','guest_auto_rate_up','crit','accuracy'].includes(e.type)?'％':''}`;
  if(Object.hasOwn(DETAIL_STATUS_NAMES,e.type)){
   const inflict=Number(e.inflictChance??100);
   if(Number.isFinite(inflict))result+=`（付与率${Math.max(0,Math.min(100,inflict))}％）`;
@@ -954,7 +977,7 @@ function finishAdventure(clear){const run=state.adventure;if(!run)return;
  state.adventure=null;state.player.hp=effective('maxHp');battle=null;go('home');
 }
 // Stage 63: exploration modifiers and gated drops.
-function explorationBonus(key){let sum=0;for(const [kind,ids] of [['equipment',equippedEquipmentIds()],['items',equippedItemIds()],['guests',equippedGuestIds()]])for(const id of ids){const row=item(kind,id);sum+=Math.max(0,Number(row?.[key])||0)}return Math.min(200,sum)}
+function explorationBonus(key){let sum=0;for(const [kind,ids] of [['equipment',equippedEquipmentIds()],['items',equippedItemIds()],['guests',equippedGuestIds()]])for(const id of ids){const row=item(kind,id);sum+=Number(row?.[key])||0}return Math.max(-100,Math.min(200,sum))}
 function dropCondition(rule){if(!rule||!rule.id)return false;switch(rule.type){case 'equipment':return equippedEquipmentIds().includes(rule.id);case 'item':return equippedItemIds().includes(rule.id);case 'guest':return equippedGuestIds().includes(rule.id);case 'skill':return (state.equipped.skills||[]).includes(rule.id)||weaponSkillChoices().some(x=>x.id===rule.id);case 'flag':return !!state.flags?.[rule.id];default:return false}}
 function dropUnlocked(conditions){if(!conditions||!Array.isArray(conditions.rules)||!conditions.rules.length)return true;return conditions.operator==='OR'?conditions.rules.some(dropCondition):conditions.rules.every(dropCondition)}
 function bonusVictoryCoins(){
@@ -1162,18 +1185,20 @@ function buffLabel(stat){return ({atk:'攻撃力',def:'防御力',spd:'素早さ
 function buffStartMessage(side,stat,amount){
  const owner=buffOwner(side),subject=buffSubject(side),n=Number(amount)||0;
  if(stat==='damage_multiplier'){const multiplier=Math.max(0,1+n/100);return `${subject}与えるダメージが${Number(multiplier.toFixed(2))}倍になった！`;}
- if(stat==='damage_reduction')return `${subject}受けるダメージが${n}%軽減された！`;
+ if(stat==='damage_reduction')return `${subject}受けるダメージが${Math.abs(n)}%${n<0?'増加':'軽減'}した！`;
  if(stat==='accuracy'||stat==='crit')return `${subject}${buffLabel(stat)}が${Math.abs(n)}%${n<0?'低下':'上昇'}した！`;
  if(stat==='armor_pierce')return `${subject}防御貫通効果が付与された！`;
+ if(stat==='guest_auto_rate_up')return 'ゲスト自動スキル発動率アップの効果が切れた！';
  if(stat==='action_immunity')return `${owner?owner+'は':''}無効化バリアを展開した！`;
  return `${subject}${buffLabel(stat)}が${Math.abs(n)}${n<0?'低下':'上昇'}した！`;
 }
 function buffEndMessage(side,stat){
  const subject=buffSubject(side);
+ if(stat==='guest_auto_rate_up')return 'ゲスト自動スキル発動率アップの効果が切れた！';
  if(stat==='action_immunity')return `${subject}無効化バリアが消えた！`;
  return `${subject}${buffLabel(stat)}が元に戻った！`;
 }
-function applyEffect(e,source){if(!e||Math.random()*100>=Math.max(0,Math.min(100,Number(e.chance??100))))return null;const target=e.target==='enemy'?'enemy':'self';const type=e.type;const amount=type==='accuracy'?Number(e.amount||0):Math.max(0,scaledEffectAmount(e,target,['stat_up','stat_down'].includes(type)?(e.stat||'atk'):null));if(type==='restore_item_uses'){
+function applyEffect(e,source){if(!e||Math.random()*100>=Math.max(0,Math.min(100,Number(e.chance??100))))return null;const target=e.target==='enemy'?'enemy':'self';const type=e.type;const rawAmount=scaledEffectAmount(e,target,['stat_up','stat_down'].includes(type)?(e.stat||'atk'):null);const amount=['accuracy','stat_up','stat_down','damage_multiplier','damage_reduction','crit','armor_pierce','guest_auto_rate_up'].includes(type)?rawAmount:Math.max(0,rawAmount);if(type==='restore_item_uses'){
  if(!battle.inAdventure)return 'アイテム使用回数増加はシナリオ中のみ有効です。';
  const id=battle.selection?.restoreItemId,selected=id?item('items',id):null;
  if(!selected||!equippedItemIds().includes(id))return '対象アイテムが選択されていません。';
@@ -1181,6 +1206,14 @@ function applyEffect(e,source){if(!e||Math.random()*100>=Math.max(0,Math.min(100
  const key='item:'+id;battle.uses[key]=remainingUses(selected,'item')+count;
  return `${selected.name||id}の残り使用回数が${count}回増えた！`;
  }if(type==='steal_item')return stealEnemyDrop();if(type==='bonus_coins')return null;
+ if(type==='guest_auto_rate_up'){
+  const duration=Math.max(1,Math.floor(Number(e.duration)||1));
+  const key=String(battle.currentEffectSourceId||source||'unknown');
+  // 同じアイテム／スキルの再使用は効果量を重複させず、持続時間を更新する。
+  battle.buffs=battle.buffs.filter(b=>!(b.stat==='guest_auto_rate_up'&&b.sourceKey===key));
+  battle.buffs.push({fresh:true,target:'self',stat:'guest_auto_rate_up',amount:Number(e.amount)||0,duration,sourceKey:key});
+  return `ゲスト自動スキル発動率が${Math.abs(Number(e.amount)||0)}ポイント${Number(e.amount)<0?'低下':'上昇'}！（${duration}ターン）`;
+ }
  if(type==='action_immunity'){const duration=Math.max(1,Math.floor(Number(e.duration)||1));const charges=Math.max(0,Math.floor(Number(e.charges??e.amount??0)));battle.buffs.push({fresh:true,target,stat:'action_immunity',immunityKind:['attack','skill','both'].includes(e.immunityKind)?e.immunityKind:'both',charges:charges||null,duration});return buffStartMessage(target,'action_immunity',0);}if(type==='extra_turn')return grantExtraTurns(target,amount);if(['dispel_buff','dispel_debuff','dispel_all'].includes(type)){const old=battle.buffs.length;battle.buffs=battle.buffs.filter(b=>b.target!==target||type==='dispel_buff'&&b.amount<=0||type==='dispel_debuff'&&b.amount>=0);return `${target==='enemy'?'敵の':''}能力変化を${old-battle.buffs.length}件解除した！`}if(type==='cleanse'){const msg=cleanseStatus(target,e);if(!msg.includes('解除する'))commonSE('cleanse');return msg}if(STATUS_NAMES[type]){const msg=statusApply(target,type,e);if(msg?.includes('状態になった'))commonSE(type);return msg}if(type==='regen_heal'){
   // 使用ターンを1回目とし、残りは次のプレイヤー行動開始時に回復する。
   const turns=Math.max(1,Math.floor(Number(e.duration)||1));
@@ -1223,9 +1256,34 @@ function applyEffect(e,source){if(!e||Math.random()*100>=Math.max(0,Math.min(100
   hits.push(`${d}ダメージ`);
  }
  return `追加攻撃！ ${hits.join('、')}！`;
- }if(type==='stat_down'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力低下は未対応です。';battle.buffs.push({fresh:true,target,stat,amount:-amount,duration});return buffStartMessage(target,stat,-amount);}if(type==='stat_up'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力上昇はまだ未対応です。';battle.buffs.push({fresh:true,target,stat,amount,duration});return buffStartMessage(target,stat,amount);}return `${source}の「${type}」は今後の拡張対象です。`}
+ }if(type==='stat_down'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力低下は未対応です。';battle.buffs.push({fresh:true,target,stat,amount:-Math.abs(amount),duration});return buffStartMessage(target,stat,-Math.abs(amount));}if(type==='stat_up'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力上昇はまだ未対応です。';battle.buffs.push({fresh:true,target,stat,amount,duration});return buffStartMessage(target,stat,amount);}return `${source}の「${type}」は今後の拡張対象です。`}
 function randomSkillEffects(row,source,executor){const messages=[];for(const group of row?.randomEffectGroups||[]){let roll=Math.random()*100;for(const option of group.options||[]){roll-=Math.max(0,Number(option.probability)||0);if(roll<0){const e=option.effect;if(e&&(e.trigger||'on_use')==='on_use'&&!battle?.preemptiveEffects?.has(e)){const message=executor?executor(e):applyEffect(e,source);if(message)messages.push(message)}break}}}return messages}
-function processEffects(row,trigger,source){let messages=[];for(const e of row?.effects||[]){if((e.trigger||'on_use')!==trigger||battle?.preemptiveEffects?.has(e))continue;const result=applyEffect(e,source);if(result)messages.push(result)}return messages}
+function guestAutoRateBonus(){
+ if(!battle)return 0;
+ let amount=0;
+ for(const id of equippedEquipmentIds()){
+  const gear=item('equipment',id);
+  for(const e of gear?.effects||[]){
+   if(e.type==='guest_auto_rate_up'&&['passive','always'].includes(e.trigger||'passive'))amount+=Number(e.amount)||0;
+  }
+ }
+ for(const b of battle.buffs||[])if(b.target==='self'&&b.stat==='guest_auto_rate_up')amount+=Number(b.amount)||0;
+ return amount;
+}
+function processGuestAutoEffects(row,trigger,source){
+ const messages=[];
+ const bonus=guestAutoRateBonus();
+ for(const e of row?.effects||[]){
+  if((e.trigger||'on_use')!==trigger||battle?.preemptiveEffects?.has(e))continue;
+  // ゲスト自動スキルの発動判定だけに補正を適用する。状態異常付与率は変更しない。
+  const base=Math.max(0,Math.min(100,Number(e.chance??100)));
+  if(Math.random()*100>=Math.min(100,base+bonus))continue;
+  const result=applyEffect({...e,chance:100},source);
+  if(result)messages.push(result);
+ }
+ return messages;
+}
+function processEffects(row,trigger,source){let messages=[];for(const e of row?.effects||[]){if((e.trigger||'on_use')!==trigger||battle?.preemptiveEffects?.has(e))continue;const previous=battle?.currentEffectSourceId;if(battle)battle.currentEffectSourceId=row?.id||source;try{const result=applyEffect(e,source);if(result)messages.push(result)}finally{if(battle)battle.currentEffectSourceId=previous}}return messages}
 function guestManualChoices(){return equippedGuestIds().flatMap(id=>{const guest=item('guests',id);if(!guest)return[];const base=guest.activeSkill||guest.manualSkill;const lv=ownedLevel('guests',id);if(!base||lv<Number(base.unlockLevel??1))return[];let active={...base};for(let n=2;n<=Math.min(3,lv);n++){const override=base.levels?.[n]||base.levels?.[String(n)]||{};active={...active,...override,effects:Array.isArray(override.effects)?override.effects:active.effects}}if(!Array.isArray(active.effects)||!active.effects.some(e=>(e.trigger||'on_use')==='on_use'))return[];return [{...active,guestId:id,id:'guest-'+id,name:active.name||'ゲストスキル',guestName:guest.name||id,usesPerAdventure:active.usesPerAdventure??1,guestManual:true}]})}
 function weaponSkillLevel(spec,weaponLv){
  if(spec?.skillLevels){const value=Number(spec.skillLevels[weaponLv]??spec.skillLevels[String(weaponLv)]??0);return Number.isInteger(value)?Math.max(0,Math.min(3,value)):0;}
@@ -1307,7 +1365,7 @@ async function pauseBattle(ms){drawBattle();await sleep(ms)}
 async function doPlayerAction(action,first){if(action==='defend'){commonSE('defend');battle.guard=true;logBattle('防御した。');return}if(action==='item'||action==='skill'||action==='guest_skill'||action==='weapon_skill'){const row=battle.selection;if(!row)return;if(battle.extraTurnGranted?.p&&onlyExtraTurn(row)){logBattle('このターンは追加行動を再発動できない！');return}if(action!=='item'&&statusOn('self','silence')){logBattle('沈黙していてスキルを使えない！');return}commonSE('skill');randomVoice(action==='item'?'item':'skill');if(action==='guest_skill')playGuestSkillVoice(row.guestId,'manual');playSE(actionSE(action,row),row.seVolume??100);logBattle(`${row.name||row.id}を使用！`);await pauseBattle(BATTLE_DELAY.startup);const successRate=Math.max(0,Math.min(100,Number(row.successRate??100)+(skillIsAttack(row)?accuracyBonus('self')+statusHitPenalty('self')+(row.weaponSkill?Number(row.accuracyBonus||0):0):0)));const succeeded=battle.preemptiveEffects?battle.preemptiveSuccess:Math.random()*100<successRate;const blocked=succeeded&&skillIsAttack(row)&&blockIncoming('enemy','skill');const msgs=succeeded&&!blocked?[...processEffects(row,'on_use',row.name||row.id),...randomSkillEffects(row,row.name||row.id)]:[];consumeUse(row,action);battle.preemptiveEffects=null;delete battle.preemptiveSuccess;const successText=blocked?'敵はスキルを無効化した！':action==='guest_skill'&&row.successMessage?guestMessage(row.successMessage,row.guestName,row.name,msgs.join(' ')):(msgs.join(' ')||'効果が発動した。');const failText=action==='guest_skill'&&row.failureMessage?guestMessage(row.failureMessage,row.guestName,row.name):`${row.name||row.id}は失敗した！`;if(!succeeded)commonSE('skillFail');logBattle(succeeded?successText:failText);endCheck();return}commonSE('attack');randomVoice('attack');playSE(actionSE('attack'),item('equipment',equippedEquipmentIds().find(id=>{const w=item('equipment',id);return w?.attackSe||w?.se}))?.seVolume??100);logBattle('攻撃！');await pauseBattle(BATTLE_DELAY.startup);playerAttack();if(battle.ended)return;for(const id of equippedEquipmentIds()){const effects=processEffects(item('equipment',id),'on_attack','装備');if(effects.length)logBattle(effects.join(' '));}endCheck()}
 // Stage 57: fixed / periodic enemy action scheduler. One enemy action = one turn.
 function scheduledEnemyMove(){
- const turn=++battle.enemyTurn;
+ const turn=battle.enemyTurn; if(battle.enemyScheduledThisRound)return {move:enemyMove(),preparing:false};battle.enemyScheduledThisRound=true;
  const patterns=Array.isArray(battle.enemy.actionPatterns)?battle.enemy.actionPatterns:[];
  const valid=patterns.filter(p=>p&&['fixed','periodic'].includes(p.schedule)&&Number.isInteger(Number(p.turn))&&Number(p.turn)>=1);
  const firing=p=>p.schedule==='fixed'?turn===Number(p.turn):(turn>=Number(p.turn)&&(turn-Number(p.turn))%Math.max(1,Number(p.interval)||1)===0);
@@ -1365,14 +1423,18 @@ async function enemySkill(move,name){
    if(effect.type==='lifesteal')battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+damage);
   }else if(effect.type==='heal'){const n=Math.max(0,scaledEffectAmount(effect,'enemy'));battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+statusHealAmount('enemy',n));messages.push(`${name}はHPを回復した！`)}
   else if(STATUS_NAMES[effect.type]){{const statusMessage=statusApply(target==='enemy'?'enemy':'self',effect.type,effect);if(statusMessage)messages.push(statusMessage)}}else if(effect.type==='cleanse'){messages.push(cleanseStatus(target==='enemy'?'enemy':'self',effect))}
-  else if(effect.type==='stat_up'||effect.type==='stat_down'||effect.type==='accuracy'){const stat=effect.type==='accuracy'?'accuracy':effect.stat||'atk';if(!['atk','def','spd','accuracy'].includes(stat))return null;const direction=effect.type==='stat_down'?-1:1;const amount=direction*Math.abs(scaledEffectAmount(effect,target==='enemy'?'enemy':'self',stat));battle.buffs.push({fresh:true,target:target==='enemy'?'enemy':'self',stat,amount,duration:Math.max(1,Number(effect.duration)||1)});messages.push(buffStartMessage(target,stat,amount))}
+  else if(effect.type==='stat_up'||effect.type==='stat_down'||effect.type==='accuracy'){const stat=effect.type==='accuracy'?'accuracy':effect.stat||'atk';if(!['atk','def','spd','accuracy'].includes(stat))return null;const direction=effect.type==='stat_down'?-1:1;const amount=(direction<0?-Math.abs(scaledEffectAmount(effect,target==='enemy'?'enemy':'self',stat)):scaledEffectAmount(effect,target==='enemy'?'enemy':'self',stat));battle.buffs.push({fresh:true,target:target==='enemy'?'enemy':'self',stat,amount,duration:Math.max(1,Number(effect.duration)||1)});messages.push(buffStartMessage(target,stat,amount))}
  return messages.length>before?messages.slice(before).join(' '):null;
  }
  for(const effect of skill.effects||[])executeEnemyEffect(effect);
  randomSkillEffects(skill,name,executeEnemyEffect);
  const template=skill.successMessage||'';logBattle(template?template.replaceAll('{skill}',skill.name).replaceAll('{effects}',messages.join(' ')).replaceAll('{guest}',name):`${name}の${skill.name}！ ${messages.join(' ')||'効果が発動した。'}`);
 }
-async function doEnemyAction(){const {move,preparing}=scheduledEnemyMove();const name=battle.enemy.name||'敵';if(checkSpecialBattleEnd('enemy'))return;if(preparing){logBattle(move.warning);await pauseBattle(Math.max(700,BATTLE_DELAY.result));return}const enemyUsedSkill=move.type==='skill'?item('skills',move.skillId):null;const enemyActionSe=enemyUsedSkill?(enemyUsedSkill.useSe||enemyUsedSkill.se||actionSE('enemy',battle.enemy,move)):actionSE('enemy',battle.enemy,move);const enemyActionSeVolume=enemyUsedSkill&&((enemyUsedSkill.useSe||enemyUsedSkill.se))?enemyUsedSkill.seVolume??100:move?.seVolume??battle.enemy?.seVolume??100;playSE(enemyActionSe,enemyActionSeVolume);logBattle(`${name}の行動！`);await pauseBattle(BATTLE_DELAY.startup);if(move.type==='skill')await enemySkill(move,name);else if(move.type==='steal_coins'){logBattle(stealBattleCoins(move))}else if(move.type==='escape'){specialBattleEnd('escape',move)}else if(move.type==='force_end'){specialBattleEnd('special',move)}else if(move.type==='guard'){battle.enemyGuard=true;logBattle(`${name}は身を守った！`)}else if(move.type==='heal'){const n=Math.max(0,Math.floor(Number(move.amount)||0));const before=battle.enemyHP;battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+statusHealAmount('enemy',n));logBattle(`${name}はHPを${battle.enemyHP-before}回復した！`)}else if(STATUS_NAMES[move.type]){const msg=applyEffect({type:move.type,target:'self',amount:move.amount??1,duration:move.duration??3,chance:100,skipChance:move.skipChance??50},name);if(msg)logBattle(`${name}の特殊攻撃！ ${msg}`)}else{enemyAttack();if(!battle.ended){for(const id of equippedEquipmentIds()){const armor=item('equipment',id);const msgs=processEffects(armor,'on_hit',armor?.name||'装備');if(msgs.length)msgs.forEach(logBattle);}endCheck()}}endCheck()}
+async function doEnemyAction(){const {move,preparing}=scheduledEnemyMove();const name=battle.enemy.name||'敵';if(checkSpecialBattleEnd('enemy'))return;if(preparing){logBattle(move.warning);await pauseBattle(Math.max(700,BATTLE_DELAY.result));return}// Action-specific voice: play once when the actual action starts, not during preparation.
+ if(typeof move.voice==='string'&&/^assets\/voices\/[\w./-]+\.mp3$/i.test(move.voice)){
+  try{cqPlayVoice(new Audio(move.voice),Math.max(0,Math.min(100,Number(move.voiceVolume??100)))/100)}catch(e){console.warn('Enemy action voice could not start',e)}
+ }
+ const enemyUsedSkill=move.type==='skill'?item('skills',move.skillId):null;const enemyActionSe=enemyUsedSkill?(enemyUsedSkill.useSe||enemyUsedSkill.se||actionSE('enemy',battle.enemy,move)):actionSE('enemy',battle.enemy,move);const enemyActionSeVolume=enemyUsedSkill&&((enemyUsedSkill.useSe||enemyUsedSkill.se))?enemyUsedSkill.seVolume??100:move?.seVolume??battle.enemy?.seVolume??100;playSE(enemyActionSe,enemyActionSeVolume);logBattle(`${name}の行動！`);await pauseBattle(BATTLE_DELAY.startup);const hpBefore=battle.playerHP;if(move.type==='skill')await enemySkill(move,name);else if(move.type==='steal_coins'){logBattle(stealBattleCoins(move))}else if(move.type==='escape'){specialBattleEnd('escape',move)}else if(move.type==='force_end'){specialBattleEnd('special',move)}else if(move.type==='guard'){battle.enemyGuard=true;logBattle(`${name}は身を守った！`)}else if(move.type==='heal'){const n=Math.max(0,Math.floor(Number(move.amount)||0));const before=battle.enemyHP;battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+statusHealAmount('enemy',n));logBattle(`${name}はHPを${battle.enemyHP-before}回復した！`)}else if(STATUS_NAMES[move.type]){const msg=applyEffect({type:move.type,target:'self',amount:move.amount??1,duration:move.duration??3,chance:100,skipChance:move.skipChance??50},name);if(msg)logBattle(`${name}の特殊攻撃！ ${msg}`)}else{enemyAttack()}if(!battle.ended&&battle.playerHP<hpBefore){for(const id of equippedEquipmentIds()){const armor=item('equipment',id);processEffects(armor,'on_hit',armor?.name||'装備').forEach(logBattle);if(endCheck())break;}}endCheck()}
 // ゲストのターン開始時自動効果。Lv別の効果は item() で解決済み。
 function doGuestTurnStart(){
  if(!battle||battle.ended)return;
@@ -1380,8 +1442,8 @@ function doGuestTurnStart(){
   const guest=item('guests',id);
   if(!guest)continue;
   const source=guest.name||'ゲスト';
-  const effects=[...processEffects(guest,'turn_start',source),
-   ...(Number(state.guestAffection?.[id]||0)>=10?processEffects(guest.affectionBonus,'turn_start',source+'の絆'):[])];
+  const effects=[...processGuestAutoEffects(guest,'turn_start',source),
+   ...(Number(state.guestAffection?.[id]||0)>=10?processGuestAutoEffects(guest.affectionBonus,'turn_start',source+'の絆'):[])];
   if(!effects.length)continue;
   playGuestSkillVoice(id,'auto');
   playSE(actionSE('guest',guest));
@@ -1389,7 +1451,7 @@ function doGuestTurnStart(){
   if(endCheck())break;
  }
 }
-async function doGuestSupport(){if(battle.ended)return;for(const id of equippedGuestIds()){const guest=item('guests',id);if(!guest)continue;await pauseBattle(BATTLE_DELAY.guestLead);if(battle.ended)return;const effects=[...processEffects(guest,'after_player_action',guest.name||'ゲスト'),...(Number(state.guestAffection?.[id]||0)>=10?processEffects(guest.affectionBonus,'after_player_action',(guest.name||'ゲスト')+'の絆'):[])];if(effects.length){playGuestSkillVoice(id,'auto');playSE(actionSE('guest',guest));logBattle(guest.supportMessage?guestMessage(guest.supportMessage,guest.name,'支援',effects.join(' ')):`${guest.name||'ゲスト'}の支援！ ${effects.join(' ')}`);endCheck();await pauseBattle(BATTLE_DELAY.guestSupport)}}}
+async function doGuestSupport(){if(battle.ended)return;for(const id of equippedGuestIds()){const guest=item('guests',id);if(!guest)continue;await pauseBattle(BATTLE_DELAY.guestLead);if(battle.ended)return;const effects=[...processGuestAutoEffects(guest,'after_player_action',guest.name||'ゲスト'),...(Number(state.guestAffection?.[id]||0)>=10?processGuestAutoEffects(guest.affectionBonus,'after_player_action',(guest.name||'ゲスト')+'の絆'):[])];if(effects.length){playGuestSkillVoice(id,'auto');playSE(actionSE('guest',guest));logBattle(guest.supportMessage?guestMessage(guest.supportMessage,guest.name,'支援',effects.join(' ')):`${guest.name||'ゲスト'}の支援！ ${effects.join(' ')}`);endCheck();await pauseBattle(BATTLE_DELAY.guestSupport)}}}
 async function selectAction(kind){if(!battle||battle.ended||battleLocked)return;if(kind==='attack'||kind==='defend'){battle.selection=null;await takeTurn(kind);return}const rows=kind==='item'?equippedItemIds().map(id=>item('items',id)).filter(x=>x&&x.useContext!=='event'&&Array.isArray(x.effects)&&x.effects.some(e=>(e.trigger||'on_use')==='on_use')):[...equippedSkillChoices().filter(x=>x.skillType!=='passive'&&Array.isArray(x.effects)&&x.effects.some(e=>(e.trigger||'on_use')==='on_use')),...weaponSkillChoices().filter(x=>x.skillType!=='passive'&&Array.isArray(x.effects)&&x.effects.some(e=>(e.trigger||'on_use')==='on_use')),...guestManualChoices()];const available=rows.filter(row=>remainingUses(row,row.guestManual?'guest_skill':row.weaponSkill?'weapon_skill':kind)>0&&!(battle.extraTurnGranted?.p&&onlyExtraTurn(row)));if(!available.length){logBattle(kind==='item'?'使用できるアイテムがありません。':'使用できるスキルがありません。');return}const root=$('combat-choice-list');root.replaceChildren();$('combat-choice-title').textContent=kind==='item'?'アイテムを選択':'スキルを選択';for(const row of available){const b=document.createElement('button');b.className='pick-entry';b.textContent=row.weaponSkill?`${row.name} Lv.${row.skillLevel} / 残り${remainingUses(row,'weapon_skill')}回`:row.guestManual?`${row.name} / ${row.guestName} / 残り${remainingUses(row,'guest_skill')}回`:`${row.name}（残り${remainingUses(row,kind)}回）`;b.onclick=()=>{if(row.guestManual&&(row.effects||[]).some(effect=>effect.type==='restore_item_uses')){
  const options=equippedItemIds().map(id=>item('items',id)).filter(x=>x&&x.useContext!=='event');
  if(!options.length){logBattle('使用回数を増やせる戦闘アイテムがありません。');return}
@@ -1451,6 +1513,7 @@ function endBattle(win){
  const returned=win?returnStolenCoins():0;
  if(battle.inAdventure && state.adventure){
   const run=state.adventure;run.hp=effective('maxHp');run.uses=battle.uses;
+  if(win&&battle.enemyHP<=0&&!state.eventProgress?.recall){const id=String(battle.enemy.killCounterId||'').trim();const def=counterDefinitions.find(row=>row.id===id);const amount=Number(battle.enemy.killCounterAmount??1);if(def&&Number.isSafeInteger(amount)&&amount>0)changeCounter({counterId:id,scope:def.scope,operation:'add',amount});}
   if(win){const hasCoinDrop=(battle.enemy.drops||[]).some(d=>d.kind==='coins');const coinChance=hasCoinDrop?0:Math.max(0,Math.min(100,Number(battle.enemy.coinDropChance??100)));const coinDropped=Math.random()*100<coinChance;const reward=coinDropped?Math.max(0,Math.floor(Number(battle.enemy.coinReward??1)||0)):0;const extra=bonusVictoryCoins();run.coins+=reward+extra;if(!state.eventBattlePending)run.areaResolved=true;const drop=Math.max(0,Math.min(100,Number(battle.enemy.medicineDropChance??3)));const gotMedicine=Math.random()*100<Math.min(100,drop*(1+explorationBonus('dropRateBonus')/100));if(gotMedicine){state.player.medicine++;battle.rewardDrops??=[];battle.rewardDrops.push({name:'おくすり',image:commonImgSrc('assets/ui/medicine.png')});}const drops=battleDrops(battle.enemy);logBattle(`勝利！ ${coinDropped?`${reward}コインを獲得！`:(hasCoinDrop?"":"コインのドロップなし。")}${extra?` 追加報酬＋${extra}コイン！`:''}${gotMedicine?' おくすり×1を入手！':''}${drops.length?' ドロップ：'+drops.join('、'):''}`)}
   else logBattle('敗北… 冒険中に獲得したコインを失った。');
   auto();drawBattle();
@@ -1504,6 +1567,12 @@ async function takeTurn(action){
  if(action==='defend')battle.guard=true;
  prepareDefensiveEffects(action);
  if(!battle.pendingOrder){
+  autoCleanseEquippedItems();for(const msg of tickRegens('self'))logBattle(msg);
+  for(const msg of tickRegens('enemy'))logBattle(msg);
+  for(const id of equippedEquipmentIds()){const row=item('equipment',id);processEffects(row,'turn_start',row?.name||'装備').forEach(logBattle);if(endCheck())break;}
+  if(!battle.ended)for(const row of [...equippedSkillChoices(),...weaponSkillChoices()].filter(x=>x.skillType==='passive')){processEffects(row,'turn_start',row.name).forEach(logBattle);if(endCheck())break;}
+  if(!battle.ended)doGuestTurnStart();if(endCheck()){battleLocked=false;drawBattle();return;}
+  battle.enemyTurn++;battle.enemyScheduledThisRound=false;
   const pspd=combatStat('self','spd'),espd=combatStat('enemy','spd');
   const pfirst=pspd===espd?Math.random()<.5:pspd>espd;
   const pcount=pspd>=espd*2&&pspd>0?2:1,ecount=espd>=pspd*2&&espd>0?2:1;
@@ -1514,7 +1583,7 @@ async function takeTurn(action){
   let acted=false;
   while(battle?.pendingOrder?.length&&!battle.ended){
    const who=battle.pendingOrder.shift();
-   if(who==='p'){autoCleanseEquippedItems();for(const msg of tickRegens('self'))logBattle(msg);if(endCheck())break;for(const row of [...equippedSkillChoices(),...weaponSkillChoices()].filter(x=>x.skillType==='passive')){const msgs=processEffects(row,'turn_start',row.name);if(msgs.length)msgs.forEach(logBattle)}if(endCheck())break;doGuestTurnStart();if(endCheck())break;}
+
    await pauseBattle(BATTLE_DELAY.between);
    const sleeping=statusOn(who==='p'?'self':'enemy','sleep');
    const paralysis=battle.statuses.find(x=>x.target===(who==='p'?'self':'enemy')&&x.type==='paralysis');
@@ -1524,13 +1593,11 @@ async function takeTurn(action){
     if(acted){battle.pendingOrder.unshift('p');break;}
     acted=true;
     await doPlayerAction(action);
-    if(!battle.ended)await doGuestSupport();
+    if(!battle.ended){for(const id of equippedEquipmentIds()){const row=item('equipment',id);processEffects(row,'after_player_action',row?.name||'装備').forEach(logBattle);if(endCheck())break;}if(!battle.ended)await doGuestSupport();}
    }else await doEnemyAction();
    if(battle.ended)break;
    if(checkSpecialBattleEnd('hp'))break;
    await pauseBattle(BATTLE_DELAY.result);
-   if(who==='e')for(const msg of tickRegens('enemy'))logBattle(msg);const msgs=tickStatuses(who==='p'?'self':'enemy');
-   if(msgs.length)msgs.forEach(logBattle);
    endCheck();
    // Do not auto-attack on a second action: return to command selection.
    if(who==='p'&&action==='defend'){battle.pendingOrder=battle.pendingOrder.filter(x=>x!=='p')}
@@ -1539,7 +1606,7 @@ async function takeTurn(action){
     break;
    }
   }
-  if(battle&&!battle.ended&&!battle.pendingOrder.length){battle.preemptiveEffects=null;delete battle.preemptiveSuccess;battle.guard=false;battle.enemyGuard=false;battle.pendingOrder=null;battle.extraTurnGranted={p:false,e:false}}
+  if(battle&&!battle.ended&&!battle.pendingOrder.length){for(const target of ['self','enemy'])tickStatuses(target).forEach(logBattle);endCheck();battle.preemptiveEffects=null;delete battle.preemptiveSuccess;battle.guard=false;battle.enemyGuard=false;battle.pendingOrder=null;battle.extraTurnGranted={p:false,e:false}}
  }finally{
   if(battle){battle.preemptiveEffects=null;delete battle.preemptiveSuccess;}
   battleLocked=false;
@@ -1857,14 +1924,14 @@ function runEventVisualFx(step,progress){
   }
  })();
 }
-function advanceEvent(){const progress=state?.eventProgress;if(!progress)return;const ev=item('events',progress.id);if(!ev){clearEventStepImage();state.eventProgress=null;restoreEventBgm();auto();return}const steps=ev.steps||[];let safety=0;while(state.eventProgress&&progress.index<steps.length&&safety++<200){const st=steps[progress.index++],type=String(st.type||'').toUpperCase();auto();if(type==='JUMP_EVENT'){const destination=Number(st.next);if(!Number.isInteger(st.next)||destination<0||destination>=steps.length){notice('ジャンプ先の手順が見つかりません。');progress.index--;auto();return}progress.jumpCount=(progress.jumpCount||0)+1;if(progress.jumpCount>50){notice('イベント内ジャンプ回数の上限に達しました。');state.eventProgress=null;restoreEventBgm();auto();go(progress.returnTo||'adventure');return}progress.index=destination;auto();continue}else if(type==='RANDOM_BRANCH'||type==='DRAW_BRANCH'){const ok=type==='RANDOM_BRANCH'?eventRandomBranch(st,progress):eventDrawBranch(st,progress);if(!ok){progress.index--;auto();return}}else if(type==='PLAY_SE'){eventSeStep(st)}else if(type==='CHANGE_BGM'){eventBgmStep(st)}else if(type==='DARK_WAIT'){novelInputSuspended=true;runEventDarkWait(st,progress);return}else if(type==='COLOR_FLASH'||type==='SCREEN_SHAKE'){novelInputSuspended=true;runEventVisualFx(st,progress);return}else if(type==='WAIT'){novelInputSuspended=true;const ms=Math.max(0,Math.min(60000,Number(st.seconds??1)*1000||0));setTimeout(()=>{if(state?.eventProgress===progress)advanceEvent()},ms);return}else if(type==='SHOW_IMAGE'){novelInputSuspended=true;auto();if((st.imageAction||'show')==='hide'){if(['left','center','right','stands'].includes(st.hideTarget))clearEventNovelStands(st.hideTarget);else clearEventStepImage(true);const ms=Math.max(0,Math.min(60000,Number(st.hideWaitSeconds??0)*1000||0));if(ms>0){setTimeout(()=>{if(state?.eventProgress===progress)advanceEvent()},ms);return}}else if(showEventStepImage(st,progress))return}else if(type==='TREASURE'){if(!treasureEvent(st,progress)){auto();return}}else if(type==='RANDOM_REWARD'){eventRandomReward(st,()=>{auto();advanceEvent()});return}else if(type==='HIGH_LOW'){if(!playHighLow(st,progress)){progress.index--;auto();return}}else if(type==='PAY'){if(!eventPayment(st)){if(Number.isInteger(st.onFailure))progress.index=st.onFailure;else{notice('支払いに必要なものが足りません。');progress.index--;auto();return}}else if(Number.isInteger(st.onSuccess))progress.index=st.onSuccess}else if(type==='NOVEL'){progress.index--;auto();const lines=Array.isArray(st.lines)?st.lines:(st.text?[{speaker:st.speaker??'',text:st.text,expression:st.expression,standImage:st.standImage,voice:st.voice}]:[]);if(lines.length){novelPlay(lines,{returnTo:progress.returnTo,onComplete:()=>{if(Number.isInteger(novelChoiceEventNext)){progress.index=novelChoiceEventNext;novelChoiceEventNext=null}else progress.index++;auto();advanceEvent()}});return}else{progress.index++;auto()}}else if(type==='GIVE_COIN'||type==='GIVE_MEDICINE'){
+function advanceEvent(){const progress=state?.eventProgress;if(!progress)return;const ev=item('events',progress.id);if(!ev){clearEventStepImage();state.eventProgress=null;restoreEventBgm();auto();return}const steps=ev.steps||[];let safety=0;while(state.eventProgress&&progress.index<steps.length&&safety++<200){const st=steps[progress.index++],type=String(st.type||'').toUpperCase();auto();if(progress.recall){if(type==='BATTLE'){if(Number.isInteger(st.onWin))progress.index=st.onWin;continue}if(type==='EVENT_END'||type==='SCENARIO_CLEAR'){finishRecall();return}if(type==='PAY'){if(Number.isInteger(st.onSuccess))progress.index=st.onSuccess;continue}if(!['NOVEL','SHOW_IMAGE','PLAY_SE','CHANGE_BGM','DARK_WAIT','COLOR_FLASH','SCREEN_SHAKE','WAIT','JUMP_EVENT','RANDOM_BRANCH','DRAW_BRANCH','CHECK_CONDITION','COUNTER_CHECK','COUNTER_CHANGE','SET_FLAG'].includes(type))continue;}if(type==='JUMP_EVENT'){const destination=Number(st.next);if(!Number.isInteger(st.next)||destination<0||destination>=steps.length){notice('ジャンプ先の手順が見つかりません。');progress.index--;auto();return}progress.jumpCount=(progress.jumpCount||0)+1;if(progress.jumpCount>50){notice('イベント内ジャンプ回数の上限に達しました。');if(progress.recall){finishRecall();return}state.eventProgress=null;restoreEventBgm();auto();go(progress.returnTo||'adventure');return}progress.index=destination;auto();continue}else if(type==='RANDOM_BRANCH'||type==='DRAW_BRANCH'){const ok=type==='RANDOM_BRANCH'?eventRandomBranch(st,progress):eventDrawBranch(st,progress);if(!ok){progress.index--;auto();return}}else if(type==='PLAY_SE'){eventSeStep(st)}else if(type==='CHANGE_BGM'){eventBgmStep(st)}else if(type==='DARK_WAIT'){novelInputSuspended=true;runEventDarkWait(st,progress);return}else if(type==='COLOR_FLASH'||type==='SCREEN_SHAKE'){novelInputSuspended=true;runEventVisualFx(st,progress);return}else if(type==='WAIT'){novelInputSuspended=true;const ms=Math.max(0,Math.min(60000,Number(st.seconds??1)*1000||0));setTimeout(()=>{if(state?.eventProgress===progress)advanceEvent()},ms);return}else if(type==='SHOW_IMAGE'){novelInputSuspended=true;auto();if((st.imageAction||'show')==='hide'){if(['left','center','right','stands'].includes(st.hideTarget))clearEventNovelStands(st.hideTarget);else clearEventStepImage(true);const ms=Math.max(0,Math.min(60000,Number(st.hideWaitSeconds??0)*1000||0));if(ms>0){setTimeout(()=>{if(state?.eventProgress===progress)advanceEvent()},ms);return}}else if(showEventStepImage(st,progress))return}else if(type==='TREASURE'){if(!treasureEvent(st,progress)){auto();return}}else if(type==='RANDOM_REWARD'){eventRandomReward(st,()=>{auto();advanceEvent()});return}else if(type==='HIGH_LOW'){if(!playHighLow(st,progress)){progress.index--;auto();return}}else if(type==='PAY'){if(!eventPayment(st)){if(Number.isInteger(st.onFailure))progress.index=st.onFailure;else{notice('支払いに必要なものが足りません。');progress.index--;auto();return}}else if(Number.isInteger(st.onSuccess))progress.index=st.onSuccess}else if(type==='NOVEL'){progress.index--;auto();const lines=Array.isArray(st.lines)?st.lines:(st.text?[{speaker:st.speaker??'',text:st.text,expression:st.expression,standImage:st.standImage,voice:st.voice}]:[]);if(lines.length){novelPlay(lines,{returnTo:progress.returnTo,onComplete:()=>{if(Number.isInteger(novelChoiceEventNext)){progress.index=novelChoiceEventNext;novelChoiceEventNext=null}else progress.index++;auto();advanceEvent()}});return}else{progress.index++;auto()}}else if(type==='GIVE_COIN'||type==='GIVE_MEDICINE'){
  const count=Math.max(0,Math.floor(Number(st.amount)||0));state.player[type==='GIVE_COIN'?'coins':'medicine']+=count;auto();update();
  if(count&&st.showReward!==false){eventRewardPopup(type,st,()=>setTimeout(advanceEvent,280));return}
  }else if(['GIVE_ITEM','GIVE_GUEST','GIVE_SKILL','GIVE_EQUIPMENT'].includes(type)){
  const kind={GIVE_ITEM:'items',GIVE_GUEST:'guests',GIVE_SKILL:'skills',GIVE_EQUIPMENT:'equipment'}[type];
  const granted=eventStepGrant(kind,st.id||st.itemId);auto();update();
  if(granted&&st.showReward!==false){eventRewardPopup(type,st,()=>setTimeout(advanceEvent,280));return}
- }else if(type==='EVENT_COMPLETE'){state.flags['event-complete:'+progress.id]=true;auto()}else if(type==='CHANGE_AFFECTION'){const id=String(st.guestId||'');if(item('guests',id)){state.guestAffection??={};const old=Math.max(0,Math.min(20,Number(state.guestAffection[id])||0));const amount=Math.max(0,Math.floor(Number(st.amount)||0));const value=st.operation==='set'?amount:st.operation==='subtract'?old-amount:old+amount;state.guestAffection[id]=Math.max(0,Math.min(20,value));auto();update()}}else if(type==='CHANGE_HP'){state.player.hp=Math.min(effective('maxHp'),Math.max(0,(state.player.hp||0)+(Number(st.amount)||0)))}else if(type==='SET_FLAG'){if(st.key)state.flags[st.key]=st.value??true}else if(type==='COUNTER_CHANGE'){changeCounter(st)}else if(type==='COUNTER_CHECK'){const ok=checkCounter(st);if(ok&&Number.isInteger(st.onTrue))progress.index=st.onTrue;else if(!ok&&Number.isInteger(st.onFalse))progress.index=st.onFalse}else if(type==='CHECK_CONDITION'){const ok=st.flag?flagMatches(state.flags[st.flag],st):false;if(!ok&&Number.isInteger(st.onFalse))progress.index=st.onFalse;else if(ok&&Number.isInteger(st.onTrue))progress.index=st.onTrue}else if(type==='EVENT_END'||type==='SCENARIO_CLEAR'){if(type==='EVENT_END'&&st.complete===true)state.flags['event-complete:'+progress.id]=true;if(type==='SCENARIO_CLEAR'&&state.adventure){state.eventProgress=null;restoreEventBgm();auto();finishAdventure(true);return}break}else if(type==='BATTLE'){progress.index--;auto();const enemy=item('enemies',st.enemyId);if(enemy){state.eventBattlePending=true;auto();startBattle(enemy,!!state.adventure);return}else{notice('イベントで指定された敵が見つかりません。');progress.index--;auto();return}}}clearEventStepImage();const completed=state.eventProgress;if(completed&&(ev.repeatMode!=='until_complete'||state.flags['event-complete:'+completed.id]))state.flags['event:'+completed.id]=true;state.eventProgress=null;if(completed?.areaEvent&&(ev.repeatMode!=='until_complete'||state.flags['event-complete:'+completed.id])&&state.adventure?.scenarioId===completed.scenarioId&&state.adventure.area===completed.areaIndex){state.adventure.areaResolved=true;auto();if(state.adventure.area+1>=state.adventure.areaCount){finishAdventure(true);return}state.adventure.area++;state.adventure.areaResolved=false;auto();}if(completed?.skippedTreasure&&completed.areaEvent&&ev.repeatMode==='until_complete'&&!state.flags['event-complete:'+completed.id]&&state.adventure?.scenarioId===completed.scenarioId&&state.adventure.area===completed.areaIndex){state.adventure.areaResolved=true;auto();if(state.adventure.area+1>=state.adventure.areaCount){finishAdventure(true);return}state.adventure.area++;state.adventure.areaResolved=false;auto();}restoreEventBgm();auto();go(completed?.returnTo||'adventure');update();if(completed?.guestChain)setTimeout(()=>nextGuestAffectionEvent(),200)}
+ }else if(type==='EVENT_COMPLETE'){state.flags['event-complete:'+progress.id]=true;auto()}else if(type==='CHANGE_AFFECTION'){const id=String(st.guestId||'');if(item('guests',id)){state.guestAffection??={};const old=Math.max(0,Math.min(20,Number(state.guestAffection[id])||0));const amount=Math.max(0,Math.floor(Number(st.amount)||0));const value=st.operation==='set'?amount:st.operation==='subtract'?old-amount:old+amount;state.guestAffection[id]=Math.max(0,Math.min(20,value));auto();update()}}else if(type==='CHANGE_HP'){state.player.hp=Math.min(effective('maxHp'),Math.max(0,(state.player.hp||0)+(Number(st.amount)||0)))}else if(type==='SET_FLAG'){if(st.key)state.flags[st.key]=st.value??true}else if(type==='COUNTER_CHANGE'){changeCounter(st)}else if(type==='COUNTER_CHECK'){const ok=checkCounter(st);if(ok&&Number.isInteger(st.onTrue))progress.index=st.onTrue;else if(!ok&&Number.isInteger(st.onFalse))progress.index=st.onFalse}else if(type==='CHECK_CONDITION'){const ok=st.flag?flagMatches(state.flags[st.flag],st):false;if(!ok&&Number.isInteger(st.onFalse))progress.index=st.onFalse;else if(ok&&Number.isInteger(st.onTrue))progress.index=st.onTrue}else if(type==='EVENT_END'||type==='SCENARIO_CLEAR'){if(type==='EVENT_END'&&st.complete===true)state.flags['event-complete:'+progress.id]=true;if(type==='SCENARIO_CLEAR'&&state.adventure){state.eventProgress=null;restoreEventBgm();auto();finishAdventure(true);return}break}else if(type==='BATTLE'){progress.index--;auto();const enemy=item('enemies',st.enemyId);if(enemy){state.eventBattlePending=true;auto();startBattle(enemy,!!state.adventure);return}else{notice('イベントで指定された敵が見つかりません。');progress.index--;auto();return}}}if(progress.recall){finishRecall();return}clearEventStepImage();const completed=state.eventProgress;if(completed&&(ev.repeatMode!=='until_complete'||state.flags['event-complete:'+completed.id]))state.flags['event:'+completed.id]=true;state.eventProgress=null;if(completed?.areaEvent&&(ev.repeatMode!=='until_complete'||state.flags['event-complete:'+completed.id])&&state.adventure?.scenarioId===completed.scenarioId&&state.adventure.area===completed.areaIndex){state.adventure.areaResolved=true;auto();if(state.adventure.area+1>=state.adventure.areaCount){finishAdventure(true);return}state.adventure.area++;state.adventure.areaResolved=false;auto();}if(completed?.skippedTreasure&&completed.areaEvent&&ev.repeatMode==='until_complete'&&!state.flags['event-complete:'+completed.id]&&state.adventure?.scenarioId===completed.scenarioId&&state.adventure.area===completed.areaIndex){state.adventure.areaResolved=true;auto();if(state.adventure.area+1>=state.adventure.areaCount){finishAdventure(true);return}state.adventure.area++;state.adventure.areaResolved=false;auto();}restoreEventBgm();auto();go(completed?.returnTo||'adventure');update();if(completed?.guestChain)setTimeout(()=>nextGuestAffectionEvent(),200)}
 
 // Stage 17: standalone novel renderer. Event integration will call ChainQuestNovel.play(steps, options).
 let novelLastRenderedAt=0;const NOVEL_MIN_READ_MS=420;
@@ -2057,7 +2124,7 @@ function novelRender(){
  }
  novelApplySpeakerHighlight(step);
  const choices=$('novel-choices');choices.replaceChildren();const list=Array.isArray(step.choices)?step.choices:[];choices.hidden=!list.length;
- for(const choice of list){const b=document.createElement('button');b.textContent=choice.text||'選択';b.onclick=()=>{if(choice.cost&&!eventPayment(choice.cost)){notice('コイン・おくすり・アイテムが足りません。');return}if(choice.completeEvent&&state?.eventProgress)state.flags['event-complete:'+state.eventProgress.id]=true;if(Number.isInteger(choice.eventNext)&&state?.eventProgress&&choice.eventNext>=0&&choice.eventNext<(item('events',state.eventProgress.id)?.steps||[]).length){novelChoiceEventNext=choice.eventNext;novelEnd();return}if(typeof choice.next==='number'&&choice.next>=0&&choice.next<novelSteps.length){novelIndex=choice.next;novelRender()}else{novelIndex++;novelRender()}};choices.append(b)}
+ for(const choice of list){const b=document.createElement('button');b.textContent=choice.text||'選択';b.onclick=()=>{if(choice.cost&&!state.eventProgress?.recall&&!eventPayment(choice.cost)){notice('コイン・おくすり・アイテムが足りません。');return}if(choice.completeEvent&&state?.eventProgress)state.flags['event-complete:'+state.eventProgress.id]=true;if(Number.isInteger(choice.eventNext)&&state?.eventProgress&&choice.eventNext>=0&&choice.eventNext<(item('events',state.eventProgress.id)?.steps||[]).length){novelChoiceEventNext=choice.eventNext;novelEnd();return}if(typeof choice.next==='number'&&choice.next>=0&&choice.next<novelSteps.length){novelIndex=choice.next;novelRender()}else{novelIndex++;novelRender()}};choices.append(b)}
  const voicePath=shared?.voice||step.voice;if(voicePath&&typeof voicePath==='string'&&/^assets\/voices\/[\w./-]+\.mp3$/i.test(voicePath)){novelVoice=new Audio(voicePath);cqPlayVoice(novelVoice,Number(shared?.voiceVolume??step.voiceVolume??100)/100)}
 }
 function novelAdvance(){if(novelHistoryOpen||novelInputSuspended||!$('novel-choices').hidden||Date.now()-novelLastRenderedAt<NOVEL_MIN_READ_MS)return;novelIndex++;novelRender()}
@@ -2091,14 +2158,14 @@ function novelPlay(steps,options={}){
  if(novelRestoreStandsAfterBattle)state.eventBattlePendingPortrait=false;
  applyEventBackground();
  if(continuingEventNovel){novelRender();}
- else{go('novel');setTimeout(novelRender,320);}
+ else{const progress=state?.eventProgress,stepsAtStart=novelSteps;go('novel');setTimeout(()=>{if(state?.eventProgress===progress&&novelSteps===stepsAtStart)novelRender()},320);}
  return true;
 }
 $('novel-dialogue').addEventListener('wheel',e=>{if(e.deltaY<0||novelHistoryOpen){e.preventDefault();if(!novelHistoryOpen)novelToggleHistory(true);else $('novel-history-list').scrollTop+=e.deltaY}}, {passive:false});
 $('novel-history-close').onclick=()=>novelToggleHistory(false);
 $('novel-history').addEventListener('wheel',e=>e.stopPropagation());
 $('novel-dialogue').onclick=novelAdvance;$('novel-dialogue').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();novelAdvance()}};
-// No back/exit button during novel playback; choices and dialogue control progress.
+// Normal novel playback has no exit button; recall has its own stage-level control.
 window.ChainQuestNovel={play:novelPlay};
 $('battle-attack').onclick=()=>selectAction('attack');$('battle-defend').onclick=()=>selectAction('defend');$('battle-item').onclick=()=>selectAction('item');$('battle-skill').onclick=()=>selectAction('skill');
 // Present every earned drop in order. The inventory was already updated by

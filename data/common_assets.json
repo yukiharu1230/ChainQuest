@@ -48,7 +48,9 @@
     ],
     "guests": [],
     "skills": [],
-    "equipped": {}
+    "equipped": {
+      "equipment": "S001"
+    }
   },
   "slotUnlockCosts": {
     "equipment": 30,

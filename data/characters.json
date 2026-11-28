@@ -142,5 +142,14 @@
     "image": "assets/enemies/E070.png",
     "unlockMode": "event",
     "eventId": "V076"
+  },
+  {
+    "id": "P017",
+    "name": "甘味卿クラウン・キャンディ",
+    "description": "馬鹿の一つ覚えみたいに\n飴喰ったか聞いてくるお菓子の国の貴族。",
+    "cv": "根占幸治",
+    "image": "assets/characters/03candy_00.png",
+    "unlockMode": "event",
+    "eventId": "V095"
   }
 ]

@@ -858,3 +858,7 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 #novel .novel-bottom{z-index:10}
 #novel .novel-choices{z-index:11}
 #novel .novel-history{z-index:12}
+
+#collection-recall-pane{overflow:auto;padding:12px}#collection-recall-pane[hidden],#collection-report[hidden]{display:none!important}#collection-recall-pane details{padding:12px;background:#253049;margin-bottom:8px;color:white}#collection-recall-pane summary{cursor:pointer;font-size:24px}#collection-recall-pane button{display:block;width:100%;margin:5px 0;text-align:left}#collection-recall-pane h3{margin:10px 0 4px}
+
+#recall-exit{position:absolute;top:20px;right:24px;z-index:110;font-size:22px;padding:10px 20px;min-height:48px;width:auto}#recall-exit[hidden]{display:none!important}

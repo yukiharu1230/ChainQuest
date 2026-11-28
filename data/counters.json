@@ -10,5 +10,17 @@
     "name": "マゴポクル",
     "initial": 0,
     "scope": "save"
+  },
+  {
+    "id": "counter_3",
+    "name": "あゆき",
+    "initial": 0,
+    "scope": "save"
+  },
+  {
+    "id": "counter_4",
+    "name": "キャンディー",
+    "initial": 0,
+    "scope": "save"
   }
 ]

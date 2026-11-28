@@ -1,5 +1,271 @@
 [
   {
+    "id": "V095",
+    "name": "キャンディーボーイ",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0007.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "甘味卿クラウン・キャンディ",
+            "expression": 0,
+            "text": "やあやあ！　ぺろりんちょ♪ぺろりんちょ♪\nキャンディー舐めてる？",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/characters/03candy_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 80
+              }
+            ],
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "COUNTER_CHECK",
+        "counterId": "counter_4",
+        "scope": "save",
+        "operator": "gte",
+        "value": 10,
+        "onFalse": 8
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "甘味卿クラウン・キャンディ",
+            "expression": 3,
+            "text": "おおおおお！！　これまでにたくさんのキャンディーを舐めつくしたようだね！\nブラボ～！　素晴らしい！　どうぞー！　",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/characters/03candy_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 80
+              }
+            ],
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "GIVE_EQUIPMENT",
+        "id": "S041",
+        "showReward": true
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "甘味卿クラウン・キャンディ",
+            "expression": 1,
+            "text": "あー！　ぺろりんちょ♪ぺろりんちょ♪",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/characters/03candy_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 80
+              }
+            ],
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_COMPLETE"
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 9
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "甘味卿クラウン・キャンディ",
+            "expression": 1,
+            "text": "なんだぁ、全然舐めてるって感じじゃあないな。\n君にはがっかりだよ。",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/characters/03candy_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 80
+              }
+            ],
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "until_complete",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/C003_adventure.jpg"
+  },
+  {
+    "id": "V094",
+    "name": "ギャゥしあ用",
+    "description": "",
+    "steps": [
+      {
+        "type": "GIVE_GUEST",
+        "id": "G011",
+        "showReward": true
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V093",
+    "name": "紅狼ユキハル用",
+    "description": "",
+    "steps": [
+      {
+        "type": "GIVE_GUEST",
+        "id": "G003",
+        "showReward": true
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V909",
+    "name": "シナリオクリア用",
+    "description": "",
+    "steps": [
+      {
+        "type": "SCENARIO_CLEAR"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V908",
+    "name": "好感度UP用",
+    "description": "",
+    "steps": [
+      {
+        "type": "GIVE_GUEST",
+        "id": "G008",
+        "showReward": true
+      },
+      {
+        "type": "GIVE_GUEST",
+        "id": "G007",
+        "showReward": true
+      },
+      {
+        "type": "GIVE_GUEST",
+        "id": "G006",
+        "showReward": true
+      },
+      {
+        "type": "CHANGE_AFFECTION",
+        "guestId": "G007",
+        "operation": "set",
+        "amount": 19
+      },
+      {
+        "type": "CHANGE_AFFECTION",
+        "guestId": "G006",
+        "operation": "set",
+        "amount": 19
+      },
+      {
+        "type": "CHANGE_AFFECTION",
+        "guestId": "G008",
+        "operation": "set",
+        "amount": 19
+      },
+      {
+        "type": "SCENARIO_CLEAR"
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V092",
+    "name": "白あゆき用",
+    "description": "",
+    "steps": [
+      {
+        "type": "COUNTER_CHANGE",
+        "counterId": "counter_3",
+        "scope": "save",
+        "operation": "add",
+        "amount": 1
+      },
+      {
+        "type": "COUNTER_CHECK",
+        "counterId": "counter_3",
+        "scope": "save",
+        "operator": "gte",
+        "value": 3,
+        "onFalse": 3
+      },
+      {
+        "type": "GIVE_GUEST",
+        "id": "G009",
+        "showReward": true
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
     "id": "V091",
     "name": "バンクピギー",
     "description": "",
@@ -10761,473 +11027,6 @@
             "text": "今回は私の勝ちですね。次の勝負をお待ちしています。"
           }
         ]
-      },
-      {
-        "type": "EVENT_END"
-      }
-    ]
-  },
-  {
-    "id": "V901",
-    "name": "【サンプル】怪盗ネズミのコイン強奪",
-    "description": "戦闘中にコインを一時強奪する敵。倒せば返還、逃走すれば持ち逃げ。勝利／敗北／逃走／特殊終了の分岐例。",
-    "repeatMode": "always",
-    "sample": true,
-    "steps": [
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "怪盗ネズミ",
-            "text": "へへっ！ 財布の中身をいただくぜ！"
-          },
-          {
-            "speaker": "前田ノカ",
-            "text": "返してもらいます！"
-          }
-        ]
-      },
-      {
-        "type": "BATTLE",
-        "enemyId": "E900",
-        "onWin": 2,
-        "onLose": 5,
-        "onEscape": 8,
-        "onSpecial": 11
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "怪盗ネズミ",
-            "text": "ま、参った！ 盗んだコインは返すから勘弁してくれ！"
-          }
-        ]
-      },
-      {
-        "type": "GIVE_COIN",
-        "amount": 10,
-        "showReward": true
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "怪盗ネズミ",
-            "text": "今日は俺の勝ちだな！"
-          }
-        ]
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "怪盗ネズミ",
-            "text": "へへっ、追いつけるもんなら追いついてみな！"
-          },
-          {
-            "speaker": "前田ノカ",
-            "text": "逃げられてしまいました……。"
-          }
-        ]
-      },
-      {
-        "type": "COUNTER_CHANGE",
-        "counterId": "demo_thief_escapes",
-        "scope": "save",
-        "operation": "add",
-        "amount": 1
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "前田ノカ",
-            "text": "勝負はつきませんでした。次は決着をつけましょう。"
-          }
-        ]
-      },
-      {
-        "type": "EVENT_END"
-      }
-    ]
-  },
-  {
-    "id": "V902",
-    "name": "【サンプル】5ターン耐久の門番",
-    "description": "5ターン目の敵行動前に戦闘を特殊終了する耐久戦。戦闘結果別のイベント分岐。",
-    "repeatMode": "always",
-    "sample": true,
-    "steps": [
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "門番",
-            "text": "五度の攻防を耐えれば、この先を通してやろう。"
-          }
-        ]
-      },
-      {
-        "type": "BATTLE",
-        "enemyId": "E901",
-        "onWin": 2,
-        "onLose": 5,
-        "onEscape": 8,
-        "onSpecial": 8
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "門番",
-            "text": "私を倒すとは見事だ。通るがいい。"
-          }
-        ]
-      },
-      {
-        "type": "GIVE_MEDICINE",
-        "amount": 1,
-        "showReward": true
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "門番",
-            "text": "修行が足りないようだな。"
-          }
-        ]
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "門番",
-            "text": "よく耐えた。約束どおり通行を認めよう。"
-          }
-        ]
-      },
-      {
-        "type": "GIVE_COIN",
-        "amount": 15,
-        "showReward": true
-      },
-      {
-        "type": "EVENT_END"
-      }
-    ]
-  },
-  {
-    "id": "V903",
-    "name": "【サンプル】鍵と罠の宝箱",
-    "description": "鍵ランク2、罠発動率60%、解除難易度20%の宝箱。成功・失敗で分岐。ランク2以上の鍵を所持して試してください。",
-    "repeatMode": "always",
-    "sample": true,
-    "steps": [
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "前田ノカ",
-            "text": "鍵穴のある古い宝箱です。罠にも注意が必要そうですね。"
-          }
-        ]
-      },
-      {
-        "type": "TREASURE",
-        "keyRank": 2,
-        "trapChance": 60,
-        "trapDifficulty": 20,
-        "trapDamage": 3,
-        "onSuccess": 2,
-        "onFailure": 5
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "前田ノカ",
-            "text": "無事に開けられました！"
-          }
-        ]
-      },
-      {
-        "type": "GIVE_COIN",
-        "amount": 20,
-        "showReward": true
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "前田ノカ",
-            "text": "うっ、罠が作動しました！"
-          }
-        ]
-      },
-      {
-        "type": "EVENT_END"
-      }
-    ]
-  },
-  {
-    "id": "V904",
-    "name": "【サンプル】シナリオ限定カウンター",
-    "description": "同一シナリオ内で訪問3回目に報酬。新しいシナリオ挑戦でカウントがリセットされます。",
-    "repeatMode": "always",
-    "sample": true,
-    "steps": [
-      {
-        "type": "COUNTER_CHANGE",
-        "counterId": "demo_visits_in_run",
-        "scope": "scenario",
-        "operation": "add",
-        "amount": 1
-      },
-      {
-        "type": "COUNTER_CHECK",
-        "counterId": "demo_visits_in_run",
-        "scope": "scenario",
-        "operator": "gte",
-        "value": 3,
-        "onTrue": 4,
-        "onFalse": 2
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "案内人",
-            "text": "この冒険での訪問はまだ3回未満ですね。"
-          }
-        ]
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "案内人",
-            "text": "この冒険で3回以上会いましたね！ お礼を差し上げます。"
-          }
-        ]
-      },
-      {
-        "type": "GIVE_COIN",
-        "amount": 5,
-        "showReward": true
-      },
-      {
-        "type": "EVENT_END"
-      }
-    ]
-  },
-  {
-    "id": "V905",
-    "name": "【サンプル】毎回1/6のロシアンルーレット",
-    "description": "毎回独立して1/6で発射・5/6で不発。何度でも同じ確率です。",
-    "repeatMode": "always",
-    "sample": true,
-    "steps": [
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "案内人",
-            "text": "6つの薬莢のうち、当たりは1つ。運試しを始めましょう。"
-          }
-        ]
-      },
-      {
-        "type": "RANDOM_BRANCH",
-        "outcomes": [
-          {
-            "name": "不発",
-            "weight": 5,
-            "next": 2
-          },
-          {
-            "name": "発射",
-            "weight": 1,
-            "next": 4
-          }
-        ]
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "案内人",
-            "text": "カチッ……不発です。"
-          }
-        ]
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "案内人",
-            "text": "バンッ！ 当たりを引いてしまいました！"
-          }
-        ]
-      },
-      {
-        "type": "EVENT_END"
-      }
-    ]
-  },
-  {
-    "id": "V906",
-    "name": "【サンプル】弾が残るロシアンルーレット",
-    "description": "6枠に弾1発。再遭遇しても抽選済みの枠は戻りません。6回以内に必ず発射。",
-    "repeatMode": "always",
-    "sample": true,
-    "steps": [
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "案内人",
-            "text": "6つの薬莢のうち、当たりは1つ。運試しを始めましょう。"
-          }
-        ]
-      },
-      {
-        "type": "DRAW_BRANCH",
-        "outcomes": [
-          {
-            "name": "不発",
-            "weight": 5,
-            "next": 2
-          },
-          {
-            "name": "発射",
-            "weight": 1,
-            "next": 4
-          }
-        ],
-        "poolId": "sample_roulette_six",
-        "scope": "save",
-        "onEmpty": "reset"
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "案内人",
-            "text": "カチッ……不発です。"
-          }
-        ]
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "案内人",
-            "text": "バンッ！ 当たりを引いてしまいました！"
-          }
-        ]
-      },
-      {
-        "type": "EVENT_END"
-      }
-    ]
-  },
-  {
-    "id": "V907",
-    "name": "【サンプル】シナリオ限定の4枚くじ",
-    "description": "小当たり3枚、大当たり1枚。シナリオ挑戦ごとに残り枚数をリセットします。",
-    "repeatMode": "always",
-    "sample": true,
-    "steps": [
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "案内人",
-            "text": "4枚のくじを引いてください。"
-          }
-        ]
-      },
-      {
-        "type": "DRAW_BRANCH",
-        "poolId": "sample_lottery",
-        "scope": "scenario",
-        "onEmpty": "reset",
-        "outcomes": [
-          {
-            "name": "小当たり",
-            "weight": 3,
-            "next": 2
-          },
-          {
-            "name": "大当たり",
-            "weight": 1,
-            "next": 5
-          }
-        ]
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "案内人",
-            "text": "小当たり！ 3コイン獲得。"
-          }
-        ]
-      },
-      {
-        "type": "GIVE_COIN",
-        "amount": 3
-      },
-      {
-        "type": "EVENT_END"
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "案内人",
-            "text": "大当たり！ 30コイン獲得。"
-          }
-        ]
-      },
-      {
-        "type": "GIVE_COIN",
-        "amount": 30
       },
       {
         "type": "EVENT_END"

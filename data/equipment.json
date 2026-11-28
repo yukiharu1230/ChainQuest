@@ -11,10 +11,10 @@
     "gachaWeight": 60,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
+    "hpBonus": 15,
+    "atkBonus": -2,
     "defBonus": 0,
-    "spdBonus": 0,
+    "spdBonus": 2,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
     "level3EventId": "",
@@ -57,12 +57,12 @@
     "gachaWeight": 60,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "hpBonus": 5,
+    "atkBonus": -2,
+    "defBonus": 2,
+    "spdBonus": 2,
+    "accuracyBonus": 5,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -107,8 +107,8 @@
     "atkBonus": 0,
     "defBonus": 0,
     "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "accuracyBonus": 15,
+    "criticalRateBonus": 10,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -149,12 +149,12 @@
     "gachaWeight": 60,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "hpBonus": 5,
+    "atkBonus": -2,
+    "defBonus": 2,
+    "spdBonus": 2,
+    "accuracyBonus": 5,
+    "criticalRateBonus": 10,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -196,11 +196,11 @@
     "cvEnabled": false,
     "cvText": "",
     "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "atkBonus": 2,
+    "defBonus": -2,
+    "spdBonus": 2,
+    "accuracyBonus": 5,
+    "criticalRateBonus": 10,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -241,12 +241,12 @@
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "hpBonus": -5,
+    "atkBonus": 5,
+    "defBonus": 5,
+    "spdBonus": 5,
+    "accuracyBonus": -10,
+    "criticalRateBonus": -10,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -287,12 +287,12 @@
     "gachaWeight": 60,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "hpBonus": -10,
+    "atkBonus": 3,
+    "defBonus": 3,
+    "spdBonus": 3,
+    "accuracyBonus": 10,
+    "criticalRateBonus": 10,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -334,11 +334,11 @@
     "cvEnabled": false,
     "cvText": "",
     "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "atkBonus": 2,
+    "defBonus": -2,
+    "spdBonus": 2,
+    "accuracyBonus": 5,
+    "criticalRateBonus": 10,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -379,12 +379,12 @@
     "gachaWeight": 25,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "hpBonus": -5,
+    "atkBonus": -5,
+    "defBonus": 15,
+    "spdBonus": 2,
+    "accuracyBonus": -5,
+    "criticalRateBonus": -5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -425,12 +425,12 @@
     "gachaWeight": 25,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "hpBonus": -5,
+    "atkBonus": 15,
+    "defBonus": -5,
+    "spdBonus": 2,
+    "accuracyBonus": -5,
+    "criticalRateBonus": -5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -473,9 +473,9 @@
     "cvText": "",
     "hpBonus": 0,
     "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
+    "defBonus": 1,
+    "spdBonus": 2,
+    "accuracyBonus": 10,
     "criticalRateBonus": 0,
     "level3EventId": "",
     "availability": {
@@ -517,10 +517,10 @@
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
+    "hpBonus": 10,
     "atkBonus": 0,
     "defBonus": 0,
-    "spdBonus": 0,
+    "spdBonus": 1,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
     "level3EventId": "",
@@ -565,10 +565,10 @@
     "cvText": "",
     "hpBonus": 0,
     "atkBonus": 0,
-    "defBonus": 0,
+    "defBonus": 1,
     "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "accuracyBonus": 5,
+    "criticalRateBonus": 10,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -609,9 +609,9 @@
     "gachaWeight": 25,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
+    "hpBonus": 5,
     "atkBonus": 0,
-    "defBonus": 0,
+    "defBonus": 4,
     "spdBonus": 0,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
@@ -659,7 +659,7 @@
     "atkBonus": 0,
     "defBonus": 0,
     "spdBonus": 0,
-    "accuracyBonus": 0,
+    "accuracyBonus": 20,
     "criticalRateBonus": 0,
     "level3EventId": "",
     "availability": {
@@ -701,12 +701,12 @@
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "hpBonus": 1,
+    "atkBonus": 1,
+    "defBonus": 1,
+    "spdBonus": 1,
+    "accuracyBonus": 1,
+    "criticalRateBonus": 1,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -748,11 +748,11 @@
     "cvEnabled": false,
     "cvText": "",
     "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "atkBonus": 5,
+    "defBonus": 1,
+    "spdBonus": 1,
+    "accuracyBonus": -5,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -793,12 +793,12 @@
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
+    "hpBonus": 5,
     "atkBonus": 0,
     "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "spdBonus": 2,
+    "accuracyBonus": 10,
+    "criticalRateBonus": 10,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -840,11 +840,11 @@
     "cvEnabled": false,
     "cvText": "",
     "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "atkBonus": 10,
+    "defBonus": -10,
+    "spdBonus": -3,
+    "accuracyBonus": -5,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -885,7 +885,7 @@
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
+    "hpBonus": 5,
     "atkBonus": 0,
     "defBonus": 0,
     "spdBonus": 0,
@@ -931,8 +931,8 @@
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
+    "hpBonus": 5,
+    "atkBonus": 4,
     "defBonus": 0,
     "spdBonus": 0,
     "accuracyBonus": 0,
@@ -977,9 +977,9 @@
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
+    "hpBonus": 5,
     "atkBonus": 0,
-    "defBonus": 0,
+    "defBonus": 4,
     "spdBonus": 0,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
@@ -1023,10 +1023,10 @@
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
+    "hpBonus": 10,
+    "atkBonus": 2,
+    "defBonus": 2,
+    "spdBonus": -1,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
     "level3EventId": "",
@@ -1069,10 +1069,10 @@
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
+    "hpBonus": 5,
+    "atkBonus": 1,
+    "defBonus": 1,
+    "spdBonus": 2,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
     "level3EventId": "",
@@ -1106,19 +1106,19 @@
   {
     "id": "S040",
     "name": "ストップちゃん",
-    "description": "",
+    "description": "つ、通行止めなんですー💦\nここは通れませーん💦",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
-    "gachaWeight": 10,
+    "gachaWeight": 25,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
+    "hpBonus": 5,
+    "atkBonus": 1,
+    "defBonus": 3,
+    "spdBonus": 1,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
     "level3EventId": "",
@@ -1142,26 +1142,97 @@
       "curse": 0,
       "sleep": 0
     },
-    "effects": [],
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "percent",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "stat_down",
+        "trigger": "turn_start",
+        "target": "enemy",
+        "stat": "spd",
+        "amount": 50,
+        "chance": 20,
+        "duration": 1
+      }
+    ],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 1,
+        "defBonus": 3,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "stat_down",
+            "target": "enemy",
+            "stat": "spd",
+            "amount": 50,
+            "chance": 25,
+            "duration": 1,
+            "trigger": "turn_start"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 1,
+        "defBonus": 3,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "stat_down",
+            "target": "enemy",
+            "stat": "spd",
+            "amount": 50,
+            "chance": 30,
+            "duration": 1,
+            "trigger": "turn_start"
+          }
+        ]
+      }
     },
-    "image": "assets/items/S040.png"
+    "image": "assets/items/S040.png",
+    "se": "assets/se/S040.mp3"
   },
   {
     "id": "S039",
     "name": "ユウちゃんのギター",
-    "description": "",
+    "description": "えぇー！？　ユウちゃんの愛用のギター！？\nポロロン～ポロロロ～～ン♪",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "A",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
+    "hpBonus": 5,
     "atkBonus": 0,
     "defBonus": 0,
     "spdBonus": 0,
@@ -1188,28 +1259,98 @@
       "curse": 0,
       "sleep": 0
     },
-    "effects": [],
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "fixed",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "damage_multiplier",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 2,
+        "chance": 20,
+        "duration": 1
+      }
+    ],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "damage_multiplier",
+            "target": "self",
+            "stat": "atk",
+            "amount": 2,
+            "chance": 25,
+            "duration": 1,
+            "trigger": "on_use"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "damage_multiplier",
+            "target": "self",
+            "stat": "atk",
+            "amount": 2,
+            "chance": 30,
+            "duration": 1,
+            "trigger": "on_use"
+          }
+        ]
+      }
     },
     "image": "assets/items/S039.png"
   },
   {
     "id": "S038",
     "name": "雲小鳥コットンキャンディ",
-    "description": "",
+    "description": "甘くておいしい！　思ってたよりもデカいや！\nちびちび食べよっと♪",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
-    "gachaWeight": 10,
+    "gachaWeight": 25,
     "cvEnabled": false,
     "cvText": "",
     "hpBonus": 0,
     "atkBonus": 0,
-    "defBonus": 0,
+    "defBonus": 3,
     "spdBonus": 0,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
@@ -1234,17 +1375,81 @@
       "curse": 0,
       "sleep": 0
     },
-    "effects": [],
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "fixed",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "heal",
+        "trigger": "turn_start",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "chance": 60,
+        "duration": 0
+      }
+    ],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 3,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "heal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 1,
+            "chance": 80,
+            "duration": 0,
+            "trigger": "turn_start"
+          }
+        ]
+      },
+      "3": {
+        "effects": [
+          {
+            "type": "heal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 1,
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "chance": 100,
+            "inflictChance": 100,
+            "duration": 0,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "trigger": "on_use"
+          }
+        ]
+      }
     },
     "image": "assets/items/S038.png"
   },
   {
     "id": "S037",
     "name": "あまぴよ（サンタ）",
-    "description": "",
+    "description": "主に冬とかに現れますぴよ。",
     "trapDisarm": 0,
     "trapResist": 0,
     "rank": "C",
@@ -1253,9 +1458,9 @@
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
+    "hpBonus": 2,
+    "atkBonus": 1,
+    "defBonus": 1,
     "spdBonus": 0,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
@@ -1272,18 +1477,32 @@
     "gachaAuto": true,
     "weaponSkills": [],
     "statusResistances": {
-      "poison": 0,
-      "paralysis": 0,
-      "burn": 0,
-      "blind": 0,
-      "silence": 0,
-      "curse": 0,
-      "sleep": 0
+      "poison": 20,
+      "paralysis": 20,
+      "burn": 20,
+      "blind": 20,
+      "silence": 20,
+      "curse": 20,
+      "sleep": 20
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 2,
+        "atkBonus": 1,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 3,
+        "atkBonus": 1,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S037.png"
   },
@@ -1293,17 +1512,17 @@
     "description": "激しい電撃と羊雲を纏った黄金に輝く羊角のカチューシャ。\n荒々しい雷雲の怒りを頭頂に宿し、周囲にバチバチと火花を撒き散らす。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
-    "gachaWeight": 10,
+    "gachaWeight": 25,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
+    "hpBonus": 3,
     "atkBonus": 0,
     "defBonus": 0,
     "spdBonus": 0,
-    "accuracyBonus": 0,
+    "accuracyBonus": 5,
     "criticalRateBonus": 0,
     "level3EventId": "",
     "availability": {
@@ -1326,10 +1545,75 @@
       "curse": 0,
       "sleep": 0
     },
-    "effects": [],
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "fixed",
+        "inflictChance": 75,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "paralysis",
+        "trigger": "on_attack",
+        "target": "enemy",
+        "stat": "atk",
+        "amount": 1,
+        "chance": 20,
+        "duration": 1
+      }
+    ],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 4,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 75,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "paralysis",
+            "target": "enemy",
+            "stat": "atk",
+            "amount": 1,
+            "chance": 25,
+            "duration": 1,
+            "trigger": "on_attack"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 5,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 80,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "paralysis",
+            "target": "enemy",
+            "stat": "atk",
+            "amount": 1,
+            "chance": 30,
+            "duration": 1,
+            "trigger": "on_attack"
+          }
+        ]
+      }
     },
     "image": "assets/items/S036.png"
   },
@@ -1347,8 +1631,8 @@
     "cvText": "",
     "hpBonus": 0,
     "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
+    "defBonus": 1,
+    "spdBonus": 1,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
     "level3EventId": "",
@@ -1372,10 +1656,74 @@
       "curse": 0,
       "sleep": 0
     },
-    "effects": [],
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "fixed",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "all",
+        "type": "cleanse",
+        "trigger": "after_player_action",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "chance": 10,
+        "duration": 0
+      }
+    ],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "all",
+            "type": "cleanse",
+            "target": "self",
+            "stat": "atk",
+            "amount": 1,
+            "chance": 15,
+            "duration": 0,
+            "trigger": "after_player_action"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 1,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "all",
+            "type": "cleanse",
+            "target": "self",
+            "stat": "atk",
+            "amount": 1,
+            "chance": 20,
+            "duration": 0,
+            "trigger": "after_player_action"
+          }
+        ]
+      }
     },
     "image": "assets/items/S035.png"
   },
@@ -1385,15 +1733,15 @@
     "description": "雨雲や小さな傘のモチーフがちりばめられたポップな防水防寒具。\nどんな激しいドシャ降りも、ご機嫌にはじき返してしまう。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
-    "gachaWeight": 10,
+    "gachaWeight": 25,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
+    "hpBonus": 2,
     "atkBonus": 0,
-    "defBonus": 0,
+    "defBonus": 2,
     "spdBonus": 0,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
@@ -1418,29 +1766,99 @@
       "curse": 0,
       "sleep": 0
     },
-    "effects": [],
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "fixed",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "accuracy",
+        "trigger": "turn_start",
+        "target": "self",
+        "stat": "atk",
+        "amount": 15,
+        "chance": 20,
+        "duration": 1
+      }
+    ],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 2,
+        "atkBonus": 0,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "accuracy",
+            "target": "self",
+            "stat": "atk",
+            "amount": 20,
+            "chance": 25,
+            "duration": 1,
+            "trigger": "turn_start"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 2,
+        "atkBonus": 0,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "accuracy",
+            "target": "self",
+            "stat": "atk",
+            "amount": 30,
+            "chance": 30,
+            "duration": 1,
+            "trigger": "turn_start"
+          }
+        ]
+      }
     },
     "image": "assets/items/S034.png"
   },
   {
     "id": "S033",
     "name": "銀鱗のサバーニ",
-    "description": "",
+    "description": "世界の海を旅するご機嫌な鯖。\n魚界では知らぬ魚はいない程の有名魚だから\nみんなテンションが上がっちゃいます♪",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "A",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
+    "hpBonus": 3,
+    "atkBonus": 2,
+    "defBonus": 1,
+    "spdBonus": 1,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
     "level3EventId": "",
@@ -1464,10 +1882,80 @@
       "curse": 0,
       "sleep": 0
     },
-    "effects": [],
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "fixed",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "guest_auto_rate_up",
+        "trigger": "passive",
+        "target": "self",
+        "stat": "atk",
+        "amount": 5,
+        "chance": 100,
+        "duration": 0
+      }
+    ],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 3,
+        "atkBonus": 2,
+        "defBonus": 1,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "guest_auto_rate_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 10,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "passive"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 3,
+        "atkBonus": 2,
+        "defBonus": 1,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "guest_auto_rate_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 15,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "passive"
+          }
+        ]
+      }
     },
     "image": "assets/items/S033.png"
   },
@@ -1477,15 +1965,15 @@
     "description": "ヴァイオリンの意匠があしらわれた重厚な大盾。\n襲い来る刃を退けるたび、澄んだ弦の音色が戦場に気高く響き渡る。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "A",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
+    "hpBonus": 5,
     "atkBonus": 0,
-    "defBonus": 0,
+    "defBonus": 3,
     "spdBonus": 0,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
@@ -1512,8 +2000,128 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 0,
+        "defBonus": 3,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "heal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 10,
+            "attackCount": 1,
+            "amountMode": "percent",
+            "chance": 20,
+            "inflictChance": 100,
+            "duration": 0,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "trigger": "turn_start"
+          },
+          {
+            "type": "stat_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 10,
+            "attackCount": 1,
+            "amountMode": "percent",
+            "chance": 20,
+            "inflictChance": 100,
+            "duration": 1,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "trigger": "turn_start"
+          },
+          {
+            "type": "stat_up",
+            "target": "self",
+            "stat": "def",
+            "amount": 10,
+            "attackCount": 1,
+            "amountMode": "percent",
+            "chance": 20,
+            "inflictChance": 100,
+            "duration": 1,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "trigger": "turn_start"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 0,
+        "defBonus": 3,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "heal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 10,
+            "chance": 25,
+            "duration": 0,
+            "trigger": "turn_start"
+          },
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "stat_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 10,
+            "chance": 25,
+            "duration": 1,
+            "trigger": "turn_start"
+          },
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "stat_up",
+            "target": "self",
+            "stat": "def",
+            "amount": 10,
+            "chance": 25,
+            "duration": 1,
+            "trigger": "turn_start"
+          }
+        ]
+      }
     },
     "image": "assets/items/S032.png"
   },
@@ -1532,7 +2140,7 @@
     "hpBonus": 0,
     "atkBonus": 0,
     "defBonus": 0,
-    "spdBonus": 0,
+    "spdBonus": 5,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
     "level3EventId": "",
@@ -1558,8 +2166,41 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 1,
+        "spdBonus": 5,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 1,
+        "spdBonus": 6,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "stat_up",
+            "target": "self",
+            "stat": "spd",
+            "amount": 10,
+            "attackCount": 1,
+            "amountMode": "percent",
+            "chance": 20,
+            "inflictChance": 100,
+            "duration": 1,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "trigger": "turn_start"
+          }
+        ]
+      }
     },
     "image": "assets/items/S031.png"
   },
@@ -1567,98 +2208,6 @@
     "id": "S030",
     "name": "虹詠みの天琴",
     "description": "天使の羽と黄金のフレームが眩しい、幻想的な光を放つ古竪琴。\n指先で紡がれる神聖な旋律は奇跡の盾となり、死の運命すらそっと遠ざける。",
-    "trapDisarm": 0,
-    "trapResist": 0,
-    "rank": "C",
-    "dropRateBonus": 0,
-    "chestRateBonus": 0,
-    "gachaWeight": 10,
-    "cvEnabled": false,
-    "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
-    "level3EventId": "",
-    "availability": {
-      "gacha": {
-        "type": "none",
-        "eventId": "",
-        "scenarioId": "",
-        "difficulty": "EASY",
-        "itemId": ""
-      }
-    },
-    "gachaAuto": true,
-    "weaponSkills": [],
-    "statusResistances": {
-      "poison": 0,
-      "paralysis": 0,
-      "burn": 0,
-      "blind": 0,
-      "silence": 0,
-      "curse": 0,
-      "sleep": 0
-    },
-    "effects": [],
-    "levels": {
-      "2": {},
-      "3": {}
-    },
-    "image": "assets/items/S030.png"
-  },
-  {
-    "id": "S029",
-    "name": "聖雲の奏管",
-    "description": "紫紺の金属と雲の装飾が美しい、深い低音を奏でる管楽器。\n吹き鳴らされた重厚な音波は波紋となって広がり、聴く者の精神を優しく狂わせる。",
-    "trapDisarm": 0,
-    "trapResist": 0,
-    "rank": "C",
-    "dropRateBonus": 0,
-    "chestRateBonus": 0,
-    "gachaWeight": 10,
-    "cvEnabled": false,
-    "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
-    "level3EventId": "",
-    "availability": {
-      "gacha": {
-        "type": "none",
-        "eventId": "",
-        "scenarioId": "",
-        "difficulty": "EASY",
-        "itemId": ""
-      }
-    },
-    "gachaAuto": true,
-    "weaponSkills": [],
-    "statusResistances": {
-      "poison": 0,
-      "paralysis": 0,
-      "burn": 0,
-      "blind": 0,
-      "silence": 0,
-      "curse": 0,
-      "sleep": 0
-    },
-    "effects": [],
-    "levels": {
-      "2": {},
-      "3": {}
-    },
-    "image": "assets/items/S029.png"
-  },
-  {
-    "id": "S028",
-    "name": "ヴィンヴィンコーン",
-    "description": "未だ萎えさすこと能わず！",
     "trapDisarm": 0,
     "trapResist": 0,
     "rank": "B",
@@ -1694,10 +2243,275 @@
       "curse": 0,
       "sleep": 0
     },
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "fixed",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "action_immunity",
+        "trigger": "turn_start",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "chance": 25,
+        "duration": 1
+      }
+    ],
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "action_immunity",
+            "target": "self",
+            "stat": "atk",
+            "amount": 1,
+            "chance": 30,
+            "duration": 1,
+            "trigger": "turn_start"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "action_immunity",
+            "target": "self",
+            "stat": "atk",
+            "amount": 1,
+            "chance": 35,
+            "duration": 1,
+            "trigger": "turn_start"
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S030.png"
+  },
+  {
+    "id": "S029",
+    "name": "聖雲の奏管",
+    "description": "紫紺の金属と雲の装飾が美しい、深い低音を奏でる管楽器。\n吹き鳴らされた重厚な音波は波紋となって広がり、聴く者の精神を優しく包み込む。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "B",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 25,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 0,
+    "defBonus": 0,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "fixed",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "guest_auto_rate_up",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 30,
+        "chance": 25,
+        "duration": 2
+      }
+    ],
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "guest_auto_rate_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 30,
+            "chance": 30,
+            "duration": 2,
+            "trigger": "on_use"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "guest_auto_rate_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 40,
+            "chance": 40,
+            "duration": 2,
+            "trigger": "on_use"
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S029.png"
+  },
+  {
+    "id": "S028",
+    "name": "ヴィンヴィンコーン",
+    "description": "未だ萎えさすこと能わず！",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "B",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 25,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 10,
+    "atkBonus": 3,
+    "defBonus": 3,
+    "spdBonus": -3,
+    "accuracyBonus": -10,
+    "criticalRateBonus": -10,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 10,
+        "atkBonus": 3,
+        "defBonus": 3,
+        "spdBonus": -2,
+        "accuracyBonus": -5,
+        "criticalRateBonus": -10
+      },
+      "3": {
+        "hpBonus": 10,
+        "atkBonus": 3,
+        "defBonus": 3,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": -10,
+        "effects": [
+          {
+            "type": "stat_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 10,
+            "attackCount": 1,
+            "amountMode": "percent",
+            "chance": 10,
+            "inflictChance": 100,
+            "duration": 1,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "trigger": "turn_start"
+          }
+        ]
+      }
     },
     "image": "assets/items/S028.png"
   },
@@ -1713,12 +2527,12 @@
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "hpBonus": 5,
+    "atkBonus": 2,
+    "defBonus": 2,
+    "spdBonus": -1,
+    "accuracyBonus": -5,
+    "criticalRateBonus": -5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -1742,8 +2556,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 2,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": -5,
+        "criticalRateBonus": -5
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 2,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": -5
+      }
     },
     "image": "assets/items/S027.png"
   },
@@ -1753,18 +2581,18 @@
     "description": "天上の羽とリボンが飾られた、聖なる祈りを捧げるための金鈴。\n振れば天空から降り注ぐ光とともに、清らかな音色が傷ついた心を包み込む。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
-    "gachaWeight": 10,
+    "gachaWeight": 25,
     "cvEnabled": false,
     "cvText": "",
     "hpBonus": 0,
     "atkBonus": 0,
     "defBonus": 0,
     "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
+    "accuracyBonus": 5,
+    "criticalRateBonus": 10,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -1788,15 +2616,29 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 10
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 15
+      }
     },
     "image": "assets/items/S026.png"
   },
   {
     "id": "S025",
     "name": "ジェネラル・ゼリー",
-    "description": "スライムでありながら高い知性と威厳を持ち\n勲章を誇らしげにつけた小柄な総督。\nコインに目がない。戦闘勝利後に\n確率で追加コインを拾ってくる。",
+    "description": "スライムでありながら高い知性と威厳を持ち\n勲章を誇らしげにつけた小柄な総督。\nコインに目がない。",
     "trapDisarm": 0,
     "trapResist": 0,
     "rank": "A",
@@ -1846,6 +2688,7 @@
         "target": "self",
         "stat": "atk",
         "amount": 1,
+        "attackCount": 1,
         "chance": 30,
         "duration": 0
       }
@@ -1865,6 +2708,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 1,
+            "attackCount": 1,
             "chance": 35,
             "duration": 0,
             "trigger": "passive"
@@ -1897,6 +2741,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 1,
+            "attackCount": 1,
             "chance": 40,
             "duration": 0,
             "trigger": "passive"
@@ -2150,7 +2995,26 @@
         "defBonus": 1,
         "spdBonus": 4,
         "accuracyBonus": 10,
-        "criticalRateBonus": 10
+        "criticalRateBonus": 10,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "guest_auto_rate_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 5,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "passive"
+          }
+        ]
       }
     },
     "image": "assets/items/S021.png"

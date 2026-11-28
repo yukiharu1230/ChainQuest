@@ -80,10 +80,10 @@
         "spd": 1
       },
       "HARD": {
-        "hp": 1.6,
-        "atk": 1.35,
-        "def": 1.2,
-        "spd": 1.1
+        "hp": 1,
+        "atk": 1,
+        "def": 1,
+        "spd": 1
       }
     },
     "worldImage": "assets/ui/C002.png",
@@ -333,6 +333,11 @@
             "kind": "enemy",
             "enemyId": "E033",
             "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V091",
+            "weight": 10
           }
         ]
       },
@@ -372,6 +377,11 @@
           {
             "kind": "enemy",
             "enemyId": "E036",
+            "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V091",
             "weight": 10
           }
         ]
@@ -461,10 +471,10 @@
         "spd": 1
       },
       "HARD": {
-        "hp": 1.6,
-        "atk": 1.35,
-        "def": 1.2,
-        "spd": 1.1
+        "hp": 1,
+        "atk": 1,
+        "def": 1,
+        "spd": 1
       }
     },
     "worldImage": "",
@@ -735,10 +745,10 @@
         "spd": 1
       },
       "HARD": {
-        "hp": 1.6,
-        "atk": 1.35,
-        "def": 1.2,
-        "spd": 1.1
+        "hp": 1,
+        "atk": 1,
+        "def": 1,
+        "spd": 1
       }
     },
     "worldImage": "assets/ui/C008.png",
@@ -997,9 +1007,6 @@
         "coins": 7,
         "equipment": [
           "S021"
-        ],
-        "guests": [
-          "G003"
         ]
       }
     },
@@ -1017,10 +1024,10 @@
         "spd": 1
       },
       "HARD": {
-        "hp": 1.5,
-        "atk": 1.3,
-        "def": 1.3,
-        "spd": 1.2
+        "hp": 1,
+        "atk": 1,
+        "def": 1,
+        "spd": 1
       }
     },
     "worldImage": "assets/ui/C001.png",
@@ -1491,9 +1498,7 @@
           "eventId": "V050"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 80,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
@@ -1531,9 +1536,7 @@
           "eventId": "V056"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 80,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
@@ -1571,9 +1574,7 @@
           "eventId": "V062"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 80,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
@@ -1637,10 +1638,10 @@
         "spd": 1
       },
       "HARD": {
-        "hp": 1.6,
-        "atk": 1.35,
-        "def": 1.2,
-        "spd": 1.1
+        "hp": 1,
+        "atk": 1,
+        "def": 1,
+        "spd": 1
       }
     },
     "firstClearRewards": {
@@ -1776,6 +1777,11 @@
             "kind": "enemy",
             "enemyId": "E049",
             "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V095",
+            "weight": 5
           }
         ]
       },
@@ -1806,6 +1812,11 @@
             "kind": "enemy",
             "enemyId": "E054",
             "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V095",
+            "weight": 5
           }
         ]
       }
@@ -1903,9 +1914,7 @@
           "eventId": "V068"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
@@ -1943,9 +1952,7 @@
           "eventId": "V074"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 70,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
@@ -1983,9 +1990,7 @@
           "eventId": "V080"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 70,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
@@ -2049,10 +2054,10 @@
         "spd": 1
       },
       "HARD": {
-        "hp": 1.6,
-        "atk": 1.35,
-        "def": 1.2,
-        "spd": 1.1
+        "hp": 1,
+        "atk": 1,
+        "def": 1,
+        "spd": 1
       }
     },
     "firstClearRewards": {
@@ -2541,10 +2546,10 @@
         "spd": 1
       },
       "HARD": {
-        "hp": 1.6,
-        "atk": 1.35,
-        "def": 1.2,
-        "spd": 1.1
+        "hp": 1,
+        "atk": 1,
+        "def": 1,
+        "spd": 1
       }
     },
     "firstClearRewards": {
@@ -2928,10 +2933,10 @@
         "spd": 1
       },
       "HARD": {
-        "hp": 1.6,
-        "atk": 1.35,
-        "def": 1.2,
-        "spd": 1.1
+        "hp": 1,
+        "atk": 1,
+        "def": 1,
+        "spd": 1
       }
     },
     "firstClearRewards": {
@@ -3315,10 +3320,10 @@
         "spd": 1
       },
       "HARD": {
-        "hp": 1.6,
-        "atk": 1.35,
-        "def": 1.2,
-        "spd": 1.1
+        "hp": 1,
+        "atk": 1,
+        "def": 1,
+        "spd": 1
       }
     },
     "firstClearRewards": {
@@ -3371,57 +3376,5 @@
       }
     },
     "difficultyAreaOverrides": {}
-  },
-  {
-    "id": "C900",
-    "name": "【サンプル】ギャンブルと怪盗の試練",
-    "description": "Stage 79〜80の機能確認用。ハイ＆ロー→怪盗戦→耐久戦→鍵宝箱→カウンター。各イベントはEditorから単独テストも可能。",
-    "sample": true,
-    "areaCount": 5,
-    "unlock": {
-      "type": "always"
-    },
-    "areas": [
-      {
-        "mode": "EVENT",
-        "eventId": "V900"
-      },
-      {
-        "mode": "EVENT",
-        "eventId": "V901"
-      },
-      {
-        "mode": "EVENT",
-        "eventId": "V902"
-      },
-      {
-        "mode": "EVENT",
-        "eventId": "V903"
-      },
-      {
-        "mode": "EVENT",
-        "eventId": "V904"
-      }
-    ],
-    "difficultyStats": {
-      "EASY": {
-        "hp": 1,
-        "atk": 1,
-        "def": 1,
-        "spd": 1
-      },
-      "NORMAL": {
-        "hp": 1,
-        "atk": 1,
-        "def": 1,
-        "spd": 1
-      },
-      "HARD": {
-        "hp": 1.2,
-        "atk": 1.1,
-        "def": 1,
-        "spd": 1
-      }
-    }
   }
 ]
