@@ -1,5 +1,74 @@
 [
   {
+    "id": "K204",
+    "name": "ギガインパクト",
+    "description": "",
+    "rank": "B",
+    "gachaWeight": 25,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "always",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "inflictChance": 50,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "paralysis",
+        "target": "self",
+        "stat": "atk",
+        "amount": 0,
+        "attackCount": 1,
+        "chance": 100,
+        "duration": 1,
+        "trigger": "on_use"
+      },
+      {
+        "amountMode": "fixed",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "attack_multiplier",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1.2,
+        "attackCount": 1,
+        "chance": 100,
+        "duration": 0,
+        "trigger": "on_use"
+      }
+    ],
+    "levels": {
+      "2": {
+        "effects": []
+      },
+      "3": {
+        "effects": []
+      }
+    },
+    "seVolume": 30,
+    "se": "assets/se/K204.mp3"
+  },
+  {
     "id": "K203",
     "name": "ドスコーイ！",
     "description": "",
@@ -103,7 +172,7 @@
         "type": "attack_multiplier",
         "target": "enemy",
         "stat": "atk",
-        "amount": 2,
+        "amount": 1,
         "chance": 100,
         "duration": 0,
         "trigger": "on_use"
@@ -141,7 +210,7 @@
             "type": "attack_multiplier",
             "target": "enemy",
             "stat": "atk",
-            "amount": 2,
+            "amount": 1.1,
             "chance": 100,
             "duration": 0,
             "trigger": "on_use"
@@ -180,7 +249,7 @@
             "type": "attack_multiplier",
             "target": "enemy",
             "stat": "atk",
-            "amount": 3,
+            "amount": 1.2,
             "chance": 100,
             "duration": 0,
             "trigger": "on_use"
@@ -950,13 +1019,14 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
+        "amountMode": "fixed",
+        "inflictChance": 50,
         "type": "paralysis",
-        "target": "self",
+        "target": "enemy",
         "stat": "atk",
         "amount": 0,
-        "amountMode": "fixed",
-        "chance": 70,
-        "inflictChance": 100,
+        "attackCount": 1,
+        "chance": 100,
         "duration": 2,
         "trigger": "on_use"
       }
@@ -970,13 +1040,14 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "amountMode": "fixed",
+            "inflictChance": 65,
             "type": "paralysis",
-            "target": "self",
+            "target": "enemy",
             "stat": "atk",
             "amount": 0,
-            "amountMode": "fixed",
-            "chance": 80,
-            "inflictChance": 100,
+            "attackCount": 1,
+            "chance": 100,
             "duration": 2,
             "trigger": "on_use"
           }
@@ -990,13 +1061,14 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "amountMode": "fixed",
+            "inflictChance": 80,
             "type": "paralysis",
-            "target": "self",
+            "target": "enemy",
             "stat": "atk",
             "amount": 0,
-            "amountMode": "fixed",
-            "chance": 90,
-            "inflictChance": 100,
+            "attackCount": 1,
+            "chance": 100,
             "duration": 2,
             "trigger": "on_use"
           }

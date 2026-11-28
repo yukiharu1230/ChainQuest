@@ -1384,11 +1384,6 @@
           },
           {
             "kind": "enemy",
-            "enemyId": "E002",
-            "weight": 10
-          },
-          {
-            "kind": "enemy",
             "enemyId": "E008",
             "weight": 10
           },
