@@ -457,7 +457,7 @@
         "rewards": [
           {
             "kind": "coin",
-            "amount": 5,
+            "amount": 3,
             "weight": 20
           },
           {
@@ -531,7 +531,7 @@
         "rewards": [
           {
             "kind": "coin",
-            "amount": 3,
+            "amount": 1,
             "weight": 20
           }
         ],

@@ -55,7 +55,7 @@
   "slotUnlockCosts": {
     "equipment": 30,
     "item": 30,
-    "guest": 30
+    "guest": 50
   },
   "images": {
     "select": "assets/common/common_images_select.jpg",
