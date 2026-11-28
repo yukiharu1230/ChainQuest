@@ -2696,7 +2696,7 @@
         "kind": "coins",
         "id": "",
         "chance": 50,
-        "amount": 3
+        "amount": 2
       }
     ],
     "imageOffsetY": -2,
@@ -2715,7 +2715,7 @@
         "schedule": "fixed",
         "turn": 3,
         "interval": 0,
-        "prepareTurns": 1,
+        "prepareTurns": 0,
         "warning": "バンクピギーが逃げ出しそうだ。",
         "type": "escape",
         "message": "バンクピギーは逃走した！",
@@ -2729,6 +2729,12 @@
         "percent": 10,
         "amount": 1,
         "voice": "assets/voices/voice_0065.mp3"
+      },
+      {
+        "type": "steal_coins",
+        "weight": 10,
+        "voice": "assets/voices/voice_0065.mp3",
+        "amount": 2
       }
     ],
     "specialEnd": {
@@ -2736,7 +2742,9 @@
       "turn": 5,
       "returnStolen": true
     },
-    "image": "assets/enemies/E017.png"
+    "image": "assets/enemies/E017.png",
+    "killCounterId": "",
+    "killCounterAmount": 1
   },
   {
     "id": "E016",

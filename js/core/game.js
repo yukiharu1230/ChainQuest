@@ -1813,6 +1813,7 @@ function showEventStepImage(step,progress){
   // would otherwise advance the PREVIOUS NOVEL (and finish the event) instead
   // of advancing this image step. Intercept the click in capture phase.
   const interceptImageInput=e=>{
+   if(e.target.closest?.("#novel-auto"))return;
    if(finished||state?.eventProgress!==progress||!overlay.isConnected){removeImageInput();return}
    if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;
    e.preventDefault();e.stopImmediatePropagation();
@@ -1945,12 +1946,23 @@ function advanceEvent(){const progress=state?.eventProgress;if(!progress)return;
 // Stage 17: standalone novel renderer. Event integration will call ChainQuestNovel.play(steps, options).
 let novelLastRenderedAt=0;const NOVEL_MIN_READ_MS=420;
 let novelSteps=[],novelIndex=0,novelReturn='adventure',novelExpression=0,novelVoice=null,novelOnComplete=null,novelChoiceEventNext=null;
-function novelStopVoice(){if(novelVoice){novelVoice.pause();novelVoice.currentTime=0;novelVoice=null}}
+let novelAutoEnabled=localStorage.getItem('cq-novel-auto')==='1',novelAutoTimer=null,novelAutoReady=false;
+function novelAutoCancel(){clearTimeout(novelAutoTimer);novelAutoTimer=null;novelAutoReady=false}
+function novelAutoSchedule(){
+ clearTimeout(novelAutoTimer);novelAutoTimer=null;
+ if(!novelAutoEnabled||!novelAutoReady||novelHistoryOpen||novelInputSuspended||!$('novel-choices').hidden)return;
+ const steps=novelSteps,index=novelIndex;
+ novelAutoTimer=setTimeout(()=>{novelAutoTimer=null;if(!novelAutoEnabled||!novelAutoReady||novelSteps!==steps||novelIndex!==index||screen!=='novel'||novelInputSuspended||novelHistoryOpen)return;if(busy){novelAutoSchedule();return}novelAdvance()},Math.max(350,NOVEL_MIN_READ_MS-(Date.now()-novelLastRenderedAt)));
+}
+function novelAutoButton(){const b=$('novel-auto');b.textContent='AUTO: '+(novelAutoEnabled?'ON':'OFF');b.setAttribute('aria-pressed',String(novelAutoEnabled));}
+$('novel-auto').onclick=()=>{novelAutoEnabled=!novelAutoEnabled;localStorage.setItem('cq-novel-auto',novelAutoEnabled?'1':'0');novelAutoButton();novelAutoSchedule()};
+novelAutoButton();
+function novelStopVoice(){novelAutoCancel();if(novelVoice){novelVoice.pause();novelVoice.currentTime=0;novelVoice=null}}
 // Dialogue backlog is session-only: never saved into the game state.
 let novelHistory=[],novelHistoryOpen=false,novelHistoryAudio=null,novelHistoryLastKey='';
 function novelStopHistoryAudio(){if(novelHistoryAudio){novelHistoryAudio.pause();novelHistoryAudio.currentTime=0;novelHistoryAudio=null}}
 function novelResetHistory(){novelStopHistoryAudio();novelHistory=[];novelHistoryLastKey='';novelToggleHistory(false)}
-function novelToggleHistory(open){novelHistoryOpen=!!open;const pane=$('novel-history');if(!pane)return;pane.hidden=!novelHistoryOpen;if(novelHistoryOpen){novelRenderHistory();pane.focus()}else novelStopHistoryAudio()}
+function novelToggleHistory(open){novelHistoryOpen=!!open;const pane=$('novel-history');if(!pane)return;pane.hidden=!novelHistoryOpen;if(novelHistoryOpen){novelRenderHistory();pane.focus()}else {novelStopHistoryAudio();novelAutoSchedule()}}
 function novelRenderHistory(){const list=$('novel-history-list');if(!list)return;list.replaceChildren();for(const entry of novelHistory){const row=document.createElement('div');row.className='novel-history-entry';const speaker=document.createElement('strong');speaker.textContent=entry.speaker||' ';const body=document.createElement('span');body.textContent=entry.text;row.append(speaker,body);if(entry.voice&&/^assets\/voices\/[\w./-]+\.mp3$/i.test(entry.voice)){const play=document.createElement('button');play.type='button';play.className='novel-history-play';play.textContent='▶ 音声を再生';play.onclick=()=>{novelStopHistoryAudio();novelStopVoice();novelHistoryAudio=new Audio(entry.voice);cqPlayVoice(novelHistoryAudio,entry.volume)};row.append(play)}list.append(row)}list.scrollTop=list.scrollHeight}
 
 function novelArt(node,path,fallback){node.replaceChildren();if(!path){node.textContent=fallback||'';return}const img=document.createElement('img');img.alt='';img.src=path;img.onerror=()=>{node.replaceChildren();node.textContent=fallback||'NO IMAGE'};node.append(img)}
@@ -2134,10 +2146,11 @@ function novelRender(){
  novelApplySpeakerHighlight(step);
  const choices=$('novel-choices');choices.replaceChildren();const list=Array.isArray(step.choices)?step.choices:[];choices.hidden=!list.length;
  for(const choice of list){const b=document.createElement('button');b.textContent=choice.text||'選択';b.onclick=()=>{if(choice.cost&&!state.eventProgress?.recall&&!eventPayment(choice.cost)){notice('コイン・おくすり・アイテムが足りません。');return}if(choice.completeEvent&&state?.eventProgress)state.flags['event-complete:'+state.eventProgress.id]=true;if(Number.isInteger(choice.eventNext)&&state?.eventProgress&&choice.eventNext>=0&&choice.eventNext<(item('events',state.eventProgress.id)?.steps||[]).length){novelChoiceEventNext=choice.eventNext;novelEnd();return}if(typeof choice.next==='number'&&choice.next>=0&&choice.next<novelSteps.length){novelIndex=choice.next;novelRender()}else{novelIndex++;novelRender()}};choices.append(b)}
- const voicePath=shared?.voice||step.voice;if(voicePath&&typeof voicePath==='string'&&/^assets\/voices\/[\w./-]+\.mp3$/i.test(voicePath)){novelVoice=new Audio(voicePath);cqPlayVoice(novelVoice,Number(shared?.voiceVolume??step.voiceVolume??100)/100)}
+ const voicePath=shared?.voice||step.voice;if(voicePath&&typeof voicePath==='string'&&/^assets\/voices\/[\w./-]+\.mp3$/i.test(voicePath)){novelVoice=new Audio(voicePath);const audio=novelVoice;audio.addEventListener('ended',()=>{if(novelVoice!==audio)return;novelAutoReady=true;novelAutoSchedule()},{once:true});cqPlayVoice(audio,Number(shared?.voiceVolume??step.voiceVolume??100)/100)}
 }
 function novelAdvance(){if(novelHistoryOpen||novelInputSuspended||!$('novel-choices').hidden||Date.now()-novelLastRenderedAt<NOVEL_MIN_READ_MS)return;novelIndex++;novelRender()}
 function clearNovelDialogueForTransition(){
+ novelAutoCancel();
  // Keep the scene and portraits intact; only stale dialogue must disappear.
  const speaker=$('novel-speaker'),text=$('novel-text');
  if(speaker)speaker.textContent='';
