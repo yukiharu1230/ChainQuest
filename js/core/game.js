@@ -1015,7 +1015,7 @@ function stealEnemyDrop(){
  }
  return '盗めなかった！';
 }
-function battleDrops(enemy){const gained=[];for(const d of enemy.drops||[]){if(!dropUnlocked(d.conditions))continue;const chance=Math.min(100,Math.max(0,Number(d.chance)||0)*(1+explorationBonus('dropRateBonus')/100));if(Math.random()*100>=chance)continue;if(d.kind==='coins'){const amount=Math.max(0,Math.floor(Number(d.amount)||0));if(amount){run.coins+=amount;gained.push(`${amount}コイン`)}continue}if(d.kind==='medicine'){state.player.medicine++;gained.push('おくすり');battle.rewardDrops??=[];battle.rewardDrops.push({name:'おくすり',image:commonImgSrc('assets/ui/medicine.png')});continue}const row=item(d.kind,d.id);if(!row)continue;if(!state.inventory[d.kind].includes(d.id)){state.inventory[d.kind].push(d.id);gained.push(row.name||d.id);battle.rewardDrops??=[];battle.rewardDrops.push({name:row.name||d.id,image:row.image||row.asset||'',rank:row.rank||''})}}return gained}
+function battleDrops(enemy,run){const gained=[];for(const d of enemy.drops||[]){if(!dropUnlocked(d.conditions))continue;const chance=Math.min(100,Math.max(0,Number(d.chance)||0)*(1+explorationBonus('dropRateBonus')/100));if(Math.random()*100>=chance)continue;if(d.kind==='coins'){const amount=Math.max(0,Math.floor(Number(d.amount)||0));if(amount){run.coins+=amount;gained.push(`${amount}コイン`);battle.rewardDrops??=[];battle.rewardDrops.push({kind:"coins",name:`${amount}コイン`,image:commonImgSrc("assets/ui/coin.png")})}continue}if(d.kind==='medicine'){state.player.medicine++;gained.push('おくすり');battle.rewardDrops??=[];battle.rewardDrops.push({name:'おくすり',image:commonImgSrc('assets/ui/medicine.png')});continue}const row=item(d.kind,d.id);if(!row)continue;if(!state.inventory[d.kind].includes(d.id)){state.inventory[d.kind].push(d.id);gained.push(row.name||d.id);battle.rewardDrops??=[];battle.rewardDrops.push({name:row.name||d.id,image:row.image||row.asset||'',rank:row.rank||''})}}return gained}
 // Stage 120: a single source of truth for repeat restrictions, including scenario picks.
 function eventAvailable(eventId){
  const ev=item('events',eventId);
@@ -1514,7 +1514,7 @@ function endBattle(win){
  if(battle.inAdventure && state.adventure){
   const run=state.adventure;run.hp=effective('maxHp');run.uses=battle.uses;
   if(win&&battle.enemyHP<=0&&!state.eventProgress?.recall){const id=String(battle.enemy.killCounterId||'').trim();const def=counterDefinitions.find(row=>row.id===id);const amount=Number(battle.enemy.killCounterAmount??1);if(def&&Number.isSafeInteger(amount)&&amount>0)changeCounter({counterId:id,scope:def.scope,operation:'add',amount});}
-  if(win){const hasCoinDrop=(battle.enemy.drops||[]).some(d=>d.kind==='coins');const coinChance=hasCoinDrop?0:Math.max(0,Math.min(100,Number(battle.enemy.coinDropChance??100)));const coinDropped=Math.random()*100<coinChance;const reward=coinDropped?Math.max(0,Math.floor(Number(battle.enemy.coinReward??1)||0)):0;const extra=bonusVictoryCoins();run.coins+=reward+extra;if(!state.eventBattlePending)run.areaResolved=true;const drop=Math.max(0,Math.min(100,Number(battle.enemy.medicineDropChance??3)));const gotMedicine=Math.random()*100<Math.min(100,drop*(1+explorationBonus('dropRateBonus')/100));if(gotMedicine){state.player.medicine++;battle.rewardDrops??=[];battle.rewardDrops.push({name:'おくすり',image:commonImgSrc('assets/ui/medicine.png')});}const drops=battleDrops(battle.enemy);logBattle(`勝利！ ${coinDropped?`${reward}コインを獲得！`:(hasCoinDrop?"":"コインのドロップなし。")}${extra?` 追加報酬＋${extra}コイン！`:''}${gotMedicine?' おくすり×1を入手！':''}${drops.length?' ドロップ：'+drops.join('、'):''}`)}
+  if(win){const hasCoinDrop=(battle.enemy.drops||[]).some(d=>d.kind==='coins');const coinChance=hasCoinDrop?0:Math.max(0,Math.min(100,Number(battle.enemy.coinDropChance??100)));const coinDropped=Math.random()*100<coinChance;const reward=coinDropped?Math.max(0,Math.floor(Number(battle.enemy.coinReward??1)||0)):0;const extra=bonusVictoryCoins();run.coins+=reward+extra;if(!state.eventBattlePending)run.areaResolved=true;const drop=Math.max(0,Math.min(100,Number(battle.enemy.medicineDropChance??3)));const gotMedicine=Math.random()*100<Math.min(100,drop*(1+explorationBonus('dropRateBonus')/100));if(gotMedicine){state.player.medicine++;battle.rewardDrops??=[];battle.rewardDrops.push({name:'おくすり',image:commonImgSrc('assets/ui/medicine.png')});}const drops=battleDrops(battle.enemy,run);logBattle(`勝利！ ${coinDropped?`${reward}コインを獲得！`:(hasCoinDrop?"":"コインのドロップなし。")}${extra?` 追加報酬＋${extra}コイン！`:''}${gotMedicine?' おくすり×1を入手！':''}${drops.length?' ドロップ：'+drops.join('、'):''}`)}
   else logBattle('敗北… 冒険中に獲得したコインを失った。');
   auto();drawBattle();
  }else{logBattle(win?'勝利！ （単独戦闘テスト）':'敗北… （単独戦闘テスト）');drawBattle()}
@@ -2184,7 +2184,7 @@ function showBattleDropRewards(drops,done){
   }
   const reward=queue[index++];
   // Each reward waits for its own Close action before advancing.
-  notifyDialog('ドロップアイテムを獲得！',reward.name||'アイテム',reward.image||'',showNext);
+  notifyDialog(reward.kind==='coins'?'コインを獲得！':'ドロップアイテムを獲得！',reward.name||'アイテム',reward.image||'',showNext);
  };
  showNext();
 }
