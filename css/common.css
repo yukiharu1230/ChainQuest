@@ -862,3 +862,6 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 #collection-recall-pane{overflow:auto;padding:12px}#collection-recall-pane[hidden],#collection-report[hidden]{display:none!important}#collection-recall-pane details{padding:12px;background:#253049;margin-bottom:8px;color:white}#collection-recall-pane summary{cursor:pointer;font-size:24px}#collection-recall-pane button{display:block;width:100%;margin:5px 0;text-align:left}#collection-recall-pane h3{margin:10px 0 4px}
 
 #recall-exit{position:absolute;top:20px;right:24px;z-index:110;font-size:22px;padding:10px 20px;min-height:48px;width:auto}#recall-exit[hidden]{display:none!important}
+
+/* Home-only title navigation, below the save button. */
+#home #home-title-return{position:absolute;left:65px;bottom:20px;z-index:5;width:234px;height:60px;padding:8px 12px;font-size:25px;white-space:nowrap;}

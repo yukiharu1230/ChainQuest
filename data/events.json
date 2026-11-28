@@ -1381,9 +1381,6 @@
     "description": "",
     "steps": [
       {
-        "type": "EVENT_END"
-      },
-      {
         "type": "BATTLE",
         "enemyId": "E025"
       },
