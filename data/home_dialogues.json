@@ -1,25 +1,60 @@
 {
   "dialogues": [
     {
-      "id": "H001",
-      "text": "今日も冒険する？",
+      "id": "H007",
+      "text": "眠りは行動不能、ダメージで起きるよ！",
       "voice": null,
-      "type": "NORMAL",
-      "weight": 10
+      "type": "normal",
+      "weight": 10,
+      "targetId": ""
+    },
+    {
+      "id": "H006",
+      "text": "呪いはHP回復量が半減しましゅ！",
+      "voice": null,
+      "type": "normal",
+      "weight": 10,
+      "targetId": ""
+    },
+    {
+      "id": "H005",
+      "text": "沈黙はスキル使用不可になる！",
+      "voice": null,
+      "type": "normal",
+      "weight": 10,
+      "targetId": ""
+    },
+    {
+      "id": "H004",
+      "text": "暗闇は命中率30％低下する！",
+      "voice": null,
+      "type": "normal",
+      "weight": 10,
+      "targetId": ""
+    },
+    {
+      "id": "H001",
+      "text": "毒は毎ターン、継続ダメージを受けるよ！",
+      "voice": null,
+      "type": "normal",
+      "weight": 10,
+      "targetId": ""
     },
     {
       "id": "H002",
-      "text": "準備はできてるよ。",
+      "text": "火傷は毎ターン、ダメージ＋攻撃ダメージ20％低下しちゃう！",
       "voice": null,
-      "type": "NORMAL",
-      "weight": 10
+      "type": "normal",
+      "weight": 10,
+      "targetId": ""
     },
     {
       "id": "H003",
-      "text": "何か用？",
+      "text": "麻痺は一定確率で痺れて動けないよ！",
       "voice": null,
-      "type": "NORMAL",
-      "weight": 10
+      "type": "normal",
+      "weight": 10,
+      "targetId": ""
     }
   ]
 }

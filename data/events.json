@@ -1,5 +1,111 @@
 [
   {
+    "id": "V097",
+    "name": "チェリー",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0007.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "チェリリン",
+            "expression": 0,
+            "text": "ﾋﾟｬｰ食べられるぅ～ﾄﾞｷﾄｷ。",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/characters/03cherry_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 70,
+                "offsetY": 100
+              }
+            ],
+            "choices": [
+              {
+                "text": "食べる！！！",
+                "eventNext": 4
+              },
+              {
+                "text": "いらなーい",
+                "eventNext": 2
+              }
+            ],
+            "voice": "assets/voices/voice_0078.mp3"
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "チェリリン",
+            "expression": 0,
+            "text": "ﾜｰ、ｾｰﾌ♪",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/characters/03cherry_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 70,
+                "offsetY": 100
+              }
+            ],
+            "voice": "assets/voices/voice_0076.mp3"
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "チェリリン",
+            "expression": 0,
+            "text": "ｷﾞｬｧーーーー！",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/characters/03cherry_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 70,
+                "offsetY": 100
+              }
+            ],
+            "voice": "assets/voices/voice_0077.mp3"
+          }
+        ]
+      },
+      {
+        "type": "RESTORE_SKILL_USES",
+        "target": "all",
+        "mode": "full",
+        "amount": 1,
+        "announce": true
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/C003_adventure.jpg"
+  },
+  {
     "id": "V096",
     "name": "ストップちゃん",
     "description": "",

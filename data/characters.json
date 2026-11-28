@@ -160,5 +160,14 @@
     "image": "assets/items/S040.png",
     "unlockMode": "event",
     "eventId": "V096"
+  },
+  {
+    "id": "P019",
+    "name": "チェリリン",
+    "description": "食べられるか食べられないかのスリルは\nとても甘酸っぱい！",
+    "cv": "砂糖ちか",
+    "image": "assets/characters/03cherry_00.png",
+    "unlockMode": "event",
+    "eventId": "V097"
   }
 ]

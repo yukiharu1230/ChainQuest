@@ -152,6 +152,7 @@
     "accuracyBonus": 0,
     "affectionEventId": "",
     "affectionBonus": {
+      "statusResistances": {},
       "hpBonus": 5,
       "defBonus": 2
     },
@@ -414,6 +415,7 @@
     "accuracyBonus": 5,
     "affectionEventId": "V092",
     "affectionBonus": {
+      "statusResistances": {},
       "hpBonus": 5,
       "spdBonus": 2
     },
@@ -445,11 +447,11 @@
         "percent": 10,
         "cleanseType": "poison",
         "attackCount": 1,
-        "type": "extra_attack",
+        "type": "attack_multiplier",
         "trigger": "on_attack",
-        "target": "self",
+        "target": "enemy",
         "stat": "atk",
-        "amount": 50,
+        "amount": 1,
         "chance": 20,
         "duration": 0
       }
@@ -466,10 +468,10 @@
             "percent": 10,
             "cleanseType": "poison",
             "attackCount": 1,
-            "type": "extra_attack",
-            "target": "self",
+            "type": "attack_multiplier",
+            "target": "enemy",
             "stat": "atk",
-            "amount": 50,
+            "amount": 1,
             "chance": 25,
             "duration": 0,
             "trigger": "on_attack"
@@ -490,11 +492,11 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
-            "attackCount": 2,
-            "type": "extra_attack",
-            "target": "self",
+            "attackCount": 1,
+            "type": "attack_multiplier",
+            "target": "enemy",
             "stat": "atk",
-            "amount": 50,
+            "amount": 1,
             "chance": 30,
             "duration": 0,
             "trigger": "on_attack"

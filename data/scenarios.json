@@ -1014,7 +1014,7 @@
       },
       "HARD": {
         "medicine": 5,
-        "coins": 7,
+        "coins": 5,
         "equipment": [
           "S021"
         ]
@@ -1746,6 +1746,11 @@
             "kind": "enemy",
             "enemyId": "E042",
             "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V097",
+            "weight": 10
           }
         ]
       },
@@ -1791,6 +1796,11 @@
             "kind": "event",
             "eventId": "V095",
             "weight": 5
+          },
+          {
+            "kind": "event",
+            "eventId": "V097",
+            "weight": 10
           }
         ]
       },
@@ -1826,6 +1836,11 @@
             "kind": "event",
             "eventId": "V095",
             "weight": 5
+          },
+          {
+            "kind": "event",
+            "eventId": "V097",
+            "weight": 10
           }
         ]
       }
