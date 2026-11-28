@@ -1005,13 +1005,15 @@ function stealEnemyDrop(){
   const chance=Math.max(0,Math.min(100,Number(d.chance)||0));
   if(Math.random()*100>=chance)continue;
   if(d.kind==='medicine'){
-   state.player.medicine++;battle.stealSucceeded=true;auto();
+   state.player.medicine++;battle.stealSucceeded=true;
+   battle.rewardDrops??=[];battle.rewardDrops.push({kind:'stolen',name:'おくすり',image:commonImgSrc('assets/ui/medicine.png')});auto();
    return `${enemy.name||'敵'}からおくすりを盗んだ！`;
   }
   if(!['equipment','items','guests','skills'].includes(d.kind))continue;
   const row=item(d.kind,d.id);
   if(!row||state.inventory[d.kind].includes(d.id))continue;
-  state.inventory[d.kind].push(d.id);battle.stealSucceeded=true;auto();
+  state.inventory[d.kind].push(d.id);battle.stealSucceeded=true;
+  battle.rewardDrops??=[];battle.rewardDrops.push({kind:'stolen',name:row.name||d.id,image:row.image||row.asset||'',rank:row.rank||''});auto();
   return `${enemy.name||'敵'}から${row.name||d.id}を盗んだ！`;
  }
  return '盗めなかった！';
@@ -2206,7 +2208,7 @@ function showBattleDropRewards(drops,done){
   }
   const reward=queue[index++];
   // Each reward waits for its own Close action before advancing.
-  notifyDialog(reward.kind==='coins'?'コインを獲得！':'ドロップアイテムを獲得！',reward.name||'アイテム',reward.image||'',showNext);
+  notifyDialog(reward.kind==='coins'?'コインを獲得！':reward.kind==='stolen'?'盗んだアイテムを獲得！':'ドロップアイテムを獲得！',reward.name||'アイテム',reward.image||'',showNext);
  };
  showNext();
 }

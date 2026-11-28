@@ -9314,7 +9314,7 @@
               },
               {
                 "text": "嫌だよ",
-                "eventNext": 10
+                "eventNext": 11
               }
             ],
             "stands": [
@@ -9339,7 +9339,18 @@
             "text": "いいよー。",
             "keepStands": true,
             "voice": "assets/voices/V010_002.mp3"
-          },
+          }
+        ]
+      },
+      {
+        "type": "PAY",
+        "coins": 1,
+        "medicine": 0,
+        "onFailure": 12
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
           {
             "speaker": "ジェネラル・ゼリー",
             "expression": 1,
@@ -9348,12 +9359,6 @@
             "voice": "assets/voices/voice_0034.mp3"
           }
         ]
-      },
-      {
-        "type": "PAY",
-        "coins": 1,
-        "medicine": 0,
-        "onFailure": 11
       },
       {
         "type": "COUNTER_CHANGE",
@@ -9368,7 +9373,7 @@
         "scope": "save",
         "operator": "gte",
         "value": 3,
-        "onFalse": 13
+        "onFalse": 14
       },
       {
         "type": "GIVE_EQUIPMENT",
@@ -9392,7 +9397,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 13
+        "next": 14
       },
       {
         "type": "NOVEL",
