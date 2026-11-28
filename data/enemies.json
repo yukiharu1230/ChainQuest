@@ -2660,16 +2660,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 5
+        "weight": 30
       },
       {
         "type": "skill",
-        "weight": 1,
+        "weight": 10,
         "skillId": "K202"
       }
     ],
     "specialEnd": {},
-    "image": "assets/enemies/E018.png"
+    "image": "assets/enemies/E018.png",
+    "killCounterId": "",
+    "killCounterAmount": 1
   },
   {
     "id": "E017",
