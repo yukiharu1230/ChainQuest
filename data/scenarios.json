@@ -1246,7 +1246,7 @@
     "chestEvents": [
       {
         "eventId": "V089",
-        "weight": 10,
+        "weight": 1,
         "difficulties": [
           "EASY",
           "NORMAL"
@@ -1254,9 +1254,8 @@
       },
       {
         "eventId": "V090",
-        "weight": 10,
+        "weight": 5,
         "difficulties": [
-          "NORMAL",
           "HARD"
         ]
       }
