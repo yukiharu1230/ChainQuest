@@ -151,5 +151,14 @@
     "image": "assets/characters/03candy_00.png",
     "unlockMode": "event",
     "eventId": "V095"
+  },
+  {
+    "id": "P018",
+    "name": "プリティストップちゃん",
+    "description": "通行止めだから止まってほしいけど\nなかなか止まってもらえません。",
+    "cv": "砂糖ちか",
+    "image": "assets/items/S040.png",
+    "unlockMode": "event",
+    "eventId": "V096"
   }
 ]

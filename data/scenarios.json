@@ -338,6 +338,11 @@
             "kind": "event",
             "eventId": "V091",
             "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V096",
+            "weight": 5
           }
         ]
       },
@@ -382,6 +387,11 @@
           {
             "kind": "event",
             "eventId": "V091",
+            "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V096",
             "weight": 10
           }
         ]

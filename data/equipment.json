@@ -1105,7 +1105,7 @@
   },
   {
     "id": "S040",
-    "name": "ストップちゃん",
+    "name": "プリティストップちゃん",
     "description": "つ、通行止めなんですー💦\nここは通れませーん💦",
     "trapDisarm": 0,
     "trapResist": 0,
@@ -1185,7 +1185,9 @@
             "amount": 50,
             "chance": 25,
             "duration": 1,
-            "trigger": "turn_start"
+            "trigger": "turn_start",
+            "voice": "",
+            "voiceVolume": 100
           }
         ]
       },
@@ -1212,13 +1214,14 @@
             "amount": 50,
             "chance": 30,
             "duration": 1,
-            "trigger": "turn_start"
+            "trigger": "turn_start",
+            "voice": "",
+            "voiceVolume": 100
           }
         ]
       }
     },
-    "image": "assets/items/S040.png",
-    "se": "assets/se/S040.mp3"
+    "image": "assets/items/S040.png"
   },
   {
     "id": "S039",

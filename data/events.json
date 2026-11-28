@@ -1,5 +1,152 @@
 [
   {
+    "id": "V096",
+    "name": "ストップちゃん",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0003.mp3",
+        "volume": 35,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "プリティストップちゃん",
+            "expression": 0,
+            "text": "ここを通ることは出来ません！　通行止めです！",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/items/S040.png",
+                "position": "center",
+                "expression": 0,
+                "offsetX": 0,
+                "scale": 70
+              }
+            ],
+            "voice": "assets/voices/voice_0070.mp3"
+          },
+          {
+            "speaker": "プリティストップちゃん",
+            "expression": 0,
+            "text": "ダメです！",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/items/S040.png",
+                "position": "center",
+                "expression": 0,
+                "offsetX": 0,
+                "scale": 70
+              }
+            ],
+            "voice": "assets/voices/voice_0069.mp3"
+          },
+          {
+            "speaker": "プリティストップちゃん",
+            "expression": 0,
+            "text": "止まってくださーい！",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/items/S040.png",
+                "position": "center",
+                "expression": 0,
+                "offsetX": 0,
+                "scale": 70
+              }
+            ],
+            "voice": "assets/voices/voice_0073.mp3",
+            "choices": [
+              {
+                "text": "別の道を行く",
+                "eventNext": 8
+              },
+              {
+                "text": "金で黙らせる！（要10コイン）",
+                "eventNext": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "PAY",
+        "coins": 10,
+        "medicine": 0,
+        "onSuccess": 3,
+        "onFailure": 8
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "プリティストップちゃん",
+            "expression": 1,
+            "text": "わ！　…あ、う。",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0068.mp3"
+          },
+          {
+            "speaker": "プリティストップちゃん",
+            "expression": 2,
+            "text": "……ッ。（チラチラ）",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0071.mp3"
+          }
+        ]
+      },
+      {
+        "type": "GIVE_EQUIPMENT",
+        "id": "S040",
+        "showReward": true
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "プリティストップちゃん",
+            "expression": 3,
+            "text": "……ぅ、…どうぞ。",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0072.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_COMPLETE"
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 9
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "プリティストップちゃん",
+            "expression": 1,
+            "text": "あ、あわわ、あばばば……。",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0067.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "until_complete",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/C002_adventure.jpg"
+  },
+  {
     "id": "V095",
     "name": "キャンディーボーイ",
     "description": "",
@@ -9170,7 +9317,7 @@
               },
               {
                 "text": "嫌だよ",
-                "eventNext": 9
+                "eventNext": 10
               }
             ],
             "stands": [
@@ -9206,6 +9353,12 @@
         ]
       },
       {
+        "type": "PAY",
+        "coins": 1,
+        "medicine": 0,
+        "onFailure": 11
+      },
+      {
         "type": "COUNTER_CHANGE",
         "counterId": "counter_1",
         "scope": "save",
@@ -9218,7 +9371,7 @@
         "scope": "save",
         "operator": "gte",
         "value": 3,
-        "onFalse": 11
+        "onFalse": 13
       },
       {
         "type": "GIVE_EQUIPMENT",
@@ -9242,7 +9395,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 11
+        "next": 13
       },
       {
         "type": "NOVEL",
@@ -9253,7 +9406,12 @@
             "text": "嫌だよ。",
             "keepStands": true,
             "voice": "assets/voices/V010_005.mp3"
-          },
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
           {
             "speaker": "ジェネラル・ゼリー",
             "expression": 1,
