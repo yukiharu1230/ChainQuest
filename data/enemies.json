@@ -3419,7 +3419,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 4
+      },
+      {
+        "type": "skill",
+        "weight": 1,
+        "skillId": "K204"
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E013.png",
     "killCounterId": "",
