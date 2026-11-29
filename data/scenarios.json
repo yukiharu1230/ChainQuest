@@ -401,7 +401,7 @@
     "chestEvents": []
   },
   {
-    "id": "C006",
+    "id": "C005",
     "name": "桜華咲き誇る神楽殿",
     "description": "散ることのない桜に囲まれた神社で、神々と人間が古い契約によって結ばれている。\nあなたは、神楽殿の異変を解決する救世主（奉納者）である。",
     "areaCount": 10,
@@ -675,7 +675,7 @@
     "chestEvents": []
   },
   {
-    "id": "C008",
+    "id": "C007",
     "name": "電子芽吹く培養棟",
     "description": "機械と植物が融合した研究施設で、人工生命が独自の進化を遂げている。\nあなたは、培養棟の異変を解決する救世主（ジェネレーター）である。",
     "areaCount": 10,
@@ -2241,7 +2241,7 @@
     "difficultyAreaOverrides": {}
   },
   {
-    "id": "C005",
+    "id": "C010",
     "name": "光なき夜の隠し書庫",
     "description": "光の消えた世界で、禁じられた知識と消された歴史を封じ続ける巨大な図書館。\nあなたは、書庫の異変を解決する救世主（語り部）である。",
     "areaCount": 10,
@@ -3015,7 +3015,7 @@
     "difficultyAreaOverrides": {}
   },
   {
-    "id": "C007",
+    "id": "C006",
     "name": "星流る丘の大聖堂",
     "description": "流星が降り注ぐ丘に建つ大聖堂。祈りが奇跡を生む一方、その代償は静かに空を駆ける。\nあなたは、大聖堂の異変を解決する救世主（シスター）である。",
     "areaCount": 10,
@@ -3367,12 +3367,12 @@
       "HARD": 14
     },
     "sample": true,
-    "worldImage": "assets/ui/C007.png",
+    "worldImage": "assets/ui/C006.png",
     "illustrationScale": 100,
     "illustrationX": 0,
     "illustrationY": 0,
-    "adventureBackground": "assets/backgrounds/C007_adventure.jpg",
-    "battleBackground": "assets/backgrounds/C007_battle.jpg",
+    "adventureBackground": "assets/backgrounds/C006_adventure.jpg",
+    "battleBackground": "assets/backgrounds/C006_battle.jpg",
     "bgm": "",
     "bgmVolume": 100,
     "adventurePrompts": {

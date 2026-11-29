@@ -1,5 +1,24 @@
 [
   {
+    "id": "V098",
+    "name": "ユウママ用",
+    "description": "",
+    "steps": [
+      {
+        "type": "GIVE_GUEST",
+        "id": "G005",
+        "showReward": true
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
     "id": "V097",
     "name": "チェリー",
     "description": "",
@@ -8064,7 +8083,7 @@
           {
             "speaker": "根占幸治",
             "expression": 4,
-            "text": "どの世界でも術式や呪いを破るのは純銀ってのが相場なんだよ。\n直接じゃないんだ、ルール違反とは言わないよな？",
+            "text": "おおっと悪い！　偶然なんか重要そうなやつに流れ弾が当たっちゃった！\n事故だよ？　ルール違反じゃないよね？",
             "keepStands": true,
             "speakerPositions": [
               "right"
@@ -11187,14 +11206,23 @@
         "type": "NOVEL",
         "lines": [
           {
-            "speaker": "前田ノカ",
+            "speaker": "世界本棚の紙",
             "expression": "",
-            "text": "本の世界……？　私の役割は……。"
+            "text": "数多の世界がヤバいから救世主になってちょ！",
+            "stands": [
+              {
+                "image": "assets/characters/00book000_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 80
+              }
+            ]
           },
           {
             "speaker": "前田ノカ",
-            "expression": 5,
-            "text": "『救世主』……？"
+            "expression": 1,
+            "text": "いいよー。",
+            "genericDialogueId": "generic_1"
           }
         ]
       },

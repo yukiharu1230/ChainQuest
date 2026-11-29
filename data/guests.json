@@ -974,8 +974,9 @@
     "defBonus": 1,
     "spdBonus": 0,
     "accuracyBonus": 0,
-    "affectionEventId": "",
+    "affectionEventId": "V098",
     "affectionBonus": {
+      "statusResistances": {},
       "hpBonus": 5,
       "defBonus": 3
     },
@@ -1011,6 +1012,7 @@
         "target": "self",
         "stat": "atk",
         "amount": 30,
+        "attackCount": 1,
         "chance": 20,
         "duration": 2
       }
@@ -1030,6 +1032,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 40,
+            "attackCount": 1,
             "chance": 25,
             "duration": 2,
             "trigger": "turn_start"
@@ -1054,6 +1057,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 50,
+            "attackCount": 1,
             "chance": 30,
             "duration": 2,
             "trigger": "turn_start"
