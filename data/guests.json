@@ -288,6 +288,7 @@
     "accuracyBonus": 5,
     "affectionEventId": "",
     "affectionBonus": {
+      "statusResistances": {},
       "hpBonus": 5,
       "accuracyBonus": 10
     },
@@ -381,12 +382,18 @@
       }
     },
     "affectionVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0092.mp3",
+        "assets/voices/voice_0093.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
     "autoSkillVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0094.mp3",
+        "assets/voices/voice_0095.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
@@ -400,7 +407,7 @@
   {
     "id": "G008",
     "name": "星飴あゆき（黒）",
-    "description": "攻撃時、時々追加攻撃。",
+    "description": "攻撃時、時々敵の攻撃力低下。",
     "supportMessage": "{guest}の支援！ {effects}",
     "activeSkill": {},
     "trapDisarm": 10,
@@ -439,7 +446,7 @@
     },
     "effects": [
       {
-        "amountMode": "fixed",
+        "amountMode": "percent",
         "inflictChance": 100,
         "immunityKind": "both",
         "charges": 0,
@@ -447,20 +454,20 @@
         "percent": 10,
         "cleanseType": "poison",
         "attackCount": 1,
-        "type": "attack_multiplier",
+        "type": "stat_down",
         "trigger": "on_attack",
         "target": "enemy",
         "stat": "atk",
-        "amount": 1,
+        "amount": 20,
         "chance": 20,
-        "duration": 0
+        "duration": 1
       }
     ],
     "levels": {
       "2": {
         "effects": [
           {
-            "amountMode": "fixed",
+            "amountMode": "percent",
             "inflictChance": 100,
             "immunityKind": "both",
             "charges": 0,
@@ -468,12 +475,12 @@
             "percent": 10,
             "cleanseType": "poison",
             "attackCount": 1,
-            "type": "attack_multiplier",
+            "type": "stat_down",
             "target": "enemy",
             "stat": "atk",
-            "amount": 1,
+            "amount": 25,
             "chance": 25,
-            "duration": 0,
+            "duration": 1,
             "trigger": "on_attack"
           }
         ],
@@ -485,7 +492,7 @@
       "3": {
         "effects": [
           {
-            "amountMode": "fixed",
+            "amountMode": "percent",
             "inflictChance": 100,
             "immunityKind": "both",
             "charges": 0,
@@ -493,12 +500,12 @@
             "percent": 10,
             "cleanseType": "poison",
             "attackCount": 1,
-            "type": "attack_multiplier",
+            "type": "stat_down",
             "target": "enemy",
             "stat": "atk",
-            "amount": 1,
+            "amount": 30,
             "chance": 30,
-            "duration": 0,
+            "duration": 1,
             "trigger": "on_attack"
           }
         ],
@@ -509,12 +516,18 @@
       }
     },
     "affectionVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0088.mp3",
+        "assets/voices/voice_0089.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
     "autoSkillVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0090.mp3",
+        "assets/voices/voice_0091.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
@@ -543,6 +556,7 @@
     "accuracyBonus": 5,
     "affectionEventId": "V092",
     "affectionBonus": {
+      "statusResistances": {},
       "hpBonus": 5,
       "defBonus": 2
     },
@@ -636,12 +650,18 @@
       }
     },
     "affectionVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0084.mp3",
+        "assets/voices/voice_0085.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
     "autoSkillVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0086.mp3",
+        "assets/voices/voice_0087.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
@@ -670,6 +690,7 @@
     "accuracyBonus": 5,
     "affectionEventId": "V092",
     "affectionBonus": {
+      "statusResistances": {},
       "hpBonus": 5,
       "chestRateBonus": 5
     },
@@ -700,12 +721,12 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
+        "attackCount": 1,
         "type": "crit",
         "trigger": "turn_start",
         "target": "self",
         "stat": "atk",
         "amount": 20,
-        "attackCount": 1,
         "chance": 20,
         "duration": 1
       }
@@ -721,11 +742,11 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "attackCount": 1,
             "type": "crit",
             "target": "self",
             "stat": "atk",
             "amount": 25,
-            "attackCount": 1,
             "chance": 25,
             "duration": 1,
             "trigger": "turn_start"
@@ -746,11 +767,11 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "attackCount": 1,
             "type": "crit",
             "target": "self",
             "stat": "atk",
             "amount": 30,
-            "attackCount": 1,
             "chance": 30,
             "duration": 1,
             "trigger": "turn_start"
@@ -763,12 +784,19 @@
       }
     },
     "affectionVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0079.mp3",
+        "assets/voices/voice_0080.mp3",
+        "assets/voices/voice_0081.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
     "autoSkillVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0082.mp3",
+        "assets/voices/voice_0083.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },

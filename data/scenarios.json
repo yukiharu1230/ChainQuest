@@ -403,7 +403,7 @@
   {
     "id": "C005",
     "name": "桜華咲き誇る神楽殿",
-    "description": "散ることのない桜に囲まれた神社で、神々と人間が古い契約によって結ばれている。\nあなたは、神楽殿の異変を解決する救世主（奉納者）である。",
+    "description": "散ることのない桜に囲まれた神社で、神々と人間が古い契約によって結ばれている。\nあなたは、神楽殿の異変を解決する救世主（依り代）である。",
     "areaCount": 10,
     "areas": [
       {
@@ -487,12 +487,12 @@
         "spd": 1
       }
     },
-    "worldImage": "",
+    "worldImage": "assets/ui/C005.png",
     "illustrationScale": 100,
     "illustrationX": 0,
     "illustrationY": 0,
-    "adventureBackground": "assets/backgrounds/C006_adventure.jpg",
-    "battleBackground": "assets/backgrounds/C006_battle.jpg",
+    "adventureBackground": "assets/backgrounds/C005_adventure.jpg",
+    "battleBackground": "assets/backgrounds/C005_battle.jpg",
     "bgm": "",
     "bgmVolume": 100,
     "unlock": {
@@ -765,8 +765,8 @@
     "illustrationScale": 100,
     "illustrationX": 0,
     "illustrationY": 0,
-    "adventureBackground": "assets/backgrounds/C008_adventure.jpg",
-    "battleBackground": "assets/backgrounds/C008_battle.jpg",
+    "adventureBackground": "assets/backgrounds/C007_adventure.jpg",
+    "battleBackground": "assets/backgrounds/C007_battle.jpg",
     "bgm": "",
     "bgmVolume": 100,
     "unlock": {
