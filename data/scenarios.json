@@ -493,11 +493,10 @@
     "illustrationY": 0,
     "adventureBackground": "assets/backgrounds/C005_adventure.jpg",
     "battleBackground": "assets/backgrounds/C005_battle.jpg",
-    "bgm": "",
-    "bgmVolume": 100,
+    "bgm": "assets/audio/bgm/bgm_scenarios_C005.mp3",
+    "bgmVolume": 30,
     "unlock": {
-      "type": "bookmark",
-      "itemId": "I905"
+      "type": "always"
     },
     "adventurePrompts": {
       "EASY": "エリアを進めて戦闘に挑戦しましょう。",
@@ -517,8 +516,8 @@
     "difficultyAreas": {
       "EASY": [
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V099"
         },
         {
           "mode": "RANDOM",
@@ -526,8 +525,8 @@
           "randomCandidates": []
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V100"
         },
         {
           "mode": "RANDOM",
@@ -535,8 +534,8 @@
           "randomCandidates": []
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V101"
         },
         {
           "mode": "RANDOM",
@@ -544,8 +543,8 @@
           "randomCandidates": []
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V102"
         },
         {
           "mode": "RANDOM",
@@ -553,19 +552,18 @@
           "randomCandidates": []
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "EVENT",
+          "eventId": "V103"
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V104"
         }
       ],
       "NORMAL": [
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V105"
         },
         {
           "mode": "RANDOM",
@@ -573,8 +571,8 @@
           "randomCandidates": []
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V106"
         },
         {
           "mode": "RANDOM",
@@ -582,8 +580,8 @@
           "randomCandidates": []
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V107"
         },
         {
           "mode": "RANDOM",
@@ -591,8 +589,8 @@
           "randomCandidates": []
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V108"
         },
         {
           "mode": "RANDOM",
@@ -600,19 +598,18 @@
           "randomCandidates": []
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "EVENT",
+          "eventId": "V109"
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V110"
         }
       ],
       "HARD": [
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V111"
         },
         {
           "mode": "RANDOM",
@@ -620,8 +617,8 @@
           "randomCandidates": []
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V112"
         },
         {
           "mode": "RANDOM",
@@ -629,8 +626,8 @@
           "randomCandidates": []
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V113"
         },
         {
           "mode": "RANDOM",
@@ -638,8 +635,8 @@
           "randomCandidates": []
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V114"
         },
         {
           "mode": "RANDOM",
@@ -647,13 +644,12 @@
           "randomCandidates": []
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "EVENT",
+          "eventId": "V115"
         },
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": []
+          "mode": "EVENT",
+          "eventId": "V116"
         }
       ]
     },

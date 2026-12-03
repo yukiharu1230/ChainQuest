@@ -21748,5 +21748,5273 @@
       }
     ],
     "eventBackground": "assets/backgrounds/V082_event.jpg"
+  },
+  {
+    "id": "V099",
+    "name": "EASY1（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "おお！ そなた達が異界より訪れし救世主と導き手か！　妾は天桜神結。\nこの地を治める姫巫女じゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V099_001.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "よろしくぅ！　わぁ～桜がいっぱいで、すっごく綺麗な場所だね！",
+            "keepStands": true,
+            "voice": "assets/voices/V099_002.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ふふん！ 今は一年で最も桜が美しい時期じゃからの！\nじゃが、花見をしておる場合ではないぞ！　妾はこれより\n天桜神社へ向かわねばならぬのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V099_003.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "本来ならば護衛を伴うのじゃが、今年は道中の妖怪が手強くて敵わん……。\n救世主よ、妾を神社まで送り届けてはくれぬか？",
+            "keepStands": true,
+            "voice": "assets/voices/V099_004.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "choices": [
+              {
+                "text": "フッ、なら花見がてら参りましょう。",
+                "eventNext": 2
+              },
+              {
+                "text": "拙者、報酬はしっかりいただく侍！",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "フッ、なら花見がてら参りましょう。",
+            "keepStands": true,
+            "voice": "assets/voices/V099_005.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ほぉ……手練れの護衛どもが手を焼く妖怪を相手に物見遊山気分か。\nいやはや、噂に違わぬ豪胆ぶりじゃのう。",
+            "keepStands": true,
+            "voice": "assets/voices/V099_006.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "拙者、報酬はしっかりいただく侍！",
+            "keepStands": true,
+            "voice": "assets/voices/V099_007.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "くふふ、抜かりないのう！　良いことじゃ！　神社に無事着いた暁には\nたんまりと褒美を授けてやるゆえ、存分に働くがよい！",
+            "keepStands": true,
+            "voice": "assets/voices/V099_008.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "ふふっ。桜のカーペットを歩いてるみたいで楽しいね！　さあ、世界を救う旅の始まりだ♪",
+            "keepStands": true,
+            "voice": "assets/voices/V099_009.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 4
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "並の人間ならば、この濃密な妖気だけで震え上がって動けぬというのに……。\n見事な肝の据わりようじゃのう。ん……ンァ！？　こやつ、よく見たら尻尾生えとる！！",
+            "keepStands": true,
+            "voice": "assets/voices/V099_010.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V099_event.jpg"
+  },
+  {
+    "id": "V100",
+    "name": "EASY3（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "あの大きな桜の木を目指して進めばいいんだよね！",
+            "keepStands": true,
+            "voice": "assets/voices/V100_001.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 5
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "うむ、一山登る程度の距離じゃが、気を抜くでないぞ。",
+            "keepStands": true,
+            "voice": "assets/voices/V100_002.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "春になると、妖怪も元気になるの？",
+            "keepStands": true,
+            "voice": "assets/voices/V100_003.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "人と共に生きる穏やかな妖怪は問題ないのじゃが……。\n人に仇なす厄介な連中は彼奴の瘴気に当てられて、ここぞとばかりに騒ぎ出すのじゃ。",
+            "keepStands": true,
+            "voice": "assets/voices/V100_004.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "ほわぁ！　出たー！　妖怪だー！",
+            "keepStands": true,
+            "voice": "assets/voices/V100_005.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 5
+              }
+            ],
+            "choices": [
+              {
+                "text": "明るいうちから出ちゃダメでしょ！",
+                "eventNext": 3
+              },
+              {
+                "text": "どんなに敵っぽくても、まずは対話です！　ディリャァホバチョオ！",
+                "eventNext": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "明るいうちから出ちゃダメでしょ！",
+            "keepStands": true,
+            "voice": "assets/voices/V100_006.mp3"
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "そうだよー！ ちゃんと夜まで待たなきゃー！",
+            "keepStands": true,
+            "voice": "assets/voices/V100_007.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "どんなに敵っぽくても、まずは対話です！　ディリャァホバチョオ！",
+            "keepStands": true,
+            "voice": "assets/voices/V100_008.mp3"
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "いいお天気ですね！　フゥズンバァア！！！",
+            "keepStands": true,
+            "voice": "assets/voices/V100_009.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 4
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "妖怪よりお主らの方がよほど物騒じゃぞ！？",
+            "keepStands": true,
+            "voice": "assets/voices/V100_010.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "さあ、腕の見せ所じゃぞ救世主よ。",
+            "keepStands": true,
+            "voice": "assets/voices/V100_011.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "見事じゃ！ ……しかし、やはり例年とは段違いに手強いのう。",
+            "keepStands": true,
+            "voice": "assets/voices/V100_012.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "いつもは、こんなに強くないの？",
+            "keepStands": true,
+            "voice": "assets/voices/V100_013.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "うむ。報告は受けておったが、これ程とはな……。妾の護衛が歯が立たぬのも無理はない。",
+            "keepStands": true,
+            "voice": "assets/voices/V100_014.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "そっか、それが私たちが呼ばれた理由なんだね。",
+            "keepStands": true,
+            "voice": "assets/voices/V100_015.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V100_event.jpg",
+    "image": "assets/ui/V100.jpg"
+  },
+  {
+    "id": "V101",
+    "name": "EASY5（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "妖怪王？",
+            "keepStands": true,
+            "voice": "assets/voices/V101_001.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "かつて、この地には九玄という偉大な妖怪王がおった。",
+            "keepStands": true,
+            "voice": "assets/voices/V101_002.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "九玄は人と妖怪の共存を望み、長きにわたり平穏を築いておった。\nじゃが、それを快く思わぬ妖怪もおってのう。",
+            "keepStands": true,
+            "voice": "assets/voices/V101_003.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "その敵対派の筆頭が酒呑童子。彼奴はかつて九玄に和解の場を設けると偽って\n騙し討ちを謀り……あろうことか、その命を奪ったのじゃ。",
+            "keepStands": true,
+            "voice": "assets/voices/V101_004.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "そんな！　嘘ついて騙し討ちなんて卑怯すぎる！",
+            "keepStands": true,
+            "voice": "assets/voices/V101_005.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 4
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "そして新たな妖怪王と名乗りを上げた酒呑童子は\n次々と人里を滅ぼしていったのじゃ",
+            "keepStands": true,
+            "voice": "assets/voices/V101_006.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "choices": [
+              {
+                "text": "なかなか、やるじゃぁあ～ないのぉ～",
+                "eventNext": 2
+              },
+              {
+                "text": "へぇー、あいつがねえ。随分と立派になったじゃん",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "なかなか、やるじゃぁあ～ないのぉ～。",
+            "keepStands": true,
+            "voice": "assets/voices/V101_007.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "妾が神妙な面持ちで語っておる横で、なにゆえお主は悪役面をしておるのじゃ！？",
+            "keepStands": true,
+            "voice": "assets/voices/V101_008.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "へぇー、あいつがねえ。随分と立派になったじゃん。",
+            "keepStands": true,
+            "voice": "assets/voices/V101_009.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "そうなのじゃよ、あの獄炎鬼王 酒呑童子がのぉ……って！\n彼奴が暴れたのは、はるか昔のこと、お主が知っておるはずがなかろう。\nくだらぬ冗談を申すな！",
+            "keepStands": true,
+            "voice": "assets/voices/V101_010.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "幾多の激闘と犠牲の末――人と共存派の妖怪たちは力を合わせ\nどうにか彼奴を封じることに成功したのじゃ。",
+            "keepStands": true,
+            "voice": "assets/voices/V101_011.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "そっかぁ。今の平穏があるのは、命懸けで戦った人と妖怪たちのおかげなんだね。",
+            "keepStands": true,
+            "voice": "assets/voices/V101_012.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 6
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "そして、その平穏を守ることが近代の姫巫女である妾の務めじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V101_013.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V101_event.jpg"
+  },
+  {
+    "id": "V102",
+    "name": "EASY7（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "わぁ……！ ホンットでっかいねえ！",
+            "keepStands": true,
+            "voice": "assets/voices/V102_001.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 3
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "あれが天桜の大樹！　大地の霊力を吸い上げ、妖気を浄化する神聖な御神木じゃ。\nあの大樹の根元に、酒呑童子を封じた祠がある。",
+            "keepStands": true,
+            "voice": "assets/voices/V102_002.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "神結ちゃんはその封印を守るために神社に向かってるの？",
+            "keepStands": true,
+            "voice": "assets/voices/V102_003.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "その通り！　封印は時とともに弱まる。ゆえに、毎年春に鎮妖神楽を奉納するのじゃ。\n大樹の霊力が最も高まる、この時期にな。",
+            "keepStands": true,
+            "voice": "assets/voices/V102_004.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "神楽って、踊りを奉納するんだっけ？",
+            "keepStands": true,
+            "voice": "assets/voices/V102_005.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 0
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "うむ。天桜の神楽鈴という神器を用いて、妾が舞を奉納する。\nそうして大樹の霊力を祠へ送り、封印を補強するのじゃ。",
+            "keepStands": true,
+            "voice": "assets/voices/V102_006.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "choices": [
+              {
+                "text": "ゴホン、まあ舞い踊ることもやぶさかではございませんよー？　チラチラ",
+                "eventNext": 2
+              },
+              {
+                "text": "ﾊｽﾊｽ、ペンラとうちわはどこで買えますか？",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "ゴホン、まあ舞い踊ることもやぶさかではございませんよー？　チラチラ。",
+            "keepStands": true,
+            "voice": "assets/voices/V102_007.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "お主の舞も少し気にならぬでもないが……残念ながら神楽鈴は天桜の姫巫女にしか\n扱えぬ特別な神器でのう。",
+            "keepStands": true,
+            "voice": "assets/voices/V102_008.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "ﾊｽﾊｽ、ペンラとうちわはどこで買えますか？",
+            "keepStands": true,
+            "voice": "assets/voices/V102_009.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "その、ぺんらとやらは何の道具じゃ？　団扇ならそこらの店でも買えるじゃろ。\nなんじゃ仰いで妾に風でも送るつもりか？　春先はまだ涼むような季節でもなかろうに。",
+            "keepStands": true,
+            "voice": "assets/voices/V102_010.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "ん～！　今までよりも妖怪が強くなってるのってさ、妖怪王の封印に何か問題が\n起きてるんじゃない？",
+            "keepStands": true,
+            "voice": "assets/voices/V102_011.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "考えたくはないが、おそらく導き手の言う通りなのじゃろう。\nそれを確かめるためにも、早う儀式を執り行わねばならぬ！",
+            "keepStands": true,
+            "voice": "assets/voices/V102_012.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V102_event.jpg"
+  },
+  {
+    "id": "V103",
+    "name": "EASY9（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……ようやく神社の入口まで来れたのう。",
+            "keepStands": true,
+            "voice": "assets/voices/V103_001.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "やった！　あと少しだね！",
+            "keepStands": true,
+            "voice": "assets/voices/V103_002.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "なっ……！？",
+            "keepStands": true,
+            "voice": "assets/voices/V103_003.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "ダァー！　明らかにボスだぁー！　食べられるぅ～！",
+            "keepStands": true,
+            "voice": "assets/voices/V103_004.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 5
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "なぜ、このような大妖怪が神社の近くにおるのじゃ！？\n今まで、これほどの妖怪が現れたことなどなかったぞ！",
+            "keepStands": true,
+            "voice": "assets/voices/V103_005.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "神結ちゃんの儀式を邪魔しに来たんだよ！",
+            "keepStands": true,
+            "voice": "assets/voices/V103_006.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 4
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "酒呑童子の封印とともに眠りについておった強力な妖怪どもが\nこの瘴気で目を覚ましおったか！",
+            "keepStands": true,
+            "voice": "assets/voices/V103_007.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "くっ……ここまで来て、引き返すわけにはいかぬ！　じゃが、この恐ろしい妖気……\n無理に戦えば、ただでは済まんじゃろう。やはり退くしか……。",
+            "keepStands": true,
+            "voice": "assets/voices/V103_008.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "choices": [
+              {
+                "text": "ノカが必ずキミを送り届ける！",
+                "eventNext": 3
+              },
+              {
+                "text": "こんな見掛け倒し、ちょちょいのちょいだよ",
+                "eventNext": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "ノカが必ずキミを送り届ける！",
+            "keepStands": true,
+            "voice": "assets/voices/V103_009.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……っ！ 救世主、お主……！　ふっ、そうであったな。\nお主がついておるのじゃ、弱音など吐いてはおれぬな！",
+            "keepStands": true,
+            "voice": "assets/voices/V103_010.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "こんな見掛け倒し、ちょちょいのちょいだよ。",
+            "keepStands": true,
+            "voice": "assets/voices/V103_011.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……あの恐ろしい妖気を前にしてなお崩れぬ余裕\n単なる虚勢ではないようじゃな。",
+            "keepStands": true,
+            "voice": "assets/voices/V103_012.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "あの妖怪、動きが鈍いぶん、一撃の威力が大きそう。\n大技が来そうな時は、十分に気をつけてね！",
+            "keepStands": true,
+            "voice": "assets/voices/V103_013.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 0
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "天桜の加護はお主と共にある！ ゆけ、救世主！\nその力で闇を打ち払うのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V103_014.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V103_event.jpg",
+    "image": "assets/ui/V103.jpg"
+  },
+  {
+    "id": "V104",
+    "name": "EASY10（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ふぅ……なんとか辿り着いたのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V104_001.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "お疲れさま。無事に着いてよかったねぇ",
+            "keepStands": true,
+            "voice": "assets/voices/V104_002.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 4
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "救世主、導き手！ そなた達のおかげじゃ！\nそなた達がおらねば、どうなっておったことか……。",
+            "keepStands": true,
+            "voice": "assets/voices/V104_003.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "えへへ。でも、神結ちゃんの本番はここからでしょ？",
+            "keepStands": true,
+            "voice": "assets/voices/V104_004.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "うむ、その通りじゃ。妾はさっそくに鎮妖神楽の準備に取りかかる。",
+            "keepStands": true,
+            "voice": "assets/voices/V104_005.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "choices": [
+              {
+                "text": "こうしちゃいられない最前列を確保だ！",
+                "eventNext": 2
+              },
+              {
+                "text": "よーし！　お花見だー！　わーい！",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "こうしちゃいられない最前列を確保だ！",
+            "keepStands": true,
+            "voice": "assets/voices/V104_006.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "くくっ……まったく、緊張感のない奴じゃのう。まあよい\n特等席で見届けるがよいわ！ 妾の気高き舞姿をな！　特別じゃぞ～？",
+            "keepStands": true,
+            "voice": "assets/voices/V104_007.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "よーし！　お花見だー！　わーい！",
+            "keepStands": true,
+            "voice": "assets/voices/V104_008.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "なっ、妾の舞そっちのけで花見じゃと！？ 姫巫女の鎮妖神楽など\n一生に一度見られるかどうかの代物じゃぞ！　どれほど貴重な機会なのか分かっておるのか！",
+            "keepStands": true,
+            "voice": "assets/voices/V104_009.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "もぐもぐ、んーお団子おいちい！",
+            "keepStands": true,
+            "voice": "assets/voices/V104_010.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "切り替えが早いのう！？　ぐぬぬ、美味しそうに食いおって。\n妾にも……いや、今は儀式が先じゃ！　あぁ、でも団子ぉ……。",
+            "keepStands": true,
+            "voice": "assets/voices/V104_011.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "ん～♪　あ、神結ちゃん、最後の一個！　はい、あ～ん。",
+            "keepStands": true,
+            "voice": "assets/voices/V104_012.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "導き手、お主……！　あ～～ん。",
+            "keepStands": true,
+            "voice": "assets/voices/V104_013.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "パク！　ん～！　おいち～～い！",
+            "keepStands": true,
+            "voice": "assets/voices/V104_014.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 6
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ぐぉおおお！　おのれ導き手、許すまじぃいい！",
+            "keepStands": true,
+            "voice": "assets/voices/V104_015.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "神結ちゃん、儀式がんばってね♪",
+            "keepStands": true,
+            "voice": "assets/voices/V104_016.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V104_event.jpg"
+  },
+  {
+    "id": "V105",
+    "name": "NORMAL1（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "大変じゃ！ 大変なのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V105_001.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "あれ？ 神結ちゃん、どうしたの？",
+            "keepStands": true,
+            "voice": "assets/voices/V105_002.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "神楽殿に妾の偽物がおるのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V105_003.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "……偽物？",
+            "keepStands": true,
+            "voice": "assets/voices/V105_004.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 0
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "妾に化けた不届き者がおるのじゃ！　なのに神職どもときたら\nどちらが本物か分からぬなどとほざきおって……どこに目をつけておるのじゃ、あやつらは！",
+            "keepStands": true,
+            "voice": "assets/voices/V105_005.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "もしかして……生き別れの双子！？",
+            "keepStands": true,
+            "voice": "assets/voices/V105_006.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "姫巫女は代々一人しか生まれぬ定めじゃ。生き別れの双子など、あり得ぬ。",
+            "keepStands": true,
+            "voice": "assets/voices/V105_007.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "神職どもが偽物に惑わされておるせいで肝心の神楽鈴を受け取れぬのじゃ！\nこれでは儀式が執り行えぬ……すまぬ、またお主らの力を貸してくれぬか！",
+            "keepStands": true,
+            "voice": "assets/voices/V105_008.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "choices": [
+              {
+                "text": "むむむっ！　怪しい！　さては偽物！",
+                "eventNext": 2
+              },
+              {
+                "text": "妾が神結じゃよ、オヒョヒョヒョ！",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "むむむっ！　怪しい！　さては偽物！",
+            "keepStands": true,
+            "voice": "assets/voices/V105_009.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "むむむっ、ではないわ！　お主、救世主じゃろ！？\n世界を見据えるとされるその眼で真贋くらい容易に見抜いてみせよ！",
+            "keepStands": true,
+            "voice": "assets/voices/V105_010.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "妾が神結じゃよ、オヒョヒョヒョ！",
+            "keepStands": true,
+            "voice": "assets/voices/V105_011.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "たわけぇ！　妾はそんな変な笑い方せぬわ！\nこれ以上、話をややこしくするでない！",
+            "keepStands": true,
+            "voice": "assets/voices/V105_012.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "よーし！　とりあえず、そのもう一人の神結ちゃんに会ってみようか！",
+            "keepStands": true,
+            "voice": "assets/voices/V105_013.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 3
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "なにゆえ、楽しそうにしておるのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V105_014.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V104_event.jpg"
+  },
+  {
+    "id": "V106",
+    "name": "NORMAL3（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "むっ！ また来おったか、偽物め！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_001.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05nisekami_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 65
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "偽物はそなたじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_002.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "何を申す！ 妾こそが本物じゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_003.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "わぁっ、本当に神結ちゃんが二人いる！ なんだか双子ちゃんみたいで可愛いね〜！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_004.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 5
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "どこが似ておるというのじゃ！！ 妾のこの高貴な佇まい、そんな安っぽい偽物と比べ物にならぬわ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_005.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "くくっ……鏡を見てから申せ、偽物め。この気高さと美しさ、どちらが本物かなど一目瞭然じゃろうに！\nそなたたちも、この偽物に騙されてはならぬぞ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_006.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "見た目はもちろん、自信満々なところまでまったく同じだ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_007.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 3
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ぐぬぬ、こうなれば、妾が本物であることを証明してやるのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_008.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "神職たちが三つの試練がどうのと言うておったな。\nそれで、妾が本物であると証明されるじゃろう。",
+            "keepStands": true,
+            "voice": "assets/voices/V106_009.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "お主の化けの皮、すぐに剥がしてやるのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_010.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "ふふん！　尻尾を巻いて逃げるなら今のうちじゃぞ？",
+            "keepStands": true,
+            "voice": "assets/voices/V106_011.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "えーっと、何々？　第一の試練は知恵比べ！\nこの地の歴史や神社のしきたりについて、知識を競っていただきます！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_012.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "さあ！　果たして、本物の姫巫女はどっちだぁー！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_013.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "天桜の大樹じゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_014.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "天桜の大樹じゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_015.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "左手からじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_016.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "左手からじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_017.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ぷぽるんちょぺぱぴぃー！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_018.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "ぷぽるんちょぺぱぴぃー",
+            "keepStands": true,
+            "voice": "assets/voices/V106_019.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ぐぬぬ……なぜ全問正解なのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_020.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "当然じゃ！ 妾が本物なのじゃから！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_021.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "おぉ〜っ！　どっちも譲らない！　なんだかすごい名勝負になってきたねぇ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_022.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 3
+              }
+            ],
+            "choices": [
+              {
+                "text": "どちらにしようかな天の神様の～",
+                "eventNext": 6
+              },
+              {
+                "text": "んじゃ、もうこっちが本物！",
+                "eventNext": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "どちらにしようかな天の神様の～――",
+            "keepStands": true,
+            "voice": "assets/voices/V106_023.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "待てぇい！　姫巫女の真偽を数え歌で決めようとするでないわ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_024.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 10
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "んじゃ、もうこっちが本物！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_025.mp3"
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "ふふん！　よくぞ見抜いた、救世主よ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_026.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "待て待て、愚か者ー！　お主の目は節穴かー！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_027.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 10
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "第一の試練、引き分け！！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_028.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "なかなかやるではないか、偽物よ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_029.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "小賢しい奴め……！ 神前での悪ふざけもここまでじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V106_030.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V106_event.jpg"
+  },
+  {
+    "id": "V107",
+    "name": "NORMAL5（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "第二の試練は武勇を競っていただきます！",
+            "keepStands": true,
+            "voice": "assets/voices/V107_001.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 6
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "この地を守る者として、相応の力を示すのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V107_002.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "どちらが真の姫巫女か、その力をもって証明してやろうぞ！",
+            "keepStands": true,
+            "voice": "assets/voices/V107_003.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05nisekami_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 65
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "お二人には神域の外に現れた妖怪を討伐する救世主の補佐役を\nやってもらいます！ より活躍できた方が本物の姫巫女！",
+            "keepStands": true,
+            "voice": "assets/voices/V107_004.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ],
+            "choices": [
+              {
+                "text": "え？　ノカ聞いてないんだけど？",
+                "eventNext": 2
+              },
+              {
+                "text": "フッ、アタイの足を引っ張るんじゃあないよ、お嬢ちゃんたち？",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "え？　ノカ聞いてないんだけど？",
+            "keepStands": true,
+            "voice": "assets/voices/V107_005.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "救世主なら妖怪退治くらい朝飯前じゃろう！",
+            "keepStands": true,
+            "voice": "assets/voices/V107_006.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "そうじゃそうじゃ！　安心せよ、妾の支援があれば百人力じゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V107_007.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "フッ、アタイの足を引っ張るんじゃあないよ、お嬢ちゃんたち？",
+            "keepStands": true,
+            "voice": "assets/voices/V107_008.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "戦いを前にすると人が変わるのかお主は……？　力比べでは救世主には\n遠く及ばんが、足手まといになる気など毛頭ないわ！",
+            "keepStands": true,
+            "voice": "assets/voices/V107_009.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "ふん、救世主の隣に立つに相応しい力くらいは\n姫巫女として備えておかねばな。",
+            "keepStands": true,
+            "voice": "assets/voices/V107_010.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "みんな、怪我しないように頑張ってね〜！",
+            "keepStands": true,
+            "voice": "assets/voices/V107_011.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V106_event.jpg"
+  },
+  {
+    "id": "V108",
+    "name": "NORMAL7（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "第二の試練、こちらの神結ちゃんの勝ち！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_001.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ぐぬぬ、まさか一人で妖怪を退治してしまうとはのう……。",
+            "keepStands": true,
+            "voice": "assets/voices/V108_002.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "見たか、これが真の姫巫女の実力じゃ！ 自ら邪を祓ってこそ本物よ！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_003.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05nisekami_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 65
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "さぁーこのまま勝負は決まってしまうのか！　運命の最終試練！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_004.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 4
+              }
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "妾が勝てば、いよいよ決着じゃのう！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_005.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "本物が負けるなど、あるはずがないのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_006.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "最終試練は、この地を治める者として民のことを\nどれだけ理解しているかの問題です！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_007.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "参道の茶屋の婆様か？　最近、腰を痛めておる。重い荷運びや\n店番で困っておったら、すぐに手を貸すよう神職どもに手配してある。",
+            "keepStands": true,
+            "voice": "assets/voices/V108_008.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "……う、うむ。そうじゃな、妾も心配しておったのじゃ。",
+            "keepStands": true,
+            "voice": "assets/voices/V108_009.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "迷子になった子狐じゃな？　先日、妾が母狐のもとへ送り届けたのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_010.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "……そうか、無事に戻っておったか。……ふ、ふん！ たまたまお主が\n先に見つけただけじゃろう！　妾だって、原因となった妖怪は手ずから始末したぞ！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_011.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "最終試練、こちらの神結ちゃんの勝ち！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_012.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 6
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ふふん！ 当然の結果じゃな！ 民を想う心までは\nどれほど姿形を真似ようと偽れるものではないわ！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_013.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "これでようやく一勝一敗一引き分けじゃろうが！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_014.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "神結ちゃん、みんなのことをよく知ってるんだね",
+            "keepStands": true,
+            "voice": "assets/voices/V108_015.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "当然じゃ！ 人も妖怪も、妾の大切な民じゃからの！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_016.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "choices": [
+              {
+                "text": "姫巫女としての器、しかと見届けた！",
+                "eventNext": 5
+              },
+              {
+                "text": "意外とちゃんとしてるね！",
+                "eventNext": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "姫巫女としての器、しかと見届けた！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_017.mp3"
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "カッコいい～！　ぱちぱちぱち〜！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_018.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 9
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "意外とちゃんとしてるね！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_019.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "意外とは何じゃ！ 意外とは！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_020.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 9
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "……人も妖怪も、か。",
+            "keepStands": true,
+            "voice": "assets/voices/V108_021.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "む？ 何か申したか？",
+            "keepStands": true,
+            "voice": "assets/voices/V108_022.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "いや、何でもないのじゃ。",
+            "keepStands": true,
+            "voice": "assets/voices/V108_023.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "ﾄﾞﾙﾙﾙﾙﾙﾙｩ～。ババン！　この勝負、引き分けぇ～！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_024.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "結局、決着がついておらぬではないか！",
+            "keepStands": true,
+            "voice": "assets/voices/V108_025.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "ふふっ……困ったものじゃのう。",
+            "keepStands": true,
+            "voice": "assets/voices/V108_026.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V104_event.jpg"
+  },
+  {
+    "id": "V109",
+    "name": "NORMAL9（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ええい！ いつまで妾の真似を続けるつもりじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_001.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "何度言えば分かるのじゃ？ 妾が本物じゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_002.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05nisekami_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 65
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "ん～～、どちらが本物か、見分ける方法はないかな～。\nあ、そういえば神結ちゃんって妖怪？",
+            "keepStands": true,
+            "voice": "assets/voices/V109_003.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 5
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……ん？　いや、天桜は代々人の家系じゃ。神域の守り手として妾の知る限り\n妖怪との繋がりもない。",
+            "keepStands": true,
+            "voice": "assets/voices/V109_004.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "そか！　じゃあ、こっちの神結ちゃんは妖怪だから偽物ってことだね！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_005.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 0
+              }
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "と、突然なにを言うのじゃ！？ 妾が妖怪じゃと？　何を根拠にそのようなことを……っ！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_006.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "えー？　だって、クンクン。やっぱり妖気のにおいするよー？",
+            "keepStands": true,
+            "voice": "assets/voices/V109_007.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 6
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "なんじゃと！？ というか気づいておったのなら、何故それを早く言わぬのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_008.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "ふふっ……狛犬、いや犬神の眷属かのう？　流石にその鼻は誤魔化せぬか。",
+            "keepStands": true,
+            "voice": "assets/voices/V109_009.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "偽神結",
+            "expression": 0,
+            "text": "いやぁ、参りましたわぁ。",
+            "keepStands": true,
+            "voice": "assets/voices/V109_010.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "よう見破りはりましたなぁ。",
+            "keepStands": true,
+            "voice": "assets/voices/V109_011.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05ayaka01_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "お主は……九尾か！！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_012.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "わぁ……神結ちゃんが狐のお姉さんになっちゃった！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_013.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 6
+              }
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "初めまして救世主、導き手。うちは妖華と申します。以後、お見知りおきを。",
+            "keepStands": true,
+            "voice": "assets/voices/V109_014.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "共存派の代表格である九尾のそなたが、どういう料簡でこんな\n騒ぎを起こしたのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_015.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "ふふっ。ちょっとした野暮用どす。",
+            "keepStands": true,
+            "voice": "assets/voices/V109_016.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "煙に巻こうとしても、そうはいかぬぞ！ 妖鎮神楽の儀式がどれほど重要か\nお主が知らぬはずもあるまい！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_017.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "choices": [
+              {
+                "text": "敵討ち……",
+                "eventNext": 3
+              },
+              {
+                "text": "尻尾をモフモフしてもいいですか！",
+                "eventNext": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "敵討ち……。",
+            "keepStands": true,
+            "voice": "assets/voices/V109_018.mp3"
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……ッ！？ どうして……いえ、さすがどすなぁ。……ふふっ、救世主はん。\nまったく恐ろしいお人や。底が知れまへんわ。",
+            "keepStands": true,
+            "voice": "assets/voices/V109_019.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "尻尾をモフモフしてもいいですか！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_020.mp3"
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "ふふっ、うちのこと気に入ってくれはったん？　でも、おいたはあきまへんえ。\nもっと心を通わせてからやないと、ね？",
+            "keepStands": true,
+            "voice": "assets/voices/V109_021.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "そこぉ！　ぬぁに打ち解けようとしておるのじゃ！\n馴れ合っておる場合ではなかろう！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_022.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "それにしても救世主はん、封印が弱まって瘴気も濃いなか\n普段とは別格の凶悪な妖怪を蹴散らして、姫巫女はんをここまで連れて来はるとは\n……ふふっ、なかなか頼もしいお手並みどすなぁ。",
+            "keepStands": true,
+            "voice": "assets/voices/V109_023.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "んっ！　強い妖気のにおい！　気をつけて救世主、何かくる！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_024.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "せっかくやから、うちにも見せてくれはりますか。姫巫女はんを護る力\n興味がおますなぁ。",
+            "keepStands": true,
+            "voice": "assets/voices/V109_025.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "むっ！？　なんじゃ！？",
+            "keepStands": true,
+            "voice": "assets/voices/V109_026.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "ほな、楽しんでおくれやす。",
+            "keepStands": true,
+            "voice": "assets/voices/V109_027.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "くっ！　待たぬか、妖華！！",
+            "keepStands": true,
+            "voice": "assets/voices/V109_028.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V109_event.jpg"
+  },
+  {
+    "id": "V110",
+    "name": "NORMAL10（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "神結ちゃん、あの狐さんのこと知ってるの？",
+            "keepStands": true,
+            "voice": "assets/voices/V110_001.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 0
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "うむ。この地に古くから住む九尾の狐の一体じゃな。\n強大な妖力を持ち、共存派の妖怪の中でも筆頭格として知られる存在なのじゃ。",
+            "keepStands": true,
+            "voice": "assets/voices/V110_002.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "あれれ？ 共存派ってことは、人と仲良い妖怪だよね？\nそれなのになんで儀式の妨害なんかしたんだろう？",
+            "keepStands": true,
+            "voice": "assets/voices/V110_003.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……九尾、か。旧妖怪王もまた九尾の狐だったはずじゃ。\n此度の件、何か関係がありそうじゃな……。",
+            "keepStands": true,
+            "voice": "assets/voices/V110_004.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "choices": [
+              {
+                "text": "また邪魔が入る前に儀式やっちゃお！",
+                "eventNext": 2
+              },
+              {
+                "text": "むーん！　謎はすべて解けた！",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "また邪魔が入る前に儀式やっちゃお！",
+            "keepStands": true,
+            "voice": "assets/voices/V110_005.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "うむ、それが良いじゃろう。急ぎ取り掛かるぞ！",
+            "keepStands": true,
+            "voice": "assets/voices/V110_006.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "むーん！　謎はすべて解けた！",
+            "keepStands": true,
+            "voice": "assets/voices/V110_007.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ぬぅ！？　それは誠か！？ 適当なことを言うておるのではなかろうな！",
+            "keepStands": true,
+            "voice": "assets/voices/V110_008.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "でも、これで神結ちゃんが本物だって分かってもらえたね！",
+            "keepStands": true,
+            "voice": "assets/voices/V110_009.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 0
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "うむ！ さっそく神職たちから神楽鈴を受け取ってくるぞ！",
+            "keepStands": true,
+            "voice": "assets/voices/V110_010.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "救世主、導き手よ！　此度も世話になったのう！　必ず礼はする。期待して待っておれ！",
+            "keepStands": true,
+            "voice": "assets/voices/V110_011.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "おーし！　これにて、一件落着ー！",
+            "keepStands": true,
+            "voice": "assets/voices/V110_012.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V104_event.jpg"
+  },
+  {
+    "id": "V111",
+    "name": "HARD1（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "大変じゃあああ！",
+            "keepStands": true,
+            "voice": "assets/voices/V111_001.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "あれ？ また何かあったの？",
+            "keepStands": true,
+            "voice": "assets/voices/V111_002.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "神楽鈴がなくなったのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V111_003.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "えっ？",
+            "keepStands": true,
+            "voice": "assets/voices/V111_004.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 5
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "神職たちが、ふと目を放した隙に……やられてしもうた！",
+            "keepStands": true,
+            "voice": "assets/voices/V111_005.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "それって、もしかして……。",
+            "keepStands": true,
+            "voice": "assets/voices/V111_006.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 4
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "妖華じゃ、あやつに違いない！！",
+            "keepStands": true,
+            "voice": "assets/voices/V111_007.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "choices": [
+              {
+                "text": "見つけたらそれノカがもらうね！",
+                "eventNext": 2
+              },
+              {
+                "text": "警備、甘すぎない？",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "見つけたらそれノカがもらうね！",
+            "keepStands": true,
+            "voice": "assets/voices/V111_008.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "駄目に決まっておろうが！　何をどさくさに紛れて\nちゃっかり貰おうとしておるのじゃ！　あれは天桜の家に代々伝わる秘宝じゃぞ！？",
+            "keepStands": true,
+            "voice": "assets/voices/V111_009.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "警備、甘すぎない？",
+            "keepStands": true,
+            "voice": "assets/voices/V111_010.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ぐぬぬ……返す言葉もないのじゃが、まさかここまで大胆に\n奪われるとは思わなんだのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V111_011.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "でもなんで神楽鈴を盗んだのかな？　姫巫女にしか扱えないんだよね？\nやっぱり儀式を妨害するため？",
+            "keepStands": true,
+            "voice": "assets/voices/V111_012.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……神楽鈴は天桜の大樹の霊力を操る神器じゃ。扱えずとも\nでたらめに霊力をかき乱せば、封印の術式そのものを壊すこともできよう。",
+            "keepStands": true,
+            "voice": "assets/voices/V111_013.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "……それって、すごくまずいんじゃない？",
+            "keepStands": true,
+            "voice": "assets/voices/V111_014.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 5
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "手遅れになる前に、あの者から神楽鈴を取り戻さねば！\n救世主、導き手！　再び二人の力を貸してくれ！",
+            "keepStands": true,
+            "voice": "assets/voices/V111_015.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V111_event.jpg"
+  },
+  {
+    "id": "V112",
+    "name": "HARD3（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "あらぁ。随分と賑やかどすなぁ。",
+            "keepStands": true,
+            "voice": "assets/voices/V112_001.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05ayaka01_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "見つけたぞ、妖華！ 神楽鈴を返すのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V112_002.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "妖華さん、もしかして封印を解くつもりなの？",
+            "keepStands": true,
+            "voice": "assets/voices/V112_003.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……ふふ、お見通しというわけやね。その通り、うちは封印を解きに来たんや。",
+            "keepStands": true,
+            "voice": "assets/voices/V112_004.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "なっ……！？　正気か、そなた！　九玄の遺志を継ぐ九尾が何故そのような。",
+            "keepStands": true,
+            "voice": "assets/voices/V112_005.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "九玄……、人と妖怪の共存を望んだ、愚かなほどお人好しな妖怪王。",
+            "keepStands": true,
+            "voice": "assets/voices/V112_006.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "九玄の遺志は誰よりも、うちの中にある。……何故なら、うちは九玄の娘なんやから。",
+            "keepStands": true,
+            "voice": "assets/voices/V112_007.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "何じゃと！？　旧妖怪王に子がおったのか……。",
+            "keepStands": true,
+            "voice": "assets/voices/V112_008.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "choices": [
+              {
+                "text": "人々を危険にさらしてまで復讐がしたいの？",
+                "eventNext": 2
+              },
+              {
+                "text": "父親を殺した妖怪王に勝てるの？",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "人々を危険にさらしてまで復讐がしたいの？",
+            "keepStands": true,
+            "voice": "assets/voices/V112_009.mp3"
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "そう言われてしまえば返す言葉もあらへんのやけど、うちにも譲れへんものがあるんどす。",
+            "keepStands": true,
+            "voice": "assets/voices/V112_010.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "父親を殺した妖怪王に勝てるの？",
+            "keepStands": true,
+            "voice": "assets/voices/V112_011.mp3"
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "無理やと笑わはりますか？　並大抵の相手やあらへんのは百も承知。\nそれでも同じ九尾として、娘として引けへん理由があるんや。",
+            "keepStands": true,
+            "voice": "assets/voices/V112_012.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "妖怪王……、酒呑童子は共存派と敵対派の和解を口実に父上を誘き出し\n無防備なところを騙し討ちにした。そのうえ、父上の身体から九尾の妖珠まで奪いよった……。",
+            "keepStands": true,
+            "voice": "assets/voices/V112_013.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "九尾の妖珠……？",
+            "keepStands": true,
+            "voice": "assets/voices/V112_014.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "九尾の狐が長い年月をかけて身体の内に宿す、妖力の結晶どす。\nあの鬼は父の力も、形見も、家族も、うちからすべてを奪ったんや。",
+            "keepStands": true,
+            "voice": "assets/voices/V112_015.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……きっちり落とし前つけさせてもらわな、気が済みまへん。",
+            "keepStands": true,
+            "voice": "assets/voices/V112_016.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V112_event.jpg",
+    "image": "assets/ui/V112.jpg"
+  },
+  {
+    "id": "V113",
+    "name": "HARD5（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "そなたの事情は分かった。……父上を卑劣な手で奪われた無念\nどれほど深く胸に突き刺さっておるか、想像に難くない。……じゃが\nそれでも仇討ちのために封印を解くことだけは、決して認められぬ！",
+            "keepStands": true,
+            "voice": "assets/voices/V113_001.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……姫巫女はん、あんたが一番よう分かってるはずどすえ。\nこの地の瘴気は年々濃くなり、妖怪王に連なる妖怪の力が増しとる。\n……封印の力かて、もう限界が近づいてるんやありまへんか？",
+            "keepStands": true,
+            "voice": "assets/voices/V113_002.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05ayaka01_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……そ、それは。",
+            "keepStands": true,
+            "voice": "assets/voices/V113_003.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "それって儀式をしても、いずれ封印が解けちゃうってこと？",
+            "keepStands": true,
+            "voice": "assets/voices/V113_004.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 4
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……たしかに楽観はできぬが、すぐにどうこうなる程、弱ってはおらん。\nまだ儀式で封印を繋ぎ止めるだけの力は、しっかりと残っておる！",
+            "keepStands": true,
+            "voice": "assets/voices/V113_005.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "ほな、いつまで維持できるんどす？",
+            "keepStands": true,
+            "voice": "assets/voices/V113_006.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "封印が弱まるにつれ瘴気はさらに漏れ出しますえ。現に今も\n狂暴化した妖怪に手を焼き、お抱えの護衛だけではどうにもならんと\n救世主はんを頼ってここまで来たのに。……翌年以降はどうしはるんやろか？",
+            "keepStands": true,
+            "voice": "assets/voices/V113_007.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……うっ……。そ、その通りかもしれぬ。じゃが、翌年以降のことは\nこの一年をかけて皆で策を練ればよい！　今ここで封印を解くよりは、よほどましじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V113_008.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "そないに悠長に構えてたら、手遅れになりますえ。いずれ、あの鬼は必ず出てくる。\nそのとき、この世界を守れる者がおるとは限りまへんのや。",
+            "keepStands": true,
+            "voice": "assets/voices/V113_009.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "そっか、だから救世主がいる今のうちに倒そうと思ったんだね。",
+            "keepStands": true,
+            "voice": "assets/voices/V113_010.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "ふふっ、お見通しどすなぁ。せっかくの機会、逃す手はあらへん。",
+            "keepStands": true,
+            "voice": "assets/voices/V113_011.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "なっ……！ 勝手に救世主をそなたの私怨の勘定に入れるでない！ \n救世主は天桜の守護のために力を貸してくれておるのじゃぞ！",
+            "keepStands": true,
+            "voice": "assets/voices/V113_012.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "天桜の守護を願うなら、災いの種を根っこから絶つほうが理にかなってますえ？\nおやまぁ、そないに怖い顔しはって……。心配せずとも、うち一人で片をつけます。\n救世主はんはあくまで、万が一の転ばぬ先の杖として居てもらうだけどす。",
+            "keepStands": true,
+            "voice": "assets/voices/V113_013.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "choices": [
+              {
+                "text": "やるからには勝って！",
+                "eventNext": 2
+              },
+              {
+                "text": "キミのお父さんは復讐を望んでいないよ",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "やるからには勝って！",
+            "keepStands": true,
+            "voice": "assets/voices/V113_014.mp3"
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……あらまぁ、随分と粋なことを言うてくれはりますなぁ。\n……おおきに、救世主はん。その言葉、しっかり受け取りましたえ。",
+            "keepStands": true,
+            "voice": "assets/voices/V113_015.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "キミのお父さんは復讐を望んでいないよ。",
+            "keepStands": true,
+            "voice": "assets/voices/V113_016.mp3"
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……そんなこと、うちが一番よう分かってますわ。父上は誰よりも共存を\n願うてはりましたから。……でも、その優しさが踏みにじられたまま終わるんは\n絶対に許せへん。",
+            "keepStands": true,
+            "voice": "assets/voices/V113_017.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……そなたの言うことにも、耳を傾けるべき点はある。じゃが、だからといって\n今すぐ封印を解くのは早計じゃ。それによって生じる危険と被害を\nもっと慎重に見極める必要がある。……神楽鈴を返してくれぬか。",
+            "keepStands": true,
+            "voice": "assets/voices/V113_018.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……そないに殊勝に言われると困りますなぁ。……けど、それでも\nこれは返せへんのや、堪忍な。",
+            "keepStands": true,
+            "voice": "assets/voices/V113_019.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "待たぬか！",
+            "keepStands": true,
+            "voice": "assets/voices/V113_020.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "うわあ！　大変、妖怪たちが押し寄せてきてるよ！",
+            "keepStands": true,
+            "voice": "assets/voices/V113_021.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "くっ！ あやつめ、妖怪を呼び寄せおったか！　九尾を封印の祠に\n近づかせるわけにはいかぬ！　救世主、導き手、妖怪たちを蹴散らし後を追うのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V113_022.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V113_event.jpg"
+  },
+  {
+    "id": "V114",
+    "name": "HARD7（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……随分と心地よさそうに眠ってはりますなぁ。長いこと待たせてもろたわ。\nそれも今日で終わりどす。……さぁ、出てきてもらおやないの――獄炎鬼王、酒呑童子！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_001.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05ayaka01_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "や、やめるのじゃ、妖華！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_002.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "あらぁ。思ったよりお早いお着きどすなぁ。そやけど……もう\n幕は上がってしまいましたえ？",
+            "keepStands": true,
+            "voice": "assets/voices/V114_003.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "くっ……！ 間に合わなかったか……！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_004.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "うぅ……っ、なに、この空気……！ 息をするのも苦しいくらい\nすごい圧だよ……っ！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_005.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "……ふわぁ～、ようやく解けたわ。百年くらいは経ったのかしら？",
+            "keepStands": true,
+            "voice": "assets/voices/V114_006.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05syuten01_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "妖怪王……酒呑童子……！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_007.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": " ……あら？　その清らかな気配に装束……貴女、近代の姫巫女ね。\nアハハっ、百年経っても天桜の血は続いていたのね。随分、しぶといこと。\nいいわね、天桜はそうでなくっちゃ。",
+            "keepStands": true,
+            "voice": "assets/voices/V114_008.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "つれないお方どすなぁ。せっかく長年の眠りから起こして差し上げたのに\nお礼のひとつもあらへんのかえ？",
+            "keepStands": true,
+            "voice": "assets/voices/V114_009.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "な～んか見覚えのある狐だと思えば、その妖気。九玄の忘れ形見ね。\nわざわざ封印を解いてまで仇討ちとは、まったく健気で可愛いじゃない。\n……いいわよ、起こしてくれたお礼に、父親と同じところに送ってあげる。",
+            "keepStands": true,
+            "voice": "assets/voices/V114_010.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "父の無念、ここで晴らさせてもらいますえ！　――覚悟しなはれっ！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_011.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "choices": [
+              {
+                "text": "町のみんなを急いで避難させよう！",
+                "eventNext": 5
+              },
+              {
+                "text": "いけー！　そこだー！　攻めろー！",
+                "eventNext": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "町のみんなを急いで避難させよう！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_012.mp3"
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "そうじゃな！　今のうちに麓の町へ知らせを送り、皆を避難させるのじゃ！\n急げ！　被害を最小限に食い止めるのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_013.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 9
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "いけー！　そこだー！　攻めろー！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_014.mp3"
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "やれやれー！　ファイトー！　いいぞぉー、もっと足使って―！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_015.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 9
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "アハハ！　親子揃って、私の糧となりなさい！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_016.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "いかん、酒呑童子の妖気に呼応して、周辺の妖どもが次々と集まってきておる……！",
+            "keepStands": true,
+            "voice": "assets/voices/V114_017.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V114_event.jpg"
+  },
+  {
+    "id": "V115",
+    "name": "HARD9（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……はぁ……はぁ……。",
+            "keepStands": true,
+            "voice": "assets/voices/V115_001.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05ayaka01_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
+          },
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "どうしたの？ もう終わり？　九玄の娘というから\n少しは期待していたのに、がっかりだわ。",
+            "keepStands": true,
+            "voice": "assets/voices/V115_002.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05syuten01_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……父から奪った妖珠の力に頼っといて、ようそんな口がきけますなぁ？",
+            "keepStands": true,
+            "voice": "assets/voices/V115_003.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "アハハっ、弱い奴から奪うのは当然の摂理よ。……下等な生き物に肩入れし\n妖怪の誇りを捨てた九玄に、王を名乗る資格なんてない。だから私が代わってあげたんじゃない。",
+            "keepStands": true,
+            "voice": "assets/voices/V115_004.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "騙し討ちにした卑怯者が！　あんたはんみたいな外道に！\n妖怪の誇りを語る資格はあらへんわ！！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_005.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "はぁ……何よそれ、この程度で怒りとは笑わせる！\n九尾の血を貶めるか九玄の娘！　それ以上、見苦しい醜態を晒すんじゃない！！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_006.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "ガハッーー！！　……ッ！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_007.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "……失望したわ。あいつの娘なら、もう少し骨があると思って付き合ってあげたのにね。\n……そんな無様な姿で九尾の名を汚す貴女は不愉快よ、ここで終わらせてあげるべきね。\n向こうで九玄によろしく伝えてちょうだい。",
+            "keepStands": true,
+            "voice": "assets/voices/V115_008.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "……何のつもり？　貴女たちはただの観客だったはずでしょう。\n大人しく引いていれば見逃してやったものを……死にたいの？",
+            "keepStands": true,
+            "voice": "assets/voices/V115_009.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "妖華さんの大切な仇討ちだったから見守ってたけど……、もう勝負はついたじゃん。\nこれ以上はダメだよ！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_010.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 0
+              }
+            ],
+            "choices": [
+              {
+                "text": "その仇討ち拙者が代行するでござる！！",
+                "eventNext": 6
+              },
+              {
+                "text": "そろそろ滅ぶ時間だよ妖怪王、まさか逃げないよね？",
+                "eventNext": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "その仇討ち拙者が代行するでござる！！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_011.mp3"
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "助太刀いたす！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_012.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 10
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "そろそろ滅ぶ時間だよ妖怪王、まさか逃げないよね？",
+            "keepStands": true,
+            "voice": "assets/voices/V115_013.mp3"
+          },
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "ふふっ、随分と威勢がいいのねぇ救世主。……誰が逃げるって？\n人間風情が！　いいわ、せっかくの余興だものね、たっぷり遊んであげるわよ！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_014.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 10
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "ほら、しっかりせい妖華！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_015.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……格好悪いとこ、見られてしもたなぁ……。\n悔しいけど……うちでは、あの鬼には及ばへんかったようやわ。",
+            "keepStands": true,
+            "voice": "assets/voices/V115_016.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "まったく、世話の焼ける狐じゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_017.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "人に頼らねば仇も討てないとはね、本当に情けない。",
+            "keepStands": true,
+            "voice": "assets/voices/V115_018.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "誰かに頼ることって、そんなに悪いこと？",
+            "keepStands": true,
+            "voice": "assets/voices/V115_019.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 1
+              }
+            ]
+          },
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "ふん、弱者の戯言ね。力ある者がすべてを奪い、弱き者は従う！\nそれこそが、この世の理！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_020.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "妾は認めぬ！　人も妖怪も妾の大切な民じゃ！\nそなたの好きにはさせぬぞ！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_021.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "あははははっ！　なら、そのくだらない理想ごと焼き尽くしてあげる！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_022.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "我が名は獄炎鬼王 酒呑童子！　さあ、救世主よ！\n我が覇道に立ち塞がるなら、この妖怪王を見事撃ち倒してみせなさい！",
+            "keepStands": true,
+            "voice": "assets/voices/V115_023.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V115_event.jpg"
+  },
+  {
+    "id": "V116",
+    "name": "HARD10（神楽殿）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "酒呑童子",
+            "expression": 0,
+            "text": "グハッ！　……馬鹿な。この私が……敗れるだと……？\n九玄の力さえ手に入れた……この私が……！　そんな……ならば何故\n私は……彼を……。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_001.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05syuten01_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……終わった、のか？",
+            "keepStands": true,
+            "voice": "assets/voices/V116_002.mp3",
+            "speakerPositions": [
+              "left"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05kamiyui01_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": -600
+              }
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "うん……もう、妖気も感じないね。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_003.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/sakura_00.png",
+                "position": "right",
+                "expression": 0,
+                "scale": 140,
+                "offsetX": 650
+              }
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 0
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "おお……おおお！　やったのじゃ！　あの酒呑童子を倒したのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_004.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "救世主、そして導き手よ！ そなたたちはこの国の大恩人じゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_005.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……ふふっ。ほんま、大したお人やわ……。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_006.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/05ayaka01_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "これっお主！　その傷で無理に動くでない！　塞いだ傷口が開くじゃろう！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_007.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "妖華さん、これ……。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_008.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……！　……父上……。ようやっと……取り戻せましたわ……。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_009.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "ほんまは、うちの手で仇を討ちたかったんやけどねぇ。\n……救世主はん、導き手はん。おおきに",
+            "keepStands": true,
+            "voice": "assets/voices/V116_010.mp3",
+            "speakerPositions": [
+              "center"
+            ],
+            "choices": [
+              {
+                "text": "キミのお父さんが選んだ道は間違ってなかった",
+                "eventNext": 6
+              },
+              {
+                "text": "この借りは高くつくよ",
+                "eventNext": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "キミのお父さんが選んだ道は間違ってなかった。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_011.mp3"
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……っ！ ……ふふ、ほんま、優しいお人やこと。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_012.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 10
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "この借りは高くつくよ。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_013.mp3"
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "あらぁ、商売上手どすなぁ。……いつか必ず、お返しさせてもらいますわ。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_014.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 10
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "……さて、妖華よ。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_015.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……はいな。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_016.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "そなたの行いによって、結果的に酒呑童子は討たれた。\nいずれ訪れたであろう災厄を、未然に防ぐこともできた。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_017.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "じゃが！　妾の姿を騙り、神器を奪い、封印を解いた罪は消えぬ！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_018.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……ええ。覚悟はできてます。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_019.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "よろしい！　では、姫巫女より沙汰を申し渡す！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_020.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "九尾の狐、妖華！　そなたには新たな妖怪王として人と妖の架け橋となり\n共存の世を築く務めを命ずる！　……その命尽きるまで、この国を守護するのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_021.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……っ！？",
+            "keepStands": true,
+            "voice": "assets/voices/V116_022.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "そなたの父、九玄の悲願たる人と妖が手を取り合う世を\n遺志を継ぐ九尾として、そなたが見事成し遂げてみせよ！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_023.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……まったく、随分と妖怪使いの荒い姫巫女はんどすなぁ。\n……せやけど、悪くない務めどす。謹んで拝命いたします。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_024.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "妖華さんが国を守ってくれるなら、心強いねえ。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_025.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "……父上。うちがしっかりと繋いで、守りますさかい。\nどうか安心して見守っておくれやす。",
+            "keepStands": true,
+            "voice": "assets/voices/V116_026.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "……ふふっ。これで、ようやく盛大にお花見が出来るね！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_027.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 3
+              }
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "おお！ そうじゃな、これを祝わずして何を祝えと言うのじゃ！\n皆の者！　今すぐ宴の準備に取り掛かれぇーい！　妖華、妖怪たちも片っ端から呼び集めよ！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_028.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "妖華",
+            "expression": 0,
+            "text": "そないに急かさんでも宴は逃げやしませんえ。妖怪王としての初仕事やもの\n九尾の名に懸けて、とびきり賑やかにいかんとあきまへんえ！　我が家秘蔵の酒蔵から\n大盤振る舞いいたしましょ！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_029.mp3",
+            "speakerPositions": [
+              "center"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "救世主、そして導き手よ！　此度の働き、心より感謝する！\nこの天桜の大樹に誓い、そなたたちの功績を末永く語り継ぐと約束しよう！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_030.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "神結",
+            "expression": 0,
+            "text": "その働きに報いる褒美として、手始めにこの極上の宴を受け取るが良い！\n歴史に名を刻むこの良き日、共に杯を交わし、存分に楽しむのじゃ！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_031.mp3",
+            "speakerPositions": [
+              "left"
+            ]
+          },
+          {
+            "speaker": "雛森さくら",
+            "expression": 0,
+            "text": "やったー！　うん、うん！　みんなで思いっきり楽しもうね！",
+            "keepStands": true,
+            "voice": "assets/voices/V116_032.mp3",
+            "speakerPositions": [
+              "right"
+            ],
+            "standExpressionChanges": [
+              {
+                "position": "right",
+                "expression": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V116_event.jpg"
   }
 ]
