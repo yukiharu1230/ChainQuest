@@ -1592,44 +1592,7 @@
         }
       ]
     },
-    "chestEvents": [
-      {
-        "eventId": "V100",
-        "weight": 20,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V101",
-        "weight": 25,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V102",
-        "weight": 30,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V103",
-        "weight": 35,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      }
-    ],
+    "chestEvents": [],
     "difficultyStats": {
       "EASY": {
         "hp": 0.7,
@@ -2023,44 +1986,7 @@
         }
       ]
     },
-    "chestEvents": [
-      {
-        "eventId": "V110",
-        "weight": 20,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V111",
-        "weight": 25,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V112",
-        "weight": 30,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V113",
-        "weight": 35,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      }
-    ],
+    "chestEvents": [],
     "difficultyStats": {
       "EASY": {
         "hp": 0.7,
@@ -2515,44 +2441,7 @@
         }
       ]
     },
-    "chestEvents": [
-      {
-        "eventId": "V120",
-        "weight": 20,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V121",
-        "weight": 25,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V122",
-        "weight": 30,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V123",
-        "weight": 35,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      }
-    ],
+    "chestEvents": [],
     "difficultyStats": {
       "EASY": {
         "hp": 0.7,
@@ -2902,44 +2791,7 @@
         }
       ]
     },
-    "chestEvents": [
-      {
-        "eventId": "V130",
-        "weight": 20,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V131",
-        "weight": 25,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V132",
-        "weight": 30,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V133",
-        "weight": 35,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      }
-    ],
+    "chestEvents": [],
     "difficultyStats": {
       "EASY": {
         "hp": 0.7,
@@ -3289,44 +3141,7 @@
         }
       ]
     },
-    "chestEvents": [
-      {
-        "eventId": "V140",
-        "weight": 20,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V141",
-        "weight": 25,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V142",
-        "weight": 30,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      },
-      {
-        "eventId": "V143",
-        "weight": 35,
-        "difficulties": [
-          "EASY",
-          "NORMAL",
-          "HARD"
-        ]
-      }
-    ],
+    "chestEvents": [],
     "difficultyStats": {
       "EASY": {
         "hp": 0.7,
