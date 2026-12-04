@@ -1223,7 +1223,11 @@ function grantExtraTurns(target,amount){if(!battle||battle.ended)return null;con
 function buffOwner(side){return side==='enemy'?'敵':''}
 function buffSubject(side){return side==='enemy'?'敵の':''}
 function buffLabel(stat){return ({atk:'攻撃力',def:'防御力',spd:'素早さ',accuracy:'命中率',damage_multiplier:'与えるダメージ',damage_reduction:'受けるダメージ',crit:'会心率',armor_pierce:'防御貫通',action_immunity:'攻撃無効化'})[stat]||stat}
+// 同一処理内の複数能力変化はSEを種類ごとにまとめる。
+const pendingBuffSE=new Set();
+function queueBuffSE(amount){if(!amount)return;const key=amount<0?'debuff':'buff';if(pendingBuffSE.has(key))return;pendingBuffSE.add(key);queueMicrotask(()=>{pendingBuffSE.delete(key);commonSE(key)})}
 function buffStartMessage(side,stat,amount){
+ if(['atk','def','spd','accuracy','crit','damage_multiplier','damage_reduction','armor_pierce'].includes(stat))queueBuffSE(Number(amount)||0);
  const owner=buffOwner(side),subject=buffSubject(side),n=Number(amount)||0;
  if(stat==='damage_multiplier'){const multiplier=Math.max(0,1+n/100);return `${subject}与えるダメージが${Number(multiplier.toFixed(2))}倍になった！`;}
  if(stat==='damage_reduction')return `${subject}受けるダメージが${Math.abs(n)}%${n<0?'増加':'軽減'}した！`;
@@ -1240,7 +1244,6 @@ function buffEndMessage(side,stat){
  return `${subject}${buffLabel(stat)}が元に戻った！`;
 }
 function applyEffect(e,source){if(!e||Math.random()*100>=Math.max(0,Math.min(100,Number(e.chance??100))))return null;const target=e.target==='enemy'?'enemy':'self';const type=e.type;const rawAmount=scaledEffectAmount(e,target,['stat_up','stat_down'].includes(type)?(e.stat||'atk'):null);const amount=['accuracy','stat_up','stat_down','damage_multiplier','damage_reduction','crit','armor_pierce','guest_auto_rate_up'].includes(type)?rawAmount:Math.max(0,rawAmount);if(type==='restore_item_uses'){
- if(!battle.inAdventure)return 'アイテム使用回数増加はシナリオ中のみ有効です。';
  const id=battle.selection?.restoreItemId,selected=id?item('items',id):null;
  if(!selected||!equippedItemIds().includes(id))return '対象アイテムが選択されていません。';
  const count=Math.max(0,Math.floor(Number(e.amount)||0));
@@ -1253,6 +1256,7 @@ function applyEffect(e,source){if(!e||Math.random()*100>=Math.max(0,Math.min(100
   // 同じアイテム／スキルの再使用は効果量を重複させず、持続時間を更新する。
   battle.buffs=battle.buffs.filter(b=>!(b.stat==='guest_auto_rate_up'&&b.sourceKey===key));
   battle.buffs.push({fresh:true,target:'self',stat:'guest_auto_rate_up',amount:Number(e.amount)||0,duration,sourceKey:key});
+  queueBuffSE(Number(e.amount)||0);
   return `ゲスト自動スキル発動率が${Math.abs(Number(e.amount)||0)}ポイント${Number(e.amount)<0?'低下':'上昇'}！（${duration}ターン）`;
  }
  if(type==='action_immunity'){const duration=Math.max(1,Math.floor(Number(e.duration)||1));const charges=Math.max(0,Math.floor(Number(e.charges??e.amount??0)));battle.buffs.push({fresh:true,target,stat:'action_immunity',immunityKind:['attack','skill','both'].includes(e.immunityKind)?e.immunityKind:'both',charges:charges||null,duration});return buffStartMessage(target,'action_immunity',0);}if(type==='extra_turn')return grantExtraTurns(target,amount);if(['dispel_buff','dispel_debuff','dispel_all'].includes(type)){const old=battle.buffs.length;battle.buffs=battle.buffs.filter(b=>b.target!==target||type==='dispel_buff'&&b.amount<=0||type==='dispel_debuff'&&b.amount>=0);return `${target==='enemy'?'敵の':''}能力変化を${old-battle.buffs.length}件解除した！`}if(type==='cleanse'){const msg=cleanseStatus(target,e);if(!msg.includes('解除する'))commonSE('cleanse');return msg}if(STATUS_NAMES[type]){const msg=statusApply(target,type,e);if(msg?.includes('状態になった'))commonSE(type);return msg}if(type==='regen_heal'){
@@ -1506,10 +1510,11 @@ function doGuestTurnStart(){
 }
 async function doGuestSupport(){if(battle.ended)return;for(const id of equippedGuestIds()){const guest=item('guests',id);if(!guest)continue;await pauseBattle(BATTLE_DELAY.guestLead);if(battle.ended)return;const effects=[...processGuestAutoEffects(guest,'after_player_action',guest.name||'ゲスト'),...(Number(state.guestAffection?.[id]||0)>=10?processGuestAutoEffects(guest.affectionBonus,'after_player_action',(guest.name||'ゲスト')+'の絆'):[])];if(effects.length){playGuestSkillVoice(id,'auto');playSE(actionSE('guest',guest));logBattle(guest.supportMessage?guestMessage(guest.supportMessage,guest.name,'支援',effects.join(' ')):`${guest.name||'ゲスト'}の支援！ ${effects.join(' ')}`);endCheck();await pauseBattle(BATTLE_DELAY.guestSupport)}}}
 async function selectAction(kind){if(!battle||battle.ended||battleLocked)return;if(kind==='attack'||kind==='defend'){battle.selection=null;await takeTurn(kind);return}const rows=kind==='item'?equippedItemIds().map(id=>item('items',id)).filter(x=>x&&x.useContext!=='event'&&Array.isArray(x.effects)&&x.effects.some(e=>(e.trigger||'on_use')==='on_use')):[...equippedSkillChoices().filter(x=>x.skillType!=='passive'&&Array.isArray(x.effects)&&x.effects.some(e=>(e.trigger||'on_use')==='on_use')),...weaponSkillChoices().filter(x=>x.skillType!=='passive'&&Array.isArray(x.effects)&&x.effects.some(e=>(e.trigger||'on_use')==='on_use')),...guestManualChoices()];const available=rows.filter(row=>remainingUses(row,row.guestManual?'guest_skill':row.weaponSkill?'weapon_skill':kind)>0&&!(battle.extraTurnGranted?.p&&onlyExtraTurn(row)));if(!available.length){logBattle(kind==='item'?'使用できるアイテムがありません。':'使用できるスキルがありません。');return}const root=$('combat-choice-list');root.replaceChildren();$('combat-choice-title').textContent=kind==='item'?'アイテムを選択':'スキルを選択';for(const row of available){const b=document.createElement('button');b.className='pick-entry';b.textContent=row.weaponSkill?`${row.name} Lv.${row.skillLevel} / 残り${remainingUses(row,'weapon_skill')}回`:row.guestManual?`${row.name} / ${row.guestName} / 残り${remainingUses(row,'guest_skill')}回`:`${row.name}（残り${remainingUses(row,kind)}回）`;b.onclick=()=>{if(row.guestManual&&(row.effects||[]).some(effect=>effect.type==='restore_item_uses')){
- const options=equippedItemIds().map(id=>item('items',id)).filter(x=>x&&x.useContext!=='event');
+ const options=equippedItemIds().map(id=>item('items',id)).filter(x=>x&&x.useContext!=='event'&&x.effects?.some(e=>(e.trigger||'on_use')==='on_use'));
  if(!options.length){logBattle('使用回数を増やせる戦闘アイテムがありません。');return}
- const chosen=window.prompt('使用回数を増やすアイテムの番号を選んでください（キャンセルで戻る）\n'+options.map((x,i)=>`${i+1}. ${x.name}（残り${remainingUses(x,'item')}回）`).join('\n'));
- if(chosen===null)return;const target=options[Number(chosen)-1];if(!target){logBattle('正しいアイテム番号を選択してください。');return}row.restoreItemId=target.id;
+ root.replaceChildren();$('combat-choice-title').textContent='使用回数を増やすアイテムを選択';
+ for(const target of options){const card=document.createElement('button');card.className='pick-entry restore-item-card';if(target.image){const img=document.createElement('img');img.src=cqImageUrl(target.image);img.alt='';img.onerror=()=>img.remove();card.append(img)}const label=document.createElement('span');label.textContent=`${target.name}（残り${remainingUses(target,'item')}回）`;card.append(label);card.onclick=()=>{if(battleLocked||battle.ended)return;row.restoreItemId=target.id;$('combat-choice').classList.remove('open');battle.selection=row;takeTurn('guest_skill')};root.append(card)}
+ const back=document.createElement('button');back.className='pick-entry';back.textContent='キャンセル';back.onclick=()=>selectAction(kind);root.append(back);return;
  }$('combat-choice').classList.remove('open');battle.selection=row;takeTurn(row.guestManual?'guest_skill':row.weaponSkill?'weapon_skill':kind)};root.append(b)}$('combat-choice').classList.add('open')}
 $('combat-choice-close').onclick=()=>$('combat-choice').classList.remove('open');
 function stealBattleCoins(effect){

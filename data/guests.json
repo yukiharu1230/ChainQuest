@@ -1,5 +1,461 @@
 [
   {
+    "id": "G013",
+    "name": "雛森さくら（CS）",
+    "description": "行動後、敵の能力低下。",
+    "supportMessage": "{guest}の支援！ {effects}",
+    "activeSkill": {
+      "name": "サクラエネルギー☆",
+      "usesPerAdventure": 1,
+      "successRate": 100,
+      "unlockLevel": 1,
+      "levels": {
+        "2": {
+          "usesPerAdventure": 2,
+          "effects": [
+            {
+              "attackCount": 1,
+              "amountMode": "percent",
+              "inflictChance": 100,
+              "immunityKind": "both",
+              "charges": 0,
+              "stealMode": "temporary",
+              "percent": 10,
+              "cleanseType": "poison",
+              "type": "restore_item_uses",
+              "target": "self",
+              "stat": "hp",
+              "amount": 1,
+              "chance": 100,
+              "duration": 3,
+              "trigger": "on_use"
+            }
+          ]
+        },
+        "3": {
+          "usesPerAdventure": 3,
+          "effects": [
+            {
+              "attackCount": 1,
+              "amountMode": "percent",
+              "inflictChance": 100,
+              "immunityKind": "both",
+              "charges": 0,
+              "stealMode": "temporary",
+              "percent": 10,
+              "cleanseType": "poison",
+              "type": "restore_item_uses",
+              "target": "self",
+              "stat": "hp",
+              "amount": 1,
+              "chance": 100,
+              "duration": 3,
+              "trigger": "on_use"
+            }
+          ]
+        }
+      },
+      "successMessage": "{guest}が{skill}を使用した！ {effects}",
+      "failureMessage": "{skill}は失敗した！",
+      "effects": [
+        {
+          "attackCount": 1,
+          "amountMode": "percent",
+          "inflictChance": 100,
+          "immunityKind": "both",
+          "charges": 0,
+          "stealMode": "temporary",
+          "percent": 10,
+          "cleanseType": "poison",
+          "type": "restore_item_uses",
+          "target": "self",
+          "stat": "hp",
+          "amount": 1,
+          "chance": 100,
+          "duration": 3,
+          "trigger": "on_use"
+        }
+      ]
+    },
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "A",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "hpBonus": 0,
+    "atkBonus": 0,
+    "defBonus": 0,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "affectionEventId": "",
+    "affectionBonus": {
+      "statusResistances": {},
+      "hpBonus": 5,
+      "defBonus": 3
+    },
+    "availability": {
+      "gacha": {
+        "type": "",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 20,
+      "paralysis": 20,
+      "burn": 20,
+      "blind": 20,
+      "silence": 20,
+      "curse": 20,
+      "sleep": 20
+    },
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "percent",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "stat_down",
+        "trigger": "after_player_action",
+        "target": "enemy",
+        "stat": "atk",
+        "amount": 20,
+        "chance": 20,
+        "duration": 2
+      },
+      {
+        "attackCount": 1,
+        "amountMode": "percent",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "stat_down",
+        "trigger": "after_player_action",
+        "target": "enemy",
+        "stat": "def",
+        "amount": 20,
+        "chance": 20,
+        "duration": 2
+      }
+    ],
+    "levels": {
+      "2": {
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "stat_down",
+            "target": "enemy",
+            "stat": "atk",
+            "amount": 25,
+            "chance": 25,
+            "duration": 2,
+            "trigger": "after_player_action"
+          },
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "stat_down",
+            "target": "enemy",
+            "stat": "def",
+            "amount": 25,
+            "chance": 25,
+            "duration": 2,
+            "trigger": "after_player_action"
+          }
+        ]
+      },
+      "3": {
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "stat_down",
+            "target": "enemy",
+            "stat": "atk",
+            "amount": 30,
+            "chance": 30,
+            "duration": 2,
+            "trigger": "after_player_action"
+          },
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "stat_down",
+            "target": "enemy",
+            "stat": "def",
+            "amount": 30,
+            "chance": 30,
+            "duration": 2,
+            "trigger": "after_player_action"
+          }
+        ]
+      }
+    },
+    "affectionVoice": {
+      "paths": [
+        "assets/voices/voice_0103.mp3",
+        "assets/voices/voice_0104.mp3"
+      ],
+      "chance": 100,
+      "volume": 100
+    },
+    "autoSkillVoice": {
+      "paths": [
+        "assets/voices/voice_0105.mp3",
+        "assets/voices/voice_0110.mp3"
+      ],
+      "chance": 100,
+      "volume": 100
+    },
+    "manualSkillVoice": {
+      "paths": [
+        "assets/voices/voice_0106.mp3",
+        "assets/voices/voice_0107.mp3",
+        "assets/voices/voice_0108.mp3",
+        "assets/voices/voice_0109.mp3"
+      ],
+      "chance": 100,
+      "volume": 100
+    },
+    "image": "assets/guests/G013.png"
+  },
+  {
+    "id": "G012",
+    "name": "雛森さくら",
+    "description": "被ダメ時、時々HPを回復。",
+    "supportMessage": "{guest}の支援！ {effects}",
+    "activeSkill": {
+      "name": "マジカルヒール☆",
+      "usesPerAdventure": 1,
+      "successRate": 100,
+      "unlockLevel": 1,
+      "levels": {
+        "2": {
+          "usesPerAdventure": 2,
+          "effects": [
+            {
+              "attackCount": 1,
+              "amountMode": "percent",
+              "inflictChance": 100,
+              "immunityKind": "both",
+              "charges": 0,
+              "stealMode": "temporary",
+              "percent": 10,
+              "cleanseType": "poison",
+              "type": "heal",
+              "target": "self",
+              "stat": "atk",
+              "amount": 75,
+              "chance": 100,
+              "duration": 0,
+              "trigger": "on_use"
+            }
+          ]
+        },
+        "3": {
+          "usesPerAdventure": 3,
+          "effects": [
+            {
+              "attackCount": 1,
+              "amountMode": "percent",
+              "inflictChance": 100,
+              "immunityKind": "both",
+              "charges": 0,
+              "stealMode": "temporary",
+              "percent": 10,
+              "cleanseType": "poison",
+              "type": "heal",
+              "target": "self",
+              "stat": "atk",
+              "amount": 100,
+              "chance": 100,
+              "duration": 0,
+              "trigger": "on_use"
+            }
+          ]
+        }
+      },
+      "successMessage": "{guest}が{skill}を使用した！ {effects}",
+      "failureMessage": "{skill}は失敗した！",
+      "effects": [
+        {
+          "attackCount": 1,
+          "amountMode": "percent",
+          "inflictChance": 100,
+          "immunityKind": "both",
+          "charges": 0,
+          "stealMode": "temporary",
+          "percent": 10,
+          "cleanseType": "poison",
+          "type": "heal",
+          "target": "self",
+          "stat": "atk",
+          "amount": 50,
+          "chance": 100,
+          "duration": 0,
+          "trigger": "on_use"
+        }
+      ]
+    },
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "B",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "hpBonus": 0,
+    "atkBonus": 0,
+    "defBonus": 0,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "affectionEventId": "",
+    "affectionBonus": {
+      "statusResistances": {},
+      "hpBonus": 5,
+      "defBonus": 2
+    },
+    "availability": {
+      "gacha": {
+        "type": "",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 20,
+      "paralysis": 20,
+      "burn": 20,
+      "blind": 20,
+      "silence": 20,
+      "curse": 20,
+      "sleep": 20
+    },
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "percent",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "heal",
+        "trigger": "on_hit",
+        "target": "self",
+        "stat": "atk",
+        "amount": 10,
+        "chance": 20,
+        "duration": 0
+      }
+    ],
+    "levels": {
+      "2": {
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "heal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 15,
+            "chance": 25,
+            "duration": 0,
+            "trigger": "on_hit"
+          }
+        ]
+      },
+      "3": {
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "heal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 20,
+            "chance": 30,
+            "duration": 0,
+            "trigger": "on_hit"
+          }
+        ]
+      }
+    },
+    "affectionVoice": {
+      "paths": [
+        "assets/voices/voice_0098.mp3",
+        "assets/voices/voice_0099.mp3",
+        "assets/voices/voice_0100.mp3"
+      ],
+      "chance": 100,
+      "volume": 100
+    },
+    "autoSkillVoice": {
+      "paths": [
+        "assets/voices/voice_0101.mp3",
+        "assets/voices/voice_0102.mp3"
+      ],
+      "chance": 100,
+      "volume": 100
+    },
+    "manualSkillVoice": {
+      "paths": [
+        "assets/voices/voice_0096.mp3",
+        "assets/voices/voice_0097.mp3"
+      ],
+      "chance": 100,
+      "volume": 100
+    },
+    "image": "assets/guests/G012.png"
+  },
+  {
     "id": "G011",
     "name": "紫雲しあ（ギャゥ）",
     "description": "行動前、時々攻撃無効化。",

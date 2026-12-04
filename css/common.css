@@ -867,3 +867,5 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 #home #home-title-return{position:absolute;left:65px;bottom:20px;z-index:5;width:234px;height:60px;padding:8px 12px;font-size:25px;white-space:nowrap;}
 
 #novel-auto{position:absolute;top:20px;left:24px;z-index:16;width:auto;min-height:48px;padding:10px 20px;font-size:22px;pointer-events:auto}#novel-auto[aria-pressed="true"]{background:#68518e;color:white;border-color:#e5caff}
+
+#combat-choice-list .restore-item-card{display:flex;align-items:center;gap:18px;text-align:left;min-height:100px} #combat-choice-list .restore-item-card img{width:84px;height:84px;object-fit:contain;flex-shrink:0}

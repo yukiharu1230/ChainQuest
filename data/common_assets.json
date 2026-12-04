@@ -229,6 +229,14 @@
     "affectionUp": {
       "path": "assets/audio/se/common_se_affectionUp.mp3",
       "volume": 70
+    },
+    "buff": {
+      "path": "assets/audio/se/common_se_buff.mp3",
+      "volume": 50
+    },
+    "debuff": {
+      "path": "assets/audio/se/common_se_debuff.mp3",
+      "volume": 51
     }
   },
   "seMaster": 70,
