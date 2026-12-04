@@ -1808,7 +1808,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 6
+        "next": 5
       },
       {
         "type": "NOVEL",
@@ -2575,7 +2575,7 @@
           {
             "speaker": "にがぴよさん（41）",
             "expression": 3,
-            "text": "好きな人の影響であればいくらでも人は変わるものさ。",
+            "text": "好きな人の影響であればいくらでも人は変われるものさ。",
             "keepStands": true,
             "speakerPositions": [
               "center"

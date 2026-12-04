@@ -108,7 +108,7 @@
     "defBonus": 0,
     "spdBonus": 0,
     "accuracyBonus": 15,
-    "criticalRateBonus": 10,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -154,7 +154,7 @@
     "defBonus": 2,
     "spdBonus": 2,
     "accuracyBonus": 5,
-    "criticalRateBonus": 10,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -200,7 +200,7 @@
     "defBonus": -2,
     "spdBonus": 2,
     "accuracyBonus": 5,
-    "criticalRateBonus": 10,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -292,7 +292,7 @@
     "defBonus": 3,
     "spdBonus": 3,
     "accuracyBonus": 10,
-    "criticalRateBonus": 10,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -338,7 +338,7 @@
     "defBonus": -2,
     "spdBonus": 2,
     "accuracyBonus": 5,
-    "criticalRateBonus": 10,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -568,7 +568,7 @@
     "defBonus": 1,
     "spdBonus": 0,
     "accuracyBonus": 5,
-    "criticalRateBonus": 10,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -798,7 +798,7 @@
     "defBonus": 0,
     "spdBonus": 2,
     "accuracyBonus": 10,
-    "criticalRateBonus": 10,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -2595,7 +2595,7 @@
     "defBonus": 0,
     "spdBonus": 0,
     "accuracyBonus": 5,
-    "criticalRateBonus": 10,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -2900,7 +2900,7 @@
     "defBonus": 0,
     "spdBonus": 0,
     "accuracyBonus": 0,
-    "criticalRateBonus": 15,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -2930,7 +2930,7 @@
         "defBonus": 0,
         "spdBonus": 0,
         "accuracyBonus": 0,
-        "criticalRateBonus": 25
+        "criticalRateBonus": 10
       },
       "3": {
         "hpBonus": 0,
@@ -2938,7 +2938,7 @@
         "defBonus": 0,
         "spdBonus": 0,
         "accuracyBonus": 0,
-        "criticalRateBonus": 35
+        "criticalRateBonus": 15
       }
     },
     "image": "assets/items/S022.png"
@@ -3228,7 +3228,7 @@
     "defBonus": 0,
     "spdBonus": 0,
     "accuracyBonus": 0,
-    "criticalRateBonus": 15,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -3267,7 +3267,7 @@
         "defBonus": 0,
         "spdBonus": 0,
         "accuracyBonus": 0,
-        "criticalRateBonus": 15
+        "criticalRateBonus": 10
       },
       "3": {
         "hpBonus": 0,
@@ -3275,7 +3275,7 @@
         "defBonus": 0,
         "spdBonus": 0,
         "accuracyBonus": 0,
-        "criticalRateBonus": 20
+        "criticalRateBonus": 15
       }
     },
     "image": "assets/items/S017.png"
@@ -3698,7 +3698,7 @@
     "defBonus": 0,
     "spdBonus": 0,
     "accuracyBonus": 0,
-    "criticalRateBonus": 10,
+    "criticalRateBonus": 5,
     "level3EventId": "",
     "availability": {
       "gacha": {
@@ -3728,10 +3728,10 @@
         "defBonus": 0,
         "spdBonus": 0,
         "accuracyBonus": 0,
-        "criticalRateBonus": 15
+        "criticalRateBonus": 10
       },
       "3": {
-        "criticalRateBonus": 20
+        "criticalRateBonus": 15
       }
     },
     "image": "assets/items/S009.png"
