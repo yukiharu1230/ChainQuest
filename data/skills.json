@@ -1494,7 +1494,7 @@
         "type": "armor_pierce",
         "target": "self",
         "stat": "atk",
-        "amount": 100,
+        "amount": 3,
         "chance": 100,
         "duration": 0,
         "trigger": "on_use"
@@ -1564,7 +1564,7 @@
             "type": "armor_pierce",
             "target": "self",
             "stat": "atk",
-            "amount": 100,
+            "amount": 4,
             "chance": 100,
             "duration": 0,
             "trigger": "on_use"
@@ -1621,7 +1621,7 @@
             "type": "armor_pierce",
             "target": "self",
             "stat": "atk",
-            "amount": 100,
+            "amount": 5,
             "chance": 100,
             "duration": 0,
             "trigger": "on_use"
