@@ -496,7 +496,8 @@
     "bgm": "assets/audio/bgm/bgm_scenarios_C005.mp3",
     "bgmVolume": 30,
     "unlock": {
-      "type": "always"
+      "type": "bookmark",
+      "itemId": "I904"
     },
     "adventurePrompts": {
       "EASY": "エリアを進めて戦闘に挑戦しましょう。",

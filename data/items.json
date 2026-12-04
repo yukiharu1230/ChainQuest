@@ -1755,9 +1755,63 @@
     "image": "assets/items/I903.png"
   },
   {
-    "id": "I904",
+    "id": "I908",
     "name": "禁書の栞",
     "description": "『光なき夜の隠し書庫』を解放する栞。\nアイテムとして使用しても効果がある。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "price": 5,
+    "usesPerAdventure": 1,
+    "autoRescue": "",
+    "rescueHp": 1,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "percent",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "silence",
+        "trigger": "on_use",
+        "target": "enemy",
+        "stat": "atk",
+        "amount": 100,
+        "chance": 100,
+        "duration": 2
+      }
+    ],
+    "image": "assets/items/I904.png"
+  },
+  {
+    "id": "I904",
+    "name": "桜祈の栞",
+    "description": "『桜華咲き誇る神楽殿』を解放する栞。\nアイテムとして使用しても効果がある。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 5,
@@ -1797,7 +1851,7 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
-        "type": "silence",
+        "type": "sleep",
         "trigger": "on_use",
         "target": "enemy",
         "stat": "atk",
@@ -1807,59 +1861,6 @@
       }
     ],
     "image": "assets/items/I904.png"
-  },
-  {
-    "id": "I905",
-    "name": "桜祈の栞",
-    "description": "『桜華咲き誇る神楽殿』を解放する栞。\nアイテムとして使用しても効果がある。",
-    "trapDisarm": 0,
-    "trapResist": 0,
-    "price": 5,
-    "usesPerAdventure": 1,
-    "autoRescue": "",
-    "rescueHp": 1,
-    "accuracyBonus": 0,
-    "dropRateBonus": 0,
-    "chestRateBonus": 0,
-    "useContext": "battle",
-    "keyRank": 0,
-    "availability": {
-      "shop": {
-        "type": "scenario_clear",
-        "eventId": "",
-        "scenarioId": "C005",
-        "difficulty": "NORMAL",
-        "itemId": ""
-      }
-    },
-    "statusResistances": {
-      "poison": 0,
-      "paralysis": 0,
-      "burn": 0,
-      "blind": 0,
-      "silence": 0,
-      "curse": 0,
-      "sleep": 0
-    },
-    "effects": [
-      {
-        "attackCount": 1,
-        "amountMode": "percent",
-        "inflictChance": 100,
-        "immunityKind": "both",
-        "charges": 0,
-        "stealMode": "temporary",
-        "percent": 10,
-        "cleanseType": "poison",
-        "type": "sleep",
-        "trigger": "on_use",
-        "target": "enemy",
-        "stat": "atk",
-        "amount": 100,
-        "chance": 100,
-        "duration": 2
-      }
-    ]
   },
   {
     "id": "I906",
@@ -1880,7 +1881,7 @@
       "shop": {
         "type": "scenario_clear",
         "eventId": "",
-        "scenarioId": "C006",
+        "scenarioId": "C005",
         "difficulty": "NORMAL",
         "itemId": ""
       }
@@ -1932,7 +1933,7 @@
     "keyRank": 0,
     "availability": {
       "shop": {
-        "type": "scenario_clear",
+        "type": "none",
         "eventId": "",
         "scenarioId": "C007",
         "difficulty": "NORMAL",
