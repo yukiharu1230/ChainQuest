@@ -16478,17 +16478,19 @@
           {
             "speaker": "校長",
             "expression": 3,
-            "text": "恐らく、少女の呪いに引き寄せられたのでしょう。\nあの霊を鎮めれば、空間の歪みも弱まるかもしれません。",
+            "text": "恐らく、少女の霊に引き寄せられたのでしょう。\nあの霊を鎮めれば、空間の歪みも弱まるかもしれません。",
             "keepStands": true,
             "speakerPositions": [
               "left"
             ],
             "choices": [
               {
-                "text": "おんぶちて"
+                "text": "おんぶちて",
+                "eventNext": 2
               },
               {
-                "text": "屋上までエレベーターを設置しろ！"
+                "text": "屋上までエレベーターを設置しろ！",
+                "eventNext": 4
               }
             ],
             "voice": "assets/voices/V068_012.mp3"
