@@ -1665,6 +1665,7 @@
     "accuracyBonus": 0,
     "affectionEventId": "",
     "affectionBonus": {
+      "statusResistances": {},
       "hpBonus": 10,
       "dropRateBonus": 10,
       "chestRateBonus": 5
@@ -1759,17 +1760,27 @@
       }
     },
     "affectionVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0111.mp3",
+        "assets/voices/voice_0112.mp3",
+        "assets/voices/voice_0113.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
     "autoSkillVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0114.mp3",
+        "assets/voices/voice_0115.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
     "manualSkillVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0116.mp3",
+        "assets/voices/voice_0117.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
@@ -1793,6 +1804,7 @@
     "accuracyBonus": 0,
     "affectionEventId": "V093",
     "affectionBonus": {
+      "statusResistances": {},
       "hpBonus": 5,
       "dropRateBonus": 5
     },
