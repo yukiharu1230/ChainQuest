@@ -1,5 +1,597 @@
 [
   {
+    "id": "E087",
+    "name": "獄炎鬼王 酒呑童子",
+    "description": "",
+    "hp": 70,
+    "atk": 27,
+    "def": 13,
+    "spd": 16,
+    "coinReward": 3,
+    "medicineDropChance": 50,
+    "sample": true,
+    "estimatedNokaLevel": 2,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 30,
+        "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 5
+      }
+    ],
+    "imageOffsetY": 0,
+    "imageScale": 140,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [
+      {
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 4,
+        "prepareTurns": 0,
+        "warning": "敵が力をためている……",
+        "type": "attack",
+        "voice": "assets/voices/voice_0120.mp3"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 20,
+        "voice": "assets/voices/voice_0118.mp3"
+      },
+      {
+        "type": "attack",
+        "weight": 20,
+        "voice": "assets/voices/voice_0119.mp3"
+      },
+      {
+        "type": "attack",
+        "weight": 20
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E087.png"
+  },
+  {
+    "id": "E086",
+    "name": "ボス",
+    "description": "",
+    "hp": 54,
+    "atk": 23,
+    "def": 11,
+    "spd": 10,
+    "coinReward": 3,
+    "medicineDropChance": 40,
+    "sample": true,
+    "estimatedNokaLevel": 4,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 20,
+        "amount": 4
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
+      },
+      {
+        "kind": "equipment",
+        "id": "S055",
+        "chance": 15
+      },
+      {
+        "kind": "equipment",
+        "id": "S056",
+        "chance": 15
+      },
+      {
+        "kind": "equipment",
+        "id": "S059",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": 0,
+    "imageScale": 140,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E086.png"
+  },
+  {
+    "id": "E085",
+    "name": "ボス",
+    "description": "",
+    "hp": 46,
+    "atk": 17,
+    "def": 10,
+    "spd": 14,
+    "coinReward": 3,
+    "medicineDropChance": 30,
+    "sample": true,
+    "estimatedNokaLevel": 2,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 20,
+        "amount": 3
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
+      }
+    ],
+    "imageOffsetY": 0,
+    "imageScale": 135,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E085.png"
+  },
+  {
+    "id": "E084",
+    "name": "新規敵",
+    "description": "",
+    "medicineDropChance": 10,
+    "hp": 50,
+    "atk": 15,
+    "def": 10,
+    "spd": 15,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 60,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 1
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E084.png"
+  },
+  {
+    "id": "E083",
+    "name": "新規敵",
+    "description": "",
+    "medicineDropChance": 10,
+    "hp": 50,
+    "atk": 15,
+    "def": 10,
+    "spd": 15,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 60,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 1
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E083.png"
+  },
+  {
+    "id": "E082",
+    "name": "新規敵",
+    "description": "",
+    "medicineDropChance": 10,
+    "hp": 50,
+    "atk": 15,
+    "def": 10,
+    "spd": 15,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 60,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 1
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E082.png"
+  },
+  {
+    "id": "E081",
+    "name": "新規敵",
+    "description": "",
+    "medicineDropChance": 10,
+    "hp": 50,
+    "atk": 15,
+    "def": 10,
+    "spd": 15,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 60,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 1
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E081.png"
+  },
+  {
+    "id": "E080",
+    "name": "新規敵",
+    "description": "",
+    "medicineDropChance": 10,
+    "hp": 50,
+    "atk": 15,
+    "def": 10,
+    "spd": 15,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 60,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 1
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E080.png"
+  },
+  {
+    "id": "E079",
+    "name": "新規敵",
+    "description": "",
+    "medicineDropChance": 10,
+    "hp": 50,
+    "atk": 15,
+    "def": 10,
+    "spd": 15,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 60,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 1
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E079.png"
+  },
+  {
+    "id": "E078",
+    "name": "新規敵",
+    "description": "",
+    "medicineDropChance": 10,
+    "hp": 50,
+    "atk": 15,
+    "def": 10,
+    "spd": 15,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 60,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 1
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E078.png"
+  },
+  {
+    "id": "E077",
+    "name": "新規敵",
+    "description": "",
+    "medicineDropChance": 10,
+    "hp": 50,
+    "atk": 15,
+    "def": 10,
+    "spd": 15,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 60,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 1
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E077.png"
+  },
+  {
+    "id": "E076",
+    "name": "新規敵",
+    "description": "",
+    "medicineDropChance": 10,
+    "hp": 50,
+    "atk": 15,
+    "def": 10,
+    "spd": 15,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 60,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 1
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E076.png"
+  },
+  {
     "id": "E075",
     "name": "境界管理課 魂魄回収係ジギーサイス",
     "description": "",
@@ -3512,58 +4104,5 @@
     "actions": [],
     "specialEnd": {},
     "image": "assets/enemies/E149.png"
-  },
-  {
-    "id": "E900",
-    "name": "怪盗ネズミ（サンプル）",
-    "description": "1ターン目に一時強奪、3ターン目の敵行動前に確実に逃走。倒せば奪ったコインを返還。",
-    "hp": 18,
-    "atk": 4,
-    "def": 0,
-    "spd": 2,
-    "coinReward": 8,
-    "medicineDropChance": 0,
-    "sample": true,
-    "specialEnd": {
-      "enabled": true,
-      "condition": "turn",
-      "turn": 3,
-      "chance": 100,
-      "result": "escape",
-      "message": "怪盗ネズミは盗んだコインを抱えて逃走した！",
-      "rewardCoins": 0,
-      "returnStolen": false
-    },
-    "actionPatterns": [
-      {
-        "schedule": "fixed",
-        "turn": 1,
-        "type": "steal_coins",
-        "amount": 15,
-        "stealMode": "temporary"
-      }
-    ]
-  },
-  {
-    "id": "E901",
-    "name": "五刻の門番（サンプル）",
-    "description": "5ターン目に戦闘が特殊終了。倒した場合は通常勝利。",
-    "hp": 90,
-    "atk": 3,
-    "def": 3,
-    "spd": 1,
-    "coinReward": 5,
-    "medicineDropChance": 0,
-    "sample": true,
-    "specialEnd": {
-      "enabled": true,
-      "condition": "turn",
-      "turn": 5,
-      "chance": 100,
-      "result": "special",
-      "message": "門番は武器を下ろした。「五度の攻防、見事に耐えた」",
-      "rewardCoins": 0,
-      "returnStolen": true
-    }
   }
 ]

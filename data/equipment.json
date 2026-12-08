@@ -1,5 +1,97 @@
 [
   {
+    "id": "S066",
+    "name": "新規装備",
+    "description": "",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "C",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 0,
+    "defBonus": 0,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {},
+      "3": {}
+    },
+    "image": "assets/items/S066.png"
+  },
+  {
+    "id": "S065",
+    "name": "新規装備",
+    "description": "",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "C",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 0,
+    "defBonus": 0,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {},
+      "3": {}
+    },
+    "image": "assets/items/S065.png"
+  },
+  {
     "id": "S064",
     "name": "ブラックポップチュッパ",
     "description": "口に含めば脳まで痺れるほど甘酸っぱい味が広がり\n咥えているだけで不思議と強気な気分になれるギャゥ御用達の一品。",

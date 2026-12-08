@@ -302,7 +302,8 @@
             ],
             "speakerPositions": [
               "center"
-            ]
+            ],
+            "voice": "assets/voices/voice_0121.mp3"
           }
         ]
       },
@@ -332,7 +333,8 @@
             ],
             "speakerPositions": [
               "center"
-            ]
+            ],
+            "voice": "assets/voices/voice_0122.mp3"
           }
         ]
       },
@@ -359,7 +361,8 @@
             ],
             "speakerPositions": [
               "center"
-            ]
+            ],
+            "voice": "assets/voices/voice_0123.mp3"
           }
         ]
       },
@@ -388,7 +391,8 @@
             ],
             "speakerPositions": [
               "center"
-            ]
+            ],
+            "voice": "assets/voices/voice_0124.mp3"
           }
         ]
       },

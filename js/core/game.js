@@ -617,6 +617,11 @@ function eventRewardPopup(type,st,done){
  else if(!kind){const icon=document.createElement('img');icon.src=commonImgSrc(type==='GIVE_COIN'?'assets/ui/coin.png':'assets/ui/medicine.png');icon.alt='';icon.onerror=()=>{art.textContent=type==='GIVE_COIN'?'コイン':'おくすり'};art.append(icon)}
  $('reward-modal').classList.add('open');playRewardSE(row);$('reward-close').focus();
 }
+function acquisitionQueue(entries,done=()=>{}){
+ const queue=entries.slice();
+ const next=()=>{if(!queue.length){done();return}const entry=queue.shift();eventRewardPopup(entry.type,entry,next)};
+ next();
+}
 function modal(message,fn){$('modal-text').textContent=message;$('modal').classList.add('open');$('confirm').onclick=()=>{$('modal').classList.remove('open');fn()};$('cancel').onclick=()=>{$('modal').classList.remove('open')}}
 $('new').onclick=()=>{const start=()=>{localStorage.removeItem(AUTO);localStorage.removeItem(MANUAL);localStorage.removeItem(saveBackupKey(AUTO));localStorage.removeItem(saveBackupKey(MANUAL));state=fresh();applyInitialLoadout();const intro=commonAssets.openingEventId;if(intro&&item('events',intro)){if(!runEvent(intro,{returnTo:'home'}))go('home')}else go('home')};if(load(AUTO)||load(MANUAL))modal('オート・手動セーブを両方削除して、新しいゲームを開始しますか？',start);else start()};
 $('continue').onclick=()=>{renderSaves();go('select')};
@@ -739,9 +744,9 @@ function renderCollectionBook(){if(syncCollectionBook())write(AUTO);
 }
 document.querySelectorAll('[data-collection-mode]').forEach(b=>b.onclick=()=>{collectionPage=b.dataset.collectionMode;renderCollection()});
 document.querySelectorAll('[data-collection-tab]').forEach(b=>b.onclick=()=>{collectionTab=b.dataset.collectionTab;collectionSelected=null;renderCollection()});
-$('collection-report').onclick=()=>{if(!state||!collectionUnlocked())return;const rows=collectionRows().filter(r=>!state.collectionReports?.[r.id]&&collectionOwned(r));if(!rows.length)return;let coins=0;for(const r of rows){state.collectionReports[r.id]=true;coins+=Math.max(0,Math.floor(Number(r.rewardCoins)||0))}state.player.coins+=coins;achievementAdd("coins",coins);collectionExpressionVoice('report');auto();update();notice(`${rows.length}件を報告！ ${coins}コイン獲得`)};
+$('collection-report').onclick=()=>{if(!state||!collectionUnlocked())return;const rows=collectionRows().filter(r=>!state.collectionReports?.[r.id]&&collectionOwned(r));if(!rows.length)return;let coins=0;for(const r of rows){state.collectionReports[r.id]=true;coins+=Math.max(0,Math.floor(Number(r.rewardCoins)||0))}state.player.coins+=coins;achievementAdd("coins",coins);collectionExpressionVoice('report');auto();update();acquisitionQueue(coins?[{type:'GIVE_COIN',amount:coins}]:[],()=>notice(`${rows.length}件を報告！ ${coins}コイン獲得`))};
 function rewardUnlocked(row,channel){for(const ids of Object.values(state.inventory||{}))if(Array.isArray(ids))for(const id of ids)state.flags['obtained:'+id]=true;const rule=row.availability?.[channel];if(!rule||rule.type==='always')return true;if(rule.type==='none')return false;const key=row.id+':'+channel;state.shopUnlocks??={};if(state.shopUnlocks[key])return true;let yes=false;if(rule.type==='event')yes=!!state.flags?.[rule.eventId]||!!state.flags?.['event:'+rule.eventId];if(rule.type==='scenario_clear')yes=Number(state.scenarios?.[rule.scenarioId]?.difficulties?.[rule.difficulty||'EASY']?.clears||0)>0;if(rule.type==='item')yes=!!state.flags?.['obtained:'+rule.itemId]||Object.values(state.inventory).some(a=>Array.isArray(a)&&a.includes(rule.itemId));if(yes)state.shopUnlocks[key]=true;return yes}
-function renderShop(){if(!state)return;$('shop-coin').innerHTML=currencyHTML();const root=$('shop-list');root.replaceChildren();const rows=[...catalog.items].filter(row=>!state.inventory.items.includes(row.id)&&rewardUnlocked(row,'shop'));if(!rows.length){root.innerHTML='<p class="empty">売り切れ</p>';return}for(const row of rows){const owned=state.inventory.items.includes(row.id),price=Math.max(0,Number(row.price)||0);const wrap=document.createElement('article');wrap.className='shop-row';const detail=document.createElement('div');detail.className='product-detail';detail.innerHTML=`<div class="product-heading"><strong>${escape(row.name||'名称未設定')}</strong><span class="product-price">${coinIconHTML(price)}</span></div><p class="product-description">${escape(row.description||'')}</p>`;const art=document.createElement('div');art.className='product-art';art.innerHTML=imgHTML('items',row);wrap.append(art,detail);const b=document.createElement('button');b.className='small-btn';b.textContent=owned?'所持済み':price>state.player.coins?'コイン不足':'購入';b.disabled=owned||price>state.player.coins;b.onclick=()=>{if(state.inventory.items.includes(row.id))return;if(state.player.coins<price){notice('コインが不足しています');return}state.player.coins-=price;shopExpressionVoice('purchase');if(row.bookmark||catalog.scenarios.some(c=>c.unlock?.type==='bookmark'&&c.unlock.itemId===row.id)){grantBookmark(row)}else{state.inventory.items.push(row.id);auto()}update()};wrap.append(b);root.append(wrap)}}
+function renderShop(){if(!state)return;$('shop-coin').innerHTML=currencyHTML();const root=$('shop-list');root.replaceChildren();const rows=[...catalog.items].filter(row=>!state.inventory.items.includes(row.id)&&rewardUnlocked(row,'shop'));if(!rows.length){root.innerHTML='<p class="empty">売り切れ</p>';return}for(const row of rows){const owned=state.inventory.items.includes(row.id),price=Math.max(0,Number(row.price)||0);const wrap=document.createElement('article');wrap.className='shop-row';const detail=document.createElement('div');detail.className='product-detail';detail.innerHTML=`<div class="product-heading"><strong>${escape(row.name||'名称未設定')}</strong><span class="product-price">${coinIconHTML(price)}</span></div><p class="product-description">${escape(row.description||'')}</p>`;const art=document.createElement('div');art.className='product-art';art.innerHTML=imgHTML('items',row);wrap.append(art,detail);const b=document.createElement('button');b.className='small-btn';b.textContent=owned?'所持済み':price>state.player.coins?'コイン不足':'購入';b.disabled=owned||price>state.player.coins;b.onclick=()=>{if(state.inventory.items.includes(row.id))return;if(state.player.coins<price){notice('コインが不足しています');return}state.player.coins-=price;shopExpressionVoice('purchase');if(row.bookmark||catalog.scenarios.some(c=>c.unlock?.type==='bookmark'&&c.unlock.itemId===row.id)){grantBookmark(row,true)}else{state.inventory.items.push(row.id);auto();acquisitionQueue([{type:'GIVE_ITEM',id:row.id}])}update()};wrap.append(b);root.append(wrap)}}
 function gachaCandidates(kind){return catalog[kind].filter(row=>!state.inventory[kind].includes(row.id)&&Number(row.gachaWeight??10)>0&&rewardUnlocked(row,'gacha')&&(kind!=='skills'||row.excludeFromGacha!==true))}
 const RANK_BASE={C:35,B:15,A:8,S:2},MEDICINE_BASE=40;
 function equipGachaPool(){const groups={C:[],B:[],A:[],S:[]};for(const row of gachaCandidates('equipment')){const rank=String(row.rank||'C').toUpperCase();groups[groups[rank]?rank:'C'].push(row)}const missing=Object.keys(groups).filter(r=>!groups[r].length).reduce((sum,r)=>sum+RANK_BASE[r],0);const present=Object.keys(groups).filter(r=>groups[r].length);const extra=missing*.3;const denominator=present.reduce((sum,r)=>sum+RANK_BASE[r],0);const chances={medicine:MEDICINE_BASE+missing*.7};for(const r of Object.keys(groups))chances[r]=groups[r].length?RANK_BASE[r]+(denominator?extra*RANK_BASE[r]/denominator:0):0;if(!present.length)chances.medicine=100;return {groups,chances}}
@@ -899,7 +904,7 @@ function openPicker(kind,index){
 function scenarioUnlocked(c){const u=c.unlock||{};if(u.type==='always'||!u.type)return true;if(u.type==='bookmark')return !!state.bookmarksUnlocked[c.id]||state.inventory.items.includes(u.itemId);return false}
 function bookmarkWorlds(row){return catalog.scenarios.filter(c=>c.unlock?.type==='bookmark'&&c.unlock.itemId===row?.id)}
 function bookmarkShopItems(){return catalog.items.filter(row=>row.bookmark||bookmarkWorlds(row).length)}
-function grantBookmark(row){if(!row||state.inventory.items.includes(row.id))return false;const worlds=bookmarkWorlds(row).filter(c=>!scenarioUnlocked(c));state.inventory.items.push(row.id);for(const c of bookmarkWorlds(row))state.bookmarksUnlocked[c.id]=true;auto();if(worlds.length)notifyDialog('新しい冒険の書が解放！',worlds.map(c=>`「${c.name||c.id}」`).join('、')+'が冒険の書に追加されました。',row.image||'assets/ui/bookmark_icon.png');return true}
+function grantBookmark(row,purchased=false){if(!row||state.inventory.items.includes(row.id))return false;const worlds=bookmarkWorlds(row).filter(c=>!scenarioUnlocked(c));state.inventory.items.push(row.id);for(const c of bookmarkWorlds(row))state.bookmarksUnlocked[c.id]=true;auto();const announce=()=>{if(worlds.length)notifyDialog('新しい冒険の書が解放！',worlds.map(c=>`「${c.name||c.id}」`).join('、')+'が冒険の書に追加されました。',row.image||'assets/ui/bookmark_icon.png')};if(purchased)acquisitionQueue([{type:'GIVE_ITEM',id:row.id}],announce);return true}
 function bookProgress(c){const r=state.scenarios[c.id]||{};return r.difficulties||{EASY:{clears:r.clears||0}}}
 function scenarioAreas(c,d){let areas=(c.areas||[]).map(a=>({...a}));for(const difficulty of DIFFICULTIES){const direct=c.difficultyAreas?.[difficulty];if(Array.isArray(direct)&&direct.length)areas=direct.map(a=>({...a}));const patch=c.difficultyAreaOverrides?.[difficulty]||{};for(const [idx,override] of Object.entries(patch)){const n=Number(idx)-1;if(Number.isInteger(n)&&n>=0&&n<areas.length)areas[n]={...areas[n],...override}}if(difficulty===d)break}return areas}
 // Difficulty coefficients are absolute per difficulty, not cumulative. Invalid values fall back safely.
@@ -971,15 +976,16 @@ function renderAdventure(){if(!state)return;const root=$('scenario-list'),active
 
 }
 // Stage 40: reward grants are idempotent for unique inventory entries.
-function applyScenarioRewards(rewards){
+function applyScenarioRewards(rewards,presentation=[]){
  const summary=[];if(!rewards||typeof rewards!=='object')return summary;
  for(const [key,label] of [['coins','コイン'],['medicine','おくすり']]){
   const count=Math.max(0,Math.floor(Number(rewards[key])||0));
-  if(count){if(key==='coins'){state.player.coins+=count;achievementAdd("coins",count);}else state.player.medicine+=count;summary.push(`${label}×${count}`)}
+  if(count){if(key==='coins'){state.player.coins+=count;achievementAdd("coins",count);}else state.player.medicine+=count;summary.push(`${label}×${count}`);presentation.push({type:key==='coins'?'GIVE_COIN':'GIVE_MEDICINE',amount:count})}
  }
  for(const [key,label] of [['items','アイテム'],['equipment','装備'],['guests','ゲスト'],['skills','スキル']]){
   for(const id of Array.isArray(rewards[key])?rewards[key]:[]){
    const row=item(key,id);if(!row||state.inventory[key].includes(id))continue;
+   presentation.push({type:{items:'GIVE_ITEM',equipment:'GIVE_EQUIPMENT',guests:'GIVE_GUEST',skills:'GIVE_SKILL'}[key],id});
    if(key==='items'&&(row.bookmark||catalog.scenarios.some(w=>w.unlock?.type==='bookmark'&&w.unlock.itemId===id))){
     // Unlock immediately, but show the bookmark notification after the clear message.
     state.inventory.items.push(id);
@@ -999,7 +1005,7 @@ function finishAdventure(clear){const run=state.adventure;if(!run)return;
   const previousClears=Math.max(0,Math.floor(Number(record.difficulties[diff].clears)||0));const first=previousClears===0;record.difficulties[diff].clears=previousClears+1;state.scenarios[run.scenarioId]=record;
   const c=item('scenarios',run.scenarioId);
   const rewards=first?c?.firstClearRewards?.[diff]:c?.repeatClearRewards?.[diff];
-  const summary=applyScenarioRewards(rewards);commonSE('scenarioClear');randomVoice('clear');const affections=grantAffection();
+  const presentation=[];const summary=applyScenarioRewards(rewards,presentation);commonSE('scenarioClear');randomVoice('clear');const affections=grantAffection();
   const unlocked=summary.some(x=>x.includes('冒険の書を解放'));
   const newlyAvailableBookmarks=bookmarkShopItems().filter(row=>!state.inventory.items.includes(row.id)&&!bookmarkShopBefore.has(row.id)&&rewardUnlocked(row,'shop'));
   const guestNext=()=>{const show=(index)=>{if(index>=affections.length){nextGuestAffectionEvent();return}const affection=affections[index];playGuestAffectionVoice(affection.id);notifyDialog(affection.bonus?'好感度ボーナス解放':'好感度アップ',affection.bonus?`${affection.name}の好感度ボーナスが解放されました。`:`${affection.name}との絆が深まりました。`,null,()=>show(index+1))};show(0)};
@@ -1011,7 +1017,7 @@ function finishAdventure(clear){const run=state.adventure;if(!run)return;
    }else afterBookmarkAnnouncement();
   };
   const message=[...(run.coins>0?[`冒険中の獲得：コイン×${run.coins}`]:[]),...(summary.length?[(first?'初回クリア報酬：':'周回クリア報酬：')+summary.join('、')]:[])].join('\n')||'シナリオをクリアしました！';
-  setTimeout(()=>notifyDialog('シナリオクリア！',message,null,afterClear),550);
+  setTimeout(()=>notifyDialog('シナリオクリア！',message,null,()=>acquisitionQueue(presentation,afterClear)),550);
  }else{notice('敗北……冒険中に獲得したコインを失った。');}
  state.adventure=null;state.player.hp=effective('maxHp');battle=null;go('home');
 }
@@ -2382,7 +2388,12 @@ $('bgm-volume').value=String(Math.round(music.volume*100));$('bgm-mute').checked
 
 // Keyword redemption belongs inside the game closure: state, catalog and
 // notification helpers are intentionally private to this scope.
+let keywordClaimBusy=false;
 async function redeemKeyword(){
+ if(keywordClaimBusy||$('reward-modal').classList.contains('open'))return;
+ keywordClaimBusy=true;try{await redeemKeywordInternal()}finally{keywordClaimBusy=false}
+}
+async function redeemKeywordInternal(){
  const input=$('shop-keyword');
  if(!input||!state){notice('ゲームを開始してから入力してください');return;}
  const code=input.value.trim().toUpperCase();
@@ -2398,7 +2409,7 @@ async function redeemKeyword(){
  if(!entry){notifyDialog('キーワード特典','キーワードが違います。');return;}
  state.redeemedCodes??=[];
  if(state.redeemedCodes.includes(entry.id)){notifyDialog('キーワード特典','この特典は受け取り済みです。');return;}
- const r=entry.rewards||{},rewards=[];
+ const r=entry.rewards||{},rewards=[],presentation=[];
  const amounts={};
  for(const key of ['coins','medicine'])amounts[key]=Math.max(0,Math.min(100000,Math.floor(Number(r[key])||0)));
  const acquisitions={};
@@ -2411,15 +2422,19 @@ async function redeemKeyword(){
  }
  for(const key of ['coins','medicine'])if(amounts[key]){
   state.player[key]+=amounts[key];
+  if(key==='coins')achievementAdd('coins',amounts[key]);
+  presentation.push({type:key==='coins'?'GIVE_COIN':'GIVE_MEDICINE',amount:amounts[key]});
   rewards.push((key==='coins'?'コイン':'おくすり')+' ×'+amounts[key]);
  }
  for(const kind of ['items','equipment','guests','skills'])for(const id of acquisitions[kind]){
   state.inventory[kind].push(id);rewards.push(item(kind,id).name||id);
+  if(kind==='items')for(const world of bookmarkWorlds(item(kind,id)))state.bookmarksUnlocked[world.id]=true;
+  presentation.push({type:{items:'GIVE_ITEM',equipment:'GIVE_EQUIPMENT',guests:'GIVE_GUEST',skills:'GIVE_SKILL'}[kind],id});
  }
  // Claim once per save even when the reward was already owned.
  state.redeemedCodes.push(entry.id);
  auto();update();input.value='';
- notifyDialog('キーワード特典',rewards.length?'特典を受け取りました！\n'+rewards.join('、'):'特典を受け取りました！\n（所持済みの報酬です）');
+ acquisitionQueue(presentation,()=>notifyDialog('キーワード特典',rewards.length?'特典を受け取りました！\n'+rewards.join('、'):'特典を受け取りました！\n（所持済みの報酬です）'));
 }
 $('shop-keyword-claim')?.addEventListener('click',redeemKeyword);
 $('shop-keyword')?.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();redeemKeyword();}});
