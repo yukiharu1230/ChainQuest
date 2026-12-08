@@ -14,23 +14,32 @@ const cqAssetUrl=path=>{
 // The editor can store common image paths with a leading slash.
 const cqImageUrl=path=>cqAssetUrl(path);
 const cqClampVolume=n=>Math.max(0,Math.min(1,Number(n)||0));
+let cqAudioContext=null;
+const cqAudioNodes=new WeakMap(),cqSEPlayers=new Map();
+function cqResumeAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!cqAudioContext&&C)cqAudioContext=new C();if(cqAudioContext&&cqAudioContext.state!=='running')cqAudioContext.resume().catch(()=>{});}catch{}}
+function cqSetAudio(audio,value){value=cqClampVolume(value);let node=cqAudioNodes.get(audio);if(!node&&cqAudioContext){try{const gain=cqAudioContext.createGain();const source=cqAudioContext.createMediaElementSource(audio);source.connect(gain);gain.connect(cqAudioContext.destination);node={gain,value};cqAudioNodes.set(audio,node);audio.volume=1;}catch{}}if(node){node.value=value;node.gain.gain.value=value;}else audio.volume=value;}
+function cqGetAudio(audio){return audio?(cqAudioNodes.get(audio)?.value??audio.volume):0;}
+const cqSERegistered=new WeakSet();
+function cqSetSE(audio,level=1){cqSEPlayers.set(audio,level);cqSetAudio(audio,seVolume*level);if(!cqSERegistered.has(audio)){cqSERegistered.add(audio);const cleanup=()=>cqSEPlayers.delete(audio);audio.addEventListener('ended',cleanup);audio.addEventListener('error',cleanup);}}
+function cqRefreshSE(){for(const [audio,level] of cqSEPlayers){if(audio.paused||audio.ended)cqSEPlayers.delete(audio);else cqSetAudio(audio,seVolume*level);}}
+for(const event of ['pointerdown','touchend','click','keydown'])document.addEventListener(event,cqResumeAudio,{capture:true,passive:true});
 let voiceVolume=cqClampVolume(Number(localStorage.getItem('cq-voice-volume')??100)/100);
 const cqVoiceLevel=individual=>cqClampVolume(voiceVolume*cqClampVolume(individual));
 const cqVoicePlayers=new Map();
 function cqPlayVoice(audio,individual=1){
  const level=cqClampVolume(individual);
- audio.volume=cqVoiceLevel(level);
+ cqSetAudio(audio,cqVoiceLevel(level));
  cqVoicePlayers.set(audio,level);
  const cleanup=()=>cqVoicePlayers.delete(audio);
  audio.addEventListener('ended',cleanup,{once:true});
  audio.addEventListener('error',cleanup,{once:true});
- audio.play().catch(cleanup);
+ audio.play().catch(()=>{cleanup();audio.dispatchEvent(new Event("cq-play-failed"));});
  return audio;
 }
 function cqSetVoiceVolume(percent){
  voiceVolume=cqClampVolume(Number(percent)/100);
  localStorage.setItem('cq-voice-volume',String(Math.round(voiceVolume*100)));
- for(const [audio,individual] of cqVoicePlayers){if(audio.ended){cqVoicePlayers.delete(audio);continue}audio.volume=cqVoiceLevel(individual)}
+ for(const [audio,individual] of cqVoicePlayers){if(audio.ended||audio.paused){cqVoicePlayers.delete(audio);continue}cqSetAudio(audio,cqVoiceLevel(individual))}
 }
 
 let state=null,screen='title',busy=false,bubbleTimer=null,voice=null,previous=-1,shopType='items',pickType=null;
@@ -74,35 +83,39 @@ function musicResume(track,path){
  if(!track||!music.unlocked||music.active!==path||musicTarget()!==path)return;
  track.loop=true;
  if(track.ended){try{track.currentTime=0}catch{}}
- if(track.paused&&!track.error)track.play().catch(()=>{});
+ if(track.error){try{track.load()}catch{}}
+ if(track.paused)track.play().catch(()=>{});
 }
 function musicWatchdog(){
  const target=musicTarget();
- if(!target||target!==music.active||music.fading)return;
+ if(target!==music.active){musicSync();return}if(!target)return;
+ if(music.fading&&performance.now()<(music.fadeDeadline||0))return;
+ if(music.fading){music.fadeToken++;music.fading=false;for(const [path,t] of music.tracks)if(path!==target)t.pause();}
  const track=music.tracks.get(target);
- if(track){track.volume=musicOutputVolume(target);musicResume(track,target)}
+ if(track){cqSetAudio(track,musicOutputVolume(target));musicResume(track,target)}
 }
 function musicSync(){
  const target=musicTarget(),previous=music.active;
- if(previous===target){const active=music.tracks.get(target);if(active){musicResume(active,target);if(!music.fading)active.volume=musicOutputVolume(target)}return}
+ if(previous===target){const active=music.tracks.get(target);if(active){musicResume(active,target);if(!music.fading)cqSetAudio(active,musicOutputVolume(target))}return}
  const token=++music.fadeToken;music.active=target;music.fading=true;
  let next=target?music.tracks.get(target):null;
  if(target&&!next){next=new Audio(cqAssetUrl(target));next.loop=true;next.preload='auto';music.tracks.set(target,next);const track=next;track.addEventListener('ended',()=>musicResume(track,target))}
  const old=previous?music.tracks.get(previous):null;
- const oldVolume=old?.volume||0;
+ const oldVolume=cqGetAudio(old);
  // A track that was fading out can become the next target again before its pause.
- if(next){next.loop=true;next.volume=0;}
+ if(next){next.loop=true;cqSetAudio(next,0);}
  if(next&&music.unlocked)next.play().catch(e=>console.error('[ChainQuest BGM] 再生失敗',target,e));
  const duration=Math.max(0,Math.min(10000,Number(music.fadeMs??500))),started=performance.now();
+ music.fadeDeadline=started+duration+1000;
  function step(now){if(token!==music.fadeToken)return;const ratio=duration===0?1:Math.max(0,Math.min(1,(now-started)/duration));
-  if(old&&old!==next)old.volume=Math.max(0,oldVolume*(1-ratio));
-  if(next)next.volume=musicOutputVolume(target)*ratio;
+  if(old&&old!==next)cqSetAudio(old,Math.max(0,oldVolume*(1-ratio)));
+  if(next)cqSetAudio(next,musicOutputVolume(target)*ratio);
   if(ratio<1){requestAnimationFrame(step);return}
   if(old&&old!==next)old.pause();
   // Prevent canceled crossfades from leaving extra tracks playing or the target paused.
   for(const [path,track] of music.tracks)if(path!==target&&!track.paused)track.pause();
   music.fading=false;
-  if(next){next.volume=musicOutputVolume(target);if(music.unlocked&&next.paused)next.play().catch(e=>console.warn('BGM復帰失敗',target,e))}
+  if(next){cqSetAudio(next,musicOutputVolume(target));if(music.unlocked&&next.paused)next.play().catch(e=>console.warn('BGM復帰失敗',target,e))}
  }
  requestAnimationFrame(step);
 }
@@ -135,20 +148,21 @@ function restoreEventBgm(force=false){
  console.info('[ChainQuest BGM] イベント終了・シナリオ復帰', {target:musicTarget(),scenarioId:state?.adventure?.scenarioId});
  music.fadeMs=500;
 }
-function eventSeStep(step){const path=String(step.path||'');if(!/^assets\/(?:audio\/)?se\/[\w.-]+\.mp3$/.test(path)){console.warn('イベントSEのパスが不正です',path);return}try{const audio=new Audio(path);if(recallOriginal){recallEventAudio.add(audio);audio.addEventListener('ended',()=>recallEventAudio.delete(audio),{once:true})}audio.volume=Math.max(0,Math.min(1,seVolume*Number(step.volume??100)/100));audio.play().catch(()=>{})}catch(e){console.warn('イベントSEの再生失敗',e)}}
+function eventSeStep(step){const path=String(step.path||'');if(!/^assets\/(?:audio\/)?se\/[\w.-]+\.mp3$/.test(path)){console.warn('イベントSEのパスが不正です',path);return}try{const audio=new Audio(path);if(recallOriginal){recallEventAudio.add(audio);audio.addEventListener('ended',()=>recallEventAudio.delete(audio),{once:true})}cqSetSE(audio,Number(step.volume??100)/100);audio.play().catch(()=>{})}catch(e){console.warn('イベントSEの再生失敗',e)}}
 function musicUnlock(){music.unlocked=true;musicSync()}
-setInterval(musicWatchdog,3000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)musicWatchdog()});
-window.addEventListener('focus',musicWatchdog);
+setInterval(()=>{musicWatchdog();for(const a of cqSEPlayers.keys())if(a.paused||a.ended)cqSEPlayers.delete(a);for(const a of cqVoicePlayers.keys())if(a.paused||a.ended)cqVoicePlayers.delete(a);},3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){cqResumeAudio();musicWatchdog()}});
+window.addEventListener('focus',()=>{cqResumeAudio();musicWatchdog()});
+window.addEventListener('pageshow',()=>{cqResumeAudio();musicWatchdog()});
 // A browser may require a fresh gesture after suspending audio.
-document.addEventListener('pointerdown',musicWatchdog);
+for(const event of ['pointerdown','touchend','click','keydown'])document.addEventListener(event,()=>{music.unlocked=true;musicWatchdog()});
 
 document.addEventListener('pointerdown',musicUnlock,{once:true});document.addEventListener('keydown',musicUnlock,{once:true});
 fetch('data/bgm.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(v=>{music.settings={...(v||{}),...Object.fromEntries(Object.entries(commonAssets.bgm||{}).filter(([,p])=>!!p))};musicSync()}).catch(e=>console.warn('BGM設定読込失敗',e));
 // Stage 65: common visual/audio configuration. Individual scenario/enemy BGM takes precedence.
 const commonAssets={images:{},bgm:{},bgmVolume:{},se:{},seMaster:70};let counterDefinitions=[];fetch('data/counters.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(rows=>{counterDefinitions=Array.isArray(rows)?rows:[]}).catch(()=>{});let seVolume=Math.max(0,Math.min(1,Number(localStorage.getItem('cq-se-volume')??70)/100));
 const commonImg=(key,fallback)=>commonAssets.images?.[key]||fallback;
-function commonSE(key){const row=commonAssets.se?.[key];if(!row?.path)return;try{const audio=new Audio(row.path);audio.volume=Math.max(0,Math.min(1,seVolume*(Number(commonAssets.seMaster??70)/100)*Number(row.volume??100)/100));audio.play().catch(e=>console.warn('共通SE再生失敗',key,row.path,e))}catch(e){console.warn('共通SE再生失敗',key,e)}}
+function commonSE(key){const row=commonAssets.se?.[key];if(!row?.path)return;try{const audio=new Audio(row.path);cqSetSE(audio,(Number(commonAssets.seMaster??70)/100)*Number(row.volume??100)/100);audio.play().catch(e=>console.warn('共通SE再生失敗',key,row.path,e))}catch(e){console.warn('共通SE再生失敗',key,e)}}
 // Common random voices play concurrently with existing SE (B setting).
 // An active voice is not interrupted by a subsequent trigger.
 let randomVoiceAudio=null;
@@ -324,15 +338,15 @@ function prepareShopPortraitEntry(){
 }
 function commonImgSrc(path){if(path==='assets/ui/coin.png')return cqImageUrl(commonImg('coin',path));if(path==='assets/ui/medicine.png')return cqImageUrl(commonImg('medicine',path));return cqImageUrl(path)}
 document.getElementById('voice-volume')?.addEventListener('input',e=>cqSetVoiceVolume(e.target.value));if(document.getElementById('voice-volume'))document.getElementById('voice-volume').value=Math.round(voiceVolume*100);
-document.getElementById('se-volume')?.addEventListener('input',e=>{seVolume=Number(e.target.value)/100;localStorage.setItem('cq-se-volume',e.target.value)});if(document.getElementById('se-volume'))document.getElementById('se-volume').value=Math.round(seVolume*100);
+document.getElementById('se-volume')?.addEventListener('input',e=>{seVolume=Number(e.target.value)/100;localStorage.setItem('cq-se-volume',e.target.value);cqRefreshSE()});if(document.getElementById('se-volume'))document.getElementById('se-volume').value=Math.round(seVolume*100);
 fetch('data/common_assets.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(!v)return;Object.assign(commonAssets,v);for(const key of ['home','adventure','battle','victory','defeat'])if(v.bgm?.[key])music.settings[key]=v.bgm[key];applyCommonImages();refreshSharedBackButtons();if(state)renderAdventure();musicSync()}).catch(()=>{});
 let collectionExpression=null,collectionExpressionTimer=null,collectionExpressionAudio=null,collectionExpressionSerial=0;
 let shopExpression=null,shopExpressionTimer=null,shopExpressionAudio=null,shopExpressionSerial=0;
 function resetShopExpression(){shopExpressionSerial++;if(shopExpressionTimer!==null){clearTimeout(shopExpressionTimer);shopExpressionTimer=null}if(shopExpressionAudio){shopExpressionAudio.pause();shopExpressionAudio=null}shopExpression=null;if(screen==='shop')applyCommonImages()}
 let shopPortraitType='A';
-function playShopAudio(path,onFinish){
- if(!/^assets\/(?:voices|audio\/se)\/[\w.-]+\.mp3$/i.test(path||''))return null;
- try{const audio=new Audio(path);audio.addEventListener('ended',onFinish,{once:true});if(/^assets\/voices\//i.test(path))cqPlayVoice(audio);else{audio.volume=seVolume;audio.play().catch(()=>onFinish())}return audio}catch{return null}
+function playShopAudio(path,onFinish,isVoice=false){
+ if(!/^assets\/(?:voices|audio\/se)\/[\w./-]+\.mp3$/i.test(path||''))return null;
+ try{const audio=new Audio(cqAssetUrl(path));for(const event of ['ended','error','cq-play-failed'])audio.addEventListener(event,onFinish,{once:true});if(isVoice)cqPlayVoice(audio);else{cqSetSE(audio);audio.play().catch(onFinish)}return audio}catch{return null}
 }
 function shopExpressionVoice(key){
  if(screen!=='shop')return;
@@ -341,13 +355,12 @@ function shopExpressionVoice(key){
  if(shopExpression)applyCommonImages();
  const finish=()=>{if(serial!==shopExpressionSerial)return;shopExpression=null;shopExpressionAudio=null;if(shopExpressionTimer!==null){clearTimeout(shopExpressionTimer);shopExpressionTimer=null}if(screen==='shop')applyCommonImages()};
  const choose=arr=>Array.isArray(arr)&&arr.length?arr[Math.floor(Math.random()*arr.length)]:'';
- const fixed=collectionConfig.shopSE?.[key]||(key==='shopEnter'?choose(collectionConfig.voices?.[key]):(collectionConfig.voices?.[key]||[])[0]||'');
- const voice=key==='shopEnter'?'':choose(collectionConfig.shopRandomVoices?.[key]);
- // Both audio tracks start together; expression waits for the voice if available.
- const se=playShopAudio(fixed,()=>{});
- const spoken=playShopAudio(voice,finish);
+ const fixed=collectionConfig.shopSE?.[key]||'';
+ const voice=choose(collectionConfig.shopRandomVoices?.[key])||choose(collectionConfig.voices?.[key]);
+ const se=playShopAudio(fixed,()=>{},false);
+ const spoken=playShopAudio(voice,finish,true);
  shopExpressionAudio=spoken||se;
- if(!spoken){if(se){se.addEventListener('ended',finish,{once:true})}else shopExpressionTimer=setTimeout(finish,2000)}
+ if(!spoken){if(se){for(const event of ['ended','error','cq-play-failed'])se.addEventListener(event,finish,{once:true});shopExpressionTimer=setTimeout(finish,2000)}else shopExpressionTimer=setTimeout(finish,2000)}
 }
 function resetCollectionExpression(){
  collectionExpressionSerial++;
@@ -368,10 +381,10 @@ function collectionExpressionVoice(key){
  // SEがない場合・再生できない場合は2秒後に通常表情へ戻す。
  if(!/^assets\/(?:voices|audio\/se)\/[\w.-]+\.mp3$/i.test(path)){collectionExpressionTimer=setTimeout(finish,2000);return}
  try{
-  const audio=new Audio(path);collectionExpressionAudio=audio;if(/^assets\/voices\//i.test(path))cqPlayVoice(audio);else audio.volume=seVolume;
+  const audio=new Audio(cqAssetUrl(path));collectionExpressionAudio=audio;
   audio.addEventListener('ended',finish,{once:true});
-  audio.addEventListener('error',()=>{if(serial===collectionExpressionSerial){collectionExpressionTimer=setTimeout(finish,2000)}},{once:true});
-  if(!/^assets\/voices\//i.test(path))audio.play().catch(()=>{if(serial===collectionExpressionSerial){collectionExpressionTimer=setTimeout(finish,2000)}});
+  for(const event of ['error','cq-play-failed'])audio.addEventListener(event,()=>{if(serial===collectionExpressionSerial){clearTimeout(collectionExpressionTimer);collectionExpressionTimer=setTimeout(finish,2000)}},{once:true});
+  cqPlayVoice(audio);
  }catch(e){collectionExpressionTimer=setTimeout(finish,2000)}
 }
 // Collection voices are handled separately by the collection expression player.
@@ -380,7 +393,26 @@ fetch('data/collection.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(
 let battle=null;
 let battleLocked=false;const BATTLE_DELAY={startup:530,result:820,between:620,guestSupport:900,guestLead:550,victory:850};const sleep=ms=>new Promise(r=>setTimeout(r,ms));const battleAudio=new Audio();
 let bookSelected=null;const DIFFICULTIES=['EASY','NORMAL','HARD'];const DIFF_STATS={EASY:{hp:.75,atk:.75,def:.75,spd:1},NORMAL:{hp:1,atk:1,def:1,spd:1},HARD:{hp:1.5,atk:1.3,def:1.3,spd:1.2}};
-const lines=[{text:'今日も冒険する？'},{text:'準備はできてるよ。'},{text:'何か用？'}];
+let homeDialogueRows=[];
+fetch('data/home_dialogues.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{const rows=Array.isArray(data)?data:data?.dialogues;homeDialogueRows=Array.isArray(rows)?rows:[]}).catch(e=>console.warn('ホーム台詞読込失敗',e));
+function homeDialogueEligible(row){
+ if(!row||typeof row.text!=='string'||!row.text.trim()||!(Number(row.weight??10)>0))return false;
+ switch(row.type||'normal'){
+ case 'normal':return true;
+ case 'guest':return !!row.targetId&&equippedGuestIds().includes(row.targetId);
+ case 'scenario':{const record=state?.scenarios?.[row.targetId];return !!record&&(Number(record.clears)>0||Object.values(record.difficulties||{}).some(r=>Number(r?.clears)>0));}
+ default:return false;
+ }
+}
+function pickHomeDialogue(){
+ const eligible=homeDialogueRows.filter(homeDialogueEligible);
+ const alternatives=eligible.filter(row=>row.id!==previous);
+ const rows=alternatives.length?alternatives:eligible;
+ let roll=Math.random()*rows.reduce((sum,row)=>sum+Number(row.weight??10),0);
+ for(const row of rows){roll-=Number(row.weight??10);if(roll<0)return row;}
+ return rows[rows.length-1]||null;
+}
+
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`scale(${s})`;}addEventListener('resize',fit);fit();
 const SLOT_UNLOCK_COST={equipment:20,item:20,guest:20};
 function slotCost(kind){return Math.max(0,Math.floor(Number(commonAssets.slotUnlockCosts?.[kind]??SLOT_UNLOCK_COST[kind])||0))}
@@ -594,7 +626,7 @@ function currencyHTML(){const p=state.player;const fmt=n=>String(Math.max(0,Math
 // Stage 60: reward SE. S-rank equipment uses the special sound; other rewards use normal.
 const rewardSE={normal:'',sRank:''};
 fetch('data/reward_se.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(v=>{rewardSE.normal=v.normal||'';rewardSE.sRank=v.sRank||''}).catch(()=>{});
-function playRewardSE(row){randomVoice('reward');if(commonAssets.se?.rewardNormal?.path||commonAssets.se?.rewardS?.path){commonSE(String(row?.rank||'').toUpperCase()==='S'?'rewardS':'rewardNormal');return}const rank=String(row?.rank||'').toUpperCase();const path=rank==='S'?rewardSE.sRank:rewardSE.normal;if(!/^assets\/audio\/se\/[a-zA-Z0-9_-]+\.mp3$/.test(path||''))return;const audio=new Audio(path);audio.volume=0.8;audio.play().catch(()=>{});}
+function playRewardSE(row){randomVoice('reward');if(commonAssets.se?.rewardNormal?.path||commonAssets.se?.rewardS?.path){commonSE(String(row?.rank||'').toUpperCase()==='S'?'rewardS':'rewardNormal');return}const rank=String(row?.rank||'').toUpperCase();const path=rank==='S'?rewardSE.sRank:rewardSE.normal;if(!/^assets\/audio\/se\/[a-zA-Z0-9_-]+\.mp3$/.test(path||''))return;const audio=new Audio(path);cqSetSE(audio,0.8);audio.play().catch(()=>{});}
 let rewardAfterClose=null;function notifyDialog(title,message,artPath,onClose=null){rewardAfterClose=onClose;const box=$('reward-modal');$('reward-kind').textContent=title;$('reward-name').textContent=message;const art=$('reward-art');art.replaceChildren();art.classList.remove('reward-small-icon');art.hidden=!artPath;if(artPath){const img=document.createElement('img');img.src=artPath;img.alt='';img.onerror=()=>{art.textContent='画像未登録'};art.append(img)}box.classList.add('open');if(/獲得/.test(title))playRewardSE(null);$('reward-close').focus()}
 function hideBubble(){clearTimeout(bubbleTimer);$('bubble').hidden=true;if(voice){voice.pause();voice.currentTime=0;voice=null}}
 let queuedScreen=null;function go(id){if(!$(id))return;if(!state?.eventProgress)clearEventDarkWait();if(!state?.eventProgress)clearEventStepImage();if(busy){queuedScreen=id;return}busy=true;if(id==='shop'){document.activeElement?.blur?.();shopPortraitType=Math.random()<0.5?'A':'B';shopExpression=null;prepareShopPortraitEntry()}hideBubble();$('fade').classList.add('on');setTimeout(()=>{if(id==='shop')applyCommonImages();document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('active',e.id===id));screen=id;if(id==='home'&&!state?.eventProgress){music.eventOverride=null;music.keepAfterEvent=false;music.eventVolume=1;}if(id==='shop')shopExpressionVoice('shopEnter');else if(shopExpression!==null||shopExpressionAudio)resetShopExpression();if(id==='collection')collectionExpressionVoice('collectionEnter');else if(collectionExpression!==null||collectionExpressionAudio)resetCollectionExpression();$('bgm-settings').hidden=true;update();musicSync();if(state&&id!=='title'&&id!=='select')auto();applyCommonImages();refreshSharedBackButtons();$('fade').classList.remove('on');setTimeout(()=>{busy=false;if(queuedScreen){const next=queuedScreen;queuedScreen=null;if(next!==screen)go(next)}},250)},250)}
@@ -629,7 +661,20 @@ function renderSaves(){const root=$('save-list');root.replaceChildren();for(cons
 $('save').onclick=()=>{if(!saveSafe()||screen!=='home'){notice('手動セーブはホーム画面で行ってください。');return}modal('現在のデータを手動セーブ枠に保存しますか？',()=>{if(write(MANUAL))notice('手動セーブしました。')})};
 $('home-title-return').onclick=()=>{if(busy||screen!=='home'||!saveSafe())return;modal('オートセーブしてタイトルに戻りますか？',()=>{if(busy||screen!=='home'||!saveSafe())return;syncCollectionBook();if(!write(AUTO))return;go('title')})};
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-$('hero').onclick=()=>{if(!state)return;hideBubble();let choices=lines.map((_,i)=>i).filter(i=>i!==previous);if(!choices.length)choices=lines.map((_,i)=>i);const index=choices[Math.floor(Math.random()*choices.length)];previous=index;const line=lines[index];$('bubble').textContent=line.text;$('bubble').hidden=false;if(line.voice){voice=new Audio('assets/voices/'+line.voice);cqPlayVoice(voice);voice.onended=hideBubble;voice.onerror=()=>bubbleTimer=setTimeout(hideBubble,3000);}else bubbleTimer=setTimeout(hideBubble,3000)};
+$('hero').onclick=()=>{
+ if(!state||screen!=='home')return;
+ hideBubble();const line=pickHomeDialogue();if(!line)return;previous=line.id;
+ $('bubble').textContent=line.text;$('bubble').hidden=false;
+ const wait=Math.max(1000,Array.from(line.text).length*100);
+ const path=typeof line.voice==='string'?line.voice.replace(/^\//,''):'';
+ const resolved=path&&!path.includes('/')?'assets/voices/'+path:path;
+ if(/^assets\/(?:voices|audio\/se)\/[\w./-]+\.mp3$/i.test(resolved)){
+  const audio=new Audio(cqAssetUrl(resolved));voice=audio;
+  audio.addEventListener('ended',()=>{if(voice===audio)hideBubble()},{once:true});
+  for(const event of ['error','cq-play-failed'])audio.addEventListener(event,()=>{if(voice===audio){clearTimeout(bubbleTimer);bubbleTimer=setTimeout(hideBubble,wait)}},{once:true});
+  cqPlayVoice(audio,Number(line.voiceVolume??100)/100);
+ }else bubbleTimer=setTimeout(hideBubble,wait);
+};
 async function refreshCatalog(){
  const results=await Promise.all([...Object.keys(TYPES),'enemies','scenarios','events'].map(async k=>{
   const useApi=!chainQuestStaticHosting&&['scenarios','enemies'].includes(k);
@@ -1205,14 +1250,13 @@ $('battle-log').addEventListener('wheel',event=>{
 },{passive:false});
 function showBattleContinue(b){
  if(b!==battle||!b.ended||b.logBusy||b.logQueue.length)return;
- const btn=$('battle-return');btn.hidden=false;btn.textContent=(state?.eventBattlePending&&state?.eventProgress)?'イベントの続きへ':b.inAdventure?'結果を確認して次へ':'テスト選択へ戻る';
- btn.disabled=false;
+ const btn=$('battle-return');btn.hidden=true;btn.disabled=false;if(b.autoContinueQueued)return;b.autoContinueQueued=true;setTimeout(()=>{if(b!==battle||!b.ended)return;if(battleLocked||b.logBusy||b.logQueue.length){b.autoContinueQueued=false;showBattleContinue(b);return}btn.click()},350);
 }
 function battleDamage(atk,def){return def>=atk*3?0:Math.max(1,Math.floor(atk-def))}
 function startBattle(e,inAdventure=false){if(!state)return;if(inAdventure)achievementAdd("battles");if(state.eventBattlePending&&state.eventProgress)state.eventBattlePendingPortrait=true;const difficulty=inAdventure?(state.adventure?.difficulty||'EASY'):'NORMAL';const scenario=inAdventure?item('scenarios',state.adventure?.scenarioId):null;const scale=scenario?scenarioStats(scenario,difficulty):DIFF_STATS.NORMAL;const scaled=scaledEnemyStats(e,scale);const hp=scaled.hp;battleLocked=false;$('battle-log').replaceChildren();$('battle-return').hidden=true;battle={visibleLogs:[],logHistoryOffset:0,logQueue:[],logBusy:false,inAdventure,uses:inAdventure?state.adventure.uses:{},buffs:[],statuses:[],regens:[],selection:null,enemy:e,enemyHP:hp,enemyMaxHP:hp,enemyATK:scaled.atk,enemyDEF:scaled.def,enemySPD:scaled.spd,playerHP:effective('maxHp'),playerMaxHP:effective('maxHp'),guard:false,enemyGuard:false,enemyTurn:0,round:0,stolenCoins:{wallet:0,run:0},stealSucceeded:false,ended:false,log:[]};if(inAdventure&&state.adventure){const pending=safeCount(state.adventure.pendingTrapDamage);battle.playerHP=Math.max(1,battle.playerMaxHP-pending);state.adventure.pendingTrapDamage=0;auto()}musicSync();$('battle-enemy-art').style.setProperty('--cq-enemy-offset-y',`${Math.max(-300,Math.min(300,Number(e.imageOffsetY)||0))}px`);$('battle-enemy-art').style.setProperty('--cq-enemy-scale',`${Math.max(25,Math.min(250,Number(e.imageScale)||100))/100}`);$('battle-enemy-art').classList.remove('enemy-defeated','enemy-hit-flash');$('battle-enemy-art').innerHTML=imgHTML('enemies',e);$('battle-enemy-art').style.removeProperty('--enemy-status-mask');const enemyImage=$('battle-enemy-art').querySelector('img');if(enemyImage){const maskPath=enemyImage.getAttribute('src');if(maskPath)$('battle-enemy-art').style.setProperty('--enemy-status-mask',`url("${maskPath.replaceAll('\"','%22')}")`)}logBattle(`${e.name||e.id} が現れた！`);for(const row of [...equippedSkillChoices(),...weaponSkillChoices()].filter(x=>x.skillType==='passive')){const msgs=[...processEffects(row,'passive',row.name),...processEffects(row,'battle_start',row.name)];if(msgs.length)msgs.forEach(msg=>logBattle(`${row.name}：${msg}`))}for(const [kind,ids] of [['equipment',equippedEquipmentIds()],['items',equippedItemIds()]])for(const id of ids){const row=item(kind,id);if(row){const msgs=processEffects(row,'battle_start',row.name,kind==='equipment');if(msgs.length)msgs.forEach(logBattle)}}for(const id of equippedGuestIds()){const guest=item('guests',id);if(!guest)continue;const start=[...processGuestAutoEffects(guest,'battle_start',guest.name)];if(Number(state.guestAffection?.[id]||0)>=10)start.push(...processGuestAutoEffects(guest.affectionBonus,'battle_start',guest.name+'の絆'));if(start.length)start.forEach(logBattle)}if(!endCheck()){drawBattle();go('battle')}}
 function renderHP(id,label,current,max){const pct=Math.max(0,Math.min(100,Math.round(current/Math.max(1,max)*100)));$(id).innerHTML=`<div class="hp-caption">${id==='battle-player-hp'?'<strong>前田ノカ</strong>':''}<span>${current} / ${max}</span></div><div class="hp-track"><div class="hp-fill" style="width:${pct}%"></div></div>`}
-function drawBattle(){if(!battle)return;const enemyArt=$('battle-enemy-art');enemyArt.classList.toggle('enemy-defeated',battle.enemyHP<=0&&battle.koHideReady===true);enemyArt.classList.toggle('enemy-poisoned',battle.statuses.some(x=>x.target==='enemy'&&x.type==='poison'));for(const kind of ['burn','blind','silence','curse','sleep'])enemyArt.classList.toggle('enemy-'+kind,statusOn('enemy',kind));enemyArt.classList.toggle('enemy-paralyzed',battle.statuses.some(x=>x.target==='enemy'&&x.type==='paralysis'));$('battle-enemy-name').textContent=battle.enemy.name||battle.enemy.id;renderHP('battle-enemy-hp','敵 HP',battle.enemyHP,battle.enemyMaxHP);renderHP('battle-player-hp','前田ノカ HP',battle.playerHP,battle.playerMaxHP);for(const id of ['battle-attack','battle-defend','battle-item','battle-skill'])$(id).disabled=battle.ended;$('battle-return').hidden=!battle.ended||battle.logBusy||battle.logQueue.length;const locked=battleLocked||battle.ended||battle.logBusy||battle.logQueue.length;for(const id of ['battle-attack','battle-defend','battle-item','battle-skill'])$(id).disabled=locked}
-function playSE(path,volume=100){if(typeof path!=='string'||!/^assets\/(?:audio\/)?se\/[\w.-]+\.mp3$/i.test(path))return;try{battleAudio.pause();battleAudio.currentTime=0;battleAudio.src=path;battleAudio.volume=Math.max(0,Math.min(1,seVolume*Number(volume??100)/100));battleAudio.play().catch(e=>console.warn('SE再生失敗',path,e));}catch(e){console.warn('SE再生失敗',path,e)}}
+function drawBattle(){if(!battle)return;const enemyArt=$('battle-enemy-art');enemyArt.classList.toggle('enemy-defeated',battle.enemyHP<=0&&battle.koHideReady===true);enemyArt.classList.toggle('enemy-poisoned',battle.statuses.some(x=>x.target==='enemy'&&x.type==='poison'));for(const kind of ['burn','blind','silence','curse','sleep'])enemyArt.classList.toggle('enemy-'+kind,statusOn('enemy',kind));enemyArt.classList.toggle('enemy-paralyzed',battle.statuses.some(x=>x.target==='enemy'&&x.type==='paralysis'));$('battle-enemy-name').textContent=battle.enemy.name||battle.enemy.id;renderHP('battle-enemy-hp','敵 HP',battle.enemyHP,battle.enemyMaxHP);renderHP('battle-player-hp','前田ノカ HP',battle.playerHP,battle.playerMaxHP);for(const id of ['battle-attack','battle-defend','battle-item','battle-skill'])$(id).disabled=battle.ended;$('battle-return').hidden=true;const locked=battleLocked||battle.ended||battle.logBusy||battle.logQueue.length;for(const id of ['battle-attack','battle-defend','battle-item','battle-skill'])$(id).disabled=locked}
+function playSE(path,volume=100){if(typeof path!=='string'||!/^assets\/(?:audio\/)?se\/[\w.-]+\.mp3$/i.test(path))return;try{battleAudio.pause();battleAudio.currentTime=0;battleAudio.src=path;cqSetSE(battleAudio,Number(volume??100)/100);battleAudio.play().catch(e=>console.warn('SE再生失敗',path,e));}catch(e){console.warn('SE再生失敗',path,e)}}
 function actionSE(kind,row,action){if(kind==='attack'){for(const id of equippedEquipmentIds()){const weapon=item('equipment',id);const se=weapon?.attackSe||weapon?.se;if(se)return se;}return '';}if(kind==='enemy')return action?.se||row?.attackSe||row?.se||'';return row?.useSe||row?.se||''}
 function scaledEffectAmount(e,side,stat){
  const raw=Number(e?.amount)||0;
@@ -1225,7 +1269,7 @@ function numberEffect(e,defaultValue=0){const n=Number(e?.amount);return Number.
 const STATUS_NAMES={poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り'};
 function statusOn(side,type){return !!battle?.statuses?.some(x=>x.target===side&&x.type===type)}
 function statusResist(side,type){const rows=side==='enemy'?[battle.enemy]:[...equippedEquipmentIds().map(id=>item('equipment',id)),...equippedItemIds().map(id=>item('items',id)),...equippedGuestStats()];return Math.max(0,Math.min(100,rows.reduce((sum,row)=>sum+Number(row?.statusResistances?.[type]||0),0)))}
-function statusApply(side,type,e){const failed=`${side==='enemy'?'敵への':''}${STATUS_NAMES[type]}の付与に失敗した！`;if(!(Number(e.amount)>0))return failed;if(Math.random()*100>=Math.max(0,Math.min(100,Number(e.inflictChance??100))))return failed;if(Math.random()*100<statusResist(side,type))return `${side==='enemy'?'敵は':''}${STATUS_NAMES[type]}を防いだ！`;const duration=Math.max(1,Math.floor(Number(e.duration)||3));const old=battle.statuses.find(x=>x.target===side&&x.type===type);if(old){old.duration=Math.max(old.duration,duration);old.fresh=true;if(type==='paralysis')old.skipChance=Math.max(0,Math.min(100,Number(e.skipChance??50)));if(type==='poison'||type==='burn'){old.amount=Math.max(1,Math.floor(scaledEffectAmount(e,side)));old.amountMode=e.amountMode||'fixed';old.rawAmount=Number(e.amount)||1}}else battle.statuses.push({fresh:true,target:side,type,amount:type==='poison'||type==='burn'?Math.max(1,Math.floor(scaledEffectAmount(e,side))):Math.max(1,Number(e.amount)||1),amountMode:e.amountMode||'fixed',rawAmount:Number(e.amount)||1,skipChance:Number(e.skipChance??50),duration});return `${side==='enemy'?'敵は':''}${STATUS_NAMES[type]}状態になった！`}
+function statusApply(side,type,e){const failed=null;if(!(Number(e.amount)>0))return failed;if(Math.random()*100>=Math.max(0,Math.min(100,Number(e.inflictChance??100))))return failed;if(Math.random()*100<statusResist(side,type))return null;const duration=Math.max(1,Math.floor(Number(e.duration)||3));const old=battle.statuses.find(x=>x.target===side&&x.type===type);if(old){old.duration=Math.max(old.duration,duration);old.fresh=true;if(type==='paralysis')old.skipChance=Math.max(0,Math.min(100,Number(e.skipChance??50)));if(type==='poison'||type==='burn'){old.amount=Math.max(1,Math.floor(scaledEffectAmount(e,side)));old.amountMode=e.amountMode||'fixed';old.rawAmount=Number(e.amount)||1}}else battle.statuses.push({fresh:true,target:side,type,amount:type==='poison'||type==='burn'?Math.max(1,Math.floor(scaledEffectAmount(e,side))):Math.max(1,Number(e.amount)||1),amountMode:e.amountMode||'fixed',rawAmount:Number(e.amount)||1,skipChance:Number(e.skipChance??50),duration});return `${side==='enemy'?'敵は':''}${STATUS_NAMES[type]}状態になった！`}
 function wakeOnDamage(side,amount){if(!(Number(amount)>0)||!battle?.statuses)return '';const before=battle.statuses.length;battle.statuses=battle.statuses.filter(x=>!(x.target===side&&x.type==='sleep'));return before!==battle.statuses.length?`${side==='enemy'?(battle.enemy?.name||'敵')+'は':''}目を覚ました！`:''}
 function cleanseStatus(side,e){const kinds=e.cleanseType==='all'?Object.keys(STATUS_NAMES):[e.cleanseType||'poison'];const removed=battle.statuses.filter(x=>x.target===side&&kinds.includes(x.type));battle.statuses=battle.statuses.filter(x=>!removed.includes(x));return removed.length?`${side==='enemy'?'敵の':''}${removed.map(x=>STATUS_NAMES[x.type]).join('・')}が治った！`:'解除する状態異常がない。'}
 function statusDamageMultiplier(side){return statusOn(side,'burn')?.8:1}
@@ -1684,7 +1728,7 @@ async function takeTurn(action){
   if(battle){battle.preemptiveEffects=null;delete battle.preemptiveSuccess;}
   battleLocked=false;
   if(battle?.inAdventure&&state.adventure){state.adventure.hp=effective('maxHp');state.adventure.uses=battle.uses;auto()}
-  drawBattle();
+  drawBattle();if(battle?.ended)showBattleContinue(battle);
  }
 }
 
@@ -1748,7 +1792,7 @@ function treasureEvent(step,progress){
   if(trap&&Math.random()*100<chance)notice('宝箱の罠を解除した！');else if(trap&&Math.random()*100<Math.max(0,Math.min(100,Number(step.trapChance)||0))){commonSE('chestTrap');if(Math.random()*100<Math.min(100,resist))notice('罠耐性で被害を防いだ！');else{const damage=Math.max(0,Math.floor(Number(step.trapDamage)||0));if(state.adventure){state.adventure.pendingTrapDamage=safeCount(state.adventure.pendingTrapDamage)+damage;notice(`罠が発動！ 次の戦闘開始時に${damage}ダメージを受けた状態になる。`)}else{notice('罠が発動！！　ダメージ！')}}}
   const proceed=()=>{if(Number.isInteger(step.onSuccess))progress.index=step.onSuccess;auto();advanceEvent()};if(Array.isArray(step.rewards)&&step.rewards.length)eventRandomReward(step,proceed);else proceed()};
  if(!rank)button('開ける',()=>open(null));else if(keys.length===1)button('鍵を使って開ける',()=>open(keys[0]));else for(const key of keys)button(key.name+'で開ける',()=>open(key));
- button('見送る',skip);document.body.append(shade);commonSE('chestFound');randomVoice('chest');return false;
+ button('見送る',skip);$('stage').append(shade);commonSE('chestFound');randomVoice('chest');return false;
 }
 function eventStepGrant(kind,id){const row=item(kind,id);if(!row||state.inventory[kind]?.includes(id))return false;if(kind==='items'&&(row.bookmark||catalog.scenarios.some(c=>c.unlock?.type==='bookmark'&&c.unlock.itemId===id)))return grantBookmark(row);state.inventory[kind].push(id);return true}
 function runEvent(eventId,opts={}){if(state?.eventProgress)return false;novelResetHistory();$('novel-stage-art').replaceChildren();novelRestoreStandsAfterBattle=false;if(state)state.eventBattlePendingPortrait=false;clearEventStepImage();restoreEventBgm(true);const ev=item('events',eventId);if(!ev||!Array.isArray(ev.steps)||!ev.steps.length)return false;if(!eventAvailable(eventId))return false;state.flags??={};state.flags['event-viewed:'+eventId]=true;state.eventProgress={id:eventId,index:0,returnTo:opts.returnTo||'adventure',areaEvent:!!opts.areaEvent,guestChain:!!opts.guestChain,scenarioId:opts.areaEvent?state.adventure?.scenarioId:null,areaIndex:opts.areaEvent?state.adventure?.area:null};auto();advanceEvent();return true}
@@ -2028,13 +2072,13 @@ function advanceEvent(){const progress=state?.eventProgress;if(!progress)return;
 // Stage 17: standalone novel renderer. Event integration will call ChainQuestNovel.play(steps, options).
 let novelLastRenderedAt=0;const NOVEL_MIN_READ_MS=420;
 let novelSteps=[],novelIndex=0,novelReturn='adventure',novelExpression=0,novelVoice=null,novelOnComplete=null,novelChoiceEventNext=null;
-let novelAutoEnabled=localStorage.getItem('cq-novel-auto')==='1',novelAutoTimer=null,novelAutoReady=false;
-function novelAutoCancel(){clearTimeout(novelAutoTimer);novelAutoTimer=null;novelAutoReady=false}
+let novelAutoEnabled=localStorage.getItem('cq-novel-auto')==='1',novelAutoTimer=null,novelAutoReady=false,novelAutoReadMs=420;
+function novelAutoCancel(){clearTimeout(novelAutoTimer);novelAutoTimer=null;novelAutoReady=false;novelAutoReadMs=420}
 function novelAutoSchedule(){
  clearTimeout(novelAutoTimer);novelAutoTimer=null;
  if(!novelAutoEnabled||!novelAutoReady||novelHistoryOpen||novelInputSuspended||!$('novel-choices').hidden)return;
  const steps=novelSteps,index=novelIndex;
- novelAutoTimer=setTimeout(()=>{novelAutoTimer=null;if(!novelAutoEnabled||!novelAutoReady||novelSteps!==steps||novelIndex!==index||screen!=='novel'||novelInputSuspended||novelHistoryOpen)return;if(busy){novelAutoSchedule();return}novelAdvance()},Math.max(350,NOVEL_MIN_READ_MS-(Date.now()-novelLastRenderedAt)));
+ novelAutoTimer=setTimeout(()=>{novelAutoTimer=null;if(!novelAutoEnabled||!novelAutoReady||novelSteps!==steps||novelIndex!==index||screen!=='novel'||novelInputSuspended||novelHistoryOpen)return;if(busy){novelAutoSchedule();return}novelAdvance()},Math.max(350,novelAutoReadMs-(Date.now()-novelLastRenderedAt)));
 }
 function novelAutoButton(){const b=$('novel-auto');b.textContent='AUTO: '+(novelAutoEnabled?'ON':'OFF');b.setAttribute('aria-pressed',String(novelAutoEnabled));}
 $('novel-auto').onclick=()=>{novelAutoEnabled=!novelAutoEnabled;localStorage.setItem('cq-novel-auto',novelAutoEnabled?'1':'0');novelAutoButton();novelAutoSchedule()};
@@ -2228,7 +2272,9 @@ function novelRender(){
  novelApplySpeakerHighlight(step);
  const choices=$('novel-choices');choices.replaceChildren();const list=Array.isArray(step.choices)?step.choices:[];choices.hidden=!list.length;
  for(const choice of list){const b=document.createElement('button');b.textContent=choice.text||'選択';b.onclick=()=>{if(choice.cost&&!state.eventProgress?.recall&&!eventPayment(choice.cost)){notice('コイン・おくすり・アイテムが足りません。');return}if(choice.completeEvent&&state?.eventProgress)state.flags['event-complete:'+state.eventProgress.id]=true;if(Number.isInteger(choice.eventNext)&&state?.eventProgress&&choice.eventNext>=0&&choice.eventNext<(item('events',state.eventProgress.id)?.steps||[]).length){novelChoiceEventNext=choice.eventNext;novelEnd();return}if(typeof choice.next==='number'&&choice.next>=0&&choice.next<novelSteps.length){novelIndex=choice.next;novelRender()}else{novelIndex++;novelRender()}};choices.append(b)}
- const voicePath=shared?.voice||step.voice;if(voicePath&&typeof voicePath==='string'&&/^assets\/voices\/[\w./-]+\.mp3$/i.test(voicePath)){novelVoice=new Audio(voicePath);const audio=novelVoice;audio.addEventListener('ended',()=>{if(novelVoice!==audio)return;novelAutoReady=true;novelAutoSchedule()},{once:true});cqPlayVoice(audio,Number(shared?.voiceVolume??step.voiceVolume??100)/100)}
+ const voicePath=shared?.voice||step.voice;
+ const textWait=()=>{novelAutoReadMs=Math.max(1000,Array.from($('novel-text').textContent||'').length*100);novelAutoReady=true;novelAutoSchedule()};
+ if(voicePath&&typeof voicePath==='string'&&/^assets\/voices\/[\w./-]+\.mp3$/i.test(voicePath)){novelVoice=new Audio(voicePath);const audio=novelVoice;audio.addEventListener('ended',()=>{if(novelVoice!==audio)return;novelAutoReady=true;novelAutoSchedule()},{once:true});for(const event of ['error','cq-play-failed'])audio.addEventListener(event,()=>{if(novelVoice===audio)textWait()},{once:true});cqPlayVoice(audio,Number(shared?.voiceVolume??step.voiceVolume??100)/100)}else textWait();
 }
 function novelAdvance(){if(novelHistoryOpen||novelInputSuspended||!$('novel-choices').hidden||Date.now()-novelLastRenderedAt<NOVEL_MIN_READ_MS)return;novelIndex++;novelRender()}
 function clearNovelDialogueForTransition(){

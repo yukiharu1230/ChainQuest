@@ -1,5 +1,79 @@
 [
   {
+    "id": "V117",
+    "name": "宝箱3（旋律）",
+    "description": "",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0003.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "",
+            "expression": 0,
+            "text": "……。",
+            "keepStands": true,
+            "hidePortrait": true
+          }
+        ]
+      },
+      {
+        "type": "TREASURE",
+        "rewards": [
+          {
+            "kind": "coin",
+            "amount": 3,
+            "weight": 20
+          },
+          {
+            "kind": "items",
+            "amount": 100,
+            "weight": 10,
+            "id": "I019"
+          },
+          {
+            "kind": "items",
+            "amount": 100,
+            "weight": 10,
+            "id": "I022"
+          },
+          {
+            "kind": "items",
+            "amount": 100,
+            "weight": 10,
+            "id": "I021"
+          },
+          {
+            "kind": "items",
+            "amount": 100,
+            "weight": 5,
+            "id": "I023"
+          }
+        ],
+        "keyRank": 1,
+        "trapChance": 40,
+        "trapDifficulty": 20,
+        "trapDamage": 5,
+        "foundText": "宝箱を発見した！",
+        "openText": "宝箱を開けた！"
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/C002_adventure.jpg"
+  },
+  {
     "id": "V098",
     "name": "ユウママ用",
     "description": "",
@@ -9475,7 +9549,7 @@
         "type": "PAY",
         "coins": 1,
         "medicine": 0,
-        "onFailure": 12
+        "onFailure": 13
       },
       {
         "type": "NOVEL",
@@ -9502,7 +9576,7 @@
         "scope": "save",
         "operator": "gte",
         "value": 3,
-        "onFalse": 14
+        "onFalse": 16
       },
       {
         "type": "GIVE_EQUIPMENT",
@@ -9526,7 +9600,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 14
+        "next": 16
       },
       {
         "type": "NOVEL",
@@ -9537,6 +9611,22 @@
             "text": "嫌だよ。",
             "keepStands": true,
             "voice": "assets/voices/V010_005.mp3"
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 14
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "",
+            "expression": 0,
+            "text": "払うコインを持っていない！\n（※冒険中に取得したコインは使えない！）",
+            "keepStands": true,
+            "hidePortrait": true
           }
         ]
       },
@@ -11226,7 +11316,8 @@
             "speaker": "前田ノカ",
             "expression": 1,
             "text": "いいよー。",
-            "genericDialogueId": "generic_1"
+            "genericDialogueId": "generic_1",
+            "keepStands": true
           }
         ]
       },

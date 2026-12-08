@@ -1,6 +1,14 @@
 {
   "dialogues": [
     {
+      "id": "H008",
+      "text": "速さが二倍以上、差があると二回行動するよ！",
+      "voice": null,
+      "type": "normal",
+      "weight": 10,
+      "targetId": ""
+    },
+    {
       "id": "H007",
       "text": "眠りは行動不能、ダメージで起きるよ！",
       "voice": null,

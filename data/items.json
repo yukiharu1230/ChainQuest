@@ -1915,59 +1915,5 @@
       }
     ],
     "image": "assets/items/I906.png"
-  },
-  {
-    "id": "I907",
-    "name": "電脈の栞",
-    "description": "『電子芽吹く培養棟』を解放する栞。\nアイテムとして使用しても効果がある。",
-    "trapDisarm": 0,
-    "trapResist": 0,
-    "price": 5,
-    "usesPerAdventure": 1,
-    "autoRescue": "",
-    "rescueHp": 1,
-    "accuracyBonus": 0,
-    "dropRateBonus": 0,
-    "chestRateBonus": 0,
-    "useContext": "battle",
-    "keyRank": 0,
-    "availability": {
-      "shop": {
-        "type": "none",
-        "eventId": "",
-        "scenarioId": "C007",
-        "difficulty": "NORMAL",
-        "itemId": ""
-      }
-    },
-    "statusResistances": {
-      "poison": 0,
-      "paralysis": 0,
-      "burn": 0,
-      "blind": 0,
-      "silence": 0,
-      "curse": 0,
-      "sleep": 0
-    },
-    "effects": [
-      {
-        "attackCount": 1,
-        "amountMode": "percent",
-        "inflictChance": 100,
-        "immunityKind": "both",
-        "charges": 0,
-        "stealMode": "temporary",
-        "percent": 10,
-        "cleanseType": "poison",
-        "type": "damage_multiplier",
-        "trigger": "on_use",
-        "target": "enemy",
-        "stat": "atk",
-        "amount": 120,
-        "chance": 100,
-        "duration": 1
-      }
-    ],
-    "image": "assets/items/I028.png"
   }
 ]

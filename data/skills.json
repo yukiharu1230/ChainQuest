@@ -24,7 +24,7 @@
     "effects": [
       {
         "amountMode": "fixed",
-        "inflictChance": 50,
+        "inflictChance": 30,
         "immunityKind": "both",
         "charges": 0,
         "stealMode": "temporary",
@@ -51,7 +51,7 @@
         "type": "attack_multiplier",
         "target": "self",
         "stat": "atk",
-        "amount": 1.2,
+        "amount": 1.5,
         "chance": 100,
         "duration": 0,
         "trigger": "on_use"

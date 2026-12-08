@@ -38,7 +38,7 @@
   ],
   "openingEventId": "V001",
   "initialLoadout": {
-    "coins": 2,
+    "coins": 5,
     "medicine": 0,
     "equipment": [
       "S001"
@@ -53,7 +53,7 @@
     }
   },
   "slotUnlockCosts": {
-    "equipment": 30,
+    "equipment": 40,
     "item": 30,
     "guest": 50
   },

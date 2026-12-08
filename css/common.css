@@ -890,3 +890,14 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 #achievement-pane .ach-row{grid-template-columns:minmax(0,1fr) minmax(100px,1.5fr) 220px;column-gap:12px;min-height:27px}
 #achievement-pane .ach-row strong{text-align:right;font-variant-numeric:tabular-nums}
 #achievement-pane .ach-row progress{display:block;min-width:0;margin:0;box-sizing:border-box}
+
+/* Landscape chest modal stays inside the scaled game stage. */
+.cq-treasure-overlay{position:absolute;inset:0;padding:30px;box-sizing:border-box}
+.cq-treasure-card{width:1100px;max-width:100%;max-height:850px;box-sizing:border-box;overflow:auto;display:grid;grid-template-columns:420px minmax(0,1fr);align-items:center;gap:18px 30px;padding:35px;font-size:30px}
+.cq-treasure-card h3{grid-column:1/-1;margin:0;font-size:38px}
+.cq-treasure-image{grid-column:1;grid-row:2/4;width:100%;height:340px;margin:0}
+.cq-treasure-card p{grid-column:2;margin:0;overflow-wrap:anywhere}
+.cq-treasure-buttons{grid-column:2;margin:0;gap:15px}
+.cq-treasure-card:not(:has(.cq-treasure-image)) p,.cq-treasure-card:not(:has(.cq-treasure-image)) .cq-treasure-buttons{grid-column:1/-1}
+#picker .picker-actions{display:flex;justify-content:center;align-items:center;gap:20px}
+#picker .picker-actions .btn{align-self:auto;min-width:0}
