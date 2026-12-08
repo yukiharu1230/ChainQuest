@@ -1,5 +1,55 @@
 [
   {
+    "id": "K205",
+    "name": "眠鱗粉",
+    "description": "",
+    "rank": "C",
+    "gachaWeight": 10,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": false,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "inflictChance": 50,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "sleep",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "attackCount": 1,
+        "chance": 100,
+        "duration": 2,
+        "trigger": "on_use"
+      }
+    ],
+    "levels": {
+      "2": {
+        "effects": []
+      },
+      "3": {
+        "effects": []
+      }
+    }
+  },
+  {
     "id": "K204",
     "name": "ギガインパクト",
     "description": "",

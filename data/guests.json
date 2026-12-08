@@ -1,5 +1,68 @@
 [
   {
+    "id": "G014",
+    "name": "リュシー",
+    "description": "",
+    "supportMessage": "{guest}の支援！ {effects}",
+    "activeSkill": {},
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "C",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "hpBonus": 0,
+    "atkBonus": 0,
+    "defBonus": 0,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "affectionEventId": "",
+    "affectionBonus": {
+      "statusResistances": {}
+    },
+    "availability": {
+      "gacha": {
+        "type": "",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "effects": []
+      },
+      "3": {
+        "effects": []
+      }
+    },
+    "affectionVoice": {
+      "paths": [],
+      "chance": 100,
+      "volume": 100
+    },
+    "autoSkillVoice": {
+      "paths": [],
+      "chance": 100,
+      "volume": 100
+    },
+    "manualSkillVoice": {
+      "paths": [],
+      "chance": 100,
+      "volume": 100
+    }
+  },
+  {
     "id": "G013",
     "name": "雛森さくら（CS）",
     "description": "行動後、敵の能力低下。",

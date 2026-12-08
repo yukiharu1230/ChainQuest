@@ -11342,7 +11342,15 @@
         "lines": [
           {
             "speaker": "カード屋",
-            "text": "ようこそ。コインを賭けて、ハイ＆ローを一勝負いかがですか？"
+            "text": "ようこそ。コインを賭けて、ハイ＆ローを一勝負いかがですか？",
+            "stands": [
+              {
+                "image": "assets/characters/lucie_00.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 145
+              }
+            ]
           },
           {
             "speaker": "前田ノカ",
@@ -11420,7 +11428,10 @@
       {
         "type": "EVENT_END"
       }
-    ]
+    ],
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
   },
   {
     "id": "V050",
