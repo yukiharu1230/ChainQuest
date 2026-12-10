@@ -901,3 +901,26 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 .cq-treasure-card:not(:has(.cq-treasure-image)) p,.cq-treasure-card:not(:has(.cq-treasure-image)) .cq-treasure-buttons{grid-column:1/-1}
 #picker .picker-actions{display:flex;justify-content:center;align-items:center;gap:20px}
 #picker .picker-actions .btn{align-self:auto;min-width:0}
+
+/* Achievement overview: fixed canvas, two pages, no scrolling. */
+#collection #achievement-pane{overflow:hidden;justify-content:flex-start;gap:6px;padding:12px 18px}
+.ach-stats-body{display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:0;gap:2px}
+#achievement-pane .ach-stats-body h3{margin:2px 0;font-size:22px}
+#achievement-pane .ach-stats-body .ach-row{min-height:23px}
+#achievement-pane .ach-stats-body .ach-grid{row-gap:3px}
+.ach-page-nav{display:flex;align-items:center;justify-content:center;gap:24px;flex:none;height:42px}
+.ach-page-nav button{width:90px;height:38px;background:#253049;color:white;border:1px solid #bca678;border-radius:6px;font-size:23px;cursor:pointer}
+.ach-page-nav button:disabled{opacity:.35;cursor:default}
+#collection #achievement-art > img{position:absolute;inset:0}
+.achievement-loadout{position:absolute;left:110px;right:24px;bottom:125px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,132px);gap:6px;padding:10px;background:rgba(17,20,35,.82);border:1px solid #bca678;border-radius:12px;color:white}
+.ach-loadout-card,.ach-guest-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;text-align:center;gap:3px}
+.ach-loadout-card.locked{visibility:hidden}
+.ach-loadout-card small{font-size:17px;color:#f2dba4}
+.ach-loadout-image{height:72px;width:100%;display:flex;align-items:center;justify-content:center}
+#collection #achievement-art .ach-loadout-image img{width:100%;height:100%;object-fit:contain;transform:none;position:static}
+.ach-card-name{font-size:18px;line-height:1.15;overflow-wrap:anywhere;max-width:100%;color:white}
+.ach-guest-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;flex:1;min-height:0}
+.ach-guest-card{border:1px solid #75694e;border-radius:8px;background:#25304988;padding:6px}
+.ach-guest-image{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
+.ach-guest-image img{width:100%;height:100%;object-fit:contain}
+.ach-bond{font-size:19px;color:#ffc4dc;white-space:nowrap}
