@@ -6072,7 +6072,7 @@
           {
             "speaker": "メトラ",
             "expression": 1,
-            "text": "今、この国のメロディがめちゃくちゃになっているんだ。旋律を司る天候が荒れ\n楽器たちは調子を狂わせている。……救世主（調律師）、そして導き手。\n旋律郷のリズムをどうか取り戻してほしい。",
+            "text": "今、この国のメロディがめちゃくちゃになっているんだ。旋律を司る天候が荒れ\n楽器たちは調子を狂わせている。……救世主、そして導き手。\n旋律郷のリズムをどうか取り戻してほしい。",
             "keepStands": true,
             "stands": [
               {
@@ -21875,7 +21875,7 @@
         "lines": [
           {
             "speaker": "神結",
-            "expression": 0,
+            "expression": 1,
             "text": "おお！ そなた達が異界より訪れし救世主と導き手か！　妾は天桜神結。\nこの地を治める姫巫女じゃ！",
             "keepStands": true,
             "voice": "assets/voices/V099_001.mp3",
@@ -21894,7 +21894,7 @@
           },
           {
             "speaker": "雛森さくら",
-            "expression": 0,
+            "expression": 4,
             "text": "よろしくぅ！　わぁ～桜がいっぱいで、すっごく綺麗な場所だね！",
             "keepStands": true,
             "voice": "assets/voices/V099_002.mp3",
@@ -21919,7 +21919,7 @@
           },
           {
             "speaker": "神結",
-            "expression": 0,
+            "expression": 4,
             "text": "ふふん！ 今は一年で最も桜が美しい時期じゃからの！\nじゃが、花見をしておる場合ではないぞ！　妾はこれより\n天桜神社へ向かわねばならぬのじゃ！",
             "keepStands": true,
             "voice": "assets/voices/V099_003.mp3",
@@ -21929,7 +21929,7 @@
           },
           {
             "speaker": "神結",
-            "expression": 0,
+            "expression": 1,
             "text": "本来ならば護衛を伴うのじゃが、今年は道中の妖怪が手強くて敵わん……。\n救世主よ、妾を神社まで送り届けてはくれぬか？",
             "keepStands": true,
             "voice": "assets/voices/V099_004.mp3",
@@ -21954,14 +21954,14 @@
         "lines": [
           {
             "speaker": "前田ノカ",
-            "expression": 0,
+            "expression": 3,
             "text": "フッ、なら花見がてら参りましょう。",
             "keepStands": true,
             "voice": "assets/voices/V099_005.mp3"
           },
           {
             "speaker": "神結",
-            "expression": 0,
+            "expression": 3,
             "text": "ほぉ……手練れの護衛どもが手を焼く妖怪を相手に物見遊山気分か。\nいやはや、噂に違わぬ豪胆ぶりじゃのう。",
             "keepStands": true,
             "voice": "assets/voices/V099_006.mp3",
@@ -21973,21 +21973,21 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 6
+        "next": 5
       },
       {
         "type": "NOVEL",
         "lines": [
           {
             "speaker": "前田ノカ",
-            "expression": 0,
+            "expression": 2,
             "text": "拙者、報酬はしっかりいただく侍！",
             "keepStands": true,
             "voice": "assets/voices/V099_007.mp3"
           },
           {
             "speaker": "神結",
-            "expression": 0,
+            "expression": 2,
             "text": "くふふ、抜かりないのう！　良いことじゃ！　神社に無事着いた暁には\nたんまりと褒美を授けてやるゆえ、存分に働くがよい！",
             "keepStands": true,
             "voice": "assets/voices/V099_008.mp3",
@@ -21998,15 +21998,11 @@
         ]
       },
       {
-        "type": "JUMP_EVENT",
-        "next": 6
-      },
-      {
         "type": "NOVEL",
         "lines": [
           {
             "speaker": "雛森さくら",
-            "expression": 0,
+            "expression": 4,
             "text": "ふふっ。桜のカーペットを歩いてるみたいで楽しいね！　さあ、世界を救う旅の始まりだ♪",
             "keepStands": true,
             "voice": "assets/voices/V099_009.mp3",
@@ -22022,7 +22018,7 @@
           },
           {
             "speaker": "神結",
-            "expression": 0,
+            "expression": 1,
             "text": "並の人間ならば、この濃密な妖気だけで震え上がって動けぬというのに……。\n見事な肝の据わりようじゃのう。ん……ンァ！？　こやつ、よく見たら尻尾生えとる！！",
             "keepStands": true,
             "voice": "assets/voices/V099_010.mp3",
@@ -22059,7 +22055,7 @@
         "lines": [
           {
             "speaker": "雛森さくら",
-            "expression": 0,
+            "expression": 1,
             "text": "あの大きな桜の木を目指して進めばいいんだよね！",
             "keepStands": true,
             "voice": "assets/voices/V100_001.mp3",
@@ -22084,7 +22080,7 @@
           },
           {
             "speaker": "神結",
-            "expression": 0,
+            "expression": 3,
             "text": "うむ、一山登る程度の距離じゃが、気を抜くでないぞ。",
             "keepStands": true,
             "voice": "assets/voices/V100_002.mp3",
@@ -22103,7 +22099,7 @@
           },
           {
             "speaker": "雛森さくら",
-            "expression": 0,
+            "expression": 1,
             "text": "春になると、妖怪も元気になるの？",
             "keepStands": true,
             "voice": "assets/voices/V100_003.mp3",
@@ -22113,13 +22109,13 @@
             "standExpressionChanges": [
               {
                 "position": "right",
-                "expression": 1
+                "expression": 6
               }
             ]
           },
           {
             "speaker": "神結",
-            "expression": 0,
+            "expression": 2,
             "text": "人と共に生きる穏やかな妖怪は問題ないのじゃが……。\n人に仇なす厄介な連中は彼奴の瘴気に当てられて、ここぞとばかりに騒ぎ出すのじゃ。",
             "keepStands": true,
             "voice": "assets/voices/V100_004.mp3",
@@ -22134,7 +22130,7 @@
         "lines": [
           {
             "speaker": "雛森さくら",
-            "expression": 0,
+            "expression": 2,
             "text": "ほわぁ！　出たー！　妖怪だー！",
             "keepStands": true,
             "voice": "assets/voices/V100_005.mp3",
@@ -22144,21 +22140,44 @@
             "standExpressionChanges": [
               {
                 "position": "right",
-                "expression": 5
+                "expression": 4
               }
             ],
             "choices": [
               {
                 "text": "明るいうちから出ちゃダメでしょ！",
-                "eventNext": 3
+                "eventNext": 6
               },
               {
                 "text": "どんなに敵っぽくても、まずは対話です！　ディリャァホバチョオ！",
-                "eventNext": 5
+                "eventNext": 8
               }
             ]
           }
         ]
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0016.mp3",
+        "volume": 100
+      },
+      {
+        "type": "SHOW_IMAGE",
+        "imageAction": "show",
+        "path": "assets/enemies/E076.png",
+        "scale": 100,
+        "x": 0,
+        "y": 0,
+        "advance": "click",
+        "seconds": 3
+      },
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0013.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
       },
       {
         "type": "NOVEL",
@@ -22190,7 +22209,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 7
+        "next": 10
       },
       {
         "type": "NOVEL",
@@ -22232,7 +22251,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 7
+        "next": 10
       },
       {
         "type": "NOVEL",
@@ -27124,5 +27143,2962 @@
     "afterOnceMode": "random",
     "afterOnceEventId": "",
     "eventBackground": "assets/backgrounds/V116_event.jpg"
+  },
+  {
+    "id": "V118",
+    "name": "EASY1（大聖堂）",
+    "description": "聖女と流星の降臨",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "どひゃぁああああっ！！　まままま、まさか！！　救世主様と導き手様が！\nこの世界に舞い降りてくださった！？　ぬぁああんという奇跡ぃい……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "わわ！　す、すごい、熱烈に歓迎されてるね……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "わ、わたくし、エトワリーヌと申しますわ！　どうかお二方の降臨を記念して\nこの丘に銅像を建てる許可を！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "ちょ、ちょ、ちょっと落ち着いて！　いったん、落ち着こ？",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "特別にサインしてあげよう！",
+                "eventNext": 1
+              },
+              {
+                "text": "等身大サイズで頼むよチミィ",
+                "eventNext": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "特別にサインしてあげよう！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "ひええ～～なんという慈愛！　わたくし感動でぶっ倒れてしまいますわ～！　ぬ～ん！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "等身大サイズで頼むよチミィ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "承知いたしましたわ！　純金でお作りいたします！！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "はいはい、エト。二人も忙しい中来てくれたんだ、あまり困らせては駄目だよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "やあ救世主、導き手、僕はリオネル。彼女と同じ大聖堂の観測者だ。よろしくね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "よろしくね、リオネルくん！　エトワリーヌちゃんも！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "名前を……！　わたくしの名前をお呼びに……ゴハァッ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "やれやれ、まったく。ごめんね、普段は優秀な修道女なんだけどね。ほら、エト！\n二人にお願いしたいことがあるんだろう？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "そ、そうでした！　実は近頃、星々の輝きに不可解な異変が生じておりますの。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "どうか大聖堂までお越しくださいませ。詳しくご説明いたしますわ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "うん！　困ってるなら、リュシーたちに任せてね！　行こう救世主ちゃん！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V119",
+    "name": "EASY3（大聖堂）",
+    "description": "星々の正体",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "ねえねえ、エトワリーヌちゃん。ここの星たちって、どこへ流れていくの？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "あの星々はただの天体ではございません。その一つ一つが\nこことは異なる世界と結びついております",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "わたくしたちは星の輝きや流れから、それぞれの世界の様子を\n観測する役目を与えられておりますわ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "じゃあ、あの星の向こうにも、誰かが暮らしてるんだね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "ええ。数多の命が、それぞれの運命を紡いでおりますの。",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "数えきれないほどの世界があるんだね",
+                "eventNext": 1
+              },
+              {
+                "text": "旅行先に困らないね",
+                "eventNext": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "数えきれないほどの世界があるんだね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "幾千、幾万もの世界が織りなすこの星空を眺めていると\n時が経つのも忘れてしまいますわ。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "旅行先に困らないね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "ふふっ、確かにそうでございますわね。きっと一生かかっても\n回りきれないほど、素敵な世界が待っていることでしょう。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "わくわくしちゃうね！ 星の数だけ\nまだまだ知らない景色があるってことだもんね！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "その通りでございますわ。……そして、そんな美しき星々に\nいま問題が――",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……止まって、みんな。あそこに何かいる……！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "あれは……！　魔物！？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "あわわ、大変だ！　こっちに向かってくるよ！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "さすが救世主様！　今の雄姿も銅像にいたしましょう！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "あはは、このままじゃ銅像だらけになっちゃいそうだね。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V120",
+    "name": "EASY5（大聖堂）",
+    "description": "観測者たち",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "わたくしたちは皆、輪廻転生の流れから溢れ落ちた魂なのですわ",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "溢れ落ちた魂……？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "本来なら別の命へ生まれ変わるはずだった魂が、星神の導きで輪廻から外れて\nここに辿り着くんだ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "この地に辿り着いた時、星々を見守ることが己の役目なのだと皆、理解いたします。\nわたくしたちは観測者たる星神オルビス様を信仰し、その役目を果たすのですわ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "改めまして救世主様、導き手様、ようこそ、わたくしたちの大聖堂へ！",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "大切な役目なんだね",
+                "eventNext": 1
+              },
+              {
+                "text": "それはあなたたちにとって幸せなこと？",
+                "eventNext": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "大切な役目なんだね",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "ええ、その通りでございますわ。星神オルビス様から賜ったこの役目に\nわたくしたちは皆、深い誇りを抱いておりますのよ。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "それはあなたたちにとって幸せなこと？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "わたくしたちにとって、星を見守ることが存在意義であり自然なことですが\n星神様から賜ったこの静かな日々を、わたくしは確かに愛おしいと思っておりますわ。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "まあ、ずっと星を眺めているだけなんて、少し退屈な気もするけどね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "まあ！　星々は毎日異なる輝きを見せてくださいますのよ？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "そうだね。星の一つ一つに物語があって、そこに生きる人々が様々な輝きを見せる。\nそれはとても魅力的で興味深いよね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "ふふっ、なんだか二人の話を聞いてると、リュシーまで星を見るのが\n楽しみになってきちゃった！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V121",
+    "name": "EASY7（大聖堂）",
+    "description": "星に刻まれた傷",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "こちらをご覧くださいませ。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "……星に傷がついてる。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "星に与えられた影響は、その大きさに応じて世界の運命に反映されます。\nこの星と結びついた世界では、今まさに大きな災厄が世界を飲み込もうとしておりますわ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "そんな……！ あの星の向こうで暮らしてる人たちはどうなっちゃうの……！？\nリュシーたちに何かできることはないの？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……残念ながら、星の傷を消すことはできませんわ。世界は星に刻まれた運命からは\n逃れられないのです。",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "助けに行かなきゃ！",
+                "eventNext": 2
+              },
+              {
+                "text": "誰かが星を傷つけたの？",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "助けに行かなきゃ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "救世主様。そのお気持ちは尊いものですが……、わたくしたち観測者に許されているのは\n見守ることだけ。運命の糸に直接触れることは叶いません。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "誰かが星を傷つけたの？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……星を傷つけるなど、人の手には余る所業でございます。ですが、星と繋がる\nこの地で何か異変が起きているのは確かですわ。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "ねえ、もしかして……、さっき現れた魔物と何か関係があるんじゃないの？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……ええ、無関係とは思えませんわ。近頃になって魔物が急に現れ始めたのと\n星に傷ができ始めたのは同じ頃……偶然の一致とは考えにくいですわね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "本来、星神様の加護厚き聖域で、魔物など生まれるはずもないのですが\n……そちらも未だ原因不明のままなのですわ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "そっか……、なら原因を突き止めて、はやく異変を解決しないとね！\nきっと星神様も、この危機を放っておけなくて救世主ちゃんを呼んだんだよ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "ああ……っ！ なんという尊いお言葉……！ まるで聖典の一節のような慈愛……。\n己の危険も顧みず聖域の危機に立ち向かおうとなさるそのお姿\nまさしく救世主様と導き手様の輝きそのものでございますわ……！　わたくし、感動で胸が――",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……！？　これは……、星の光が急速に濁り始めている……？\nこんなこと今まで……、一体何が……？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "あっ！　見て、あそこ！ すごく大きな魔物が、まっすぐ星に向かって飛んでいくよ……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "まずいですわ……！ あれほどの巨体、ひとたび星に触れれば\nその世界ごと砕け散りかねません！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "この距離からじゃ、今から追いかけても間に合わない。……いや、速度が落ちた？\nあれは……まさか選り好みしているのか？　どうやら、特に強い輝きを放つ星に引き寄せられているみたいだ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "そういうことなら……！　みんな目を閉じてて！　いくよ！　こっちを見なさーい！　ペカァー！！！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "まあああぁああっ！ なんという神々しい輝き……！ まさしく夜空を駆ける導きの星……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "ははっ……世界を内包する星の輝きを瞬間的とはいえ凌駕するとはね。\nさすがは流れ星、恐れ入るよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "魔物が進路を変え、こちらに向かってきますわ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "よし！　救世主ちゃん、あそこに見える丘に誘導して迎え撃とう！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V122",
+    "name": "EASY9（大聖堂）",
+    "description": "星を蝕む魔物",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "星々を傷つけていたのはあなたたちでしたのね。星神様の御膝元を穢し\nあまつさえ尊い星に牙を剥くなど……、世界を災厄に陥れたその罪、この聖域の観測者として\n決して許すわけにはまいりませんわ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "星にはね、たくさんの人の想いや願いが詰まっているんだよ……！ \nもうこれ以上、傷つけさせたりしないからね！",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "星の嘆きをその身で味わうがいい！",
+                "eventNext": 1
+              },
+              {
+                "text": "星に代わっておしおきよ！",
+                "eventNext": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "星の嘆きをその身で味わうがいい！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "はあああん、聖典入りですぅう！　救世主様のその神々しいお姿\nわたくし、網膜に永遠に焼き付けておきますわぁああ！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "星に代わっておしおきよ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "スター・クライシス・パワーーー！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "気は抜かない方がいいよ。こいつはそこらの魔物とは別格だ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "星神オルビス様、どうかお二方にご加護を……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "くるよ、救世主ちゃん！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V123",
+    "name": "EASY10（大聖堂）",
+    "description": "星空の安寧",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "魔物に乱された星々の流れも無事落ち着いたようですわ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "よかったぁ……。でも、傷ついた星は戻らないんだよね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "一度刻まれた傷跡は、消えることはないのかもしれません。\n――けれど、まだ光が失われたわけではございませんわ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "あの星が再び穏やかな輝きを取り戻せるよう、観測者として見守り\n祈りを捧げ続けること……それが、わたくしたちにできる精一杯の務めでございますわ。",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "厄災を払い除ける、目力で！",
+                "eventNext": 1
+              },
+              {
+                "text": "どんな運命でも変えられるはずだよ",
+                "eventNext": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "厄災を払い除ける、目力で！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "えっ、目力！？ ええっと、こう……かなっ？ フン！　ふぬぬぬぬ！\n厄災よ、去れぇーー！！！　キエーー！！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "うおおお！！　導き手様ったら、なんて麗しく可愛らしい、おめめぇええ！\nその永久保存版級の眼差しがあれば、厄災もすっかり逃げていきますわー！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "どんな運命でも変えられるはずだよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……刻まれた運命を……？　ええ、そうですわね。諦めて祈るだけではなく\n前を向いて歩む力こそが運命を動かすのかもしれませんわ。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……見守る……ね。そう、ここにはないんだ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "リオネルくん？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "ううん。なんでもないよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "さて！　お二方の偉業を後世に伝えるため、早速記念碑の準備を！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "あわわ、一体いくつ建てるつもりなの！？",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V124",
+    "name": "NORMAL1（大聖堂）",
+    "description": "消えた観測記録",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "まあああ、なんという神々しいタイミング……！ やはりお二人は、この聖域が\n最も必要とする時に必ず現れてくださる運命なのですわね……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "わわっ！　エトワリーヌちゃん、また何かあったの？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "実は観測記録の一部が何者かに持ち去られてしまいましたの！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "なにそれ、泥棒ってこと！？　聖域の大事なものを盗むなんて許せないよ！\nすぐに取り戻さなくっちゃね！",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "まずは被害状況の確認と目撃者の聞き込みからだ！",
+                "eventNext": 1
+              },
+              {
+                "text": "こっちのホシ（犯人）はノカに任せな、なんつって",
+                "eventNext": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "まずは被害状況の確認と目撃者の聞き込みからだ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "はっ、警部！ 犯人の足跡はリュシーが絶対に見つけ出してみせますっ！\nよし現場検証だっ！　捜査は足で稼げぇい！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "こっちのホシ（犯人）はノカに任せな、なんつって。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "ぎょひぃーっ！ なぁんてウイットに富んだお言葉！　聖典入りです！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "やあ、二人とも。また来てくれたんだね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "リオネルくん！　聞いたよ、観測記録がなくなっちゃったんだってね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "うん、そうなんだ。僕も今探してきたところだよ。やっぱりどこを探しても見つからない。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "そっかぁ……。魔物が現れる理由もまだ分かってないのに、観測記録まで消えちゃうなんて。\n……ねえ、この二つの事件って関係があったりするのかな？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……はっ、言われてみれば……。奪われた記録には、確かに魔物に傷つけられた\n星々のデータが記されておりましたわ。……でも一体何のために……？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "謎が謎を呼ぶ展開だね……！　でも大丈夫！　どんな事件も救世主ちゃんとリュシーで\n全部暴いてみせるよっ！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V125",
+    "name": "NORMAL3（大聖堂）",
+    "description": "選ばれなかった魂",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "そういえば、二人はこの世界での用事が済んだら、また別の世界へ行くんだよね？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "うん！　まだまだ見てみたい景色がいっぱいあるからね！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……そうか。君たちにとってはここも数ある景色のひとつに過ぎないんだもんな。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "リオネルくんも、いろんな景色を見てみたいって思ったりする？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "さあ、どうだろうね。綺麗な景色を見るのも悪くないけれど、僕が本当に求めているのは\n辿り着く場所じゃない。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "……んー、ごめんね、リュシーちょっと難しく考えられないや。\nリオネルくんが一番求めているものって、いったい――",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "皆様！　異常事態発生です！　街道の向こうで空間座標に異常な乱れが生じておりますわ！",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "ただちに現場へ急行するぞぉぅ！",
+                "eventNext": 1
+              },
+              {
+                "text": "やはり……そう来たか",
+                "eventNext": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "ただちに現場へ急行するぞぉぅ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "ラジャー！！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "やはり……そう来たか。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "うぇ！？　気づいている！？　すでに真相に気づいちゃってる！？",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V126",
+    "name": "NORMAL5（大聖堂）",
+    "description": "衣なき者への福音",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "空間の乱れはこの辺りで計測されたはずですわ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "でも何もおかしな場所はないね……、ん～？　くんくん……あれ？\nなんだろう、油の匂い……？",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ポテクワイア",
+            "expression": 0,
+            "text": "おお、衣なき者たちよ！　黄金の救済を受けるがよい！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "なっ！？　え……？　ん！？　聖歌隊の……ポテト！？\nフライドポテトの聖歌隊が喋っておりますわ！？",
+            "keepStands": true
+          },
+          {
+            "speaker": "ポテクワイア",
+            "expression": 0,
+            "text": "万物は揚げられることでカラッと完成する！　汝らにも聖油の祝福を授けようぞ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "ええっ！？　リュシーたち、カラッと揚げられちゃう！？",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "サイドメニューは結構です！",
+                "eventNext": 2
+              },
+              {
+                "text": "しなしなorカリカ～リ？",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "サイドメニューは結構です！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "だ、ダイエット中なんです！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "しなしなorカリカ～リ？",
+            "keepStands": true
+          },
+          {
+            "speaker": "ポテクワイア",
+            "expression": 0,
+            "text": "なんと冒涜的な言葉を口にするのだ……！ 湿気に屈し、己を見失った\n軟弱な姿など我らは認めぬ！ ただカリッカリッのみが、試練を乗り越えた者の証なのだ！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ポテクワイア",
+            "expression": 0,
+            "text": "いざ、聖油の洗礼を！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "お二方を揚げようなどと！　万死に値しますわぁああ！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ポテクワイア",
+            "expression": 0,
+            "text": "グゥ……この地の調査は済んだ……いずれ黄金の輝きが\nこの空を覆うであろう……ｼﾅｧｼﾅｧ～！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "調査……？　どこか別の場所から来たのかな？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "聖域の結界は外の世界からの干渉を完全に遮断しているはず……。\nそれなのに、これほど高度な知性と独自の教義を持つ存在が現れたということは\n――先ほどの空間の歪みは、まさか別の世界と接続した……？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "もし外部からの偵察が入り込んでいるのだとしたら……\nわたくしたちの想像以上に深刻な事態かもしれませんわね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……聞いていた話と違うじゃないか……。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "えっ？　リオネルくん、どうかした？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……僕は少し調べたいことができた。先に戻ってるね。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……リオネル？",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V127",
+    "name": "NORMAL7（大聖堂）",
+    "description": "読めるはずのない書物",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "救世主様、導き手様。こちらへ……。え？　……リオネル。あなた、それ……。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "あれ、その手に持ってるのって、なくなった観測記録だよね？\nよかった、見つかったんだね！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "……えっと、リオネルくん？",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "犯人はキミだね",
+                "eventNext": 2
+              },
+              {
+                "text": "もう隠すのはやめたの？",
+                "eventNext": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "犯人はキミだね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……やっぱりね。ずっとどこかで見透かされているような気がしていたんだよ。\n……さすがは救世主というところかな。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "もう隠すのはやめたの？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "すでに気づいている君の前で、白々しく芝居を続けるほど僕も野暮じゃないさ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……リオネル……あなたが持ち去ったのですの？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "そうだよ。星につけた傷と、向こうの世界で起きた災厄を照らし合わせるためにね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……星につけた、傷……？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "魔物を生み出したのは僕だよ。星に干渉できるかどうか、試したかったんだ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "あ、あり得ませんわ！　わたくしたち観測者に星へ干渉する術など……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "あるんだよ。ここではない、別の世界に。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 6
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "本……？　まさか、魔導書……！？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "どこで見つけたのか、よく覚えていないんだ。気がついたら、この本を手に取っていてね。\n見たこともない文字のはずなのに、不思議と意味が分かったんだよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "そのような書物が……なぜ……この世界に。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "さあ？　僕にとって重要なのは、この本に記された方法を用いれば\n星から奪ったエネルギーで魔物を生み出し、星を傷つけることができるという事実だけだ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "……なんで？　ねえ、どうしてそんなことしなきゃいけなかったの、リオネルくん……！\n傷ついた星の向こうには、その世界で暮らしてる人たちがいるんだよ？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……ふっ、見知らぬ誰かのことまで心配できるなんてさ。本当に君らしいね。\n……けれど、僕にその正しさを説いても無駄だ。もう、引き返せないところまで来てしまったからね。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "お待ちなさい、リオネル！　……っ、救世主様、導き手様！　あの書物は危険です！\n取り返しのつかないことをする前に一刻も早く止めなければ！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V128",
+    "name": "NORMAL9（大聖堂）",
+    "description": "宿命からの解放",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "リオネル！　何をなさっているのです！？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "外の世界とここを繋いでいるんだ。さっきの連中は、その先遣隊だよ。\n彼らには星への干渉と引き換えに、この世界を壊してもらう約束をしたんだ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "壊す……！？　ここはわたくしたちの居場所ですのよ！？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "ここがなくなりさえすれば、僕はこの役目から解放される。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "そんな……、星神様から賜った役目を、どうして……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "君はいいよ、エト！　ここで星を見守ることが幸せなんだから！\nでも僕は違うんだ！　君たちとは違う。誰かの人生を眺めるためだけに存在し続けるなんて\nもう嫌なんだよ……。",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "自由のために誰かの運命を奪っていいの？",
+                "eventNext": 1
+              },
+              {
+                "text": "この世界を壊す以外の方法を探そう",
+                "eventNext": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "自由のために誰かの運命を奪っていいの？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……分かっているさ、そんなことは。罪であることも、身勝手であることもね。\n――けれど、ならばどうして、僕が今まで眺めてきた数多の世界では、同じことが\n当たり前のように起きているんだい？",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "この世界を壊す以外の方法を探そう。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……はは、優しいんだね、君は。けれど、そんなものがあるなら\n僕はとっくにそうしている。どこにもなかったんだよ、都合のいい答えなんて。\nもう探す時間は終わったのさ。観客席では物語は始まらないんだ。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "……リオネルくん……。ずっとそんなふうに、一人で悩みを抱えていたんだね……。\nでも、今は違うよ！　救世主ちゃんも、エトワリーヌちゃんも、リュシーもいるんだから\nみんなで一緒に解決方法を考えようよ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……ごめんね。みんなには本当に感謝しているんだ。だから、傷つけたくはなかった。\n僕は弱い……、いつか来るその日を、待つことができなかったんだ。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "リオネル……！？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "儀式が終わるまで時間を稼がせてもらうよ。……悪いけれど、手加減は一切していない。\n今の僕に出せる、最強のカードだ。――もっとも、この程度、救世主である君に対しては\n文字通り時間稼ぎにしかならないのだろうけどね。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V129",
+    "name": "NORMAL10（大聖堂）",
+    "description": "開かれた境界",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "リオネルくん……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……よかった、どうやらギリギリで間に合ったようだ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "あぁ……なんということ……。聖域の理が完全に書き換わった……。\nこれではもう外の世界とのゲートを閉じることは叶いませんわ……！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "黄金衣の聖騎士",
+            "expression": 0,
+            "text": "聞け、衣なき者たちよ！　我らは揚神フライヤーに仕える黄金聖揚教団！\nこの地に黄金の救済をもたらすべく、参上した！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "わわわっ！　揚げ物！？　揚げ物が歩いてる！？　ゲートからどんどん出てくるよ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……待たせたね。言われた通り、こちらの扉は完全に開け放ったよ。さあ、対価を――",
+            "keepStands": true
+          },
+          {
+            "speaker": "黄金衣の聖騎士",
+            "expression": 0,
+            "text": "話は後だ、協力者よ！　まずはこの地に聖油の祝福を行き渡らせねばならぬ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……おい、どういうつもりだ？　そんな話は一言も聞いていないぞ……！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "あの揚げ物たち、大聖堂に向かうつもりだ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "いけませんわ！　大聖堂にはまだ多くの観測者たちが……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "救世主ちゃん、急いで戻ろう！　みんなを守らなくちゃ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "黄金衣の聖騎士",
+            "expression": 0,
+            "text": "万物聖揚！　すべての者に黄金の救済を！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V130",
+    "name": "HARD1（大聖堂）",
+    "description": "黄金聖揚教団",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "救世主様、導き手様。こちらですわ！　幸い観測者たちの大半は無事に避難を完了しました。\nしかし、大聖堂を含む聖域の各所は黄金聖揚教団と名乗る者たちが占拠しております。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ポテクワイア",
+            "expression": 0,
+            "text": "♪衣を纏え～、聖油に浸れ～、黄金色こそ救いの証～♪",
+            "keepStands": true
+          },
+          {
+            "speaker": "アジリア",
+            "expression": 0,
+            "text": "さあ、衣なき魂たちよ。共に揚神フライヤー様へ祈りを捧げましょう。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "あわわ……なんかギトギトした歌だね……。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "くぬぬぅ！　星神様に祈りを捧げるこの場所で、亜神の聖歌を歌うなど……万死！",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "いやポテト衣纏ってないじゃん",
+                "eventNext": 3
+              },
+              {
+                "text": "視界が茶色すぎて胃もたれしちゃうでしょうが！",
+                "eventNext": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "いやポテト衣纏ってないじゃん。",
+            "keepStands": true
+          },
+          {
+            "speaker": "ポテクワイア",
+            "expression": 0,
+            "text": "なっ……！ せっかくアゲアゲで歌っているのに身も蓋もないことを！\nわ、我らは素揚げという名の透明な衣を纏っているのだーっ！！　アゲー！",
+            "keepStands": true
+          },
+          {
+            "speaker": "アジリア",
+            "expression": 0,
+            "text": "異端者の巧みな言葉に惑わされてはなりません。魂までサクサクであればそれでよいのです！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "視界が茶色すぎて胃もたれしちゃうでしょうが！",
+            "keepStands": true
+          },
+          {
+            "speaker": "ポテクワイア",
+            "expression": 0,
+            "text": "アゲェ！　それこそが揚神フライヤー様の御威光！ この彩りこそが世で最も美しい\n聖なる色なのですよ！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "アジリア",
+            "expression": 0,
+            "text": "あなた方は異なる神を信仰しているのですね。ご安心ください。\n揚神様はそのような魂をもお見捨てにはなりません。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "余計なお世話ですわ！　わたくしたちには星神オルビス様がおります！",
+            "keepStands": true
+          },
+          {
+            "speaker": "アジリア",
+            "expression": 0,
+            "text": "では、聖油の洗礼によって真なる信仰へお導きいたしましょう。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "いりませんっ！ 何を信じるかとか、何を大切にするかは、誰かに無理やり\n決められるものじゃないもん！ 自分の心でちゃんと決めることなんだから！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V131",
+    "name": "HARD3（大聖堂）",
+    "description": "聖油の洗礼",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リングツインズ",
+            "expression": 0,
+            "text": "さあさあ、輪になって祈りましょう！　黄金の輪は救済の象徴！",
+            "keepStands": true
+          },
+          {
+            "speaker": "クラバス",
+            "expression": 0,
+            "text": "恐れるな！　聖油の熱に耐えてこそ、魂は完成するのだ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "待った待ったぁー！　その人たち、嫌がってるでしょ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "わたくしの同胞を解放なさい！　あなた方の儀式に付き合う義理などございませんわ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リングツインズ",
+            "expression": 0,
+            "text": "ええ！　救われることを拒むなんて！　……信じらんなーい！？\n黄金色の衣を纏うこと以上に幸せなことなんて、この世のどこにもないんだよー？",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "今は天ぷらな気分なんだよ",
+                "eventNext": 1
+              },
+              {
+                "text": "オードブルの隅っこ暮らしがデカイ顔すな",
+                "eventNext": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "今は天ぷらな気分なんだよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "クラバス",
+            "expression": 0,
+            "text": "なっ……！？　薄衣の異端を選ぶというのか……！　揚げたての香ばしさを捨てて\n天つゆや塩に逃げるなんて冒涜ですぞーっ！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "オードブルの隅っこ暮らしがデカイ顔すな。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リングツインズ",
+            "expression": 0,
+            "text": "はぁ！？ マジ失礼なんですけどー！？　私たちがいなきゃ\n大皿の彩りとか超地味なんだからね！？",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "クラバス",
+            "expression": 0,
+            "text": "むぅん！　これ以上の問答は無用！　我が拳にて迷いを打ち砕いてくれよう！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V132",
+    "name": "HARD5（大聖堂）",
+    "description": "裏切られた契約",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "説明してもらおうか、シュリンベル。観測者たちを捕らえ、妙な儀式を始めるなんて聞いてないぞ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "クククッ、我ら黄金聖揚教団の悲願は万物聖揚。あらゆる世界を黄金の衣で包み、救済することです。\nここを行き交う星々の力を用いれば、我らが神の招来も可能となるでしょう。これほど価値ある聖域を\nなぜ破壊せねばならないのです？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……僕を騙したな。……このツケは払ってもらうぞ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "リオネル、あなたには心から感謝しておりますよ。ご自身のちっぽけな感傷を満たすためだけに\nこれほど素晴らしい楽園への扉を開いてくださったのですから。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "――言わせておけば、ペテン師が。……楽園の扉だと？ 勘違いするな。\nそれは地獄への入り口さ。今のうちに最後の祈りを済ませるといい。",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "地獄、ですか……。ククッ、神の祝福を知らぬお方らしい、実に哀れな発想ですね。\nいいでしょう、迷える子羊がどれほど牙を剥こうとも、私ども聖職者は決して見捨てたりはいたしません。\nその魂、救済して差し上げましょう。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……リオネル！？",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "リオネルくん！　しっかりして！　リュシーの声、聞こえる！？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "ガハッ……。はは……情けないな。あれだけ大口を叩いておいて、このざまだ……。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "喋ってはなりませんわ！　今すぐ手当てを……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……魔導書を奪われた。……奴らは星の力を使って、亜神を招来するつもりだ……。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……っ、なんですって！？ もしそんなことがなされれば\nこの聖域どころか無数の星々にまで被害が広がってしまいますわよ……！",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "厄介なお客さんにはお帰り願おう！",
+                "eventNext": 3
+              },
+              {
+                "text": "揚げ物はまとめて出禁だ、バッキャロォ～！",
+                "eventNext": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "厄介なお客さんにはお帰り願おう！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "うんっ！　マナーの悪い方はお断りだよねっ！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "揚げ物はまとめて出禁だ、バッキャロォ～！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "そうだよねっ！ 嫌がってるのに、無理やり押し付けるのは\nよくないもん！ 揚げ物さんたちには仲良くお家に帰ってもらおう！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "救護班が来るまで、リオネルはここで待っていてくださいまし。\nあとは……わたくしたちが必ず食い止めてみせますわ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……それには及ばない、僕も……一緒に行こう。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "なっ……何を仰っていますの！ 立つことさえおぼつかない状態ですのよ！？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……足手まといになるつもりはないさ。あの魔導書の構造は、誰よりも熟知している。\n……術式を解けるのは僕だけだ。連れていった方が、君たちにとっても都合がいいはずだよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "ううっ、そんなに傷だらけで……！ ……絶対に無茶はしないって約束してねっ？\n無理しそうになったら、リュシーがすぐ止めるからねっ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……ああ、約束するよ。倒れる前にケリをつける。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V133",
+    "name": "HARD7（大聖堂）",
+    "description": "観測される世界",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……ありがとう、エト。楽になったよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "お礼など結構ですわ。あなたとは後ほど、じっくりお話しする必要がございますもの。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……ははっ、お手柔らかに頼むよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……さあ、参りましょう。これ以上、あの者たちの好きにさせては\nこの美しい星々の輝きも、世界の理も失われてしまいますわ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……美しい星々の輝き、か。……ねえ、救世主。君にとって、この世界はどんなふうに見えているんだい？",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "どこにいたって関係ないよ、君の立つ場所がステージなんだ",
+                "eventNext": 1
+              },
+              {
+                "text": "全てが舞台の上なんだよ、ここもその一つに過ぎない",
+                "eventNext": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "どこにいたって関係ないよ、君の立つ場所がステージなんだ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……ここが、ステージ……？　……いや、まさか。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "全てが舞台の上なんだよ、ここもその一つに過ぎない。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……ッ。それって……、そうか。ははっ、なるほどね、盲点だったな。\nこの世界にも観客は居たのか……。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 5
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "救世主ちゃんはね、いろんな世界を本の中の物語として見ているんだよ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "本の中の物語……、僕たちが観測している星々と同じように、この世界もまた\nその本を通して観測されているというわけだね……。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "そうだよっ！ リオネルくんが今ここで頑張ってることも、今までのことだって全部！\n泣いたり笑ったりしてる気持ちの一つ一つが、すっごく大事な、かけがえのない物語だよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……それでも、この世界に僕の望むものがないことには変わりはない。\n……これが僕の物語だとしたならば、その筋書きを変えたいと願ってしまう……そんな自分が\nまだここにいるんだよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……リオネル。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "だけど、君が愛しているこの世界を壊してまで、手に入れるべきものではなかった……本当にすまない。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……謝って済むことではありませんわ。でも、そのお言葉に偽りはないと信じております。\n償いたいと仰るならば、この世界を救うことでお示しくださいまし！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……ああ、僕が始めたことだ。せめて、終わらせるための力にはなりたい。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "――ッ！？　危ない！",
+            "keepStands": true
+          },
+          {
+            "speaker": "メンチバルト",
+            "expression": 0,
+            "text": "……ほう、見切ったか。我が一撃をいなしきるとは……見事。……どうやら退屈はしなさそうだ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "もーっ、いきなり何するのっ！？ 挨拶もなしに攻撃してくるなんて、すっごく卑怯だよっ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "メンチバルト",
+            "expression": 0,
+            "text": "ふむ、認めよう。騎士として礼を欠いた。貴殿に強者として敬意を表し、名乗らせてもらおう！\n我が名はメンチバルト、これより先は揚神様の降臨を迎える神聖なる地！　何人たりとも通すわけにはいかぬ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "こっちだって引き下がるわけにはいかないよっ！ 悪いけど通らせてもらうからねっ！\nいこう、救世主ちゃん！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V134",
+    "name": "HARD9（大聖堂）",
+    "description": "万物聖揚",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "おや、リオネル。いまだ星屑の夢を見ているのですか？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……すっかり醒めたさ、おかげさまでね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "それは何よりです。ならば共に、偉大なる揚神様の降臨を見届けようではありませんか。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "ここは星神オルビス様の聖域ですわ！　これ以上の狼藉は許しません！",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "クククッ……星々を眺めることしかできぬ神に、どのような救いがあるというのです？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "頼んでもいないことを勝手にするのは、救済なんかじゃないよ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "救われる側が望むか否かなど、導く者にとっては些末な問題に過ぎません。\n頼まれずとも手を差し伸べる――それこそが救済なのです！！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……まずい！　招来の術式が完成している！",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "さあ、どうかご覧ください！　我らが悲願、万物聖揚の奇跡！\n数多の星々よ！　今こそ偉大なる神の降臨を祝福せよ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "揚神招来――フライヤー！！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "おおお……！　揚神様……！　なんと神々しいお姿……！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "……うっ、空気が重いよ……！ これが揚神……！？ なんて邪悪な気配……。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "そんな……、星々の輝きが急速に失われていく……。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "星からエネルギーを奪い続けているんだ……！　このままじゃ、星が砕けてしまう。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "やめて！　星の向こうには、そこで一生懸命生きている人たちがいるんだよ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "憂うことはありません。万物は揚げられることで完成する。\n苦しみも、悲しみも、迷いも、我が神の聖油の中で黄金の輝きへと変わるでしょう。",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "そんな安っぽいメッキをありがたがるなんてね",
+                "eventNext": 3
+              },
+              {
+                "text": "不都合なものを衣で覆い隠しているだけでしょ？",
+                "eventNext": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "そんな安っぽいメッキをありがたがるなんてね",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "人々を救う救世主でありながら、なぜその価値に気づけないのでしょう？　\n救いを与える者が本質を知らぬとは……実に皮肉なものですね。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "不都合なものを衣で覆い隠しているだけでしょ？",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "……あなたにはその不都合な現実を残らずすべて救い切る力があるとでも？",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 7
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "ひとつひとつ丁寧に選別して救う？　それはあまりにも傲慢だ。\nすべてを救えないと分かっていながら、あなたは手を伸ばし続けるのですか？\nこぼれ落ちるものの痛みも知らずに。",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "我が神は選別などはしない、痛みも歪みも、皆等しくすべてを衣で包み込み\n黄金へと昇華させる――これこそが、真の救済なのですよ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……傲慢なのは、どちらですの！？ 相手の意志も顧みず、すべてを\n同じ形に塗りつぶそうとする方が、よほど傲慢ですわ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "……困っている人がみんな救われるのはとても難しいかもしれない。\nでも、一人ひとりの気持ちや、大事にしたいもの……それに向き合ってもらえないまま\nその人たちが救われたなんて、リュシーは思えないよ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "どこが違うというのですか？　結局はあなたも『一人ひとり』と言いながら\n『困っている人』とひとまとめに定義し、語っているだけでしょう？",
+            "keepStands": true
+          },
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "本当に望むものなど誰にもわからない。代弁者気取りで知ったふうに\n語っている貴女も……、本質的にはすでに理解しているのです。救済とは感情や納得の上に\nあるものではないということをね。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "さあ、神よ！　衣なき魂を聖油の輝きでお導きください！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "なんということだ……！？　揚神様の御身に傷が……！？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "やった……！　……えっ？",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "おおおおっ！！　これぞ真なる神のお姿！　揚神様、どうか我らにも至高の祝福を……！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シュリンベル",
+            "expression": 0,
+            "text": "……ぐっ、ああぁっ……！　これぞ、揚神の……輝き……ああ、すべてが……ひとつに……！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "……っ！？　た、食べられちゃった……！？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……くそっ、シュリンベルを吸収して、さらに力が増してる！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "これのどこが救済なんですの！？",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "あれは、魔導書っ！　――ッ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "リオネル！　近づいては危険ですわ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "僕は奴に流れている星の力を断ち切る！ そっちは救世主、君に預けるよ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "救世主ちゃん、リュシーたちの手で終わらせよう！",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V135",
+    "name": "HARD10（大聖堂）",
+    "description": "星々を見守る者",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "聖域に残っていた教団員たちも撤退し、観測者たちも全員無事ですわ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "……そっか。よかったよ。……終わったんだね。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……星につけてしまった傷は、もう消えることはない。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……ええ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……どんな裁きでも受けるつもりだ。僕はそれだけのことをした。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……リオネル。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "――ッ！？　これは、まさか！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "……エトワリーヌちゃん？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……神託……ですわ。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "星神オルビス様より、あなたへのお言葉を賜りました。\nリオネル。星神様は、あなたがこの地での役目を終えることをお許しになられましたわ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……えっ？",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "あなたが望むのであれば、再び輪廻の流れへと還り、別の世界で新たな命を紡ぐことも叶うそうです。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……ははっ……なんだよ、それ……。どうして……、なんで今なんだよ……。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "星神様は、あなたをお赦しになられましたわ。",
+            "keepStands": true,
+            "choices": [
+              {
+                "text": "選択なんて思い込みなのかもね",
+                "eventNext": 4
+              },
+              {
+                "text": "キミは、これからどうしたい？",
+                "eventNext": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "選択なんて思い込みなのかもね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "選んでいるようで、その実、選ばされているだけ……か。定められた運命をどう捉えるか。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 8
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "キミは、これからどうしたい？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……そうだね。ずっとここから出ることばかり考えていたけど、その先のことなんて\n考えたこともなかったよ。",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 8
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "……エト。僕はもう少し、ここに残るよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……よろしいのですの？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "うん。僕が傷つけてしまった世界が、この先どんな運命を辿るのか……見届けたいんだ。\n何もしてあげられないけど、目を逸らすことはしたくない。先のことは、その後でまた考えるよ。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "……そっか。リオネルくんが、自分で決めたことなんだね。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "うん、初めてかもしれないな。ここで星を見守りたいと思ったのは。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "……ふふっ。では、これからもよろしくお願いいたしますわ、リオネル。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "ああ。またしばらく、よろしく頼むよ、エト。",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "えへへっ！ これでリュシーたちのお役目も無事に果たせたね。……ちょっとだけ\n寂しい気もするけどっ！",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "それでしたら！！　お二人が寂しくないように！　此度の偉業を記念した\n救世主様と導き手様の巨大黄金像を――！！",
+            "keepStands": true
+          },
+          {
+            "speaker": "リュシー",
+            "expression": 0,
+            "text": "いや、黄金はちょっと、しばらくは見たくないかなぁ？",
+            "keepStands": true
+          },
+          {
+            "speaker": "リオネル",
+            "expression": 0,
+            "text": "同感だ。趣味が悪すぎる。",
+            "keepStands": true
+          },
+          {
+            "speaker": "エトワリーヌ",
+            "expression": 0,
+            "text": "そ、そんなぁ～！？",
+            "keepStands": true
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
   }
 ]

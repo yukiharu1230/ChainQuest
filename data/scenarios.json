@@ -500,9 +500,9 @@
       "itemId": "I904"
     },
     "adventurePrompts": {
-      "EASY": "エリアを進めて戦闘に挑戦しましょう。",
-      "NORMAL": "エリアを進めて戦闘に挑戦しましょう。",
-      "HARD": "エリアを進めて戦闘に挑戦しましょう。"
+      "EASY": "姫巫女を神楽殿まで送り届けろ！",
+      "NORMAL": "偽物騒動の真相を暴け！",
+      "HARD": "復活した妖怪王を討伐せよ！"
     },
     "firstClearRewards": {
       "EASY": {},
@@ -521,36 +521,28 @@
           "eventId": "V099"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
           "eventId": "V100"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
           "eventId": "V101"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
           "eventId": "V102"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
@@ -567,36 +559,28 @@
           "eventId": "V105"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
           "eventId": "V106"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
           "eventId": "V107"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
           "eventId": "V108"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
@@ -613,36 +597,28 @@
           "eventId": "V111"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
           "eventId": "V112"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
           "eventId": "V113"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
           "eventId": "V114"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
@@ -1892,7 +1868,7 @@
   {
     "id": "C006",
     "name": "星流る丘の大聖堂",
-    "description": "流星が降り注ぐ丘に建つ大聖堂。祈りが奇跡を生む一方、その代償は静かに空を駆ける。\nあなたは、大聖堂の異変を解決する救世主（シスター）である。",
+    "description": "流星が降り注ぐ丘に建つ大聖堂。祈りが奇跡を生む一方、その代償は静かに空を駆ける。\nあなたは、大聖堂の異変を解決する救世主（聖女）である。",
     "areaCount": 10,
     "unlock": {
       "type": "bookmark",
@@ -1955,215 +1931,116 @@
     "difficultyAreas": {
       "EASY": [
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E140",
-              "chance": 100
-            }
-          ]
+          "mode": "EVENT",
+          "eventId": "V118"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E142",
-              "chance": 90
-            }
-          ]
-        },
-        {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E144",
-              "chance": 100
-            }
-          ]
-        },
-        {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E146",
-              "chance": 100
-            }
-          ]
-        },
-        {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E146",
-              "chance": 90
-            }
-          ]
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
-          "eventId": ""
+          "eventId": "V119"
+        },
+        {
+          "mode": "COMMON_EVENT"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V120"
+        },
+        {
+          "mode": "COMMON_EVENT"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V121"
+        },
+        {
+          "mode": "COMMON_EVENT"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V122"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V123"
         }
       ],
       "NORMAL": [
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E140",
-              "chance": 100
-            }
-          ]
+          "mode": "EVENT",
+          "eventId": "V124"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E142",
-              "chance": 90
-            }
-          ]
-        },
-        {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E144",
-              "chance": 100
-            }
-          ]
-        },
-        {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E146",
-              "chance": 100
-            }
-          ]
-        },
-        {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E146",
-              "chance": 90
-            }
-          ]
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
-          "eventId": ""
+          "eventId": "V125"
+        },
+        {
+          "mode": "COMMON_EVENT"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V126"
+        },
+        {
+          "mode": "COMMON_EVENT"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V127"
+        },
+        {
+          "mode": "COMMON_EVENT"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V128"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V129"
         }
       ],
       "HARD": [
         {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E140",
-              "chance": 100
-            }
-          ]
+          "mode": "EVENT",
+          "eventId": "V130"
         },
         {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E142",
-              "chance": 90
-            }
-          ]
-        },
-        {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E144",
-              "chance": 100
-            }
-          ]
-        },
-        {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E146",
-              "chance": 100
-            }
-          ]
-        },
-        {
-          "mode": "RANDOM",
-          "normalWeight": 10,
-          "randomCandidates": []
-        },
-        {
-          "mode": "CHANCE_BATTLE",
-          "battleCandidates": [
-            {
-              "enemyId": "E146",
-              "chance": 90
-            }
-          ]
+          "mode": "COMMON_EVENT"
         },
         {
           "mode": "EVENT",
-          "eventId": ""
+          "eventId": "V131"
+        },
+        {
+          "mode": "COMMON_EVENT"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V132"
+        },
+        {
+          "mode": "COMMON_EVENT"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V133"
+        },
+        {
+          "mode": "COMMON_EVENT"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V134"
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V135"
         }
       ]
     },
@@ -2214,9 +2091,9 @@
     "bgm": "",
     "bgmVolume": 100,
     "adventurePrompts": {
-      "EASY": "エリアを進めて戦闘に挑戦しましょう。",
-      "NORMAL": "エリアを進めて戦闘に挑戦しましょう。",
-      "HARD": "エリアを進めて戦闘に挑戦しましょう。"
+      "EASY": "星々を蝕む魔物を討て！",
+      "NORMAL": "黒幕の正体を暴け！",
+      "HARD": "黄金聖揚教団の侵攻を阻止せよ！"
     },
     "repeatClearRewards": {
       "EASY": {},
