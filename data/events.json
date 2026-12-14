@@ -29967,10 +29967,17 @@
         ]
       },
       {
+        "type": "BATTLE",
+        "enemyId": "E094"
+      },
+      {
+        "type": "EVENT_COMPLETE"
+      },
+      {
         "type": "EVENT_END"
       }
     ],
-    "repeatMode": "once",
+    "repeatMode": "until_complete",
     "afterOnceMode": "random",
     "afterOnceEventId": "",
     "eventBackground": "assets/backgrounds/V122_event.jpg"
@@ -30289,6 +30296,9 @@
             "voice": "assets/voices/V123_014.mp3"
           }
         ]
+      },
+      {
+        "type": "SCENARIO_CLEAR"
       },
       {
         "type": "EVENT_END"
@@ -31137,6 +31147,10 @@
         ]
       },
       {
+        "type": "BATTLE",
+        "enemyId": "E105"
+      },
+      {
         "type": "NOVEL",
         "lines": [
           {
@@ -31303,10 +31317,13 @@
         ]
       },
       {
+        "type": "EVENT_COMPLETE"
+      },
+      {
         "type": "EVENT_END"
       }
     ],
-    "repeatMode": "once",
+    "repeatMode": "until_complete",
     "afterOnceMode": "random",
     "afterOnceEventId": "",
     "eventBackground": "assets/backgrounds/V126_event.jpg"
@@ -32069,10 +32086,17 @@
         ]
       },
       {
+        "type": "BATTLE",
+        "enemyId": "E104"
+      },
+      {
+        "type": "EVENT_COMPLETE"
+      },
+      {
         "type": "EVENT_END"
       }
     ],
-    "repeatMode": "once",
+    "repeatMode": "until_complete",
     "afterOnceMode": "random",
     "afterOnceEventId": "",
     "eventBackground": "assets/backgrounds/V126_event.jpg"
@@ -32324,6 +32348,9 @@
             "voice": "assets/voices/V129_012.mp3"
           }
         ]
+      },
+      {
+        "type": "SCENARIO_CLEAR"
       },
       {
         "type": "EVENT_END"
@@ -33652,6 +33679,10 @@
         ]
       },
       {
+        "type": "BATTLE",
+        "enemyId": "E111"
+      },
+      {
         "type": "EVENT_END"
       }
     ],
@@ -34123,6 +34154,10 @@
         ]
       },
       {
+        "type": "BATTLE",
+        "enemyId": "E114"
+      },
+      {
         "type": "NOVEL",
         "lines": [
           {
@@ -34286,6 +34321,13 @@
             "voice": "assets/voices/V134_038.mp3"
           }
         ]
+      },
+      {
+        "type": "BATTLE",
+        "enemyId": "E115"
+      },
+      {
+        "type": "EVENT_COMPLETE"
       },
       {
         "type": "EVENT_END"
@@ -34926,6 +34968,9 @@
             "voice": "assets/voices/V135_030.mp3"
           }
         ]
+      },
+      {
+        "type": "SCENARIO_CLEAR"
       },
       {
         "type": "EVENT_END"

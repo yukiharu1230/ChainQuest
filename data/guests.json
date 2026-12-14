@@ -2,7 +2,7 @@
   {
     "id": "G015",
     "name": "流星リュシー",
-    "description": "行動後、時々敵に追撃。",
+    "description": "行動後、時々HPを回復。",
     "supportMessage": "リュシーが流星となってノカを癒す！ {effects}",
     "activeSkill": {
       "name": "シューティングスター☆",
@@ -1705,6 +1705,7 @@
     "accuracyBonus": 0,
     "affectionEventId": "",
     "affectionBonus": {
+      "statusResistances": {},
       "hpBonus": 10,
       "defBonus": 5
     },
@@ -1724,7 +1725,8 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "effects": [
       {
@@ -1740,6 +1742,7 @@
         "target": "self",
         "stat": "atk",
         "amount": 5,
+        "attackCount": 1,
         "chance": 100,
         "duration": 0
       },
@@ -1756,6 +1759,7 @@
         "target": "self",
         "stat": "atk",
         "amount": 30,
+        "attackCount": 1,
         "chance": 30,
         "duration": 2
       }
@@ -1775,6 +1779,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 7,
+            "attackCount": 1,
             "chance": 100,
             "duration": 0,
             "trigger": "turn_start"
@@ -1791,6 +1796,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 40,
+            "attackCount": 1,
             "chance": 30,
             "duration": 2,
             "trigger": "turn_start"
@@ -1815,6 +1821,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 10,
+            "attackCount": 1,
             "chance": 100,
             "duration": 0,
             "trigger": "turn_start"
@@ -1831,6 +1838,7 @@
             "target": "self",
             "stat": "atk",
             "amount": 50,
+            "attackCount": 1,
             "chance": 40,
             "duration": 2,
             "trigger": "turn_start"
