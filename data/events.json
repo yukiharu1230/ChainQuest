@@ -28576,7 +28576,7 @@
           {
             "speaker": "リュシー",
             "expression": 0,
-            "text": "ねえねえ、エトワリーヌちゃん。ここの星たちって、どこへ流れていくの？",
+            "text": "ねえねえ、エトワリーヌちゃん。この星たちって、どこへ流れていくの？",
             "keepStands": true,
             "speakerPositions": [
               "right"
@@ -32410,16 +32410,36 @@
             "expression": 0,
             "text": "♪衣を纏え～、聖油に浸れ～、黄金色こそ救いの証～♪",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V130_002.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V130_002.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E105.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
           },
           {
             "speaker": "アジリア",
             "expression": 0,
             "text": "さあ、衣なき魂たちよ。共に揚神フライヤー様へ祈りを捧げましょう。",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V130_003.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V130_003.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E106.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 80
+              }
+            ]
           }
         ]
       },
@@ -32497,16 +32517,36 @@
             "expression": 0,
             "text": "なっ……！ せっかくアゲアゲで歌っているのに身も蓋もないことを！\nわ、我らは素揚げという名の透明な衣を纏っているのだーっ！！　アゲー！",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V130_007.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V130_007.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E105.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
           },
           {
             "speaker": "アジリア",
             "expression": 0,
             "text": "異端者の巧みな言葉に惑わされてはなりません。魂までサクサクであればそれでよいのです！",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V130_008.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V130_008.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E106.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 80
+              }
+            ]
           }
         ]
       },
@@ -32529,8 +32569,18 @@
             "expression": 0,
             "text": "アゲェ！　それこそが揚神フライヤー様の御威光！ この彩りこそが世で最も美しい\n聖なる色なのですよ！",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V130_010.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V130_010.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E105.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 75
+              }
+            ]
           }
         ]
       },
@@ -32546,8 +32596,17 @@
             "expression": 0,
             "text": "あなた方は異なる神を信仰しているのですね。ご安心ください。\n揚神様はそのような魂をもお見捨てにはなりません。",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V130_011.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V130_011.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/guest001_00.png",
+                "position": "center",
+                "expression": 0
+              }
+            ]
           },
           {
             "speaker": "エトワリーヌ",
@@ -32573,8 +32632,18 @@
             "expression": 0,
             "text": "では、聖油の洗礼によって真なる信仰へお導きいたしましょう。",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V130_013.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V130_013.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E106.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 80
+              }
+            ]
           },
           {
             "speaker": "リュシー",
@@ -32604,10 +32673,17 @@
         ]
       },
       {
+        "type": "BATTLE",
+        "enemyId": "E106"
+      },
+      {
+        "type": "EVENT_COMPLETE"
+      },
+      {
         "type": "EVENT_END"
       }
     ],
-    "repeatMode": "once",
+    "repeatMode": "until_complete",
     "afterOnceMode": "random",
     "afterOnceEventId": "",
     "eventBackground": "assets/backgrounds/V130_event.jpg"
@@ -32633,16 +32709,36 @@
             "expression": 0,
             "text": "さあさあ、輪になって祈りましょう！　黄金の輪は救済の象徴！",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V131_001.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V131_001.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E107.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 70
+              }
+            ]
           },
           {
             "speaker": "クラバス",
             "expression": 0,
             "text": "恐れるな！　聖油の熱に耐えてこそ、魂は完成するのだ！",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V131_002.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V131_002.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E109.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 85
+              }
+            ]
           },
           {
             "speaker": "リュシー",
@@ -32703,8 +32799,18 @@
                 "eventNext": 4
               }
             ],
-            "speakerPositions": [],
-            "voice": "assets/voices/V131_005.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V131_005.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E107.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 70
+              }
+            ]
           }
         ]
       },
@@ -32723,8 +32829,18 @@
             "expression": 0,
             "text": "なっ……！？　薄衣の異端を選ぶというのか……！　揚げたての香ばしさを捨てて\n天つゆや塩に逃げるなんて冒涜ですぞーっ！",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V131_007.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V131_007.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E109.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 85
+              }
+            ]
           }
         ]
       },
@@ -32747,8 +32863,18 @@
             "expression": 0,
             "text": "はぁ！？ マジ失礼なんですけどー！？　私たちがいなきゃ\n大皿の彩りとか超地味なんだからね！？",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V131_009.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V131_009.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E107.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 70
+              }
+            ]
           }
         ]
       },
@@ -32764,16 +32890,33 @@
             "expression": 0,
             "text": "むぅん！　これ以上の問答は無用！　我が拳にて迷いを打ち砕いてくれよう！",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V131_010.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V131_010.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E109.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 85
+              }
+            ]
           }
         ]
+      },
+      {
+        "type": "BATTLE",
+        "enemyId": "E109"
+      },
+      {
+        "type": "EVENT_COMPLETE"
       },
       {
         "type": "EVENT_END"
       }
     ],
-    "repeatMode": "once",
+    "repeatMode": "until_complete",
     "afterOnceMode": "random",
     "afterOnceEventId": "",
     "eventBackground": "assets/backgrounds/V119_event.jpg"
@@ -32817,8 +32960,18 @@
             "expression": 0,
             "text": "クククッ、我ら黄金聖揚教団の悲願は万物聖揚。あらゆる世界を黄金の衣で包み、救済することです。\nここを行き交う星々の力を用いれば、我らが神の招来も可能となるでしょう。これほど価値ある聖域を\nなぜ破壊せねばならないのです？",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V132_002.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V132_002.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/06ebi_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 85
+              }
+            ]
           },
           {
             "speaker": "リオネル",
@@ -32843,8 +32996,18 @@
             "expression": 0,
             "text": "リオネル、あなたには心から感謝しておりますよ。ご自身のちっぽけな感傷を満たすためだけに\nこれほど素晴らしい楽園への扉を開いてくださったのですから。",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V132_004.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V132_004.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/06ebi_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 85
+              }
+            ]
           },
           {
             "speaker": "リオネル",
@@ -32869,8 +33032,18 @@
             "expression": 0,
             "text": "地獄、ですか……。ククッ、神の祝福を知らぬお方らしい、実に哀れな発想ですね。\nいいでしょう、迷える子羊がどれほど牙を剥こうとも、私ども聖職者は決して見捨てたりはいたしません。\nその魂、救済して差し上げましょう。",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V132_006.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V132_006.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/06ebi_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 85
+              }
+            ]
           }
         ]
       },
@@ -33615,8 +33788,18 @@
             "expression": 0,
             "text": "……ほう、見切ったか。我が一撃をいなしきるとは……見事。……どうやら退屈はしなさそうだ。",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V133_019.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V133_019.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E111.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 90
+              }
+            ]
           },
           {
             "speaker": "リュシー",
@@ -33648,8 +33831,18 @@
             "expression": 0,
             "text": "ふむ、認めよう。騎士として礼を欠いた。貴殿に強者として敬意を表し、名乗らせてもらおう！\n我が名はメンチバルト、これより先は揚神様の降臨を迎える神聖なる地！　何人たりとも通すわけにはいかぬ！",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V133_021.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V133_021.mp3",
+            "stands": [
+              {
+                "image": "assets/enemies/E111.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 90
+              }
+            ]
           },
           {
             "speaker": "リュシー",
@@ -33683,10 +33876,13 @@
         "enemyId": "E111"
       },
       {
+        "type": "EVENT_COMPLETE"
+      },
+      {
         "type": "EVENT_END"
       }
     ],
-    "repeatMode": "once",
+    "repeatMode": "until_complete",
     "afterOnceMode": "random",
     "afterOnceEventId": "",
     "eventBackground": "assets/backgrounds/V133_event.jpg"
@@ -33712,8 +33908,18 @@
             "expression": 0,
             "text": "おや、リオネル。いまだ星屑の夢を見ているのですか？",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V134_001.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V134_001.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/06ebi_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 85
+              }
+            ]
           },
           {
             "speaker": "リオネル",
@@ -33738,8 +33944,18 @@
             "expression": 0,
             "text": "それは何よりです。ならば共に、偉大なる揚神様の降臨を見届けようではありませんか。",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V134_003.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V134_003.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/06ebi_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 85
+              }
+            ]
           },
           {
             "speaker": "エトワリーヌ",
@@ -33765,8 +33981,18 @@
             "expression": 0,
             "text": "クククッ……星々を眺めることしかできぬ神に、どのような救いがあるというのです？",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V134_005.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V134_005.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/06ebi_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 85
+              }
+            ]
           },
           {
             "speaker": "リュシー",
@@ -33798,7 +34024,9 @@
             "expression": 0,
             "text": "救われる側が望むか否かなど、導く者にとっては些末な問題に過ぎません。\n頼まれずとも手を差し伸べる――それこそが救済なのです！！",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_007.mp3"
           }
         ]
@@ -33829,15 +34057,27 @@
             "expression": 0,
             "text": "さあ、どうかご覧ください！　我らが悲願、万物聖揚の奇跡！\n数多の星々よ！　今こそ偉大なる神の降臨を祝福せよ！",
             "keepStands": true,
-            "speakerPositions": [],
-            "voice": "assets/voices/V134_009.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V134_009.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/06ebi_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 85
+              }
+            ]
           },
           {
             "speaker": "シュリンベル",
             "expression": 0,
             "text": "揚神招来――フライヤー！！",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_010.mp3"
           }
         ]
@@ -33850,7 +34090,9 @@
             "expression": 0,
             "text": "おおお……！　揚神様……！　なんと神々しいお姿……！",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_011.mp3"
           },
           {
@@ -33955,8 +34197,18 @@
                 "eventNext": 6
               }
             ],
-            "speakerPositions": [],
-            "voice": "assets/voices/V134_016.mp3"
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V134_016.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/06ebi_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 85
+              }
+            ]
           }
         ]
       },
@@ -33975,7 +34227,9 @@
             "expression": 0,
             "text": "人々を救う救世主でありながら、なぜその価値に気づけないのでしょう？　\n救いを与える者が本質を知らぬとは……実に皮肉なものですね。",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_018.mp3"
           }
         ]
@@ -33999,7 +34253,9 @@
             "expression": 0,
             "text": "……あなたにはその不都合な現実を残らずすべて救い切る力があるとでも？",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_020.mp3"
           }
         ]
@@ -34016,7 +34272,9 @@
             "expression": 0,
             "text": "ひとつひとつ丁寧に選別して救う？　それはあまりにも傲慢だ。\nすべてを救えないと分かっていながら、あなたは手を伸ばし続けるのですか？\nこぼれ落ちるものの痛みも知らずに。",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_021.mp3"
           },
           {
@@ -34024,7 +34282,9 @@
             "expression": 0,
             "text": "我が神は選別などはしない、痛みも歪みも、皆等しくすべてを衣で包み込み\n黄金へと昇華させる――これこそが、真の救済なのですよ！",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_022.mp3"
           },
           {
@@ -34076,7 +34336,9 @@
             "expression": 0,
             "text": "どこが違うというのですか？　結局はあなたも『一人ひとり』と言いながら\n『困っている人』とひとまとめに定義し、語っているだけでしょう？",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_025.mp3"
           },
           {
@@ -34084,7 +34346,9 @@
             "expression": 0,
             "text": "本当に望むものなど誰にもわからない。代弁者気取りで知ったふうに\n語っている貴女も……、本質的にはすでに理解しているのです。救済とは感情や納得の上に\nあるものではないということをね。",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_026.mp3"
           }
         ]
@@ -34097,7 +34361,9 @@
             "expression": 0,
             "text": "さあ、神よ！　衣なき魂を聖油の輝きでお導きください！",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_027.mp3"
           }
         ]
@@ -34110,7 +34376,9 @@
             "expression": 0,
             "text": "なんということだ……！？　揚神様の御身に傷が……！？",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_028.mp3"
           },
           {
@@ -34148,7 +34416,9 @@
             "expression": 0,
             "text": "おおおおっ！！　これぞ真なる神のお姿！　揚神様、どうか我らにも至高の祝福を……！",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_030.mp3"
           }
         ]
@@ -34165,7 +34435,9 @@
             "expression": 0,
             "text": "……ぐっ、ああぁっ……！　これぞ、揚神の……輝き……ああ、すべてが……ひとつに……！",
             "keepStands": true,
-            "speakerPositions": [],
+            "speakerPositions": [
+              "center"
+            ],
             "voice": "assets/voices/V134_031.mp3"
           }
         ]
@@ -34196,7 +34468,10 @@
                 "expression": 4
               }
             ],
-            "voice": "assets/voices/V134_032.mp3"
+            "voice": "assets/voices/V134_032.mp3",
+            "exitStands": [
+              "center"
+            ]
           },
           {
             "speaker": "リオネル",

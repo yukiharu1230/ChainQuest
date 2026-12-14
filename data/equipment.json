@@ -1,5 +1,2266 @@
 [
   {
+    "id": "S113",
+    "name": "運命の天秤オルビタ",
+    "description": "星々の均衡が傾く時、運命はもう一度動き出す。",
+    "gachaWeight": 3,
+    "hpBonus": 2,
+    "atkBonus": 4,
+    "defBonus": 1,
+    "spdBonus": 0,
+    "effects": [
+      {
+        "type": "extra_attack",
+        "trigger": "on_attack",
+        "target": "enemy",
+        "amount": 100,
+        "chance": 25,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "S",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 5,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C006",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 3,
+        "atkBonus": 5,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "extra_attack",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 105,
+            "chance": 30,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 4,
+        "atkBonus": 6,
+        "defBonus": 3,
+        "spdBonus": 0,
+        "accuracyBonus": 15,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "extra_attack",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 110,
+            "chance": 35,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S113.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S112",
+    "name": "星蝕鎌エクリプス",
+    "description": "黒き星が光を喰らい、あらゆる守りを蝕む。",
+    "gachaWeight": 3,
+    "hpBonus": 0,
+    "atkBonus": 6,
+    "defBonus": 0,
+    "spdBonus": 0,
+    "effects": [
+      {
+        "type": "armor_pierce_percent",
+        "trigger": "passive",
+        "target": "self",
+        "amount": 25,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "S",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C006",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 7,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 10,
+        "effects": [
+          {
+            "type": "armor_pierce_percent",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 30,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 8,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 15,
+        "effects": [
+          {
+            "type": "armor_pierce_percent",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 35,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S112.png",
+    "criticalRateBonus": 5
+  },
+  {
+    "id": "S111",
+    "name": "聖天杖ステラグレイス",
+    "description": "天球を巡る流星が、尽きぬ祝福を降らせる。",
+    "gachaWeight": 10,
+    "hpBonus": 3,
+    "atkBonus": 3,
+    "defBonus": 1,
+    "spdBonus": 0,
+    "effects": [
+      {
+        "type": "heal",
+        "trigger": "turn_start",
+        "target": "self",
+        "amount": 6,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "percent",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C006",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 4,
+        "atkBonus": 4,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "heal",
+            "trigger": "turn_start",
+            "target": "self",
+            "amount": 7,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 5,
+        "defBonus": 3,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "heal",
+            "trigger": "turn_start",
+            "target": "self",
+            "amount": 8,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S111.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S110",
+    "name": "星導剣アストレイア",
+    "description": "満ち足りた星の輝きが、運命を切り拓く。",
+    "gachaWeight": 3,
+    "hpBonus": 0,
+    "atkBonus": 6,
+    "defBonus": 1,
+    "spdBonus": 1,
+    "effects": [
+      {
+        "type": "damage_multiplier",
+        "trigger": "conditional_passive",
+        "target": "self",
+        "amount": 25,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100,
+        "conditionSide": "self",
+        "hpComparison": "gte",
+        "hpThreshold": 100
+      }
+    ],
+    "rank": "S",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 5,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C006",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 7,
+        "defBonus": 2,
+        "spdBonus": 2,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "damage_multiplier",
+            "trigger": "conditional_passive",
+            "target": "self",
+            "amount": 30,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "conditionSide": "self",
+            "hpComparison": "gte",
+            "hpThreshold": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 8,
+        "defBonus": 3,
+        "spdBonus": 3,
+        "accuracyBonus": 15,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "damage_multiplier",
+            "trigger": "conditional_passive",
+            "target": "self",
+            "amount": 35,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "conditionSide": "self",
+            "hpComparison": "gte",
+            "hpThreshold": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S110.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S109",
+    "name": "破魔弓・月白",
+    "description": "月白の弦が邪気を祓い、迷いなく標的を射抜く。",
+    "gachaWeight": 10,
+    "hpBonus": 0,
+    "atkBonus": 4,
+    "defBonus": 0,
+    "spdBonus": 2,
+    "effects": [],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 20,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C005",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 15,
+      "paralysis": 15,
+      "burn": 15,
+      "blind": 15,
+      "silence": 15,
+      "curse": 15,
+      "sleep": 15,
+      "confusion": 15
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 5,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 25,
+        "criticalRateBonus": 0,
+        "effects": [],
+        "statusResistances": {
+          "poison": 25,
+          "paralysis": 25,
+          "burn": 25,
+          "blind": 25,
+          "silence": 25,
+          "curse": 25,
+          "sleep": 25,
+          "confusion": 25
+        }
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 6,
+        "defBonus": 0,
+        "spdBonus": 4,
+        "accuracyBonus": 30,
+        "criticalRateBonus": 0,
+        "effects": [],
+        "statusResistances": {
+          "poison": 35,
+          "paralysis": 35,
+          "burn": 35,
+          "blind": 35,
+          "silence": 35,
+          "curse": 35,
+          "sleep": 35,
+          "confusion": 35
+        }
+      }
+    },
+    "image": "assets/items/S109.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S108",
+    "name": "天狐の霊扇",
+    "description": "九尾の霊気が仲間の力を引き出す。",
+    "gachaWeight": 10,
+    "hpBonus": 2,
+    "atkBonus": 3,
+    "defBonus": 1,
+    "spdBonus": 1,
+    "effects": [
+      {
+        "type": "guest_auto_rate_up",
+        "trigger": "passive",
+        "target": "self",
+        "amount": 15,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C005",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 3,
+        "atkBonus": 4,
+        "defBonus": 2,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "guest_auto_rate_up",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 20,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 4,
+        "atkBonus": 5,
+        "defBonus": 3,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "guest_auto_rate_up",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 25,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S108.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S107",
+    "name": "鬼哭の金棒",
+    "description": "傷を負うほどに、鬼の慟哭は紅蓮へと変わる。",
+    "gachaWeight": 3,
+    "hpBonus": 0,
+    "atkBonus": 7,
+    "defBonus": 1,
+    "spdBonus": -1,
+    "effects": [
+      {
+        "type": "damage_multiplier",
+        "trigger": "conditional_passive",
+        "target": "self",
+        "amount": 20,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100,
+        "conditionSide": "self",
+        "hpComparison": "lte",
+        "hpThreshold": 50
+      }
+    ],
+    "rank": "S",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": -5,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C005",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 8,
+        "defBonus": 2,
+        "spdBonus": -1,
+        "accuracyBonus": -5,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "damage_multiplier",
+            "trigger": "conditional_passive",
+            "target": "self",
+            "amount": 25,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 50
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 9,
+        "defBonus": 3,
+        "spdBonus": -1,
+        "accuracyBonus": -5,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "damage_multiplier",
+            "trigger": "conditional_passive",
+            "target": "self",
+            "amount": 30,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 50
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S107.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S106",
+    "name": "桜華刀・花霞",
+    "description": "花霞の中、ひとひらの刃が舞う。",
+    "gachaWeight": 10,
+    "hpBonus": 0,
+    "atkBonus": 5,
+    "defBonus": 0,
+    "spdBonus": 2,
+    "effects": [],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 5,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C005",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 6,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 20,
+        "effects": []
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 7,
+        "defBonus": 0,
+        "spdBonus": 4,
+        "accuracyBonus": 15,
+        "criticalRateBonus": 25,
+        "effects": []
+      }
+    },
+    "image": "assets/items/S106.png",
+    "criticalRateBonus": 15
+  },
+  {
+    "id": "S105",
+    "name": "忘却のチョーク",
+    "description": "青白い筆跡が記憶と現実の境を曖昧にする。",
+    "gachaWeight": 25,
+    "hpBonus": 0,
+    "atkBonus": 3,
+    "defBonus": 0,
+    "spdBonus": 1,
+    "effects": [
+      {
+        "type": "confusion",
+        "trigger": "on_attack",
+        "target": "enemy",
+        "amount": 50,
+        "chance": 100,
+        "duration": 2,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 25
+      }
+    ],
+    "rank": "B",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 5,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C004",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 4,
+        "defBonus": 0,
+        "spdBonus": 2,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "confusion",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 50,
+            "chance": 100,
+            "duration": 2,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 30
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 5,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 15,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "confusion",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 50,
+            "chance": 100,
+            "duration": 2,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 35
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S105.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S104",
+    "name": "怨念の赤鋏",
+    "description": "積もり積もった怨念が守りを断ち切る。",
+    "gachaWeight": 10,
+    "hpBonus": 0,
+    "atkBonus": 5,
+    "defBonus": 0,
+    "spdBonus": 0,
+    "effects": [
+      {
+        "type": "armor_pierce",
+        "trigger": "passive",
+        "target": "self",
+        "amount": 2,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C004",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 6,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 10,
+        "effects": [
+          {
+            "type": "armor_pierce",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 3,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 7,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 15,
+        "effects": [
+          {
+            "type": "armor_pierce",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 4,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S104.png",
+    "criticalRateBonus": 5
+  },
+  {
+    "id": "S103",
+    "name": "黄泉送りの卒業証書",
+    "description": "封じられた魂が、持ち主を黄泉の淵から引き戻す。",
+    "gachaWeight": 3,
+    "hpBonus": 3,
+    "atkBonus": 2,
+    "defBonus": 2,
+    "spdBonus": 0,
+    "effects": [
+      {
+        "type": "last_stand",
+        "trigger": "passive",
+        "target": "self",
+        "amount": 1,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "S",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C004",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 4,
+        "atkBonus": 3,
+        "defBonus": 3,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "last_stand",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 1,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 4,
+        "defBonus": 4,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "last_stand",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 1,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S103.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S102",
+    "name": "呪刻のカッターナイフ",
+    "description": "追い詰められた者の怨念を刃に刻む。",
+    "gachaWeight": 10,
+    "hpBonus": 0,
+    "atkBonus": 4,
+    "defBonus": 0,
+    "spdBonus": 2,
+    "effects": [
+      {
+        "type": "damage_multiplier",
+        "trigger": "conditional_passive",
+        "target": "self",
+        "amount": 25,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100,
+        "conditionSide": "self",
+        "hpComparison": "lte",
+        "hpThreshold": 30
+      }
+    ],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C004",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 5,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "damage_multiplier",
+            "trigger": "conditional_passive",
+            "target": "self",
+            "amount": 30,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 30
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 6,
+        "defBonus": 0,
+        "spdBonus": 4,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "damage_multiplier",
+            "trigger": "conditional_passive",
+            "target": "self",
+            "amount": 35,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 30
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S102.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S101",
+    "name": "キャンディウィップ",
+    "description": "甘い鞭が敵の力を絡め取る。",
+    "gachaWeight": 10,
+    "hpBonus": 0,
+    "atkBonus": 4,
+    "defBonus": 0,
+    "spdBonus": 2,
+    "effects": [
+      {
+        "type": "stat_down",
+        "trigger": "on_attack",
+        "target": "enemy",
+        "amount": 20,
+        "chance": 35,
+        "duration": 2,
+        "stat": "atk",
+        "amountMode": "percent",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 5,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C003",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 5,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "stat_down",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 25,
+            "chance": 40,
+            "duration": 2,
+            "stat": "atk",
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 6,
+        "defBonus": 0,
+        "spdBonus": 4,
+        "accuracyBonus": 15,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "stat_down",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 30,
+            "chance": 45,
+            "duration": 2,
+            "stat": "atk",
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S101.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S100",
+    "name": "マカロンハンマー",
+    "description": "可憐な彩りに似合わぬ頑丈な槌。",
+    "gachaWeight": 25,
+    "hpBonus": 6,
+    "atkBonus": 3,
+    "defBonus": 3,
+    "spdBonus": -1,
+    "effects": [],
+    "rank": "B",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C003",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 7,
+        "atkBonus": 4,
+        "defBonus": 4,
+        "spdBonus": -1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": []
+      },
+      "3": {
+        "hpBonus": 8,
+        "atkBonus": 5,
+        "defBonus": 5,
+        "spdBonus": -1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": []
+      }
+    },
+    "image": "assets/items/S100.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S099",
+    "name": "ビターショコラブレイド",
+    "description": "ほろ苦い黒刃が敵の生命を奪う。",
+    "gachaWeight": 10,
+    "hpBonus": 0,
+    "atkBonus": 5,
+    "defBonus": 0,
+    "spdBonus": 0,
+    "effects": [
+      {
+        "type": "normal_drain",
+        "trigger": "passive",
+        "target": "self",
+        "amount": 15,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C003",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 6,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "normal_drain",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 20,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 7,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "normal_drain",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 25,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S099.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S098",
+    "name": "苺姫のシュガーロッド",
+    "description": "甘い祝福が癒しの力を増幅する。",
+    "gachaWeight": 25,
+    "hpBonus": 3,
+    "atkBonus": 2,
+    "defBonus": 1,
+    "spdBonus": 0,
+    "effects": [
+      {
+        "type": "heal_bonus",
+        "trigger": "passive",
+        "target": "self",
+        "amount": 20,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "B",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C003",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 4,
+        "atkBonus": 3,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "heal_bonus",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 25,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 4,
+        "defBonus": 3,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "heal_bonus",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 30,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S098.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S097",
+    "name": "雷鳴の重槌",
+    "description": "雷雲を封じた重槌。一撃に轟雷を宿す。",
+    "gachaWeight": 3,
+    "hpBonus": 0,
+    "atkBonus": 10,
+    "defBonus": 0,
+    "spdBonus": -2,
+    "effects": [],
+    "rank": "S",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": -20,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C002",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 11,
+        "defBonus": 0,
+        "spdBonus": -2,
+        "accuracyBonus": -20,
+        "criticalRateBonus": 0,
+        "effects": []
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 12,
+        "defBonus": 0,
+        "spdBonus": -2,
+        "accuracyBonus": -20,
+        "criticalRateBonus": 0,
+        "effects": []
+      }
+    },
+    "image": "assets/items/S097.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S096",
+    "name": "疾風の双刃",
+    "description": "風より速く、二つの白刃が舞う。",
+    "gachaWeight": 10,
+    "hpBonus": 0,
+    "atkBonus": 4,
+    "defBonus": 0,
+    "spdBonus": 3,
+    "effects": [
+      {
+        "type": "extra_attack",
+        "trigger": "on_attack",
+        "target": "enemy",
+        "amount": 70,
+        "chance": 25,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 5,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C002",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 5,
+        "defBonus": 0,
+        "spdBonus": 4,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "extra_attack",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 75,
+            "chance": 30,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 6,
+        "defBonus": 0,
+        "spdBonus": 5,
+        "accuracyBonus": 15,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "extra_attack",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 80,
+            "chance": 35,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S096.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S095",
+    "name": "虹奏のハープ",
+    "description": "虹の旋律が仲間の力を呼び覚ます。",
+    "gachaWeight": 10,
+    "hpBonus": 2,
+    "atkBonus": 2,
+    "defBonus": 0,
+    "spdBonus": 1,
+    "effects": [
+      {
+        "type": "guest_auto_rate_up",
+        "trigger": "passive",
+        "target": "self",
+        "amount": 10,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C002",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 3,
+        "atkBonus": 3,
+        "defBonus": 0,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "guest_auto_rate_up",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 15,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 4,
+        "atkBonus": 4,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "guest_auto_rate_up",
+            "trigger": "passive",
+            "target": "self",
+            "amount": 20,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S095.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S094",
+    "name": "蒼天の音叉剣",
+    "description": "澄んだ共鳴が敵の身体を震わせる。",
+    "gachaWeight": 25,
+    "hpBonus": 0,
+    "atkBonus": 4,
+    "defBonus": 0,
+    "spdBonus": 1,
+    "effects": [
+      {
+        "type": "paralysis",
+        "trigger": "on_attack",
+        "target": "enemy",
+        "amount": 1,
+        "chance": 100,
+        "duration": 2,
+        "stat": "atk",
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 25
+      }
+    ],
+    "rank": "B",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 5,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C002",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 5,
+        "defBonus": 0,
+        "spdBonus": 2,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "paralysis",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 1,
+            "chance": 100,
+            "duration": 2,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 30
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 6,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 15,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "paralysis",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 1,
+            "chance": 100,
+            "duration": 2,
+            "stat": "atk",
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 35
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S094.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S093",
+    "name": "月兎の魔杖",
+    "description": "月兎の祈りが、旅人の傷をそっと癒す。",
+    "gachaWeight": 10,
+    "hpBonus": 2,
+    "atkBonus": 2,
+    "defBonus": 1,
+    "spdBonus": 0,
+    "effects": [
+      {
+        "type": "heal",
+        "trigger": "turn_start",
+        "target": "self",
+        "amount": 5,
+        "chance": 100,
+        "duration": 0,
+        "stat": "atk",
+        "amountMode": "percent",
+        "attackCount": 1,
+        "inflictChance": 100
+      }
+    ],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 5,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C001",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 3,
+        "atkBonus": 3,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "heal",
+            "trigger": "turn_start",
+            "target": "self",
+            "amount": 6,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 4,
+        "atkBonus": 4,
+        "defBonus": 3,
+        "spdBonus": 0,
+        "accuracyBonus": 15,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "heal",
+            "trigger": "turn_start",
+            "target": "self",
+            "amount": 7,
+            "chance": 100,
+            "duration": 0,
+            "stat": "atk",
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S093.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S092",
+    "name": "守り人の大剣",
+    "description": "守るべきもののために振るわれる、重厚な銀の大剣。",
+    "gachaWeight": 10,
+    "hpBonus": 3,
+    "atkBonus": 5,
+    "defBonus": 3,
+    "spdBonus": -1,
+    "effects": [],
+    "rank": "A",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C001",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 4,
+        "atkBonus": 6,
+        "defBonus": 4,
+        "spdBonus": -1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": []
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 7,
+        "defBonus": 5,
+        "spdBonus": -1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": []
+      }
+    },
+    "image": "assets/items/S092.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S091",
+    "name": "茨姫の細剣",
+    "description": "美しき薔薇の棘は、傷口に静かな毒を残す。",
+    "gachaWeight": 25,
+    "hpBonus": 0,
+    "atkBonus": 3,
+    "defBonus": 0,
+    "spdBonus": 1,
+    "effects": [
+      {
+        "type": "poison",
+        "trigger": "on_attack",
+        "target": "enemy",
+        "amount": 3,
+        "chance": 100,
+        "duration": 3,
+        "stat": "atk",
+        "amountMode": "percent",
+        "attackCount": 1,
+        "inflictChance": 35
+      }
+    ],
+    "rank": "B",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 5,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C001",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 4,
+        "defBonus": 0,
+        "spdBonus": 2,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "poison",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 4,
+            "chance": 100,
+            "duration": 3,
+            "stat": "atk",
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 40
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 5,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 15,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "type": "poison",
+            "trigger": "on_attack",
+            "target": "enemy",
+            "amount": 5,
+            "chance": 100,
+            "duration": 3,
+            "stat": "atk",
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 45
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S091.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S090",
+    "name": "月影の短剣",
+    "description": "月光を宿す黒銀の刃。影を縫うように急所を穿つ。",
+    "gachaWeight": 25,
+    "hpBonus": 0,
+    "atkBonus": 3,
+    "defBonus": 0,
+    "spdBonus": 2,
+    "effects": [],
+    "rank": "B",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 10,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "scenarioId": "C001",
+        "difficulty": "EASY",
+        "eventId": "",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 4,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 15,
+        "criticalRateBonus": 15,
+        "effects": []
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 5,
+        "defBonus": 0,
+        "spdBonus": 4,
+        "accuracyBonus": 20,
+        "criticalRateBonus": 20,
+        "effects": []
+      }
+    },
+    "image": "assets/items/S090.png",
+    "criticalRateBonus": 10
+  },
+  {
     "id": "S089",
     "name": "薔薇の髪飾り",
     "description": "星明かりの下、誇り高く咲き誇る一輪の薔薇。\nその美しさは、いかなる運命にも屈しない。",
