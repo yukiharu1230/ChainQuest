@@ -62,7 +62,7 @@
         "S020"
       ],
       "hideItemName": true,
-      "rewardCoins": 5,
+      "rewardCoins": 14,
       "unlockScenario": "C001",
       "order": 3,
       "enabled": true
@@ -160,7 +160,7 @@
         "S032"
       ],
       "hideItemName": true,
-      "rewardCoins": 5,
+      "rewardCoins": 7,
       "unlockScenario": "C001",
       "order": 10,
       "enabled": true
@@ -330,7 +330,7 @@
         "S059"
       ],
       "hideItemName": true,
-      "rewardCoins": 10,
+      "rewardCoins": 21,
       "unlockScenario": "C003",
       "order": 22,
       "enabled": true
@@ -344,7 +344,7 @@
         "S065"
       ],
       "hideItemName": true,
-      "rewardCoins": 5,
+      "rewardCoins": 10,
       "unlockScenario": "C005",
       "order": 23,
       "enabled": true
@@ -400,7 +400,7 @@
         "S073"
       ],
       "hideItemName": true,
-      "rewardCoins": 5,
+      "rewardCoins": 7,
       "unlockScenario": "C006",
       "order": 27,
       "enabled": true
@@ -414,7 +414,7 @@
         "S074"
       ],
       "hideItemName": true,
-      "rewardCoins": 5,
+      "rewardCoins": 7,
       "unlockScenario": "C006",
       "order": 28,
       "enabled": true
@@ -428,7 +428,7 @@
         "S075"
       ],
       "hideItemName": true,
-      "rewardCoins": 5,
+      "rewardCoins": 7,
       "unlockScenario": "C006",
       "order": 29,
       "enabled": true
@@ -442,7 +442,7 @@
         "S076"
       ],
       "hideItemName": true,
-      "rewardCoins": 5,
+      "rewardCoins": 7,
       "unlockScenario": "C006",
       "order": 30,
       "enabled": true
@@ -456,7 +456,7 @@
         "S077"
       ],
       "hideItemName": true,
-      "rewardCoins": 5,
+      "rewardCoins": 10,
       "unlockScenario": "C006",
       "order": 31,
       "enabled": true
@@ -470,7 +470,7 @@
         "S078"
       ],
       "hideItemName": true,
-      "rewardCoins": 5,
+      "rewardCoins": 10,
       "unlockScenario": "C006",
       "order": 32,
       "enabled": true
@@ -485,7 +485,7 @@
         "S086"
       ],
       "hideItemName": true,
-      "rewardCoins": 10,
+      "rewardCoins": 17,
       "unlockScenario": "C006",
       "order": 33,
       "enabled": true
@@ -500,7 +500,7 @@
         "S081"
       ],
       "hideItemName": true,
-      "rewardCoins": 10,
+      "rewardCoins": 17,
       "unlockScenario": "C006",
       "order": 34,
       "enabled": true
@@ -528,7 +528,7 @@
         "S083"
       ],
       "hideItemName": true,
-      "rewardCoins": 5,
+      "rewardCoins": 10,
       "unlockScenario": "C006",
       "order": 36,
       "enabled": true
@@ -543,9 +543,37 @@
         "S085"
       ],
       "hideItemName": true,
-      "rewardCoins": 10,
+      "rewardCoins": 15,
       "unlockScenario": "C006",
       "order": 37,
+      "enabled": true
+    },
+    {
+      "id": "Q041",
+      "title": "存在しない世界からの依頼",
+      "description": "妙な依頼書が紛れ込んでいてな。\n黒き竜帝が振るう、紅黒の大戦斧を\n探してほしいと書いてあるんだが……\n依頼人の名前も、世界の名前も書かれていない。\nそもそも、誰がここに届けたんだ？",
+      "equipmentId": "S114",
+      "equipmentIds": [
+        "S114"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 20,
+      "unlockScenario": "C007",
+      "order": 38,
+      "enabled": true
+    },
+    {
+      "id": "Q042",
+      "title": "物語に記されなかった戦場",
+      "description": "どの冒険の書にも記されていない戦場で\n巨大なシャベルを振るう獣がいるらしい。\n……なんて、妙な話だよな。\n誰も訪れたことのない場所の話を\n一体誰が語り始めたんだろうな？",
+      "equipmentId": "S115",
+      "equipmentIds": [
+        "S115"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 25,
+      "unlockScenario": "C007",
+      "order": 39,
       "enabled": true
     }
   ],

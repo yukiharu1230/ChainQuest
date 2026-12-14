@@ -3,10 +3,10 @@
     "id": "E115",
     "name": "究極黄金聖揚神フライヤー",
     "description": "究極黄金聖揚神フライヤー。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
-    "hp": 100,
-    "atk": 33,
-    "def": 16,
-    "spd": 19,
+    "hp": 480,
+    "atk": 52,
+    "def": 30,
+    "spd": 32,
     "coinReward": 5,
     "medicineDropChance": 50,
     "sample": true,
@@ -27,7 +27,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 6
+        "amount": 11
       }
     ],
     "imageOffsetY": 0,
@@ -61,7 +61,15 @@
       {
         "type": "skill",
         "skillId": "K335",
-        "weight": 35
+        "weight": 40
+      },
+      {
+        "type": "skill",
+        "skillId": "K335",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -73,10 +81,10 @@
     "id": "E114",
     "name": "黄金聖揚神フライヤー",
     "description": "黄金聖揚神フライヤー。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
-    "hp": 85,
-    "atk": 29,
-    "def": 17,
-    "spd": 14,
+    "hp": 408,
+    "atk": 52,
+    "def": 30,
+    "spd": 32,
     "coinReward": 5,
     "medicineDropChance": 50,
     "sample": true,
@@ -97,7 +105,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 5
+        "amount": 10
       }
     ],
     "imageOffsetY": 0,
@@ -130,7 +138,10 @@
       {
         "type": "skill",
         "skillId": "K333",
-        "weight": 35
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -143,10 +154,10 @@
     "name": "黄金聖揚兵器フライガルド",
     "description": "黄金聖揚兵器フライガルド。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
     "medicineDropChance": 10,
-    "hp": 58,
-    "atk": 27,
-    "def": 14,
-    "spd": 10,
+    "hp": 312,
+    "atk": 61,
+    "def": 34,
+    "spd": 22,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -160,6 +171,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 7
       }
     ],
     "imageOffsetY": 5,
@@ -183,7 +200,7 @@
       {
         "type": "skill",
         "skillId": "K332",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -196,10 +213,10 @@
     "name": "聖母オストリア",
     "description": "聖母オストリア。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
     "medicineDropChance": 10,
-    "hp": 61,
-    "atk": 25,
-    "def": 14,
-    "spd": 14,
+    "hp": 312,
+    "atk": 59,
+    "def": 34,
+    "spd": 28,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -218,6 +235,12 @@
         "kind": "equipment",
         "id": "S083",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 7
       }
     ],
     "imageOffsetY": 0,
@@ -241,7 +264,11 @@
       {
         "type": "skill",
         "skillId": "K331",
-        "weight": 35
+        "weight": 30,
+        "condition": {
+          "hpMax": 65,
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -254,10 +281,10 @@
     "name": "聖騎士団長メンチバルト",
     "description": "聖騎士団長メンチバルト。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
     "medicineDropChance": 10,
-    "hp": 65,
-    "atk": 29,
-    "def": 15,
-    "spd": 15,
+    "hp": 312,
+    "atk": 61,
+    "def": 34,
+    "spd": 30,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -281,6 +308,12 @@
         "kind": "equipment",
         "id": "S086",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 7
       }
     ],
     "imageOffsetY": -30,
@@ -304,7 +337,7 @@
       {
         "type": "skill",
         "skillId": "K330",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -317,10 +350,10 @@
     "name": "司祭タルタリア",
     "description": "司祭タルタリア。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
     "medicineDropChance": 10,
-    "hp": 47,
-    "atk": 22,
-    "def": 12,
-    "spd": 12,
+    "hp": 312,
+    "atk": 52,
+    "def": 34,
+    "spd": 24,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -339,6 +372,12 @@
         "kind": "equipment",
         "id": "S082",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 7
       }
     ],
     "imageOffsetY": -10,
@@ -362,7 +401,11 @@
       {
         "type": "skill",
         "skillId": "K329",
-        "weight": 35
+        "weight": 30,
+        "condition": {
+          "hpMax": 65,
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -375,10 +418,10 @@
     "name": "聖拳僧クラバス",
     "description": "聖拳僧クラバス。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
     "medicineDropChance": 10,
-    "hp": 45,
-    "atk": 26,
-    "def": 9,
-    "spd": 13,
+    "hp": 312,
+    "atk": 61,
+    "def": 29,
+    "spd": 26,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -392,6 +435,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 7
       }
     ],
     "imageOffsetY": -20,
@@ -415,7 +464,7 @@
       {
         "type": "skill",
         "skillId": "K328",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -428,10 +477,10 @@
     "name": "聖槍騎士クロケット",
     "description": "聖槍騎士クロケット。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
     "medicineDropChance": 10,
-    "hp": 44,
-    "atk": 24,
-    "def": 12,
-    "spd": 14,
+    "hp": 311,
+    "atk": 56,
+    "def": 34,
+    "spd": 28,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -455,6 +504,12 @@
         "kind": "equipment",
         "id": "S081",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 7
       }
     ],
     "imageOffsetY": -15,
@@ -478,7 +533,7 @@
       {
         "type": "skill",
         "skillId": "K327",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -491,10 +546,10 @@
     "name": "双環のリングツインズ",
     "description": "双環のリングツインズ。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
     "medicineDropChance": 10,
-    "hp": 39,
-    "atk": 22,
-    "def": 8,
-    "spd": 17,
+    "hp": 275,
+    "atk": 52,
+    "def": 26,
+    "spd": 34,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -508,6 +563,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 7
       }
     ],
     "imageOffsetY": -10,
@@ -531,7 +592,7 @@
       {
         "type": "skill",
         "skillId": "K326",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -544,10 +605,10 @@
     "name": "修道女アジリア",
     "description": "修道女アジリア。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
     "medicineDropChance": 10,
-    "hp": 36,
-    "atk": 19,
-    "def": 9,
-    "spd": 13,
+    "hp": 254,
+    "atk": 45,
+    "def": 29,
+    "spd": 26,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -561,6 +622,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 6
       }
     ],
     "imageOffsetY": -10,
@@ -584,7 +651,10 @@
       {
         "type": "skill",
         "skillId": "K325",
-        "weight": 35
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -597,10 +667,10 @@
     "name": "聖歌隊ポテクワイア",
     "description": "聖歌隊ポテクワイア。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
     "medicineDropChance": 10,
-    "hp": 35,
-    "atk": 19,
-    "def": 7,
-    "spd": 12,
+    "hp": 154,
+    "atk": 39,
+    "def": 18,
+    "spd": 21,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -614,6 +684,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "imageOffsetY": -10,
@@ -637,7 +713,11 @@
       {
         "type": "skill",
         "skillId": "K324",
-        "weight": 35
+        "weight": 30,
+        "condition": {
+          "hpMax": 65,
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -649,10 +729,10 @@
     "id": "E104",
     "name": "終星の聖骸カテドラリス",
     "description": "終星の聖骸カテドラリス。星流る丘の大聖堂に現れる魔物。",
-    "hp": 76,
-    "atk": 29,
-    "def": 15,
-    "spd": 13,
+    "hp": 320,
+    "atk": 41,
+    "def": 21,
+    "spd": 24,
     "coinReward": 5,
     "medicineDropChance": 40,
     "sample": true,
@@ -673,7 +753,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 2
+        "amount": 8
       },
       {
         "kind": "equipment",
@@ -711,7 +791,7 @@
       {
         "type": "skill",
         "skillId": "K323",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -723,10 +803,10 @@
     "id": "E103",
     "name": "星蝕の大聖奏デヴォアクレイドル",
     "description": "星蝕の大聖奏デヴォアクレイドル。星流る丘の大聖堂に現れる魔物。",
-    "hp": 62,
-    "atk": 23,
-    "def": 12,
-    "spd": 13,
+    "hp": 200,
+    "atk": 38,
+    "def": 21,
+    "spd": 24,
     "coinReward": 5,
     "medicineDropChance": 30,
     "sample": true,
@@ -747,7 +827,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 2
+        "amount": 5
       },
       {
         "kind": "equipment",
@@ -785,7 +865,15 @@
       {
         "type": "skill",
         "skillId": "K322",
-        "weight": 35
+        "weight": 40
+      },
+      {
+        "type": "skill",
+        "skillId": "K322",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -798,10 +886,10 @@
     "name": "星巡りの黒鹿ケルヴィス",
     "description": "星巡りの黒鹿ケルヴィス。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 56,
-    "atk": 24,
-    "def": 11,
-    "spd": 16,
+    "hp": 151,
+    "atk": 35,
+    "def": 20,
+    "spd": 20,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -820,6 +908,12 @@
         "kind": "equipment",
         "id": "S076",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "imageOffsetY": -10,
@@ -843,7 +937,7 @@
       {
         "type": "skill",
         "skillId": "K320",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -856,10 +950,10 @@
     "name": "宵闇の貴婦人ノクティリア",
     "description": "宵闇の貴婦人ノクティリア。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 49,
-    "atk": 22,
-    "def": 10,
-    "spd": 18,
+    "hp": 150,
+    "atk": 32,
+    "def": 18,
+    "spd": 22,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -878,6 +972,12 @@
         "kind": "equipment",
         "id": "S075",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "imageOffsetY": -10,
@@ -901,7 +1001,7 @@
       {
         "type": "skill",
         "skillId": "K319",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -914,10 +1014,10 @@
     "name": "星鱗の聖蛇",
     "description": "星鱗の聖蛇。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 38,
-    "atk": 20,
-    "def": 9,
-    "spd": 13,
+    "hp": 145,
+    "atk": 36,
+    "def": 20,
+    "spd": 20,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -931,6 +1031,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "imageOffsetY": -60,
@@ -954,7 +1060,7 @@
       {
         "type": "skill",
         "skillId": "K318",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -967,10 +1073,10 @@
     "name": "ルナフォクシア",
     "description": "ルナフォクシア。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 34,
-    "atk": 20,
-    "def": 7,
-    "spd": 17,
+    "hp": 130,
+    "atk": 36,
+    "def": 16,
+    "spd": 26,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -989,6 +1095,12 @@
         "kind": "equipment",
         "id": "S074",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -35,
@@ -1012,7 +1124,7 @@
       {
         "type": "skill",
         "skillId": "K317",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -1025,10 +1137,10 @@
     "name": "クラックエンジェロー",
     "description": "クラックエンジェロー。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 30,
-    "atk": 21,
-    "def": 5,
-    "spd": 18,
+    "hp": 115,
+    "atk": 38,
+    "def": 11,
+    "spd": 28,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1047,6 +1159,12 @@
         "kind": "equipment",
         "id": "S073",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -65,
@@ -1070,7 +1188,7 @@
       {
         "type": "skill",
         "skillId": "K316",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -1083,10 +1201,10 @@
     "name": "フォールンドール",
     "description": "フォールンドール。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 35,
-    "atk": 19,
-    "def": 7,
-    "spd": 15,
+    "hp": 134,
+    "atk": 34,
+    "def": 16,
+    "spd": 23,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1100,6 +1218,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -60,
@@ -1123,7 +1247,7 @@
       {
         "type": "skill",
         "skillId": "K315",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -1136,10 +1260,10 @@
     "name": "星喰いバット",
     "description": "星喰いバット。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 29,
-    "atk": 19,
-    "def": 5,
-    "spd": 19,
+    "hp": 111,
+    "atk": 34,
+    "def": 11,
+    "spd": 29,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1158,6 +1282,12 @@
         "kind": "equipment",
         "id": "S072",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": 15,
@@ -1181,7 +1311,7 @@
       {
         "type": "skill",
         "skillId": "K314",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -1194,10 +1324,10 @@
     "name": "セイントベル",
     "description": "セイントベル。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 30,
-    "atk": 17,
-    "def": 8,
-    "spd": 13,
+    "hp": 115,
+    "atk": 31,
+    "def": 18,
+    "spd": 20,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1211,6 +1341,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -60,
@@ -1234,7 +1370,7 @@
       {
         "type": "skill",
         "skillId": "K313",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -1247,10 +1383,10 @@
     "name": "ティアラム",
     "description": "ティアラム。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 32,
-    "atk": 16,
-    "def": 7,
-    "spd": 12,
+    "hp": 122,
+    "atk": 29,
+    "def": 16,
+    "spd": 18,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1269,6 +1405,12 @@
         "kind": "equipment",
         "id": "S071",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -60,
@@ -1292,7 +1434,7 @@
       {
         "type": "skill",
         "skillId": "K312",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -1305,10 +1447,10 @@
     "name": "ステラキャンドル",
     "description": "ステラキャンドル。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 28,
-    "atk": 18,
-    "def": 5,
-    "spd": 14,
+    "hp": 107,
+    "atk": 32,
+    "def": 11,
+    "spd": 21,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1322,6 +1464,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -60,
@@ -1345,7 +1493,7 @@
       {
         "type": "skill",
         "skillId": "K311",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -1358,10 +1506,10 @@
     "name": "シスタードール",
     "description": "シスタードール。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 34,
-    "atk": 16,
-    "def": 9,
-    "spd": 10,
+    "hp": 130,
+    "atk": 29,
+    "def": 20,
+    "spd": 15,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1380,6 +1528,12 @@
         "kind": "equipment",
         "id": "S070",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -35,
@@ -1403,7 +1557,10 @@
       {
         "type": "skill",
         "skillId": "K310",
-        "weight": 35
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -1416,10 +1573,10 @@
     "name": "グラスパピヨン",
     "description": "グラスパピヨン。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 25,
-    "atk": 17,
-    "def": 5,
-    "spd": 19,
+    "hp": 96,
+    "atk": 31,
+    "def": 11,
+    "spd": 29,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1433,6 +1590,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -60,
@@ -1455,7 +1618,7 @@
       {
         "type": "skill",
         "skillId": "K309",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -1468,10 +1631,10 @@
     "name": "星屑ぷるりん",
     "description": "星屑ぷるりん。星流る丘の大聖堂に現れる魔物。",
     "medicineDropChance": 10,
-    "hp": 30,
-    "atk": 16,
-    "def": 6,
-    "spd": 12,
+    "hp": 115,
+    "atk": 29,
+    "def": 14,
+    "spd": 18,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1485,6 +1648,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -10,
@@ -1508,7 +1677,11 @@
       {
         "type": "skill",
         "skillId": "K308",
-        "weight": 35
+        "weight": 30,
+        "condition": {
+          "hpMax": 65,
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -1520,10 +1693,10 @@
     "id": "E087",
     "name": "獄炎鬼王 酒呑童子",
     "description": "",
-    "hp": 82,
-    "atk": 30,
-    "def": 15,
-    "spd": 18,
+    "hp": 400,
+    "atk": 48,
+    "def": 28,
+    "spd": 29,
     "coinReward": 3,
     "medicineDropChance": 50,
     "sample": true,
@@ -1544,7 +1717,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 5
+        "amount": 9
       },
       {
         "kind": "equipment",
@@ -1594,17 +1767,37 @@
       {
         "type": "skill",
         "skillId": "K304",
-        "weight": 1200
+        "weight": 1680
       },
       {
         "type": "skill",
         "skillId": "K305",
-        "weight": 900
+        "weight": 1680
       },
       {
         "type": "skill",
         "skillId": "K306",
-        "weight": 600
+        "weight": 1800,
+        "condition": {
+          "hpMax": 65,
+          "maxUses": 2
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K304",
+        "weight": 2100,
+        "condition": {
+          "hpMax": 35
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K305",
+        "weight": 2100,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -1616,10 +1809,10 @@
     "id": "E086",
     "name": "豪将・金剛赤鬼",
     "description": "",
-    "hp": 65,
-    "atk": 26,
-    "def": 14,
-    "spd": 10,
+    "hp": 260,
+    "atk": 35,
+    "def": 17,
+    "spd": 21,
     "coinReward": 3,
     "medicineDropChance": 40,
     "sample": true,
@@ -1640,7 +1833,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 2
+        "amount": 6
       }
     ],
     "imageOffsetY": 0,
@@ -1673,12 +1866,23 @@
       {
         "type": "skill",
         "skillId": "K301",
-        "weight": 20
+        "weight": 28
       },
       {
         "type": "skill",
         "skillId": "K302",
-        "weight": 15
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K301",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -1690,10 +1894,10 @@
     "id": "E085",
     "name": "禍津土蜘蛛",
     "description": "",
-    "hp": 52,
-    "atk": 19,
-    "def": 11,
-    "spd": 15,
+    "hp": 155,
+    "atk": 33,
+    "def": 17,
+    "spd": 21,
     "coinReward": 3,
     "medicineDropChance": 30,
     "sample": true,
@@ -1714,7 +1918,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 2
+        "amount": 4
       }
     ],
     "imageOffsetY": 0,
@@ -1747,7 +1951,15 @@
       {
         "type": "skill",
         "skillId": "K299",
-        "weight": 25
+        "weight": 40
+      },
+      {
+        "type": "skill",
+        "skillId": "K299",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -1760,10 +1972,10 @@
     "name": "幻煙翁ぬらりひょん",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 48,
-    "atk": 20,
-    "def": 9,
-    "spd": 16,
+    "hp": 175,
+    "atk": 42,
+    "def": 22,
+    "spd": 28,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1777,6 +1989,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "imageOffsetY": -10,
@@ -1810,12 +2028,12 @@
       {
         "type": "skill",
         "skillId": "K296",
-        "weight": 20
+        "weight": 28
       },
       {
         "type": "skill",
         "skillId": "K297",
-        "weight": 15
+        "weight": 28
       }
     ],
     "specialEnd": {},
@@ -1826,10 +2044,10 @@
     "name": "化け葛籠",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 36,
-    "atk": 15,
-    "def": 10,
-    "spd": 9,
+    "hp": 145,
+    "atk": 31,
+    "def": 25,
+    "spd": 16,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1843,6 +2061,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "imageOffsetY": -16,
@@ -1866,7 +2090,10 @@
       {
         "type": "skill",
         "skillId": "K295",
-        "weight": 20
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -1877,10 +2104,10 @@
     "name": "骸獣鬼",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 38,
-    "atk": 21,
-    "def": 7,
-    "spd": 12,
+    "hp": 153,
+    "atk": 44,
+    "def": 17,
+    "spd": 21,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1894,6 +2121,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "imageOffsetY": -10,
@@ -1923,10 +2156,10 @@
     "name": "宵灯魚",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 24,
-    "atk": 16,
-    "def": 5,
-    "spd": 17,
+    "hp": 97,
+    "atk": 34,
+    "def": 12,
+    "spd": 30,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1940,6 +2173,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -60,
@@ -1963,7 +2202,7 @@
       {
         "type": "skill",
         "skillId": "K294",
-        "weight": 25
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -1974,10 +2213,10 @@
     "name": "呪毬喰らい",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 29,
-    "atk": 17,
-    "def": 8,
-    "spd": 11,
+    "hp": 117,
+    "atk": 36,
+    "def": 20,
+    "spd": 19,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -1991,6 +2230,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -60,
@@ -2014,7 +2259,7 @@
       {
         "type": "skill",
         "skillId": "K293",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -2025,10 +2270,10 @@
     "name": "鎌法師",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 27,
-    "atk": 20,
-    "def": 5,
-    "spd": 15,
+    "hp": 109,
+    "atk": 42,
+    "def": 12,
+    "spd": 27,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -2042,6 +2287,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -10,
@@ -2065,7 +2316,7 @@
       {
         "type": "skill",
         "skillId": "K292",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -2076,10 +2327,10 @@
     "name": "紅角鈴鬼",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 34,
-    "atk": 19,
-    "def": 6,
-    "spd": 13,
+    "hp": 137,
+    "atk": 40,
+    "def": 15,
+    "spd": 23,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -2093,6 +2344,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "imageOffsetY": -10,
@@ -2116,7 +2373,7 @@
       {
         "type": "skill",
         "skillId": "K291",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -2127,10 +2384,10 @@
     "name": "河童童子",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 30,
-    "atk": 16,
-    "def": 7,
-    "spd": 12,
+    "hp": 121,
+    "atk": 34,
+    "def": 17,
+    "spd": 21,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -2144,6 +2401,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -10,
@@ -2173,10 +2436,10 @@
     "name": "鬼火提灯",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 23,
-    "atk": 15,
-    "def": 4,
-    "spd": 16,
+    "hp": 93,
+    "atk": 31,
+    "def": 10,
+    "spd": 28,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -2190,6 +2453,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -60,
@@ -2212,7 +2481,7 @@
       {
         "type": "skill",
         "skillId": "K290",
-        "weight": 25
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -2273,10 +2542,10 @@
     "id": "E074",
     "name": "怨嗟の群像",
     "description": "",
-    "hp": 45,
-    "atk": 16,
-    "def": 4,
-    "spd": 12,
+    "hp": 247,
+    "atk": 43,
+    "def": 17,
+    "spd": 28,
     "coinReward": 2,
     "medicineDropChance": 30,
     "accuracy": 100,
@@ -2289,6 +2558,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 6
       }
     ],
     "statusResistances": {
@@ -2315,7 +2590,7 @@
       {
         "type": "skill",
         "skillId": "K289",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -2330,10 +2605,10 @@
     "id": "E073",
     "name": "沈黙の共犯者",
     "description": "",
-    "hp": 35,
-    "atk": 15,
-    "def": 6,
-    "spd": 13,
+    "hp": 247,
+    "atk": 40,
+    "def": 25,
+    "spd": 31,
     "coinReward": 2,
     "medicineDropChance": 30,
     "accuracy": 100,
@@ -2346,6 +2621,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 6
       }
     ],
     "statusResistances": {
@@ -2372,7 +2653,7 @@
       {
         "type": "skill",
         "skillId": "K288",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -2387,10 +2668,10 @@
     "id": "E072",
     "name": "境界管理課 魂魄回収係ジギーサイス",
     "description": "",
-    "hp": 31,
-    "atk": 17,
-    "def": 6,
-    "spd": 12,
+    "hp": 99,
+    "atk": 29,
+    "def": 14,
+    "spd": 19,
     "coinReward": 2,
     "medicineDropChance": 30,
     "accuracy": 100,
@@ -2403,6 +2684,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "statusResistances": {
@@ -2429,7 +2716,7 @@
       {
         "type": "skill",
         "skillId": "K287",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -2444,10 +2731,10 @@
     "id": "E071",
     "name": "千魂の死霊アビス・セーラー",
     "description": "",
-    "hp": 70,
-    "atk": 27,
-    "def": 13,
-    "spd": 16,
+    "hp": 360,
+    "atk": 44,
+    "def": 24,
+    "spd": 27,
     "coinReward": 3,
     "medicineDropChance": 50,
     "sample": true,
@@ -2468,7 +2755,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 5
+        "amount": 8
       }
     ],
     "imageOffsetY": 0,
@@ -2501,12 +2788,20 @@
       {
         "type": "skill",
         "skillId": "K284",
-        "weight": 20
+        "weight": 28
       },
       {
         "type": "skill",
         "skillId": "K285",
-        "weight": 20
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K285",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -2518,10 +2813,10 @@
     "id": "E070",
     "name": "冥界の宣告者オーバーハーデス",
     "description": "",
-    "hp": 54,
-    "atk": 23,
-    "def": 11,
-    "spd": 10,
+    "hp": 205,
+    "atk": 29,
+    "def": 14,
+    "spd": 18,
     "coinReward": 3,
     "medicineDropChance": 40,
     "sample": true,
@@ -2542,7 +2837,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 2
+        "amount": 5
       },
       {
         "kind": "equipment",
@@ -2590,12 +2885,20 @@
       {
         "type": "skill",
         "skillId": "K281",
-        "weight": 20
+        "weight": 28
       },
       {
         "type": "skill",
         "skillId": "K282",
-        "weight": 15
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K282",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -2607,10 +2910,10 @@
     "id": "E069",
     "name": "終刻の少女アビス・セーラー",
     "description": "",
-    "hp": 46,
-    "atk": 17,
-    "def": 10,
-    "spd": 14,
+    "hp": 120,
+    "atk": 27,
+    "def": 14,
+    "spd": 18,
     "coinReward": 3,
     "medicineDropChance": 30,
     "sample": true,
@@ -2631,7 +2934,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 2
+        "amount": 3
       }
     ],
     "imageOffsetY": 0,
@@ -2664,7 +2967,7 @@
       {
         "type": "skill",
         "skillId": "K279",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -2676,10 +2979,10 @@
     "id": "E068",
     "name": "居残り勉強でーす！",
     "description": "",
-    "hp": 29,
-    "atk": 13,
-    "def": 5,
-    "spd": 11,
+    "hp": 220,
+    "atk": 35,
+    "def": 21,
+    "spd": 26,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -2692,6 +2995,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 5
       }
     ],
     "statusResistances": {
@@ -2718,7 +3027,7 @@
       {
         "type": "skill",
         "skillId": "K278",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -2731,10 +3040,10 @@
     "id": "E067",
     "name": "一番美味しいという噂の水道さん",
     "description": "",
-    "hp": 23,
-    "atk": 15,
-    "def": 6,
-    "spd": 10,
+    "hp": 175,
+    "atk": 40,
+    "def": 25,
+    "spd": 24,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -2747,6 +3056,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "statusResistances": {
@@ -2773,7 +3088,7 @@
       {
         "type": "skill",
         "skillId": "K277",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -2786,10 +3101,10 @@
     "id": "E066",
     "name": "テルミちゃん",
     "description": "",
-    "hp": 28,
-    "atk": 15,
-    "def": 6,
-    "spd": 12,
+    "hp": 103,
+    "atk": 30,
+    "def": 17,
+    "spd": 21,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -2807,6 +3122,12 @@
         "kind": "equipment",
         "id": "S054",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "statusResistances": {
@@ -2833,7 +3154,7 @@
       {
         "type": "skill",
         "skillId": "K276",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -2846,10 +3167,10 @@
     "id": "E065",
     "name": "ヘルハウンド・ポチ",
     "description": "",
-    "hp": 26,
-    "atk": 14,
-    "def": 5,
-    "spd": 14,
+    "hp": 96,
+    "atk": 28,
+    "def": 14,
+    "spd": 25,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -2867,6 +3188,12 @@
         "kind": "equipment",
         "id": "S053",
         "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "statusResistances": {
@@ -2894,7 +3221,7 @@
       {
         "type": "skill",
         "skillId": "K275",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -2909,10 +3236,10 @@
     "id": "E064",
     "name": "ツギハギノドゥーラビ",
     "description": "",
-    "hp": 24,
-    "atk": 15,
-    "def": 5,
-    "spd": 13,
+    "hp": 77,
+    "atk": 26,
+    "def": 12,
+    "spd": 20,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -2930,6 +3257,12 @@
         "kind": "items",
         "id": "I027",
         "chance": 15
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
       }
     ],
     "statusResistances": {
@@ -2956,7 +3289,11 @@
       {
         "type": "skill",
         "skillId": "K274",
-        "weight": 225
+        "weight": 450,
+        "condition": {
+          "hpMax": 65,
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -2969,10 +3306,10 @@
     "id": "E063",
     "name": "飼育係のシラツユちゃん",
     "description": "",
-    "hp": 27,
-    "atk": 16,
-    "def": 5,
-    "spd": 11,
+    "hp": 86,
+    "atk": 28,
+    "def": 12,
+    "spd": 17,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -2985,6 +3322,12 @@
         "id": "",
         "chance": 15,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
       }
     ],
     "statusResistances": {
@@ -3011,7 +3354,7 @@
       {
         "type": "skill",
         "skillId": "K273",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -3024,10 +3367,10 @@
     "id": "E062",
     "name": "THE☆亡霊",
     "description": "",
-    "hp": 25,
-    "atk": 15,
-    "def": 5,
-    "spd": 10,
+    "hp": 92,
+    "atk": 30,
+    "def": 14,
+    "spd": 18,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -3040,6 +3383,12 @@
         "id": "",
         "chance": 15,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "statusResistances": {
@@ -3066,7 +3415,7 @@
       {
         "type": "skill",
         "skillId": "K272",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -3079,10 +3428,10 @@
     "id": "E061",
     "name": "ヘルスカル",
     "description": "",
-    "hp": 22,
-    "atk": 14,
-    "def": 5,
-    "spd": 13,
+    "hp": 70,
+    "atk": 24,
+    "def": 12,
+    "spd": 20,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -3095,6 +3444,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
       }
     ],
     "statusResistances": {
@@ -3121,7 +3476,7 @@
       {
         "type": "skill",
         "skillId": "K271",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -3134,10 +3489,10 @@
     "id": "E060",
     "name": "シャドウラビット",
     "description": "",
-    "hp": 20,
-    "atk": 14,
-    "def": 4,
-    "spd": 11,
+    "hp": 51,
+    "atk": 19,
+    "def": 8,
+    "spd": 14,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -3150,6 +3505,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
       }
     ],
     "statusResistances": {
@@ -3176,7 +3537,7 @@
       {
         "type": "skill",
         "skillId": "K270",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -3189,10 +3550,10 @@
     "id": "E059",
     "name": "アオノヒトダマ",
     "description": "",
-    "hp": 18,
-    "atk": 13,
-    "def": 4,
-    "spd": 10,
+    "hp": 46,
+    "atk": 18,
+    "def": 8,
+    "spd": 12,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -3205,6 +3566,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
       }
     ],
     "statusResistances": {
@@ -3231,7 +3598,7 @@
       {
         "type": "skill",
         "skillId": "K269",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -3245,10 +3612,10 @@
     "name": "甘美なる苺女帝ルクレツィアルージュ",
     "description": "",
     "medicineDropChance": 50,
-    "hp": 60,
-    "atk": 22,
-    "def": 10,
-    "spd": 13,
+    "hp": 300,
+    "atk": 38,
+    "def": 21,
+    "spd": 24,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/V062_event.jpg",
@@ -3297,12 +3664,16 @@
       {
         "type": "skill",
         "skillId": "K266",
-        "weight": 20
+        "weight": 28
       },
       {
         "type": "skill",
         "skillId": "K267",
-        "weight": 15
+        "weight": 30,
+        "condition": {
+          "hpMax": 65,
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -3315,10 +3686,10 @@
     "name": "千層の尖竜ミルフィーユレヴィア",
     "description": "",
     "medicineDropChance": 40,
-    "hp": 50,
-    "atk": 20,
+    "hp": 150,
+    "atk": 24,
     "def": 10,
-    "spd": 9,
+    "spd": 15,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/V058_event.jpg",
@@ -3362,12 +3733,23 @@
       {
         "type": "skill",
         "skillId": "K263",
-        "weight": 20
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       },
       {
         "type": "skill",
         "skillId": "K264",
-        "weight": 20
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K264",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -3380,10 +3762,10 @@
     "name": "暴走する焼成機ヴォルカノベイク",
     "description": "",
     "medicineDropChance": 30,
-    "hp": 45,
-    "atk": 14,
-    "def": 8,
-    "spd": 8,
+    "hp": 85,
+    "atk": 22,
+    "def": 10,
+    "spd": 15,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/V051_event.jpg",
@@ -3427,7 +3809,15 @@
       {
         "type": "skill",
         "skillId": "K261",
-        "weight": 25
+        "weight": 40
+      },
+      {
+        "type": "skill",
+        "skillId": "K261",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -3440,10 +3830,10 @@
     "name": "苺聖剣士マリー",
     "description": "",
     "medicineDropChance": 30,
-    "hp": 40,
-    "atk": 17,
-    "def": 7,
-    "spd": 14,
+    "hp": 202,
+    "atk": 40,
+    "def": 23,
+    "spd": 29,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -3455,6 +3845,12 @@
         "id": "",
         "chance": 24,
         "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 5
       }
     ],
     "imageOffsetY": -20,
@@ -3477,12 +3873,15 @@
       {
         "type": "skill",
         "skillId": "K259",
-        "weight": 25
+        "weight": 28
       },
       {
         "type": "skill",
         "skillId": "K260",
-        "weight": 15
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -3495,10 +3894,10 @@
     "name": "苺聖棍士シャルロット",
     "description": "",
     "medicineDropChance": 15,
-    "hp": 34,
-    "atk": 19,
-    "def": 5,
-    "spd": 9,
+    "hp": 202,
+    "atk": 44,
+    "def": 18,
+    "spd": 19,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -3510,6 +3909,12 @@
         "id": "",
         "chance": 27,
         "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 5
       }
     ],
     "imageOffsetY": -10,
@@ -3532,7 +3937,7 @@
       {
         "type": "skill",
         "skillId": "K258",
-        "weight": 25
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -3545,10 +3950,10 @@
     "name": "苺聖斧士ベルベット",
     "description": "",
     "medicineDropChance": 15,
-    "hp": 34,
-    "atk": 16,
-    "def": 5,
-    "spd": 11,
+    "hp": 202,
+    "atk": 37,
+    "def": 18,
+    "spd": 23,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -3560,6 +3965,12 @@
         "id": "",
         "chance": 20,
         "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 5
       }
     ],
     "imageOffsetY": -20,
@@ -3582,7 +3993,7 @@
       {
         "type": "skill",
         "skillId": "K257",
-        "weight": 25
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -3595,10 +4006,10 @@
     "name": "苺聖槍士ロザリア",
     "description": "",
     "medicineDropChance": 15,
-    "hp": 32,
-    "atk": 14,
-    "def": 5,
-    "spd": 10,
+    "hp": 202,
+    "atk": 33,
+    "def": 18,
+    "spd": 21,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -3615,6 +4026,12 @@
         "kind": "equipment",
         "id": "S043",
         "chance": 15
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 5
       }
     ],
     "imageOffsetY": -20,
@@ -3637,7 +4054,7 @@
       {
         "type": "skill",
         "skillId": "K256",
-        "weight": 25
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -3650,10 +4067,10 @@
     "name": "クッキー総帥ケティーノ",
     "description": "",
     "medicineDropChance": 30,
-    "hp": 42,
-    "atk": 16,
-    "def": 9,
-    "spd": 12,
+    "hp": 87,
+    "atk": 22,
+    "def": 13,
+    "spd": 15,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -3702,7 +4119,10 @@
       {
         "type": "skill",
         "skillId": "K254",
-        "weight": 20
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -3715,10 +4135,10 @@
     "name": "クッキー将軍ガレット",
     "description": "",
     "medicineDropChance": 30,
-    "hp": 38,
-    "atk": 15,
-    "def": 8,
-    "spd": 11,
+    "hp": 87,
+    "atk": 21,
+    "def": 13,
+    "spd": 14,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -3762,12 +4182,15 @@
       {
         "type": "skill",
         "skillId": "K252",
-        "weight": 20
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       },
       {
         "type": "skill",
         "skillId": "K253",
-        "weight": 20
+        "weight": 28
       }
     ],
     "specialEnd": {},
@@ -3780,10 +4203,10 @@
     "name": "クッキーバーサーカー",
     "description": "",
     "medicineDropChance": 20,
-    "hp": 32,
-    "atk": 18,
-    "def": 7,
-    "spd": 10,
+    "hp": 92,
+    "atk": 29,
+    "def": 14,
+    "spd": 15,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -3800,6 +4223,12 @@
         "kind": "equipment",
         "id": "S046",
         "chance": 15
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -15,
@@ -3822,7 +4251,7 @@
       {
         "type": "skill",
         "skillId": "K251",
-        "weight": 25
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -3835,10 +4264,10 @@
     "name": "チョコクッキーゴーレム",
     "description": "",
     "medicineDropChance": 20,
-    "hp": 28,
-    "atk": 17,
-    "def": 6,
-    "spd": 10,
+    "hp": 80,
+    "atk": 27,
+    "def": 12,
+    "spd": 15,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -3849,6 +4278,12 @@
         "kind": "coins",
         "id": "",
         "chance": 20,
+        "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
         "amount": 2
       }
     ],
@@ -3872,7 +4307,10 @@
       {
         "type": "skill",
         "skillId": "K250",
-        "weight": 20
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -3885,10 +4323,10 @@
     "name": "クッキーナイト隊",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 25,
-    "atk": 15,
-    "def": 7,
-    "spd": 12,
+    "hp": 63,
+    "atk": 21,
+    "def": 13,
+    "spd": 15,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -3899,6 +4337,12 @@
         "kind": "coins",
         "id": "",
         "chance": 20,
+        "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
         "amount": 2
       }
     ],
@@ -3922,7 +4366,7 @@
       {
         "type": "skill",
         "skillId": "K249",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -3935,10 +4379,10 @@
     "name": "クッキー衛士",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 20,
-    "atk": 14,
-    "def": 6,
-    "spd": 11,
+    "hp": 50,
+    "atk": 20,
+    "def": 11,
+    "spd": 14,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -3950,6 +4394,12 @@
         "id": "",
         "chance": 20,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
       }
     ],
     "imageOffsetY": -30,
@@ -3972,7 +4422,10 @@
       {
         "type": "skill",
         "skillId": "K248",
-        "weight": 20
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -3985,10 +4438,10 @@
     "name": "カラメル重斧卿",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 25,
-    "atk": 20,
-    "def": 5,
-    "spd": 8,
+    "hp": 72,
+    "atk": 32,
+    "def": 10,
+    "spd": 12,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -4005,6 +4458,12 @@
         "kind": "equipment",
         "id": "S048",
         "chance": 15
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
       }
     ],
     "imageOffsetY": -25,
@@ -4027,7 +4486,7 @@
       {
         "type": "skill",
         "skillId": "K247",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4040,10 +4499,10 @@
     "name": "ベリーパックン",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 16,
-    "atk": 13,
-    "def": 2,
-    "spd": 11,
+    "hp": 40,
+    "atk": 18,
+    "def": 5,
+    "spd": 14,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -4077,7 +4536,7 @@
       {
         "type": "skill",
         "skillId": "K246",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4090,10 +4549,10 @@
     "name": "アマクネット",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 22,
-    "atk": 14,
-    "def": 4,
-    "spd": 14,
+    "hp": 55,
+    "atk": 20,
+    "def": 7,
+    "spd": 18,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -4104,6 +4563,12 @@
         "kind": "coins",
         "id": "",
         "chance": 20,
+        "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
         "amount": 2
       }
     ],
@@ -4127,7 +4592,7 @@
       {
         "type": "skill",
         "skillId": "K245",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4140,10 +4605,10 @@
     "name": "コンペッジホッグ",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 21,
-    "atk": 12,
-    "def": 7,
-    "spd": 8,
+    "hp": 52,
+    "atk": 17,
+    "def": 13,
+    "spd": 10,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -4160,6 +4625,12 @@
         "kind": "items",
         "id": "I025",
         "chance": 15
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
       }
     ],
     "imageOffsetY": -20,
@@ -4182,7 +4653,10 @@
       {
         "type": "skill",
         "skillId": "K244",
-        "weight": 20
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -4195,9 +4669,9 @@
     "name": "ショコラちゃん",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 14,
-    "atk": 11,
-    "def": 4,
+    "hp": 28,
+    "atk": 12,
+    "def": 6,
     "spd": 12,
     "accuracy": 100,
     "accuracyBonus": 0,
@@ -4232,7 +4706,7 @@
       {
         "type": "skill",
         "skillId": "K243",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4245,9 +4719,9 @@
     "name": "チョコリー",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 16,
-    "atk": 13,
-    "def": 3,
+    "hp": 32,
+    "atk": 15,
+    "def": 4,
     "spd": 11,
     "accuracy": 100,
     "accuracyBonus": 0,
@@ -4285,9 +4759,9 @@
     "name": "バーニングメルティ",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 15,
-    "atk": 13,
-    "def": 3,
+    "hp": 30,
+    "atk": 15,
+    "def": 4,
     "spd": 11,
     "accuracy": 100,
     "accuracyBonus": 0,
@@ -4327,7 +4801,7 @@
       {
         "type": "skill",
         "skillId": "K242",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4340,9 +4814,9 @@
     "name": "キラーキャンディ",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 12,
-    "atk": 12,
-    "def": 4,
+    "hp": 26,
+    "atk": 13,
+    "def": 6,
     "spd": 12,
     "accuracy": 100,
     "accuracyBonus": 0,
@@ -4377,7 +4851,7 @@
       {
         "type": "skill",
         "skillId": "K241",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4390,10 +4864,10 @@
     "name": "藍音の守護騎士セレスティア",
     "description": "",
     "medicineDropChance": 20,
-    "hp": 30,
-    "atk": 16,
-    "def": 6,
-    "spd": 14,
+    "hp": 156,
+    "atk": 39,
+    "def": 18,
+    "spd": 26,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/C002_adventure.jpg",
@@ -4410,6 +4884,12 @@
         "kind": "equipment",
         "id": "S032",
         "chance": 15
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "imageOffsetY": -30,
@@ -4432,12 +4912,15 @@
       {
         "type": "skill",
         "skillId": "K239",
-        "weight": 25
+        "weight": 28
       },
       {
         "type": "skill",
         "skillId": "K240",
-        "weight": 15
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -4450,10 +4933,10 @@
     "name": "セラフィム・ハープ",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 15,
-    "atk": 9,
-    "def": 9,
-    "spd": 8,
+    "hp": 43,
+    "atk": 13,
+    "def": 10,
+    "spd": 11,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/C002_adventure.jpg",
@@ -4492,7 +4975,11 @@
       {
         "type": "skill",
         "skillId": "K238",
-        "weight": 20
+        "weight": 30,
+        "condition": {
+          "hpMax": 65,
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -4503,10 +4990,10 @@
     "name": "プリズム・メデューサ",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 20,
-    "atk": 11,
-    "def": 8,
-    "spd": 6,
+    "hp": 50,
+    "atk": 14,
+    "def": 9,
+    "spd": 7,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/C002_adventure.jpg",
@@ -4517,6 +5004,12 @@
         "kind": "coins",
         "id": "",
         "chance": 15,
+        "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
         "amount": 2
       }
     ],
@@ -4540,7 +5033,7 @@
       {
         "type": "skill",
         "skillId": "K237",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4551,10 +5044,10 @@
     "name": "ブラスメリー",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 13,
-    "atk": 14,
-    "def": 3,
-    "spd": 12,
+    "hp": 37,
+    "atk": 20,
+    "def": 4,
+    "spd": 17,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/C002_adventure.jpg",
@@ -4593,7 +5086,7 @@
       {
         "type": "skill",
         "skillId": "K236",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4604,10 +5097,10 @@
     "name": "ゲコール",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 16,
-    "atk": 12,
-    "def": 5,
-    "spd": 10,
+    "hp": 40,
+    "atk": 15,
+    "def": 6,
+    "spd": 12,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/C002_adventure.jpg",
@@ -4646,7 +5139,7 @@
       {
         "type": "skill",
         "skillId": "K235",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4657,10 +5150,10 @@
     "name": "ピエンゲ",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 16,
-    "atk": 13,
-    "def": 4,
-    "spd": 12,
+    "hp": 46,
+    "atk": 19,
+    "def": 6,
+    "spd": 17,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/C002_adventure.jpg",
@@ -4671,6 +5164,12 @@
         "kind": "coins",
         "id": "",
         "chance": 15,
+        "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
         "amount": 2
       }
     ],
@@ -4694,7 +5193,7 @@
       {
         "type": "skill",
         "skillId": "K234",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4705,10 +5204,10 @@
     "name": "シュガリー",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 13,
-    "atk": 11,
-    "def": 4,
-    "spd": 12,
+    "hp": 37,
+    "atk": 16,
+    "def": 6,
+    "spd": 17,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/C002_adventure.jpg",
@@ -4743,10 +5242,10 @@
     "name": "聖音の重奏騎士",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 20,
-    "atk": 10,
-    "def": 7,
-    "spd": 8,
+    "hp": 150,
+    "atk": 25,
+    "def": 20,
+    "spd": 16,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/C002_adventure.jpg",
@@ -4763,6 +5262,12 @@
         "kind": "equipment",
         "id": "S029",
         "chance": 15
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "imageOffsetY": -50,
@@ -4785,7 +5290,10 @@
       {
         "type": "skill",
         "skillId": "K233",
-        "weight": 20
+        "weight": 30,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -4796,10 +5304,10 @@
     "name": "ドラムリン",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 15,
-    "atk": 12,
-    "def": 5,
-    "spd": 10,
+    "hp": 43,
+    "atk": 17,
+    "def": 7,
+    "spd": 14,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/C002_adventure.jpg",
@@ -4833,7 +5341,7 @@
       {
         "type": "skill",
         "skillId": "K232",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4844,10 +5352,10 @@
     "name": "積乱の守護竜",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 20,
-    "atk": 14,
-    "def": 3,
-    "spd": 8,
+    "hp": 50,
+    "atk": 18,
+    "def": 4,
+    "spd": 10,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/C002_adventure.jpg",
@@ -4858,6 +5366,12 @@
         "kind": "coins",
         "id": "",
         "chance": 30,
+        "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
         "amount": 2
       }
     ],
@@ -4881,7 +5395,7 @@
       {
         "type": "skill",
         "skillId": "K231",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4892,7 +5406,7 @@
     "name": "楽譜庫の番人",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 17,
+    "hp": 34,
     "atk": 13,
     "def": 5,
     "spd": 11,
@@ -4929,7 +5443,7 @@
       {
         "type": "skill",
         "skillId": "K230",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -4939,10 +5453,10 @@
     "id": "E026",
     "name": "純潔一角獣にがぴよユニコーンEX",
     "description": "",
-    "hp": 47,
-    "atk": 14,
-    "def": 6,
-    "spd": 13,
+    "hp": 220,
+    "atk": 33,
+    "def": 17,
+    "spd": 21,
     "coinReward": 3,
     "medicineDropChance": 10,
     "sample": true,
@@ -4963,7 +5477,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 4
+        "amount": 5
       },
       {
         "kind": "equipment",
@@ -5001,12 +5515,20 @@
       {
         "type": "skill",
         "skillId": "K227",
-        "weight": 20
+        "weight": 28
       },
       {
         "type": "skill",
         "skillId": "K228",
-        "weight": 20
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K228",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -5016,10 +5538,10 @@
     "id": "E025",
     "name": "天響を架ける虹竜",
     "description": "",
-    "hp": 37,
-    "atk": 9,
-    "def": 4,
-    "spd": 4,
+    "hp": 105,
+    "atk": 17,
+    "def": 7,
+    "spd": 13,
     "coinReward": 3,
     "medicineDropChance": 10,
     "sample": true,
@@ -5078,12 +5600,24 @@
       {
         "type": "skill",
         "skillId": "K224",
-        "weight": 20
+        "weight": 28
       },
       {
         "type": "skill",
         "skillId": "K225",
-        "weight": 15
+        "weight": 30,
+        "condition": {
+          "hpMax": 65,
+          "maxUses": 2
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K224",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -5093,10 +5627,10 @@
     "id": "E024",
     "name": "狂愛最前列にがぴよユニコーン",
     "description": "",
-    "hp": 34,
-    "atk": 9,
-    "def": 3,
-    "spd": 4,
+    "hp": 60,
+    "atk": 16,
+    "def": 7,
+    "spd": 13,
     "coinReward": 3,
     "medicineDropChance": 10,
     "sample": true,
@@ -5155,7 +5689,15 @@
       {
         "type": "skill",
         "skillId": "K222",
-        "weight": 20
+        "weight": 40
+      },
+      {
+        "type": "skill",
+        "skillId": "K222",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -5166,7 +5708,7 @@
     "name": "ベルジェリン",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 12,
+    "hp": 24,
     "atk": 11,
     "def": 7,
     "spd": 10,
@@ -5202,7 +5744,7 @@
       {
         "type": "skill",
         "skillId": "K221",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -5213,7 +5755,7 @@
     "name": "テンペストホルン",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 15,
+    "hp": 30,
     "atk": 12,
     "def": 5,
     "spd": 10,
@@ -5243,7 +5785,7 @@
       {
         "type": "skill",
         "skillId": "K220",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -5253,10 +5795,10 @@
     "id": "E021",
     "name": "グラトニーワーム（蝙）",
     "description": "",
-    "hp": 24,
-    "atk": 7,
-    "def": 2,
-    "spd": 10,
+    "hp": 124,
+    "atk": 29,
+    "def": 12,
+    "spd": 22,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -5269,6 +5811,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "statusResistances": {
@@ -5295,7 +5843,7 @@
       {
         "type": "skill",
         "skillId": "K219",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -5308,10 +5856,10 @@
     "id": "E020",
     "name": "グラトニーワーム（鬼）",
     "description": "",
-    "hp": 22,
-    "atk": 10,
-    "def": 3,
-    "spd": 6,
+    "hp": 124,
+    "atk": 32,
+    "def": 16,
+    "spd": 20,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -5324,6 +5872,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "statusResistances": {
@@ -5350,7 +5904,7 @@
       {
         "type": "skill",
         "skillId": "K218",
-        "weight": 225
+        "weight": 420
       }
     ],
     "specialEnd": {},
@@ -5363,10 +5917,10 @@
     "id": "E019",
     "name": "グラトニーワーム（群）",
     "description": "",
-    "hp": 24,
-    "atk": 8,
-    "def": 2,
-    "spd": 6,
+    "hp": 124,
+    "atk": 32,
+    "def": 12,
+    "spd": 20,
     "coinReward": 2,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -5379,6 +5933,12 @@
         "id": "",
         "chance": 10,
         "amount": 1
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "statusResistances": {
@@ -5445,8 +6005,8 @@
     "name": "レガリアント",
     "description": "",
     "medicineDropChance": 15,
-    "hp": 20,
-    "atk": 8,
+    "hp": 22,
+    "atk": 9,
     "def": 3,
     "spd": 7,
     "accuracy": 100,
@@ -5491,7 +6051,7 @@
       },
       {
         "type": "skill",
-        "weight": 10,
+        "weight": 16,
         "skillId": "K202"
       }
     ],
@@ -5580,10 +6140,10 @@
     "name": "ジェネラル・ゼリー",
     "description": "",
     "medicineDropChance": 3,
-    "hp": 10,
+    "hp": 11,
     "atk": 5,
     "def": 1,
-    "spd": 2,
+    "spd": 3,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -5716,10 +6276,10 @@
     "id": "E003",
     "name": "オコスライム",
     "description": "",
-    "hp": 9,
-    "atk": 5,
-    "def": 1,
-    "spd": 2,
+    "hp": 12,
+    "atk": 7,
+    "def": 2,
+    "spd": 3,
     "coinReward": 3,
     "medicineDropChance": 10,
     "accuracy": 100,
@@ -5752,7 +6312,7 @@
       {
         "type": "skill",
         "skillId": "K206",
-        "weight": 15
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -5765,7 +6325,7 @@
     "id": "E004",
     "name": "古森くん",
     "description": "",
-    "hp": 12,
+    "hp": 13,
     "atk": 5,
     "def": 2,
     "spd": 5,
@@ -5802,7 +6362,7 @@
       {
         "type": "skill",
         "skillId": "K207",
-        "weight": 15
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -5814,7 +6374,7 @@
     "id": "E005",
     "name": "咲いたよ☆",
     "description": "",
-    "hp": 15,
+    "hp": 16,
     "atk": 6,
     "def": 1,
     "spd": 3,
@@ -5853,7 +6413,7 @@
       {
         "type": "skill",
         "skillId": "K208",
-        "weight": 15
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -5863,10 +6423,10 @@
     "id": "E006",
     "name": "タヌヌ",
     "description": "",
-    "hp": 12,
-    "atk": 4,
+    "hp": 19,
+    "atk": 6,
     "def": 0,
-    "spd": 3,
+    "spd": 4,
     "coinReward": 1,
     "medicineDropChance": 3,
     "sample": true,
@@ -5909,10 +6469,10 @@
     "id": "E007",
     "name": "ベチョギャハー",
     "description": "",
-    "hp": 15,
-    "atk": 5,
-    "def": 1,
-    "spd": 5,
+    "hp": 24,
+    "atk": 8,
+    "def": 2,
+    "spd": 7,
     "coinReward": 1,
     "medicineDropChance": 3,
     "sample": true,
@@ -5959,10 +6519,10 @@
     "id": "E008",
     "name": "狸穴山",
     "description": "",
-    "hp": 20,
-    "atk": 6,
-    "def": 2,
-    "spd": 6,
+    "hp": 119,
+    "atk": 25,
+    "def": 12,
+    "spd": 20,
     "coinReward": 1,
     "medicineDropChance": 3,
     "sample": true,
@@ -5978,6 +6538,12 @@
         "id": "",
         "chance": 10,
         "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 3
       }
     ],
     "imageOffsetY": -10,
@@ -5999,7 +6565,7 @@
       },
       {
         "type": "skill",
-        "weight": 10,
+        "weight": 16,
         "skillId": "K203"
       }
     ],
@@ -6010,10 +6576,10 @@
     "id": "E009",
     "name": "ゴブリン",
     "description": "",
-    "hp": 14,
-    "atk": 6,
-    "def": 1,
-    "spd": 4,
+    "hp": 19,
+    "atk": 8,
+    "def": 2,
+    "spd": 5,
     "coinReward": 2,
     "medicineDropChance": 5,
     "sample": true,
@@ -6053,10 +6619,10 @@
     "id": "E010",
     "name": "ゴブリンシーフ",
     "description": "",
-    "hp": 16,
-    "atk": 5,
-    "def": 1,
-    "spd": 5,
+    "hp": 22,
+    "atk": 7,
+    "def": 2,
+    "spd": 6,
     "coinReward": 2,
     "medicineDropChance": 5,
     "sample": true,
@@ -6094,7 +6660,7 @@
       {
         "type": "skill",
         "skillId": "K209",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -6106,10 +6672,10 @@
     "id": "E011",
     "name": "ゴブリンアーチャー",
     "description": "",
-    "hp": 18,
-    "atk": 6,
-    "def": 1,
-    "spd": 2,
+    "hp": 25,
+    "atk": 8,
+    "def": 2,
+    "spd": 3,
     "coinReward": 2,
     "medicineDropChance": 5,
     "sample": true,
@@ -6147,7 +6713,7 @@
       {
         "type": "skill",
         "skillId": "K210",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -6159,10 +6725,10 @@
     "id": "E012",
     "name": "変異体グラトニーワーム",
     "description": "",
-    "hp": 20,
-    "atk": 6,
-    "def": 2,
-    "spd": 3,
+    "hp": 32,
+    "atk": 8,
+    "def": 3,
+    "spd": 6,
     "coinReward": 3,
     "medicineDropChance": 20,
     "sample": true,
@@ -6206,7 +6772,7 @@
       {
         "type": "skill",
         "skillId": "K211",
-        "weight": 20
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -6218,10 +6784,10 @@
     "id": "E014",
     "name": "暴食の蟲女王グラトニークイーン",
     "description": "",
-    "hp": 35,
-    "atk": 11,
-    "def": 4,
-    "spd": 10,
+    "hp": 144,
+    "atk": 28,
+    "def": 14,
+    "spd": 18,
     "coinReward": 3,
     "medicineDropChance": 40,
     "sample": true,
@@ -6242,7 +6808,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 3
+        "amount": 4
       }
     ],
     "imageOffsetY": 0,
@@ -6275,7 +6841,15 @@
       {
         "type": "skill",
         "skillId": "K213",
-        "weight": 25
+        "weight": 40
+      },
+      {
+        "type": "skill",
+        "skillId": "K213",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -6287,10 +6861,10 @@
     "id": "E013",
     "name": "百鬼の戴冠者ゴブリンキング",
     "description": "",
-    "hp": 30,
-    "atk": 8,
+    "hp": 65,
+    "atk": 9,
     "def": 3,
-    "spd": 5,
+    "spd": 6,
     "coinReward": 3,
     "medicineDropChance": 30,
     "sample": true,
@@ -6333,13 +6907,16 @@
       },
       {
         "type": "skill",
-        "weight": 85,
+        "weight": 140,
         "skillId": "K204"
       },
       {
         "type": "skill",
         "skillId": "K212",
-        "weight": 75
+        "weight": 150,
+        "condition": {
+          "maxUses": 2
+        }
       }
     ],
     "specialEnd": {},
@@ -6351,10 +6928,10 @@
     "id": "E015",
     "name": "寄生暴喰姫グラトニーエンプレス",
     "description": "",
-    "hp": 40,
-    "atk": 12,
-    "def": 4,
-    "spd": 11,
+    "hp": 170,
+    "atk": 28,
+    "def": 14,
+    "spd": 18,
     "coinReward": 4,
     "medicineDropChance": 50,
     "sample": true,
@@ -6375,7 +6952,7 @@
         "kind": "coins",
         "id": "",
         "chance": 100,
-        "amount": 3
+        "amount": 4
       }
     ],
     "imageOffsetY": 20,
@@ -6408,12 +6985,20 @@
       {
         "type": "skill",
         "skillId": "K215",
-        "weight": 20
+        "weight": 28
       },
       {
         "type": "skill",
         "skillId": "K216",
-        "weight": 20
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K216",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
       }
     ],
     "specialEnd": {},
@@ -6425,10 +7010,10 @@
     "id": "E102",
     "name": "蝋涙の白騎士ルミナリア",
     "description": "蝋涙の白騎士ルミナリア。星流る丘の大聖堂に現れる魔物。",
-    "hp": 55,
-    "atk": 23,
-    "def": 13,
-    "spd": 12,
+    "hp": 151,
+    "atk": 33,
+    "def": 21,
+    "spd": 15,
     "coinReward": 3,
     "medicineDropChance": 40,
     "sample": true,
@@ -6452,6 +7037,12 @@
         "id": "",
         "chance": 15,
         "amount": 3
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 4
       }
     ],
     "statusResistances": {
@@ -6472,7 +7063,7 @@
       {
         "type": "skill",
         "skillId": "K321",
-        "weight": 35
+        "weight": 40
       }
     ],
     "specialEnd": {},
@@ -6483,5 +7074,789 @@
     "killCounterAmount": 1,
     "imageOffsetY": 0,
     "imageScale": 100
+  },
+  {
+    "id": "E116",
+    "name": "寄生暴喰姫グラトニーエンプレス",
+    "description": "",
+    "hp": 420,
+    "atk": 48,
+    "def": 26,
+    "spd": 28,
+    "coinReward": 4,
+    "medicineDropChance": 50,
+    "sample": true,
+    "estimatedNokaLevel": 6,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
+    "drops": [],
+    "imageOffsetY": 20,
+    "imageScale": 150,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K217",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "寄生暴喰姫グラトニーエンプレスが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 60
+      },
+      {
+        "type": "skill",
+        "skillId": "K215",
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K216",
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K216",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E015.png",
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "coinDropChance": 100
+  },
+  {
+    "id": "E117",
+    "name": "純潔一角獣にがぴよユニコーンEX",
+    "description": "",
+    "hp": 450,
+    "atk": 49,
+    "def": 27,
+    "spd": 30,
+    "coinReward": 4,
+    "medicineDropChance": 10,
+    "sample": true,
+    "estimatedNokaLevel": 4,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
+    "drops": [],
+    "imageOffsetY": -4,
+    "imageScale": 110,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K229",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "純潔一角獣にがぴよユニコーンEXが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 60
+      },
+      {
+        "type": "skill",
+        "skillId": "K227",
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K228",
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K228",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E026.png",
+    "killCounterId": "",
+    "coinDropChance": 100
+  },
+  {
+    "id": "E118",
+    "name": "甘美なる苺女帝ルクレツィアルージュ",
+    "description": "",
+    "medicineDropChance": 50,
+    "hp": 480,
+    "atk": 50,
+    "def": 28,
+    "spd": 31,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
+    "drops": [],
+    "imageOffsetY": 0,
+    "imageScale": 140,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K268",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "甘美なる苺女帝ルクレツィアルージュが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K266",
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K267",
+        "weight": 30,
+        "condition": {
+          "hpMax": 65,
+          "maxUses": 2
+        }
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E058.png",
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "coinReward": 5,
+    "coinDropChance": 100
+  },
+  {
+    "id": "E119",
+    "name": "千魂の死霊アビス・セーラー",
+    "description": "",
+    "hp": 510,
+    "atk": 51,
+    "def": 29,
+    "spd": 32,
+    "coinReward": 5,
+    "medicineDropChance": 50,
+    "sample": true,
+    "estimatedNokaLevel": 2,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
+    "drops": [],
+    "imageOffsetY": 0,
+    "imageScale": 145,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K286",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "千魂の死霊アビス・セーラーが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 60
+      },
+      {
+        "type": "skill",
+        "skillId": "K284",
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K285",
+        "weight": 28
+      },
+      {
+        "type": "skill",
+        "skillId": "K285",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E071.png",
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "coinDropChance": 100
+  },
+  {
+    "id": "E120",
+    "name": "獄炎鬼王 酒呑童子",
+    "description": "",
+    "hp": 540,
+    "atk": 53,
+    "def": 31,
+    "spd": 33,
+    "coinReward": 6,
+    "medicineDropChance": 50,
+    "sample": true,
+    "estimatedNokaLevel": 2,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "assets/audio/bgm/bgm_enemies_E085.mp3",
+    "bgmVolume": 40,
+    "drops": [],
+    "imageOffsetY": 0,
+    "imageScale": 140,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K307",
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 4,
+        "prepareTurns": 1,
+        "warning": "獄炎鬼王 酒呑童子が力をためている……！",
+        "voice": "assets/voices/voice_0120.mp3",
+        "prepareSe": "assets/audio/se/se_0032.mp3"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 1100,
+        "voice": "assets/voices/voice_0118.mp3"
+      },
+      {
+        "type": "attack",
+        "weight": 1100,
+        "voice": "assets/voices/voice_0119.mp3"
+      },
+      {
+        "type": "attack",
+        "weight": 1100
+      },
+      {
+        "type": "skill",
+        "skillId": "K304",
+        "weight": 1680
+      },
+      {
+        "type": "skill",
+        "skillId": "K305",
+        "weight": 1680
+      },
+      {
+        "type": "skill",
+        "skillId": "K306",
+        "weight": 1800,
+        "condition": {
+          "hpMax": 65,
+          "maxUses": 2
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K304",
+        "weight": 2100,
+        "condition": {
+          "hpMax": 35
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K305",
+        "weight": 2100,
+        "condition": {
+          "hpMax": 35
+        }
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E087.png",
+    "coinDropChance": 100
+  },
+  {
+    "id": "E121",
+    "name": "究極黄金聖揚神フライヤー",
+    "description": "究極黄金聖揚神フライヤー。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "hp": 580,
+    "atk": 55,
+    "def": 32,
+    "spd": 34,
+    "coinReward": 6,
+    "medicineDropChance": 50,
+    "sample": true,
+    "estimatedNokaLevel": 14,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 40,
+    "drops": [],
+    "imageOffsetY": 0,
+    "imageScale": 140,
+    "statusResistances": {
+      "poison": 40,
+      "paralysis": 40,
+      "burn": 40,
+      "blind": 40,
+      "silence": 40,
+      "curse": 40,
+      "sleep": 40,
+      "confusion": 0
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K336",
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 4,
+        "prepareTurns": 1,
+        "warning": "究極黄金聖揚神フライヤーが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K335",
+        "weight": 40
+      },
+      {
+        "type": "skill",
+        "skillId": "K335",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E115.png",
+    "coinDropChance": 100
+  },
+  {
+    "id": "E122",
+    "name": "黒滅竜帝 ヴァルガディア",
+    "description": "黒き竜鱗をまとい、巨大な鎌槍を振るう竜帝。",
+    "hp": 600,
+    "atk": 57,
+    "def": 34,
+    "spd": 34,
+    "coinReward": 8,
+    "medicineDropChance": 0,
+    "sample": false,
+    "estimatedNokaLevel": 65,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 40,
+    "drops": [
+      {
+        "kind": "equipment",
+        "id": "S114",
+        "chance": 25
+      }
+    ],
+    "imageOffsetY": 0,
+    "imageScale": 100,
+    "statusResistances": {
+      "poison": 50,
+      "paralysis": 50,
+      "burn": 50,
+      "blind": 50,
+      "silence": 50,
+      "curse": 50,
+      "sleep": 50,
+      "confusion": 50
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K340",
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "ヴァルガディアが鎌槍に黒炎を集めている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 35
+      },
+      {
+        "type": "skill",
+        "skillId": "K337",
+        "weight": 25
+      },
+      {
+        "type": "skill",
+        "skillId": "K338",
+        "weight": 25
+      },
+      {
+        "type": "skill",
+        "skillId": "K339",
+        "weight": 15,
+        "condition": {
+          "maxUses": 2
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K341",
+        "weight": 40,
+        "condition": {
+          "hpMax": 35,
+          "maxUses": 1
+        }
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E122.png",
+    "coinDropChance": 100
+  },
+  {
+    "id": "E123",
+    "name": "終戦狂獣 グラヴォルフ",
+    "description": "錆びた装甲をまとい、戦いの終わりを知らぬ獣戦士。",
+    "hp": 650,
+    "atk": 59,
+    "def": 35,
+    "spd": 36,
+    "coinReward": 8,
+    "medicineDropChance": 0,
+    "sample": false,
+    "estimatedNokaLevel": 65,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 40,
+    "drops": [
+      {
+        "kind": "equipment",
+        "id": "S115",
+        "chance": 25
+      }
+    ],
+    "imageOffsetY": 0,
+    "imageScale": 100,
+    "statusResistances": {
+      "poison": 50,
+      "paralysis": 50,
+      "burn": 50,
+      "blind": 50,
+      "silence": 50,
+      "curse": 50,
+      "sleep": 50,
+      "confusion": 50
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K346",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 6,
+        "prepareTurns": 1,
+        "warning": "グラヴォルフが巨大な穴を掘り始めた……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 35
+      },
+      {
+        "type": "skill",
+        "skillId": "K342",
+        "weight": 25
+      },
+      {
+        "type": "skill",
+        "skillId": "K343",
+        "weight": 15,
+        "condition": {
+          "maxUses": 2
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K344",
+        "weight": 60,
+        "condition": {
+          "hpMax": 40,
+          "maxUses": 1
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K345",
+        "weight": 25
+      },
+      {
+        "type": "skill",
+        "skillId": "K345",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E123.png",
+    "coinDropChance": 100
+  },
+  {
+    "id": "E124",
+    "name": "虚構創世神 ファブラ",
+    "description": "数多の世界と物語を創り出した神。",
+    "hp": 720,
+    "atk": 62,
+    "def": 37,
+    "spd": 38,
+    "coinReward": 8,
+    "medicineDropChance": 0,
+    "sample": false,
+    "estimatedNokaLevel": 65,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 40,
+    "drops": [],
+    "imageOffsetY": 0,
+    "imageScale": 100,
+    "statusResistances": {
+      "poison": 50,
+      "paralysis": 50,
+      "burn": 50,
+      "blind": 50,
+      "silence": 50,
+      "curse": 50,
+      "sleep": 50,
+      "confusion": 50
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K351",
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 6,
+        "prepareTurns": 1,
+        "warning": "ファブラが新たな悲劇を綴り始めた……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 35
+      },
+      {
+        "type": "skill",
+        "skillId": "K347",
+        "weight": 30
+      },
+      {
+        "type": "skill",
+        "skillId": "K348",
+        "weight": 20,
+        "condition": {
+          "maxUses": 3
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K349",
+        "weight": 35,
+        "condition": {
+          "hpMax": 45,
+          "maxUses": 2
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K350",
+        "weight": 15,
+        "condition": {
+          "maxUses": 2
+        }
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E124.png",
+    "coinDropChance": 100
+  },
+  {
+    "id": "E125",
+    "name": "万象終筆神 ファブラ",
+    "description": "万象の物語に終止符を刻む創世神の第二形態。",
+    "hp": 900,
+    "atk": 66,
+    "def": 40,
+    "spd": 40,
+    "coinReward": 12,
+    "medicineDropChance": 0,
+    "sample": false,
+    "estimatedNokaLevel": 65,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 40,
+    "drops": [],
+    "imageOffsetY": 0,
+    "imageScale": 100,
+    "statusResistances": {
+      "poison": 60,
+      "paralysis": 60,
+      "burn": 60,
+      "blind": 60,
+      "silence": 60,
+      "curse": 60,
+      "sleep": 60,
+      "confusion": 60
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K356",
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "ファブラが物語に終止符を刻もうとしている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 35
+      },
+      {
+        "type": "skill",
+        "skillId": "K352",
+        "weight": 30
+      },
+      {
+        "type": "skill",
+        "skillId": "K353",
+        "weight": 20,
+        "condition": {
+          "maxUses": 3
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K354",
+        "weight": 20,
+        "condition": {
+          "hpMax": 50,
+          "maxUses": 2
+        }
+      },
+      {
+        "type": "skill",
+        "skillId": "K355",
+        "weight": 25,
+        "condition": {
+          "maxUses": 3
+        }
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E125.png",
+    "coinDropChance": 100
   }
 ]

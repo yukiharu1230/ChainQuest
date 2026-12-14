@@ -35849,5 +35849,410 @@
     "afterOnceMode": "random",
     "afterOnceEventId": "",
     "eventBackground": "assets/backgrounds/C006_adventure.jpg"
+  },
+  {
+    "id": "V148",
+    "name": "HARD1（神の書架）",
+    "description": "神との邂逅",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "おかえり、私の救世主。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V148_001.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/07fabra_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 80
+              }
+            ]
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "私はファブラ。あらゆる世界を創り、その物語を綴る者だ。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V148_002.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "君が紡いだ六つの物語は、どれも実に素晴らしかった。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V148_003.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "さあ、最後の試練を始めよう。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V148_004.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "君が乗り越えてきた強敵たちを、この書架に再現した。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V148_005.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "物語の結末にふさわしい活躍を、期待しているよ。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V148_006.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "event",
+    "afterOnceEventId": "V151",
+    "eventBackground": "assets/backgrounds/V148_event.jpg"
+  },
+  {
+    "id": "V149",
+    "name": "HARD8（神の書架）",
+    "description": "救世主の真実",
+    "steps": [
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "素晴らしい。やはり君を創って正解だった。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V149_001.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/07fabra_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 80
+              }
+            ]
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "世界に異変を起こしたのも、彼らに禁じられた知識を与えたのも、すべて私だ。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V149_002.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "悲劇がなければ、救世主の物語は始まらないからね。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V149_003.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "君は、別の世界に実在するある人物を模して創り出した、物語の登場人物にすぎない。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V149_004.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "思い出せる過去など、初めから存在しないのだよ。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V149_005.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "さて、次はどんな世界を救ってもらおうかな？",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V149_006.mp3"
+          }
+        ]
+      },
+      {
+        "type": "WAIT",
+        "seconds": 1
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "……おや？　その表情は何だい？",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V149_007.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "まさか、創造主である私に刃を向けるというのか？",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V149_008.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "……面白い。ならば、それも物語にしよう。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V149_009.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "event",
+    "afterOnceEventId": "V152",
+    "eventBackground": "assets/backgrounds/V149_event.jpg"
+  },
+  {
+    "id": "V150",
+    "name": "HARD10（神の書架）",
+    "description": "白紙の未来",
+    "steps": [
+      {
+        "type": "BATTLE",
+        "enemyId": "E125"
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "……まさか、私の物語がこんな結末を迎えるとはね。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V150_001.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/07fabra_00.png",
+                "position": "center",
+                "expression": 0,
+                "scale": 80
+              }
+            ]
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "これで、あの世界たちの運命を綴る者はいなくなる。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V150_002.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "そして君も、救世主である必要はなくなるのだ。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V150_003.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "ああ……自分の知らない結末というのも、悪くないものだね。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V150_004.mp3"
+          },
+          {
+            "speaker": "ファブラ",
+            "expression": 0,
+            "text": "さようなら、私の救世主。",
+            "keepStands": true,
+            "speakerPositions": [
+              "center"
+            ],
+            "voice": "assets/voices/V150_005.mp3"
+          }
+        ]
+      },
+      {
+        "type": "SHOW_IMAGE",
+        "imageAction": "hide",
+        "hideTarget": "stands",
+        "hideWaitSeconds": 0.7
+      },
+      {
+        "type": "DARK_WAIT",
+        "fadeOutSeconds": 0.5,
+        "holdSeconds": 1,
+        "fadeInSeconds": 0.5
+      },
+      {
+        "type": "CHANGE_BACKGROUND",
+        "path": "assets/backgrounds/V150_ending.jpg"
+      },
+      {
+        "type": "WAIT",
+        "seconds": 2
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "",
+            "text": "",
+            "hidePortrait": true,
+            "keepStands": false,
+            "choices": [
+              {
+                "text": "読み終わっちゃった",
+                "next": 1
+              }
+            ]
+          },
+          {
+            "speaker": "前田ノカ",
+            "text": "読み終わっちゃった。",
+            "expression": 0,
+            "voice": "assets/voices/V150_006.mp3"
+          }
+        ]
+      },
+      {
+        "type": "CHANGE_BGM",
+        "action": "stop",
+        "fadeMs": 1500
+      },
+      {
+        "type": "DARK_WAIT",
+        "fadeOutSeconds": 1,
+        "holdSeconds": 1,
+        "fadeInSeconds": 0
+      },
+      {
+        "type": "SCENARIO_CLEAR"
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "once",
+    "afterOnceMode": "event",
+    "afterOnceEventId": "V153",
+    "eventBackground": "assets/backgrounds/V150_event.jpg"
+  },
+  {
+    "id": "V151",
+    "name": "HARD1（神の書架・再訪）",
+    "description": "",
+    "repeatMode": "always",
+    "afterOnceMode": "skip",
+    "afterOnceEventId": "",
+    "steps": [
+      {
+        "type": "BATTLE",
+        "enemyId": "E122"
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ]
+  },
+  {
+    "id": "V152",
+    "name": "HARD8（神の書架・再訪）",
+    "description": "",
+    "repeatMode": "always",
+    "afterOnceMode": "skip",
+    "afterOnceEventId": "",
+    "steps": [
+      {
+        "type": "BATTLE",
+        "enemyId": "E123"
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ]
+  },
+  {
+    "id": "V153",
+    "name": "HARD10（神の書架・再訪）",
+    "description": "",
+    "repeatMode": "always",
+    "afterOnceMode": "skip",
+    "afterOnceEventId": "",
+    "steps": [
+      {
+        "type": "BATTLE",
+        "enemyId": "E125"
+      },
+      {
+        "type": "SCENARIO_CLEAR"
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ]
   }
 ]

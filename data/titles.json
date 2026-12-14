@@ -1,0 +1,1329 @@
+[
+  {
+    "id": "T001",
+    "name": "駆け出しの救世主",
+    "rank": "C",
+    "category": "戦闘系",
+    "conditionText": "10勝",
+    "effectText": "HP+1",
+    "condition": {
+      "type": "wins",
+      "value": 10,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T006",
+    "name": "渾身の一撃",
+    "rank": "C",
+    "category": "戦闘系",
+    "conditionText": "最大ダメージ50",
+    "effectText": "攻撃+1",
+    "condition": {
+      "type": "maxDamage",
+      "value": 50,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "atk",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T002",
+    "name": "戦いに慣れし者",
+    "rank": "B",
+    "category": "戦闘系",
+    "conditionText": "50勝",
+    "effectText": "攻撃+1",
+    "condition": {
+      "type": "wins",
+      "value": 50,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "atk",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T007",
+    "name": "一撃必殺",
+    "rank": "B",
+    "category": "戦闘系",
+    "conditionText": "最大ダメージ100",
+    "effectText": "会心率+2pt",
+    "condition": {
+      "type": "maxDamage",
+      "value": 100,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "crit",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T003",
+    "name": "百戦錬磨",
+    "rank": "A",
+    "category": "戦闘系",
+    "conditionText": "100勝",
+    "effectText": "攻撃+2",
+    "condition": {
+      "type": "wins",
+      "value": 100,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "atk",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T008",
+    "name": "破壊の申し子",
+    "rank": "A",
+    "category": "戦闘系",
+    "conditionText": "最大ダメージ150",
+    "effectText": "会心率+3pt",
+    "condition": {
+      "type": "maxDamage",
+      "value": 150,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "crit",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "T010",
+    "name": "首の皮一枚",
+    "rank": "A",
+    "category": "戦闘系",
+    "conditionText": "残りHP1で勝利",
+    "effectText": "防御+2",
+    "condition": {
+      "type": "hpOneWin",
+      "value": 1,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "def",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T004",
+    "name": "歴戦の猛者",
+    "rank": "S",
+    "category": "戦闘系",
+    "conditionText": "300勝",
+    "effectText": "攻撃+3",
+    "condition": {
+      "type": "wins",
+      "value": 300,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "atk",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "T005",
+    "name": "戦闘狂",
+    "rank": "S",
+    "category": "戦闘系",
+    "conditionText": "500勝",
+    "effectText": "攻撃+4",
+    "condition": {
+      "type": "wins",
+      "value": 500,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "atk",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "T009",
+    "name": "天地崩壊",
+    "rank": "S",
+    "category": "戦闘系",
+    "conditionText": "最大ダメージ200",
+    "effectText": "会心率+5pt",
+    "condition": {
+      "type": "maxDamage",
+      "value": 200,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "crit",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "T011",
+    "name": "初めての挫折",
+    "rank": "C",
+    "category": "敗北系",
+    "conditionText": "1敗",
+    "effectText": "HP+1",
+    "condition": {
+      "type": "losses",
+      "value": 1,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T012",
+    "name": "七転八起",
+    "rank": "B",
+    "category": "敗北系",
+    "conditionText": "7敗",
+    "effectText": "HP+2",
+    "condition": {
+      "type": "losses",
+      "value": 7,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T013",
+    "name": "床ペロの達人",
+    "rank": "B",
+    "category": "敗北系",
+    "conditionText": "20敗",
+    "effectText": "防御+1",
+    "condition": {
+      "type": "losses",
+      "value": 20,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "def",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T014",
+    "name": "不屈の精神",
+    "rank": "A",
+    "category": "敗北系",
+    "conditionText": "50敗",
+    "effectText": "防御+2",
+    "condition": {
+      "type": "losses",
+      "value": 50,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "def",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T015",
+    "name": "不死鳥の魂",
+    "rank": "S",
+    "category": "敗北系",
+    "conditionText": "100敗",
+    "effectText": "HP+5",
+    "condition": {
+      "type": "losses",
+      "value": 100,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "T016",
+    "name": "敗北を知り尽くした者",
+    "rank": "S",
+    "category": "敗北系",
+    "conditionText": "200敗",
+    "effectText": "HP+6",
+    "condition": {
+      "type": "losses",
+      "value": 200,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 6
+      }
+    ]
+  },
+  {
+    "id": "T017",
+    "name": "そろそろ勝ちたい",
+    "rank": "S",
+    "category": "敗北系",
+    "conditionText": "300敗",
+    "effectText": "HP+8",
+    "condition": {
+      "type": "losses",
+      "value": 300,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "id": "T018",
+    "name": "世界を渡る者",
+    "rank": "C",
+    "category": "冒険・シナリオ系",
+    "conditionText": "冒険10回",
+    "effectText": "素早さ+1",
+    "condition": {
+      "type": "adventures",
+      "value": 10,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "spd",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T021",
+    "name": "六つの物語",
+    "rank": "B",
+    "category": "冒険・シナリオ系",
+    "conditionText": "全EASYクリア",
+    "effectText": "HP+2",
+    "condition": {
+      "type": "scenario",
+      "value": 1,
+      "target": "EASY"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T019",
+    "name": "終わらない旅路",
+    "rank": "A",
+    "category": "冒険・シナリオ系",
+    "conditionText": "冒険50回",
+    "effectText": "素早さ+2",
+    "condition": {
+      "type": "adventures",
+      "value": 50,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "spd",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T022",
+    "name": "世界を救いし者",
+    "rank": "A",
+    "category": "冒険・シナリオ系",
+    "conditionText": "全NORMALクリア",
+    "effectText": "全基本能力+1",
+    "condition": {
+      "type": "scenario",
+      "value": 1,
+      "target": "NORMAL"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 1
+      },
+      {
+        "type": "atk",
+        "amount": 1
+      },
+      {
+        "type": "def",
+        "amount": 1
+      },
+      {
+        "type": "spd",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T020",
+    "name": "冒険が日常",
+    "rank": "S",
+    "category": "冒険・シナリオ系",
+    "conditionText": "冒険200回",
+    "effectText": "素早さ+3",
+    "condition": {
+      "type": "adventures",
+      "value": 200,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "spd",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "T023",
+    "name": "真なる救世主",
+    "rank": "S",
+    "category": "冒険・シナリオ系",
+    "conditionText": "既存6世界の全難易度クリア",
+    "effectText": "全基本能力+2",
+    "condition": {
+      "type": "scenario",
+      "value": 1,
+      "target": "legacy"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 2
+      },
+      {
+        "type": "atk",
+        "amount": 2
+      },
+      {
+        "type": "def",
+        "amount": 2
+      },
+      {
+        "type": "spd",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T024",
+    "name": "読み終わっちゃった",
+    "rank": "S",
+    "category": "冒険・シナリオ系",
+    "conditionText": "神の書架クリア",
+    "effectText": "全基本能力+3（隠し称号）",
+    "condition": {
+      "type": "scenario",
+      "value": 1,
+      "target": "C007"
+    },
+    "hidden": true,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 3
+      },
+      {
+        "type": "atk",
+        "amount": 3
+      },
+      {
+        "type": "def",
+        "amount": 3
+      },
+      {
+        "type": "spd",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "T025",
+    "name": "物語の外側へ",
+    "rank": "S",
+    "category": "冒険・シナリオ系",
+    "conditionText": "神の書架5回クリア",
+    "effectText": "全状態異常耐性+10pt",
+    "condition": {
+      "type": "scenario",
+      "value": 5,
+      "target": "C007"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "resist",
+        "amount": 10
+      }
+    ]
+  },
+  {
+    "id": "T026",
+    "name": "コレクターの卵",
+    "rank": "C",
+    "category": "収集・依頼系",
+    "conditionText": "図鑑25%",
+    "effectText": "HP+1",
+    "condition": {
+      "type": "collection",
+      "value": 25,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T027",
+    "name": "収集家",
+    "rank": "B",
+    "category": "収集・依頼系",
+    "conditionText": "図鑑50%",
+    "effectText": "HP+2",
+    "condition": {
+      "type": "collection",
+      "value": 50,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T033",
+    "name": "頼れる救世主",
+    "rank": "B",
+    "category": "収集・依頼系",
+    "conditionText": "依頼10件達成",
+    "effectText": "HP+2",
+    "condition": {
+      "type": "requests",
+      "value": 10,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T028",
+    "name": "飽くなき収集欲",
+    "rank": "A",
+    "category": "収集・依頼系",
+    "conditionText": "図鑑75%",
+    "effectText": "HP+3",
+    "condition": {
+      "type": "collection",
+      "value": 75,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "T034",
+    "name": "何でも屋",
+    "rank": "A",
+    "category": "収集・依頼系",
+    "conditionText": "依頼20件達成",
+    "effectText": "防御+2",
+    "condition": {
+      "type": "requests",
+      "value": 20,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "def",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T029",
+    "name": "万象の蒐集者",
+    "rank": "S",
+    "category": "収集・依頼系",
+    "conditionText": "図鑑100%",
+    "effectText": "全基本能力+2",
+    "condition": {
+      "type": "collection",
+      "value": 100,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 2
+      },
+      {
+        "type": "atk",
+        "amount": 2
+      },
+      {
+        "type": "def",
+        "amount": 2
+      },
+      {
+        "type": "spd",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T030",
+    "name": "武器庫の管理人",
+    "rank": "S",
+    "category": "収集・依頼系",
+    "conditionText": "全武器収集",
+    "effectText": "攻撃+3",
+    "condition": {
+      "type": "all",
+      "value": 1,
+      "target": "equipment"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "atk",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "T031",
+    "name": "四次元ポケット",
+    "rank": "S",
+    "category": "収集・依頼系",
+    "conditionText": "全アイテム収集",
+    "effectText": "HP+5",
+    "condition": {
+      "type": "all",
+      "value": 1,
+      "target": "items"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "T032",
+    "name": "技巧の極致",
+    "rank": "S",
+    "category": "収集・依頼系",
+    "conditionText": "全プレイヤースキル収集",
+    "effectText": "会心率+4pt",
+    "condition": {
+      "type": "all",
+      "value": 1,
+      "target": "skills"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "crit",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "T035",
+    "name": "依頼することがない",
+    "rank": "S",
+    "category": "収集・依頼系",
+    "conditionText": "全依頼達成",
+    "effectText": "全基本能力+2",
+    "condition": {
+      "type": "all",
+      "value": 1,
+      "target": "requests"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 2
+      },
+      {
+        "type": "atk",
+        "amount": 2
+      },
+      {
+        "type": "def",
+        "amount": 2
+      },
+      {
+        "type": "spd",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T036",
+    "name": "物語の語り部",
+    "rank": "S",
+    "category": "収集・依頼系",
+    "conditionText": "全回想解放",
+    "effectText": "全状態異常耐性+5pt",
+    "condition": {
+      "type": "all",
+      "value": 1,
+      "target": "recall"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "resist",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "T037",
+    "name": "小さな財産",
+    "rank": "C",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "累計100コイン獲得",
+    "effectText": "HP+1",
+    "condition": {
+      "type": "coins",
+      "value": 100,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T040",
+    "name": "宝探しが趣味",
+    "rank": "C",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "宝箱10回開封",
+    "effectText": "宝箱発見率+1pt",
+    "condition": {
+      "type": "chests",
+      "value": 10,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "chest",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T043",
+    "name": "運試し",
+    "rank": "C",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "ガチャ10回",
+    "effectText": "会心率+1pt",
+    "condition": {
+      "type": "gacha",
+      "value": 10,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "crit",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T046",
+    "name": "常備薬",
+    "rank": "C",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "おくすり10回使用",
+    "effectText": "HP+1",
+    "condition": {
+      "type": "medicine",
+      "value": 10,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T047",
+    "name": "おくすり愛好家",
+    "rank": "B",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "おくすり100回使用",
+    "effectText": "回復量+3%",
+    "condition": {
+      "type": "medicine",
+      "value": 100,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "T038",
+    "name": "お金持ち",
+    "rank": "A",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "累計500コイン獲得",
+    "effectText": "獲得コイン+3%",
+    "condition": {
+      "type": "coins",
+      "value": 500,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "coins",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "T041",
+    "name": "トレジャーハンター",
+    "rank": "A",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "宝箱30回開封",
+    "effectText": "宝箱発見率+3pt",
+    "condition": {
+      "type": "chests",
+      "value": 30,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "chest",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "T044",
+    "name": "ガチャの申し子",
+    "rank": "A",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "ガチャ50回",
+    "effectText": "会心率+2pt",
+    "condition": {
+      "type": "gacha",
+      "value": 50,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "crit",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T039",
+    "name": "黄金の救世主",
+    "rank": "S",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "累計1000コイン獲得",
+    "effectText": "獲得コイン+5%",
+    "condition": {
+      "type": "coins",
+      "value": 1000,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "coins",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "T042",
+    "name": "財宝に愛されし者",
+    "rank": "S",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "宝箱50回開封",
+    "effectText": "宝箱発見率+5pt",
+    "condition": {
+      "type": "chests",
+      "value": 50,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "chest",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "T045",
+    "name": "運命を回す者",
+    "rank": "S",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "ガチャ100回",
+    "effectText": "会心率+3pt",
+    "condition": {
+      "type": "gacha",
+      "value": 100,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "crit",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "T048",
+    "name": "おくすりが主食",
+    "rank": "S",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "おくすり250回使用",
+    "effectText": "回復量+5%",
+    "condition": {
+      "type": "medicine",
+      "value": 250,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "T049",
+    "name": "芽生えた絆",
+    "rank": "C",
+    "category": "ゲスト・好感度系",
+    "conditionText": "ゲスト1人の好感度50",
+    "effectText": "HP+1",
+    "condition": {
+      "type": "affectionHalf",
+      "value": 1,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T050",
+    "name": "心を通わせる者",
+    "rank": "B",
+    "category": "ゲスト・好感度系",
+    "conditionText": "ゲスト1人の好感度MAX",
+    "effectText": "自動スキル発動率+1pt",
+    "condition": {
+      "type": "affectionMax",
+      "value": 1,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "T051",
+    "name": "愛されし救世主",
+    "rank": "A",
+    "category": "ゲスト・好感度系",
+    "conditionText": "ゲスト3人の好感度MAX",
+    "effectText": "自動スキル発動率+2pt",
+    "condition": {
+      "type": "affectionMax",
+      "value": 3,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T052",
+    "name": "絆を紡ぐ者",
+    "rank": "A",
+    "category": "ゲスト・好感度系",
+    "conditionText": "ゲスト5人の好感度MAX",
+    "effectText": "自動スキル発動率+3pt",
+    "condition": {
+      "type": "affectionMax",
+      "value": 5,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "T053",
+    "name": "みんなの救世主",
+    "rank": "S",
+    "category": "ゲスト・好感度系",
+    "conditionText": "ゲスト10人の好感度MAX",
+    "effectText": "自動スキル発動率+4pt",
+    "condition": {
+      "type": "affectionMax",
+      "value": 10,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "T054",
+    "name": "世界を結ぶ絆",
+    "rank": "S",
+    "category": "ゲスト・好感度系",
+    "conditionText": "全ゲストの好感度MAX",
+    "effectText": "自動スキル発動率+5pt",
+    "condition": {
+      "type": "allAffection",
+      "value": 1,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "T055",
+    "name": "君と奏でる旋律",
+    "rank": "A",
+    "category": "ゲスト固有称号",
+    "conditionText": "綿飴ユウの好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G004"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 5,
+        "target": "G004"
+      }
+    ]
+  },
+  {
+    "id": "T056",
+    "name": "とびきり甘い絆",
+    "rank": "A",
+    "category": "ゲスト固有称号",
+    "conditionText": "星飴あゆきの好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G006"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 5,
+        "target": "G006"
+      }
+    ]
+  },
+  {
+    "id": "T057",
+    "name": "雲に寄り添う者",
+    "rank": "A",
+    "category": "ゲスト固有称号",
+    "conditionText": "紫雲しあの好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G010"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 5,
+        "target": "G010"
+      }
+    ]
+  },
+  {
+    "id": "T058",
+    "name": "桜の下で交わす約束",
+    "rank": "A",
+    "category": "ゲスト固有称号",
+    "conditionText": "雛森さくらの好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G012"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 5,
+        "target": "G012"
+      }
+    ]
+  },
+  {
+    "id": "T059",
+    "name": "星に願うは君のこと",
+    "rank": "A",
+    "category": "ゲスト固有称号",
+    "conditionText": "リュシーの好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G014"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 5,
+        "target": "G014"
+      }
+    ]
+  },
+  {
+    "id": "T062",
+    "name": "月夜の遠吠えに応えて",
+    "rank": "A",
+    "category": "ゲスト固有称号",
+    "conditionText": "紅狼ユキハルの好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G003"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 5,
+        "target": "G003"
+      }
+    ]
+  },
+  {
+    "id": "T063",
+    "name": "世界が変わっても君と",
+    "rank": "A",
+    "category": "ゲスト固有称号",
+    "conditionText": "メディの好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G001"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 5,
+        "target": "G001"
+      }
+    ]
+  },
+  {
+    "id": "T060",
+    "name": "チェインクエストの住人",
+    "rank": "A",
+    "category": "プレイ時間系",
+    "conditionText": "プレイ時間5時間",
+    "effectText": "HP+2",
+    "condition": {
+      "type": "seconds",
+      "value": 18000,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T061",
+    "name": "もう一つの人生",
+    "rank": "S",
+    "category": "プレイ時間系",
+    "conditionText": "プレイ時間10時間",
+    "effectText": "HP+3",
+    "condition": {
+      "type": "seconds",
+      "value": 36000,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 3
+      }
+    ]
+  }
+]

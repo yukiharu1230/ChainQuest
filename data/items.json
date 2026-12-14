@@ -2,9 +2,9 @@
   {
     "id": "I001",
     "name": "卵とろとろオムライス",
-    "description": "真ん中から切ってとろ～っとするタイプ。\nHP5回復/冒険中に2回使用可能。\n",
+    "description": "真ん中から切ってとろ～っとするタイプ。\nHP8回復/冒険中に3回使用可能。\n",
     "price": 2,
-    "usesPerAdventure": 2,
+    "usesPerAdventure": 3,
     "effects": [
       {
         "immunityKind": "both",
@@ -17,7 +17,7 @@
         "trigger": "on_use",
         "target": "self",
         "stat": "atk",
-        "amount": 5,
+        "amount": 8,
         "chance": 100,
         "duration": 0
       }
@@ -1087,7 +1087,7 @@
   {
     "id": "I020",
     "name": "ハーブの清涼シップ",
-    "description": "爽やかなハーブ成分と生姜エキスがたっぷり染み込んだ医療用湿布シート。\n麻痺で動かなくなった筋肉や神経を強烈な清涼感でシャキーン！\n冒険中に5回使用可能。",
+    "description": "爽やかなハーブ成分と生姜エキスがたっぷり染み込んだ医療用湿布シート。\n麻痺で動かなくなった筋肉や神経を強烈な清涼感でシャキーン！\n麻痺時に自動解除。冒険中に5回使用可能。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 3,
@@ -1127,7 +1127,7 @@
         "percent": 10,
         "cleanseType": "paralysis",
         "type": "cleanse",
-        "trigger": "on_use",
+        "trigger": "auto_status",
         "target": "self",
         "stat": "atk",
         "amount": 1,
@@ -2131,7 +2131,7 @@
     "id": "I037",
     "name": "サンライズエナジー",
     "description": "朝日を一気飲みしたような爽快感。\n与ダメージ2倍(2T)/冒険中に1回使用可能。",
-    "price": 7,
+    "price": 9,
     "usesPerAdventure": 1,
     "effects": [
       {
@@ -2179,7 +2179,7 @@
     "id": "I038",
     "name": "明日から本気出すチョコ",
     "description": "明日と言わず今すぐ本気を出そう。\n使用直後に3回追加行動/冒険中に1回使用可能。",
-    "price": 6,
+    "price": 9,
     "usesPerAdventure": 1,
     "effects": [
       {
@@ -2285,7 +2285,7 @@
     "id": "I040",
     "name": "メンヘラハートポーション",
     "description": "愛が重い。反動も重い。\n与ダメージ2倍/被ダメージ1.5倍(3T)/冒険中に1回使用可能。",
-    "price": 6,
+    "price": 8,
     "usesPerAdventure": 1,
     "effects": [
       {
@@ -2507,7 +2507,7 @@
     "id": "I044",
     "name": "幸せを育むジョウロ",
     "description": "幸せにも毎日の水やりが必要らしい。\nHP15％継続回復(3T)/毒・火傷耐性50％/冒険中に2回使用可能。",
-    "price": 7,
+    "price": 6,
     "usesPerAdventure": 2,
     "effects": [
       {
@@ -3103,9 +3103,9 @@
   {
     "id": "I053",
     "name": "旅人のおむすび弁当",
-    "description": "旅先で食べるおむすびは格別。\nHP25％回復/冒険中に3回使用可能。",
+    "description": "旅先で食べるおむすびは格別。\nHP25％回復/冒険中に4回使用可能。",
     "price": 4,
-    "usesPerAdventure": 3,
+    "usesPerAdventure": 4,
     "effects": [
       {
         "amountMode": "percent",
@@ -3309,7 +3309,7 @@
     "id": "I057",
     "name": "追憶のビデオカメラ",
     "description": "大切な瞬間をもう一度。\n使用直後に3回追加行動/クリティカル率30ポイント上昇(2T)/冒険中に1回使用可能。",
-    "price": 12,
+    "price": 14,
     "usesPerAdventure": 1,
     "effects": [
       {
@@ -4129,18 +4129,27 @@
   {
     "id": "I070",
     "name": "逆転のダイス",
-    "description": "運命はサイコロ任せ。\nHP30％回復・攻撃30％上昇（3T）・防御30％上昇（3T）のいずれか。\n冒険中に1回使用可能。",
+    "description": "運命はサイコロ任せ。HP30％回復・攻撃30％上昇（3T）\n防御30％上昇（3T）のいずれか。\n冒険中に1回使用可能。",
     "price": 5,
     "usesPerAdventure": 1,
     "effects": [
       {
+        "amountMode": "fixed",
         "type": "random_luck",
-        "amount": 30,
-        "duration": 3,
         "trigger": "on_use",
         "target": "self",
+        "stat": "atk",
+        "amount": 30,
+        "attackCount": 1,
         "chance": 100,
-        "amountMode": "fixed"
+        "inflictChance": 100,
+        "duration": 3,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "pierceScope": "turn"
       }
     ],
     "image": "",
@@ -4149,9 +4158,29 @@
     "availability": {
       "shop": {
         "type": "scenario_clear",
+        "eventId": "",
         "scenarioId": "C002",
-        "difficulty": "NORMAL"
+        "difficulty": "NORMAL",
+        "itemId": ""
       }
+    },
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "autoRescue": "",
+    "rescueHp": 1,
+    "rescueHpMode": "fixed",
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
     }
   },
   {
@@ -4303,5 +4332,276 @@
         "difficulty": "NORMAL"
       }
     }
+  },
+  {
+    "id": "I077",
+    "name": "好奇心のルーペ",
+    "description": "何気ない風景に隠された小さな発見を見逃さない虫眼鏡。\n好奇心は冒険者の立派な才能だ。\n装備中、宝箱発見率20％上昇。",
+    "price": 5,
+    "usesPerAdventure": 0,
+    "effects": [],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 20,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C001",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "assets/items/I077.png",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rank": "B",
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I078",
+    "name": "閉店前のお寿司",
+    "description": "閉店間際の激戦を制して手に入れたお寿司。\n半額という事実が、何よりも美味しさを引き立てる。\n最大HP70％回復。冒険中2回。",
+    "price": 9,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "amountMode": "percent",
+        "attackCount": 1,
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "pierceScope": "turn",
+        "type": "heal",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 70,
+        "chance": 100,
+        "duration": 0
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "assets/items/I078.png",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rank": "A",
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I079",
+    "name": "金のなるポトス",
+    "description": "葉の間に黄金のコインが実る不思議な観葉植物。\n水やりよりも戦闘を好むらしい。\n装備中、戦闘勝利時に追加コイン2枚。",
+    "price": 18,
+    "usesPerAdventure": 0,
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "type": "bonus_coins",
+        "trigger": "passive",
+        "target": "self",
+        "stat": "atk",
+        "amount": 2,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "pierceScope": "turn"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C001",
+        "difficulty": "HARD",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "assets/items/I079.png",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rank": "S",
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I080",
+    "name": "星響の祝福ベル",
+    "description": "澄んだ音色が世界の境界を越えて響くハンドベル。\nその音は、遠く離れた仲間にも届くという。\nゲスト自動スキル発動率＋40ポイント（5T）。冒険中2回。",
+    "price": 12,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "type": "guest_auto_rate_up",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 40,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 5,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "pierceScope": "turn"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C006",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "assets/items/I080.png",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rank": "A",
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I081",
+    "name": "夢いっぱいの自由帳",
+    "description": "何でも自由に描いていい夢いっぱいの自由帳。\nやりたいことが多すぎて、一度の行動ではとても足りない！\n使用直後に2回追加行動。冒険中1回。",
+    "price": 9,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "type": "extra_turn",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 2,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "pierceScope": "turn"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "assets/items/I081.png",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rank": "A",
+    "rescueHpMode": "fixed"
   }
 ]

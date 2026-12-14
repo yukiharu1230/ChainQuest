@@ -37,7 +37,8 @@
         "amount": 5,
         "chance": 100,
         "duration": 0,
-        "trigger": "on_use"
+        "trigger": "on_use",
+        "pierceScope": "attack"
       },
       {
         "amountMode": "fixed",
@@ -92,7 +93,8 @@
             "amount": 7,
             "chance": 100,
             "duration": 0,
-            "trigger": "on_use"
+            "trigger": "on_use",
+            "pierceScope": "attack"
           },
           {
             "amountMode": "fixed",
@@ -148,7 +150,8 @@
             "amount": 10,
             "chance": 100,
             "duration": 0,
-            "trigger": "on_use"
+            "trigger": "on_use",
+            "pierceScope": "attack"
           },
           {
             "amountMode": "fixed",
@@ -403,7 +406,8 @@
         "trigger": "on_use",
         "conditionSide": "self",
         "hpComparison": "lte",
-        "hpThreshold": 30
+        "hpThreshold": 30,
+        "pierceScope": "attack"
       },
       {
         "amountMode": "fixed",
@@ -447,7 +451,8 @@
             "trigger": "on_use",
             "conditionSide": "self",
             "hpComparison": "lte",
-            "hpThreshold": 30
+            "hpThreshold": 30,
+            "pierceScope": "attack"
           },
           {
             "amountMode": "fixed",
@@ -492,7 +497,8 @@
             "trigger": "on_use",
             "conditionSide": "self",
             "hpComparison": "lte",
-            "hpThreshold": 30
+            "hpThreshold": 30,
+            "pierceScope": "attack"
           },
           {
             "amountMode": "fixed",
@@ -558,7 +564,8 @@
         "attackCount": 1,
         "chance": 100,
         "duration": 0,
-        "trigger": "on_use"
+        "trigger": "on_use",
+        "pierceScope": "attack"
       },
       {
         "amountMode": "fixed",
@@ -1662,7 +1669,7 @@
     "price": 0,
     "gachaWeight": 45,
     "skillType": "active",
-    "usesPerAdventure": 2,
+    "usesPerAdventure": 3,
     "effects": [
       {
         "immunityKind": "both",
@@ -3910,7 +3917,7 @@
   {
     "id": "K256",
     "name": "苺槍の一突き",
-    "description": "防御貫通3・1T／攻撃力120%攻撃",
+    "description": "防御貫通3（攻撃時のみ）／攻撃力120%攻撃",
     "rank": "C",
     "gachaWeight": 0,
     "skillType": "active",
@@ -3938,7 +3945,8 @@
         "inflictChance": 100,
         "chance": 100,
         "trigger": "on_use",
-        "amountMode": "fixed"
+        "amountMode": "fixed",
+        "pierceScope": "attack"
       },
       {
         "type": "attack_multiplier",
@@ -5118,7 +5126,7 @@
   {
     "id": "K287",
     "name": "魂魄刈り",
-    "description": "防御貫通4・1T／攻撃力110%攻撃",
+    "description": "防御貫通4（攻撃時のみ）／攻撃力110%攻撃",
     "rank": "C",
     "gachaWeight": 0,
     "skillType": "active",
@@ -5146,7 +5154,8 @@
         "inflictChance": 100,
         "chance": 100,
         "trigger": "on_use",
-        "amountMode": "fixed"
+        "amountMode": "fixed",
+        "pierceScope": "attack"
       },
       {
         "type": "attack_multiplier",
@@ -6738,7 +6747,7 @@
   {
     "id": "K327",
     "name": "翠槍貫通",
-    "description": "防御貫通3・1T／攻撃力120%攻撃",
+    "description": "防御貫通3（攻撃時のみ）／攻撃力120%攻撃",
     "rank": "C",
     "gachaWeight": 0,
     "skillType": "active",
@@ -6766,7 +6775,8 @@
         "inflictChance": 100,
         "chance": 100,
         "trigger": "on_use",
-        "amountMode": "fixed"
+        "amountMode": "fixed",
+        "pierceScope": "attack"
       },
       {
         "type": "attack_multiplier",
@@ -7469,7 +7479,8 @@
         "amount": 6,
         "chance": 100,
         "duration": 0,
-        "trigger": "on_use"
+        "trigger": "on_use",
+        "pierceScope": "attack"
       },
       {
         "amountMode": "fixed",
@@ -7507,7 +7518,8 @@
             "amount": 8,
             "chance": 100,
             "duration": 0,
-            "trigger": "on_use"
+            "trigger": "on_use",
+            "pierceScope": "attack"
           },
           {
             "amountMode": "fixed",
@@ -7546,7 +7558,8 @@
             "amount": 10,
             "chance": 100,
             "duration": 0,
-            "trigger": "on_use"
+            "trigger": "on_use",
+            "pierceScope": "attack"
           },
           {
             "amountMode": "fixed",
@@ -7612,7 +7625,8 @@
         "trigger": "on_use",
         "conditionSide": "self",
         "hpComparison": "lte",
-        "hpThreshold": 30
+        "hpThreshold": 30,
+        "pierceScope": "attack"
       },
       {
         "amountMode": "fixed",
@@ -7656,7 +7670,8 @@
             "trigger": "on_use",
             "conditionSide": "self",
             "hpComparison": "lte",
-            "hpThreshold": 30
+            "hpThreshold": 30,
+            "pierceScope": "attack"
           },
           {
             "amountMode": "fixed",
@@ -7701,7 +7716,8 @@
             "trigger": "on_use",
             "conditionSide": "self",
             "hpComparison": "lte",
-            "hpThreshold": 30
+            "hpThreshold": 30,
+            "pierceScope": "attack"
           },
           {
             "amountMode": "fixed",
@@ -7904,7 +7920,7 @@
         "type": "heal",
         "target": "self",
         "stat": "atk",
-        "amount": 30,
+        "amount": 45,
         "chance": 100,
         "duration": 0,
         "trigger": "on_use"
@@ -7925,7 +7941,7 @@
             "type": "heal",
             "target": "self",
             "stat": "atk",
-            "amount": 40,
+            "amount": 60,
             "chance": 100,
             "duration": 0,
             "trigger": "on_use"
@@ -7947,7 +7963,7 @@
             "type": "heal",
             "target": "self",
             "stat": "atk",
-            "amount": 50,
+            "amount": 75,
             "chance": 100,
             "duration": 0,
             "trigger": "on_use"
@@ -8815,9 +8831,10 @@
         "type": "armor_pierce",
         "amount": 3,
         "target": "self",
-        "duration": 1,
+        "duration": 0,
         "chance": 100,
-        "trigger": "on_use"
+        "trigger": "on_use",
+        "pierceScope": "attack"
       },
       {
         "type": "attack_multiplier",
@@ -8835,9 +8852,10 @@
             "type": "armor_pierce",
             "amount": 6,
             "target": "self",
-            "duration": 1,
+            "duration": 0,
             "chance": 100,
-            "trigger": "on_use"
+            "trigger": "on_use",
+            "pierceScope": "attack"
           },
           {
             "type": "attack_multiplier",
@@ -8856,9 +8874,10 @@
             "type": "armor_pierce",
             "amount": 9,
             "target": "self",
-            "duration": 1,
+            "duration": 0,
             "chance": 100,
-            "trigger": "on_use"
+            "trigger": "on_use",
+            "pierceScope": "attack"
           },
           {
             "type": "attack_multiplier",
@@ -10445,5 +10464,848 @@
         "usesPerAdventure": 1
       }
     }
+  },
+  {
+    "id": "K337",
+    "name": "黒竜穿牙",
+    "description": "防御貫通8／攻撃力120%",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "armor_pierce",
+        "amount": 8,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "pierceScope": "attack"
+      },
+      {
+        "type": "attack_multiplier",
+        "amount": 1.2,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K338",
+    "name": "紅蓮竜翼",
+    "description": "攻撃力100%／火傷70%・3T・毎回4ダメージ",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "attack_multiplier",
+        "amount": 1,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed"
+      },
+      {
+        "type": "burn",
+        "amount": 4,
+        "target": "self",
+        "duration": 3,
+        "inflictChance": 70,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K339",
+    "name": "竜帝の威光",
+    "description": "自身攻撃・防御+6・3T",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "stat_up",
+        "amount": 6,
+        "target": "enemy",
+        "duration": 3,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "stat": "atk"
+      },
+      {
+        "type": "stat_up",
+        "amount": 6,
+        "target": "enemy",
+        "duration": 3,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "stat": "def"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K340",
+    "name": "滅界竜槍",
+    "description": "攻撃力190%",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "attack_multiplier",
+        "amount": 1.9,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K341",
+    "name": "終焉の竜鱗",
+    "description": "自身防御+12・3T",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "stat_up",
+        "amount": 12,
+        "target": "enemy",
+        "duration": 3,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "stat": "def"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K342",
+    "name": "粉砕掘撃",
+    "description": "攻撃力110%／防御-5・3T",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "attack_multiplier",
+        "amount": 1.1,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed"
+      },
+      {
+        "type": "stat_down",
+        "amount": 5,
+        "target": "self",
+        "duration": 3,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "stat": "def"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K343",
+    "name": "狂獣の咆哮",
+    "description": "麻痺70%・2T",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "paralysis",
+        "amount": 1,
+        "target": "self",
+        "duration": 2,
+        "inflictChance": 70,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "skipChance": 50
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K344",
+    "name": "戦傷の狂気",
+    "description": "自身攻撃+10・4T",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "stat_up",
+        "amount": 10,
+        "target": "enemy",
+        "duration": 4,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "stat": "atk"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K345",
+    "name": "死地の猛襲",
+    "description": "攻撃力75%の2連撃",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "attack_multiplier",
+        "amount": 0.75,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed"
+      },
+      {
+        "type": "attack_multiplier",
+        "amount": 0.75,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K346",
+    "name": "墓穴掘り",
+    "description": "最大HPの70%ダメージ",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 70,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "percent"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K347",
+    "name": "創世の一筆",
+    "description": "攻撃力130%",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "attack_multiplier",
+        "amount": 1.3,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K348",
+    "name": "設定改稿",
+    "description": "ノカの攻撃・防御-5・3T",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "stat_down",
+        "amount": 5,
+        "target": "self",
+        "duration": 3,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "stat": "atk"
+      },
+      {
+        "type": "stat_down",
+        "amount": 5,
+        "target": "self",
+        "duration": 3,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "stat": "def"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K349",
+    "name": "頁の修復",
+    "description": "自身最大HPの8%回復",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 8,
+        "target": "enemy",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "percent"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K350",
+    "name": "運命の加筆",
+    "description": "沈黙70%・2T",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "silence",
+        "amount": 1,
+        "target": "self",
+        "duration": 2,
+        "inflictChance": 70,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K351",
+    "name": "悲劇の序章",
+    "description": "最大HPの80%ダメージ",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 80,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "percent"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K352",
+    "name": "万象抹消",
+    "description": "防御貫通10／攻撃力130%",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "armor_pierce",
+        "amount": 10,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "pierceScope": "attack"
+      },
+      {
+        "type": "attack_multiplier",
+        "amount": 1.3,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K353",
+    "name": "存在の否定",
+    "description": "ノカの攻撃・防御-7・3T",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "stat_down",
+        "amount": 7,
+        "target": "self",
+        "duration": 3,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "stat": "atk"
+      },
+      {
+        "type": "stat_down",
+        "amount": 7,
+        "target": "self",
+        "duration": 3,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "stat": "def"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K354",
+    "name": "終筆の権能",
+    "description": "自身攻撃+8・3T",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "stat_up",
+        "amount": 8,
+        "target": "enemy",
+        "duration": 3,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed",
+        "stat": "atk"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K355",
+    "name": "因果断絶",
+    "description": "最大HPの35%ダメージ／沈黙60%・2T",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 35,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "percent"
+      },
+      {
+        "type": "silence",
+        "amount": 1,
+        "target": "self",
+        "duration": 2,
+        "inflictChance": 60,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "fixed"
+      }
+    ],
+    "levels": {},
+    "se": ""
+  },
+  {
+    "id": "K356",
+    "name": "物語の終焉",
+    "description": "最大HPの100%ダメージ",
+    "rank": "C",
+    "gachaWeight": 0,
+    "skillType": "active",
+    "usesPerAdventure": 1,
+    "successRate": 100,
+    "accuracyBonus": 0,
+    "excludeFromGacha": true,
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "randomEffectGroups": [],
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 100,
+        "target": "self",
+        "duration": 0,
+        "inflictChance": 100,
+        "chance": 100,
+        "trigger": "on_use",
+        "amountMode": "percent"
+      }
+    ],
+    "levels": {},
+    "se": ""
   }
 ]

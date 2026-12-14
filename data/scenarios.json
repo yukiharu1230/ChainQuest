@@ -1,5 +1,264 @@
 [
   {
+    "id": "C007",
+    "name": "万象を綴る神の書架",
+    "description": "数多の世界が一冊の本となって並ぶ、あらゆる物語の始まりと終わりを司る神の書架。\nあなたは、救世主として創られた物語の登場人物である。",
+    "areaCount": 10,
+    "areas": [
+      {
+        "mode": "NONE"
+      },
+      {
+        "mode": "NONE"
+      },
+      {
+        "mode": "NONE"
+      },
+      {
+        "mode": "NONE"
+      },
+      {
+        "mode": "NONE"
+      },
+      {
+        "mode": "NONE"
+      },
+      {
+        "mode": "NONE"
+      },
+      {
+        "mode": "NONE"
+      },
+      {
+        "mode": "NONE"
+      },
+      {
+        "mode": "NONE"
+      }
+    ],
+    "difficultyStats": {
+      "EASY": {
+        "hp": 0.7,
+        "atk": 0.65,
+        "def": 0.7,
+        "spd": 0.9
+      },
+      "NORMAL": {
+        "hp": 1,
+        "atk": 1,
+        "def": 1,
+        "spd": 1
+      },
+      "HARD": {
+        "hp": 1,
+        "atk": 1,
+        "def": 1,
+        "spd": 1
+      }
+    },
+    "worldImage": "assets/ui/C007.png",
+    "illustrationScale": 100,
+    "illustrationX": 0,
+    "illustrationY": 0,
+    "adventureBackground": "assets/backgrounds/V149_event.jpg",
+    "battleBackground": "assets/backgrounds/V149_event.jpg",
+    "bgm": "assets/audio/bgm/bgm_scenarios_C007.mp3",
+    "bgmVolume": 30,
+    "unlock": {
+      "type": "all_clear",
+      "scenarioIds": [
+        "C001",
+        "C002",
+        "C003",
+        "C004",
+        "C005",
+        "C006"
+      ]
+    },
+    "adventurePrompts": {
+      "EASY": "エリアを進めて戦闘に挑戦しましょう。",
+      "NORMAL": "エリアを進めて戦闘に挑戦しましょう。",
+      "HARD": "エリアを進めて戦闘に挑戦しましょう。"
+    },
+    "firstClearRewards": {
+      "EASY": {},
+      "NORMAL": {},
+      "HARD": {
+        "equipment": [
+          "S121"
+        ]
+      }
+    },
+    "repeatClearRewards": {
+      "EASY": {},
+      "NORMAL": {},
+      "HARD": {}
+    },
+    "difficultyAreas": {
+      "EASY": [
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        }
+      ],
+      "NORMAL": [
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        },
+        {
+          "mode": "NONE"
+        }
+      ],
+      "HARD": [
+        {
+          "mode": "EVENT",
+          "eventId": "V148"
+        },
+        {
+          "mode": "CHANCE_BATTLE",
+          "battleCandidates": [
+            {
+              "enemyId": "E116",
+              "chance": 100
+            }
+          ]
+        },
+        {
+          "mode": "CHANCE_BATTLE",
+          "battleCandidates": [
+            {
+              "enemyId": "E117",
+              "chance": 100
+            }
+          ]
+        },
+        {
+          "mode": "CHANCE_BATTLE",
+          "battleCandidates": [
+            {
+              "enemyId": "E118",
+              "chance": 100
+            }
+          ]
+        },
+        {
+          "mode": "CHANCE_BATTLE",
+          "battleCandidates": [
+            {
+              "enemyId": "E119",
+              "chance": 100
+            }
+          ]
+        },
+        {
+          "mode": "CHANCE_BATTLE",
+          "battleCandidates": [
+            {
+              "enemyId": "E120",
+              "chance": 100
+            }
+          ]
+        },
+        {
+          "mode": "CHANCE_BATTLE",
+          "battleCandidates": [
+            {
+              "enemyId": "E121",
+              "chance": 100
+            }
+          ]
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V149"
+        },
+        {
+          "mode": "CHANCE_BATTLE",
+          "battleCandidates": [
+            {
+              "enemyId": "E124",
+              "chance": 100
+            }
+          ]
+        },
+        {
+          "mode": "EVENT",
+          "eventId": "V150"
+        }
+      ]
+    },
+    "commonEventPools": {
+      "EASY": {
+        "emptyWeight": 0,
+        "candidates": []
+      },
+      "NORMAL": {
+        "emptyWeight": 0,
+        "candidates": []
+      },
+      "HARD": {
+        "emptyWeight": 0,
+        "candidates": []
+      }
+    },
+    "difficultyAreaOverrides": {},
+    "chestEvents": [],
+    "enabledDifficulties": [
+      "HARD"
+    ],
+    "developmentLocked": false
+  },
+  {
     "id": "C002",
     "name": "夢見る雲の旋律郷",
     "description": "空に浮かぶ島々で、住人たちの夢が音楽となって世界を彩る旋律郷。\nあなたは、旋律郷の異変を解決する救世主（調律師）である。",
@@ -352,37 +611,37 @@
           {
             "kind": "enemy",
             "enemyId": "E029",
-            "weight": 10
+            "weight": 1
           },
           {
             "kind": "enemy",
             "enemyId": "E030",
-            "weight": 10
+            "weight": 31
           },
           {
             "kind": "enemy",
             "enemyId": "E031",
-            "weight": 10
+            "weight": 1
           },
           {
             "kind": "enemy",
             "enemyId": "E032",
-            "weight": 10
+            "weight": 1
           },
           {
             "kind": "enemy",
             "enemyId": "E034",
-            "weight": 10
+            "weight": 1
           },
           {
             "kind": "enemy",
             "enemyId": "E037",
-            "weight": 10
+            "weight": 34
           },
           {
             "kind": "enemy",
             "enemyId": "E036",
-            "weight": 10
+            "weight": 1
           },
           {
             "kind": "event",
@@ -781,47 +1040,47 @@
           {
             "kind": "enemy",
             "enemyId": "E076",
-            "weight": 10
+            "weight": 5
           },
           {
             "kind": "enemy",
             "enemyId": "E077",
-            "weight": 10
+            "weight": 9
           },
           {
             "kind": "enemy",
             "enemyId": "E078",
-            "weight": 10
+            "weight": 11
           },
           {
             "kind": "enemy",
             "enemyId": "E079",
-            "weight": 10
+            "weight": 7
           },
           {
             "kind": "enemy",
             "enemyId": "E080",
-            "weight": 10
+            "weight": 8
           },
           {
             "kind": "enemy",
             "enemyId": "E081",
-            "weight": 10
+            "weight": 6
           },
           {
             "kind": "enemy",
             "enemyId": "E082",
-            "weight": 10
+            "weight": 14
           },
           {
             "kind": "enemy",
             "enemyId": "E083",
-            "weight": 10
+            "weight": 12
           },
           {
             "kind": "enemy",
             "enemyId": "E084",
-            "weight": 10
+            "weight": 18
           }
         ]
       }
@@ -1282,32 +1541,32 @@
           {
             "kind": "enemy",
             "enemyId": "E008",
-            "weight": 10
+            "weight": 14
           },
           {
             "kind": "enemy",
             "enemyId": "E019",
-            "weight": 10
+            "weight": 14
           },
           {
             "kind": "enemy",
             "enemyId": "E007",
-            "weight": 10
+            "weight": 1
           },
           {
             "kind": "enemy",
             "enemyId": "E006",
-            "weight": 10
+            "weight": 1
           },
           {
             "kind": "enemy",
             "enemyId": "E021",
-            "weight": 10
+            "weight": 15
           },
           {
             "kind": "enemy",
             "enemyId": "E020",
-            "weight": 10
+            "weight": 15
           }
         ]
       }
@@ -1686,27 +1945,27 @@
           {
             "kind": "enemy",
             "enemyId": "E045",
-            "weight": 10
+            "weight": 3
           },
           {
             "kind": "enemy",
             "enemyId": "E048",
-            "weight": 10
+            "weight": 2
           },
           {
             "kind": "enemy",
             "enemyId": "E049",
-            "weight": 10
+            "weight": 2
           },
           {
             "kind": "enemy",
             "enemyId": "E052",
-            "weight": 10
+            "weight": 21
           },
           {
             "kind": "enemy",
             "enemyId": "E054",
-            "weight": 10
+            "weight": 22
           },
           {
             "kind": "event",
@@ -2068,27 +2327,27 @@
           {
             "kind": "enemy",
             "enemyId": "E066",
-            "weight": 10
+            "weight": 3
           },
           {
             "kind": "enemy",
             "enemyId": "E067",
-            "weight": 10
+            "weight": 16
           },
           {
             "kind": "enemy",
             "enemyId": "E068",
-            "weight": 10
+            "weight": 24
           },
           {
             "kind": "enemy",
             "enemyId": "E065",
-            "weight": 10
+            "weight": 5
           },
           {
             "kind": "enemy",
             "enemyId": "E062",
-            "weight": 10
+            "weight": 2
           }
         ]
       }
@@ -2475,22 +2734,22 @@
           {
             "kind": "enemy",
             "enemyId": "E105",
-            "weight": 10
+            "weight": 2
           },
           {
             "kind": "enemy",
             "enemyId": "E106",
-            "weight": 10
+            "weight": 6
           },
           {
             "kind": "enemy",
             "enemyId": "E107",
-            "weight": 10
+            "weight": 8
           },
           {
             "kind": "enemy",
             "enemyId": "E108",
-            "weight": 10
+            "weight": 9
           },
           {
             "kind": "enemy",
@@ -2505,17 +2764,17 @@
           {
             "kind": "enemy",
             "enemyId": "E113",
-            "weight": 5
+            "weight": 10
           },
           {
             "kind": "enemy",
             "enemyId": "E111",
-            "weight": 5
+            "weight": 10
           },
           {
             "kind": "enemy",
             "enemyId": "E112",
-            "weight": 5
+            "weight": 10
           }
         ]
       }
