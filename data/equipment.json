@@ -1,65 +1,19 @@
 [
   {
-    "id": "S066",
-    "name": "新規装備",
-    "description": "",
+    "id": "S086",
+    "name": "金牛の聖装鎧",
+    "description": "金牛の紋章を刻んだ聖装鎧。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "A",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
     "cvEnabled": false,
     "cvText": "",
-    "hpBonus": 0,
+    "hpBonus": 6,
     "atkBonus": 0,
-    "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
-    "criticalRateBonus": 0,
-    "level3EventId": "",
-    "availability": {
-      "gacha": {
-        "type": "scenario_clear",
-        "eventId": "",
-        "scenarioId": "C004",
-        "difficulty": "NORMAL",
-        "itemId": ""
-      }
-    },
-    "gachaAuto": true,
-    "weaponSkills": [],
-    "statusResistances": {
-      "poison": 0,
-      "paralysis": 0,
-      "burn": 0,
-      "blind": 0,
-      "silence": 0,
-      "curse": 0,
-      "sleep": 0
-    },
-    "effects": [],
-    "levels": {
-      "2": {},
-      "3": {}
-    },
-    "image": "assets/items/S066.png"
-  },
-  {
-    "id": "S065",
-    "name": "新規装備",
-    "description": "",
-    "trapDisarm": 0,
-    "trapResist": 0,
-    "rank": "C",
-    "dropRateBonus": 0,
-    "chestRateBonus": 0,
-    "gachaWeight": 10,
-    "cvEnabled": false,
-    "cvText": "",
-    "hpBonus": 0,
-    "atkBonus": 0,
-    "defBonus": 0,
+    "defBonus": 9,
     "spdBonus": 0,
     "accuracyBonus": 0,
     "criticalRateBonus": 0,
@@ -86,8 +40,1363 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "defBonus": 10,
+        "hpBonus": 6,
+        "atkBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "defBonus": 10,
+        "hpBonus": 7,
+        "atkBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S086.png"
+  },
+  {
+    "id": "S085",
+    "name": "白蝋の聖騎脚甲",
+    "description": "白騎士の足元を守る聖脚甲。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "B",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 3,
+    "atkBonus": 0,
+    "defBonus": 5,
+    "spdBonus": 2,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "defBonus": 6,
+        "hpBonus": 3,
+        "atkBonus": 0,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "defBonus": 6,
+        "hpBonus": 3,
+        "atkBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S085.png"
+  },
+  {
+    "id": "S084",
+    "name": "聖蝋剣キャンドルエッジ",
+    "description": "白蝋の光を宿す細剣。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "S",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 6,
+    "defBonus": 1,
+    "spdBonus": 3,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [
+      {
+        "skillId": "K109",
+        "skillLevels": {
+          "1": 1,
+          "2": 2,
+          "3": 3
+        }
+      }
+    ],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "atkBonus": 7,
+        "hpBonus": 0,
+        "defBonus": 1,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "atkBonus": 7,
+        "hpBonus": 0,
+        "defBonus": 1,
+        "spdBonus": 4,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S084.png"
+  },
+  {
+    "id": "S083",
+    "name": "聖果杖シトラグレイス",
+    "description": "聖なる果実を掲げた聖母の杖。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "S",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 5,
+    "atkBonus": 5,
+    "defBonus": 2,
+    "spdBonus": 1,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [
+      {
+        "skillId": "K113",
+        "skillLevels": {
+          "1": 1,
+          "2": 2,
+          "3": 3
+        }
+      }
+    ],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 6,
+        "defBonus": 2,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 6,
+        "defBonus": 3,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S083.png"
+  },
+  {
+    "id": "S082",
+    "name": "聖餐のタルタル",
+    "description": "聖餐に供される濃厚なタルタル。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "B",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 8,
+    "atkBonus": 1,
+    "defBonus": 3,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 8,
+        "atkBonus": 1,
+        "defBonus": 4,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 8,
+        "atkBonus": 2,
+        "defBonus": 4,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S082.png"
+  },
+  {
+    "id": "S081",
+    "name": "黄金衣の聖盾",
+    "description": "黄金衣の騎士を守る聖盾。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "A",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 5,
+    "atkBonus": 0,
+    "defBonus": 7,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "defBonus": 8,
+        "hpBonus": 5,
+        "atkBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "defBonus": 8,
+        "hpBonus": 6,
+        "atkBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S081.png"
+  },
+  {
+    "id": "S080",
+    "name": "翠揚聖槍アスパランス",
+    "description": "翠の衣を纏う聖騎士の槍。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "S",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 6,
+    "defBonus": 1,
+    "spdBonus": 3,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [
+      {
+        "skillId": "K111",
+        "skillLevels": {
+          "1": 1,
+          "2": 2,
+          "3": 3
+        }
+      }
+    ],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "atkBonus": 7,
+        "hpBonus": 0,
+        "defBonus": 1,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "atkBonus": 7,
+        "hpBonus": 0,
+        "defBonus": 1,
+        "spdBonus": 4,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S080.png"
+  },
+  {
+    "id": "S079",
+    "name": "金牛聖剣グランタウロス",
+    "description": "金牛の威光を宿す重厚な聖剣。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "S",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 10,
+    "defBonus": 1,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [
+      {
+        "skillId": "K110",
+        "skillLevels": {
+          "1": 1,
+          "2": 2,
+          "3": 3
+        }
+      }
+    ],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "atkBonus": 11,
+        "hpBonus": 0,
+        "defBonus": 1,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "atkBonus": 11,
+        "hpBonus": 0,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S079.png"
+  },
+  {
+    "id": "S078",
+    "name": "終星の聖櫃",
+    "description": "終星の輝きを封じた聖櫃。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "S",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 8,
+    "atkBonus": 6,
+    "defBonus": 4,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 8,
+        "atkBonus": 7,
+        "defBonus": 4,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 8,
+        "atkBonus": 7,
+        "defBonus": 5,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S078.png"
+  },
+  {
+    "id": "S077",
+    "name": "星蝕の鎮魂器",
+    "description": "星々の鎮魂を奏でる聖楽器。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "S",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 6,
+    "atkBonus": 6,
+    "defBonus": 2,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [
+      {
+        "skillId": "K112",
+        "skillLevels": {
+          "1": 1,
+          "2": 2,
+          "3": 3
+        }
+      }
+    ],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 6,
+        "atkBonus": 7,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 6,
+        "atkBonus": 7,
+        "defBonus": 3,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S077.png"
+  },
+  {
+    "id": "S076",
+    "name": "星導の天球儀",
+    "description": "黒鹿の角に宿る星の巡りを示す天球儀。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "A",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 4,
+    "atkBonus": 4,
+    "defBonus": 2,
+    "spdBonus": 2,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 4,
+        "atkBonus": 5,
+        "defBonus": 2,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 4,
+        "atkBonus": 5,
+        "defBonus": 3,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S076.png"
+  },
+  {
+    "id": "S075",
+    "name": "月隠しの夜傘",
+    "description": "夜空を広げる貴婦人の傘。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "A",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 5,
+    "atkBonus": 1,
+    "defBonus": 4,
+    "spdBonus": 2,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [
+      {
+        "skillId": "K114",
+        "skillLevels": {
+          "1": 1,
+          "2": 2,
+          "3": 3
+        }
+      }
+    ],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 1,
+        "defBonus": 5,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 1,
+        "defBonus": 5,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S075.png"
+  },
+  {
+    "id": "S074",
+    "name": "月映しの星鏡",
+    "description": "月光と星影を映す不思議な鏡。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "A",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 3,
+    "atkBonus": 2,
+    "defBonus": 2,
+    "spdBonus": 2,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [
+      {
+        "skillId": "K115",
+        "skillLevels": {
+          "1": 1,
+          "2": 2,
+          "3": 3
+        }
+      }
+    ],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 3,
+        "atkBonus": 3,
+        "defBonus": 2,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 3,
+        "atkBonus": 3,
+        "defBonus": 3,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S074.png"
+  },
+  {
+    "id": "S073",
+    "name": "堕天使の恋弓",
+    "description": "ひび割れた天使の弓。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "A",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 5,
+    "defBonus": 0,
+    "spdBonus": 2,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [
+      {
+        "skillId": "K108",
+        "skillLevels": {
+          "1": 1,
+          "2": 2,
+          "3": 3
+        }
+      }
+    ],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "atkBonus": 6,
+        "hpBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "atkBonus": 6,
+        "hpBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S073.png"
+  },
+  {
+    "id": "S072",
+    "name": "星喰いヘッドドレス",
+    "description": "星喰いバットを模した耳飾り。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "B",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 2,
+    "defBonus": 0,
+    "spdBonus": 4,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "spdBonus": 5,
+        "hpBonus": 0,
+        "atkBonus": 2,
+        "defBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "spdBonus": 5,
+        "hpBonus": 0,
+        "atkBonus": 3,
+        "defBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S072.png"
+  },
+  {
+    "id": "S071",
+    "name": "星屑の秘薬",
+    "description": "星屑の輝きを閉じ込めた秘薬。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "C",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 9,
+    "atkBonus": 0,
+    "defBonus": 1,
+    "spdBonus": 1,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 9,
+        "atkBonus": 0,
+        "defBonus": 2,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 9,
+        "atkBonus": 0,
+        "defBonus": 2,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S071.png"
+  },
+  {
+    "id": "S070",
+    "name": "星神の聖十字",
+    "description": "星神への祈りを刻んだ聖十字。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "C",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 5,
+    "atkBonus": 0,
+    "defBonus": 3,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 0,
+        "defBonus": 4,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 6,
+        "atkBonus": 0,
+        "defBonus": 4,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S070.png"
+  },
+  {
+    "id": "S069",
+    "name": "わんたろう……さん",
+    "description": "ムキムキです。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "B",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 25,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 8,
+    "atkBonus": 3,
+    "defBonus": 1,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 8,
+        "atkBonus": 4,
+        "defBonus": 1,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 8,
+        "atkBonus": 4,
+        "defBonus": 2,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S069.png"
+  },
+  {
+    "id": "S068",
+    "name": "応援わんたろう",
+    "description": "雛森さくらの頭の上にのる犬",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "B",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 5,
+    "atkBonus": 1,
+    "defBonus": 2,
+    "spdBonus": 1,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 1,
+        "defBonus": 3,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 2,
+        "defBonus": 3,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S068.png"
+  },
+  {
+    "id": "S067",
+    "name": "桜のペンライト",
+    "description": "雛森さくらにちなんだアイテム",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "C",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 3,
+    "atkBonus": 2,
+    "defBonus": 0,
+    "spdBonus": 2,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "hpBonus": 3,
+        "atkBonus": 3,
+        "defBonus": 0,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 3,
+        "atkBonus": 3,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S067.png"
+  },
+  {
+    "id": "S066",
+    "name": "翡翠の舞扇",
+    "description": "翡翠色の羽根が舞う優美な扇。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "B",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 2,
+    "defBonus": 1,
+    "spdBonus": 4,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "spdBonus": 5,
+        "hpBonus": 0,
+        "atkBonus": 2,
+        "defBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "spdBonus": 5,
+        "hpBonus": 0,
+        "atkBonus": 3,
+        "defBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
+    },
+    "image": "assets/items/S066.png"
+  },
+  {
+    "id": "S065",
+    "name": "鬼哭啾々・紅蓮",
+    "description": "酒吞童子の剣",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "S",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 10,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 9,
+    "defBonus": 1,
+    "spdBonus": 1,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": true,
+    "weaponSkills": [
+      {
+        "skillId": "K116",
+        "skillLevels": {
+          "1": 1,
+          "2": 2,
+          "3": 3
+        }
+      }
+    ],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [],
+    "levels": {
+      "2": {
+        "atkBonus": 10,
+        "hpBonus": 0,
+        "defBonus": 1,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "atkBonus": 10,
+        "hpBonus": 0,
+        "defBonus": 2,
+        "spdBonus": 1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S065.png"
   },
@@ -132,8 +1441,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 15,
+        "atkBonus": -2,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 16,
+        "atkBonus": -2,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S064.png"
   },
@@ -143,7 +1466,7 @@
     "description": "リップやブラシ、コンパクトが顔を覗かせており\nどんな戦場でも一瞬で完璧な顔面へ仕上げてくれる。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 60,
@@ -178,8 +1501,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": -2,
+        "defBonus": 3,
+        "spdBonus": 2,
+        "accuracyBonus": 5,
+        "criticalRateBonus": 5
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": -2,
+        "defBonus": 3,
+        "spdBonus": 3,
+        "accuracyBonus": 5,
+        "criticalRateBonus": 5
+      }
     },
     "image": "assets/items/S063.png"
   },
@@ -224,8 +1561,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "accuracyBonus": 16,
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "criticalRateBonus": 5
+      },
+      "3": {
+        "accuracyBonus": 16,
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "criticalRateBonus": 6
+      }
     },
     "image": "assets/items/S062.png"
   },
@@ -235,7 +1586,7 @@
     "description": "ピンクのラインストーンで隙間なくデコレーションされた二つ折り携帯電話。\n圏外でも怪しく光り続ける。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 60,
@@ -270,8 +1621,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": -2,
+        "defBonus": 3,
+        "spdBonus": 2,
+        "accuracyBonus": 5,
+        "criticalRateBonus": 5
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": -2,
+        "defBonus": 3,
+        "spdBonus": 3,
+        "accuracyBonus": 5,
+        "criticalRateBonus": 5
+      }
     },
     "image": "assets/items/S061.png"
   },
@@ -316,8 +1681,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "atkBonus": 3,
+        "hpBonus": 0,
+        "defBonus": -2,
+        "spdBonus": 2,
+        "accuracyBonus": 5,
+        "criticalRateBonus": 5
+      },
+      "3": {
+        "atkBonus": 3,
+        "hpBonus": 0,
+        "defBonus": -2,
+        "spdBonus": 3,
+        "accuracyBonus": 5,
+        "criticalRateBonus": 5
+      }
     },
     "image": "assets/items/S060.png"
   },
@@ -334,7 +1713,7 @@
     "cvEnabled": false,
     "cvText": "",
     "hpBonus": -5,
-    "atkBonus": 5,
+    "atkBonus": 6,
     "defBonus": 5,
     "spdBonus": 5,
     "accuracyBonus": -10,
@@ -362,8 +1741,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "atkBonus": 7,
+        "hpBonus": -5,
+        "defBonus": 5,
+        "spdBonus": 5,
+        "accuracyBonus": -10,
+        "criticalRateBonus": -10
+      },
+      "3": {
+        "atkBonus": 7,
+        "hpBonus": -5,
+        "defBonus": 6,
+        "spdBonus": 5,
+        "accuracyBonus": -10,
+        "criticalRateBonus": -10
+      }
     },
     "image": "assets/items/S059.png"
   },
@@ -373,7 +1766,7 @@
     "description": "不気味な紫のオーラを放つ手作りの藁人形。\n突き刺さった針の奥には、誰かの並々ならぬ執着と呪いの念が込められている。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "A",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 60,
@@ -408,8 +1801,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "atkBonus": 4,
+        "hpBonus": -10,
+        "defBonus": 3,
+        "spdBonus": 3,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 5
+      },
+      "3": {
+        "atkBonus": 4,
+        "hpBonus": -10,
+        "defBonus": 4,
+        "spdBonus": 3,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 5
+      }
     },
     "image": "assets/items/S058.png"
   },
@@ -450,12 +1857,27 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "atkBonus": 3,
+        "hpBonus": 0,
+        "defBonus": -2,
+        "spdBonus": 2,
+        "accuracyBonus": 5,
+        "criticalRateBonus": 5
+      },
+      "3": {
+        "atkBonus": 3,
+        "hpBonus": 0,
+        "defBonus": -2,
+        "spdBonus": 3,
+        "accuracyBonus": 5,
+        "criticalRateBonus": 5
+      }
     },
     "image": "assets/items/S057.png"
   },
@@ -465,7 +1887,7 @@
     "description": "肋骨を模したフレームと禍々しい髑髏の肩当てが特徴の、冥界の使者が纏う重厚な鎧。\n裾から立ち昇る紫の霊気が、あらゆる現世の刃を拒む冷徹な結界を織りなす。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "B",
+    "rank": "A",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 25,
@@ -473,7 +1895,7 @@
     "cvText": "",
     "hpBonus": -5,
     "atkBonus": -5,
-    "defBonus": 15,
+    "defBonus": 16,
     "spdBonus": 2,
     "accuracyBonus": -5,
     "criticalRateBonus": -5,
@@ -500,8 +1922,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "defBonus": 17,
+        "hpBonus": -5,
+        "atkBonus": -5,
+        "spdBonus": 2,
+        "accuracyBonus": -5,
+        "criticalRateBonus": -5
+      },
+      "3": {
+        "defBonus": 17,
+        "hpBonus": -5,
+        "atkBonus": -5,
+        "spdBonus": 3,
+        "accuracyBonus": -5,
+        "criticalRateBonus": -5
+      }
     },
     "image": "assets/items/S056.png"
   },
@@ -511,14 +1947,14 @@
     "description": "髑髏の意匠が刻まれた柄から、冷たく燃え盛る紫の瘴気が溢れ出す異界の大剣。\n斬りつけた者の生気だけでなく、その魂までも容赦なく刈り取ると恐れられている。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "B",
+    "rank": "A",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 25,
     "cvEnabled": false,
     "cvText": "",
     "hpBonus": -5,
-    "atkBonus": 15,
+    "atkBonus": 16,
     "defBonus": -5,
     "spdBonus": 2,
     "accuracyBonus": -5,
@@ -546,8 +1982,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "atkBonus": 17,
+        "hpBonus": -5,
+        "defBonus": -5,
+        "spdBonus": 2,
+        "accuracyBonus": -5,
+        "criticalRateBonus": -5
+      },
+      "3": {
+        "atkBonus": 17,
+        "hpBonus": -5,
+        "defBonus": -5,
+        "spdBonus": 3,
+        "accuracyBonus": -5,
+        "criticalRateBonus": -5
+      }
     },
     "image": "assets/items/S055.png"
   },
@@ -592,8 +2042,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "spdBonus": 3,
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 1,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "spdBonus": 3,
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 1,
+        "accuracyBonus": 11,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S054.png"
   },
@@ -638,8 +2102,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 10,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 11,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 2,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S053.png"
   },
@@ -649,7 +2127,7 @@
     "description": "捕捉された時には既に手遅れ。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "A",
+    "rank": "C",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
@@ -684,8 +2162,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "defBonus": 2,
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 5,
+        "criticalRateBonus": 5
+      },
+      "3": {
+        "defBonus": 2,
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 6,
+        "criticalRateBonus": 5
+      }
     },
     "image": "assets/items/S052.png"
   },
@@ -730,8 +2222,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 0,
+        "defBonus": 5,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 6,
+        "atkBonus": 0,
+        "defBonus": 5,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S051.png"
   },
@@ -776,8 +2282,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "accuracyBonus": 21,
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "accuracyBonus": 22,
+        "hpBonus": 0,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S050.png"
   },
@@ -822,8 +2342,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 1,
+        "atkBonus": 2,
+        "defBonus": 1,
+        "spdBonus": 1,
+        "accuracyBonus": 1,
+        "criticalRateBonus": 1
+      },
+      "3": {
+        "hpBonus": 1,
+        "atkBonus": 2,
+        "defBonus": 2,
+        "spdBonus": 1,
+        "accuracyBonus": 1,
+        "criticalRateBonus": 1
+      }
     },
     "image": "assets/items/S049.png"
   },
@@ -833,7 +2367,7 @@
     "description": "黄金色の巨大プリンとビターなカラメルが絡み合う贅沢な大斧。\n重量感のある一撃が決まれば、あたり一面にとろける衝撃が弾け飛ぶ。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
@@ -868,8 +2402,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "atkBonus": 6,
+        "hpBonus": 0,
+        "defBonus": 1,
+        "spdBonus": 1,
+        "accuracyBonus": -5,
+        "criticalRateBonus": 5
+      },
+      "3": {
+        "atkBonus": 6,
+        "hpBonus": 0,
+        "defBonus": 2,
+        "spdBonus": 1,
+        "accuracyBonus": -5,
+        "criticalRateBonus": 5
+      }
     },
     "image": "assets/items/S048.png"
   },
@@ -879,7 +2427,7 @@
     "description": "極上の輝きを放つ大粒ルビーと泡立つホイップに彩られた魔導杖。\n麗しい装飾の奥底から、濃厚で過激な魔力の奔流がとめどなく溢れ出す。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
@@ -888,7 +2436,7 @@
     "hpBonus": 5,
     "atkBonus": 0,
     "defBonus": 0,
-    "spdBonus": 2,
+    "spdBonus": 3,
     "accuracyBonus": 10,
     "criticalRateBonus": 5,
     "level3EventId": "",
@@ -914,8 +2462,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 4,
+        "accuracyBonus": 10,
+        "criticalRateBonus": 5
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 4,
+        "accuracyBonus": 11,
+        "criticalRateBonus": 5
+      }
     },
     "image": "assets/items/S047.png"
   },
@@ -960,8 +2522,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "atkBonus": 11,
+        "hpBonus": 0,
+        "defBonus": -10,
+        "spdBonus": -3,
+        "accuracyBonus": -5,
+        "criticalRateBonus": 5
+      },
+      "3": {
+        "atkBonus": 11,
+        "hpBonus": 0,
+        "defBonus": -10,
+        "spdBonus": -3,
+        "accuracyBonus": -5,
+        "criticalRateBonus": 6
+      }
     },
     "image": "assets/items/S046.png"
   },
@@ -1006,8 +2582,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 6,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 7,
+        "atkBonus": 0,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S045.png"
   },
@@ -1017,7 +2607,7 @@
     "description": "クッキー戦士の儀礼用短剣。お菓子のようにポップな見た目とは裏腹に\n鋭い切っ先が敵の急所を狙う。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
@@ -1052,8 +2642,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 5,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 6,
+        "atkBonus": 5,
+        "defBonus": 0,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S044.png"
   },
@@ -1063,7 +2667,7 @@
     "description": "濃厚なホイップと真っ赤な苺ソースが幾重にも滴るハート型の聖盾。\n甘美な誘惑を放つその装飾の裏には、冷徹なまでの強固な守りが潜む。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
@@ -1098,8 +2702,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 0,
+        "defBonus": 5,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 6,
+        "atkBonus": 0,
+        "defBonus": 5,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S043.png"
   },
@@ -1109,7 +2727,7 @@
     "description": "上質な赤ビロードと真っ白な大羽飾りが気高さを物語る軍帽。\n歴戦の誇りを胸に、かぶる者の頭上で厳かに揺らめき続ける。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
@@ -1144,18 +2762,32 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 10,
+        "atkBonus": 3,
+        "defBonus": 2,
+        "spdBonus": -1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 10,
+        "atkBonus": 3,
+        "defBonus": 3,
+        "spdBonus": -1,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S042.png"
   },
   {
     "id": "S041",
     "name": "甘味卿クラウン・キャンディ",
-    "description": "",
+    "description": "甘味の王冠を模した飴細工。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
@@ -1190,8 +2822,22 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 5,
+        "atkBonus": 1,
+        "defBonus": 1,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      },
+      "3": {
+        "hpBonus": 5,
+        "atkBonus": 2,
+        "defBonus": 1,
+        "spdBonus": 3,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0
+      }
     },
     "image": "assets/items/S041.png"
   },
@@ -1257,7 +2903,7 @@
       "2": {
         "hpBonus": 5,
         "atkBonus": 1,
-        "defBonus": 3,
+        "defBonus": 4,
         "spdBonus": 1,
         "accuracyBonus": 0,
         "criticalRateBonus": 0,
@@ -1285,8 +2931,8 @@
       },
       "3": {
         "hpBonus": 5,
-        "atkBonus": 1,
-        "defBonus": 3,
+        "atkBonus": 2,
+        "defBonus": 4,
         "spdBonus": 1,
         "accuracyBonus": 0,
         "criticalRateBonus": 0,
@@ -1375,7 +3021,7 @@
     ],
     "levels": {
       "2": {
-        "hpBonus": 5,
+        "hpBonus": 6,
         "atkBonus": 0,
         "defBonus": 0,
         "spdBonus": 0,
@@ -1402,7 +3048,7 @@
         ]
       },
       "3": {
-        "hpBonus": 5,
+        "hpBonus": 7,
         "atkBonus": 0,
         "defBonus": 0,
         "spdBonus": 0,
@@ -1493,7 +3139,7 @@
       "2": {
         "hpBonus": 0,
         "atkBonus": 0,
-        "defBonus": 3,
+        "defBonus": 4,
         "spdBonus": 0,
         "accuracyBonus": 0,
         "criticalRateBonus": 0,
@@ -1534,9 +3180,10 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
-            "trigger": "on_use"
+            "trigger": "turn_start"
           }
-        ]
+        ],
+        "defBonus": 5
       }
     },
     "image": "assets/items/S038.png"
@@ -1547,7 +3194,7 @@
     "description": "主に冬とかに現れますぴよ。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
@@ -1680,7 +3327,8 @@
             "duration": 1,
             "trigger": "on_attack"
           }
-        ]
+        ],
+        "accuracyBonus": 5
       },
       "3": {
         "hpBonus": 5,
@@ -1790,13 +3438,15 @@
             "duration": 0,
             "trigger": "after_player_action"
           }
-        ]
+        ],
+        "defBonus": 2,
+        "spdBonus": 1
       },
       "3": {
         "hpBonus": 0,
         "atkBonus": 0,
-        "defBonus": 1,
-        "spdBonus": 1,
+        "defBonus": 2,
+        "spdBonus": 2,
         "accuracyBonus": 0,
         "criticalRateBonus": 0,
         "effects": [
@@ -1884,7 +3534,7 @@
       "2": {
         "hpBonus": 2,
         "atkBonus": 0,
-        "defBonus": 2,
+        "defBonus": 3,
         "spdBonus": 0,
         "accuracyBonus": 0,
         "criticalRateBonus": 0,
@@ -1909,9 +3559,9 @@
         ]
       },
       "3": {
-        "hpBonus": 2,
+        "hpBonus": 3,
         "atkBonus": 0,
-        "defBonus": 2,
+        "defBonus": 3,
         "spdBonus": 0,
         "accuracyBonus": 0,
         "criticalRateBonus": 0,
@@ -1999,7 +3649,7 @@
     "levels": {
       "2": {
         "hpBonus": 3,
-        "atkBonus": 2,
+        "atkBonus": 3,
         "defBonus": 1,
         "spdBonus": 1,
         "accuracyBonus": 0,
@@ -2026,8 +3676,8 @@
       },
       "3": {
         "hpBonus": 3,
-        "atkBonus": 2,
-        "defBonus": 1,
+        "atkBonus": 3,
+        "defBonus": 2,
         "spdBonus": 1,
         "accuracyBonus": 0,
         "criticalRateBonus": 0,
@@ -2098,7 +3748,7 @@
       "2": {
         "hpBonus": 5,
         "atkBonus": 0,
-        "defBonus": 3,
+        "defBonus": 4,
         "spdBonus": 0,
         "accuracyBonus": 0,
         "criticalRateBonus": 0,
@@ -2157,9 +3807,9 @@
         ]
       },
       "3": {
-        "hpBonus": 5,
+        "hpBonus": 6,
         "atkBonus": 0,
-        "defBonus": 3,
+        "defBonus": 4,
         "spdBonus": 0,
         "accuracyBonus": 0,
         "criticalRateBonus": 0,
@@ -2226,7 +3876,7 @@
     "description": "クリスタルの輝きと羽飾りが施された幻想的なローラーシューズ。\n夜空を切り裂く星のように、履く者をしなやかで目にも留まらぬスピードへ導く。",
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "gachaWeight": 10,
@@ -2912,7 +4562,7 @@
     "description": "悪魔の翼や狼を思わせる鋭利で\n退廃的なデザインの黄金製ペンダント。",
     "trapDisarm": 10,
     "trapResist": 10,
-    "rank": "C",
+    "rank": "B",
     "dropRateBonus": 10,
     "chestRateBonus": 10,
     "gachaWeight": 60,
@@ -2960,7 +4610,7 @@
         "hpBonus": 0,
         "atkBonus": 0,
         "defBonus": 0,
-        "spdBonus": 2,
+        "spdBonus": 3,
         "accuracyBonus": 0,
         "criticalRateBonus": 0
       },
@@ -2968,7 +4618,7 @@
         "hpBonus": 0,
         "atkBonus": 0,
         "defBonus": 0,
-        "spdBonus": 2,
+        "spdBonus": 4,
         "accuracyBonus": 0,
         "criticalRateBonus": 0
       }
@@ -3478,8 +5128,12 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 2
+      },
+      "3": {
+        "hpBonus": 4
+      }
     },
     "image": "assets/items/S015.png"
   },
@@ -3713,8 +5367,12 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 2
+      },
+      "3": {
+        "hpBonus": 4
+      }
     },
     "image": "assets/items/S011.png"
   },
@@ -3768,8 +5426,12 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 2
+      },
+      "3": {
+        "hpBonus": 4
+      }
     },
     "image": "assets/items/S010.png"
   },
@@ -3878,8 +5540,12 @@
     },
     "effects": [],
     "levels": {
-      "2": {},
-      "3": {}
+      "2": {
+        "hpBonus": 2
+      },
+      "3": {
+        "hpBonus": 4
+      }
     },
     "image": "assets/items/S008.png"
   },
@@ -4227,7 +5893,7 @@
         "hpBonus": 0,
         "atkBonus": 0,
         "defBonus": 0,
-        "spdBonus": 2,
+        "spdBonus": 3,
         "accuracyBonus": 5,
         "criticalRateBonus": 0
       },
@@ -4235,7 +5901,7 @@
         "hpBonus": 0,
         "atkBonus": 0,
         "defBonus": 0,
-        "spdBonus": 3,
+        "spdBonus": 4,
         "accuracyBonus": 5,
         "criticalRateBonus": 0
       }

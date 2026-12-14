@@ -279,7 +279,7 @@
   {
     "id": "I006",
     "name": "琥珀の黒珠茶",
-    "description": "んぇ？　タピオカミルクティー？　知らない子ですね。\nHP10％回復/命中率20％上昇(2T)/冒険中に2回使用可能。",
+    "description": "んぇ？　タピオカミルクティー？　知らない子ですね。\nHP10％回復/命中率20％上昇(3T)/冒険中に2回使用可能。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 3,
@@ -875,7 +875,7 @@
   {
     "id": "I016",
     "name": "解毒のクローバーグミ",
-    "description": "体内の毒素や麻痺物質を急速に分解・浄化する薬草エキスが凝縮されており\n食べるだけで体を蝕む毒状態を治癒する。",
+    "description": "体内の毒素を急速に分解・浄化する薬草エキスが凝縮されており\n食べるだけで体を蝕む毒状態を治癒する。\n冒険中に5回使用可能。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 3,
@@ -928,7 +928,7 @@
   {
     "id": "I017",
     "name": "目覚ましスターロリポップ",
-    "description": "まばゆい星の形をした弾ける甘さのロリポップキャンディ。\n心地よい刺激と爽快な光が広がり、深い眠りから瞬時に目を覚ます。",
+    "description": "まばゆい星の形をした弾ける甘さのロリポップキャンディ。\n心地よい刺激と爽快な光が広がり、深い眠りから瞬時に目を覚ます。\n冒険中に5回使用可能。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 3,
@@ -981,7 +981,7 @@
   {
     "id": "I018",
     "name": "おしゃべりドロップス",
-    "description": "カラフルなドロップが入った豪華なガラス瓶。\n魔法や呪いによる沈黙状態の喉を潤す。",
+    "description": "カラフルなドロップが入った豪華なガラス瓶。\n魔法や呪いによる沈黙状態の喉を潤す。\n冒険中に5回使用可能。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 3,
@@ -1034,7 +1034,7 @@
   {
     "id": "I019",
     "name": "星空の目薬",
-    "description": "澄み切った青い液体と星のモチーフがあしらわれた美しい目薬ボトル。\n暗闇状態の視界を一瞬でクリアにする。視力も良くなっちゃう！",
+    "description": "澄み切った青い液体と星のモチーフがあしらわれた美しい目薬ボトル。\n暗闇状態の視界を一瞬でクリアにする。視力も良くなっちゃう！\n冒険中に5回使用可能。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 3,
@@ -1087,7 +1087,7 @@
   {
     "id": "I020",
     "name": "ハーブの清涼シップ",
-    "description": "爽やかなハーブ成分と生姜エキスがたっぷり染み込んだ医療用湿布シート。\n麻痺で動かなくなった筋肉や神経を強烈な清涼感でシャキーン！",
+    "description": "爽やかなハーブ成分と生姜エキスがたっぷり染み込んだ医療用湿布シート。\n麻痺で動かなくなった筋肉や神経を強烈な清涼感でシャキーン！\n冒険中に5回使用可能。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 3,
@@ -1140,7 +1140,7 @@
   {
     "id": "I021",
     "name": "火傷冷やしの青軟膏",
-    "description": "涼しげな青いジェルとラベンダー等のハーブがブレンドされた薬用クリーム。\n火傷の患部に塗ることで、一瞬で熱を奪い皮膚を再生させる。",
+    "description": "涼しげな青いジェルとラベンダー等のハーブがブレンドされた薬用クリーム。\n火傷の患部に塗ることで、一瞬で熱を奪い皮膚を再生させる。\n冒険中に5回使用可能。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 3,
@@ -1193,7 +1193,7 @@
   {
     "id": "I022",
     "name": "厄払いシュシュ",
-    "description": "厄払の札と清らかな音色を奏でる鈴がつけられた神社のお守りシュシュ。\n鈴を鳴らして祈りを捧げることで、悪霊や邪悪な呪いの術式を浄化して解き放つ。",
+    "description": "厄払の札と清らかな音色を奏でる鈴がつけられた神社のお守りシュシュ。\n鈴を鳴らして祈りを捧げることで、悪霊や邪悪な呪いの術式を浄化して解き放つ。\n冒険中に5回使用可能。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 3,
@@ -1246,7 +1246,7 @@
   {
     "id": "I023",
     "name": "オールリフレッシュシート",
-    "description": "ゴシックで高級感あふれるパッケージシート。聖水と特殊な浄化の香料が\n染み込んでおり、体を軽く拭くだけで状態異常を一気に清めて回復する",
+    "description": "ゴシックで高級感あふれるパッケージシート。聖水と特殊な浄化の香料が\n染み込んでおり、体を軽く拭くだけで状態異常を一気に清めて回復する\n冒険中に3回使用可能。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 5,
@@ -1315,7 +1315,7 @@
   {
     "id": "I024",
     "name": "七彩竜のしずく",
-    "description": "旋律郷を統べる七彩竜の祝福が込められた、虹色に煌めく伝説の霊薬。\n一口含めば神秘の調律が体を巡り、味方のHPと状態異常を完全に回復する。",
+    "description": "旋律郷を統べる七彩竜の祝福が込められた、虹色に煌めく伝説の霊薬。\n一口含めば神秘の調律が体を巡り、自身のHPと状態異常を完全に回復し、能力低下を解除する。\n冒険中に1回使用可能。",
     "trapDisarm": 0,
     "trapResist": 0,
     "price": 0,
@@ -1539,6 +1539,1916 @@
     "image": "assets/items/I027.png"
   },
   {
+    "id": "I028",
+    "name": "夢縫いのお裁縫箱",
+    "description": "ほつれた心まで縫い直せそうです。\nHP20％回復/防御力5上昇(3T)/冒険中に2回使用可能。",
+    "price": 5,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "amountMode": "percent",
+        "type": "heal",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 20,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison"
+      },
+      {
+        "amountMode": "fixed",
+        "type": "stat_up",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "def",
+        "amount": 5,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 3,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C002",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I029",
+    "name": "ロイヤルショコラハット",
+    "description": "被るべきか食べるべきか、それが問題だ。\n攻撃・防御力5上昇(3T)/冒険中に2回使用可能。",
+    "price": 6,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "type": "stat_up",
+        "amount": 5,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "stat_up",
+        "amount": 5,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "def",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I030",
+    "name": "翠葉のヒーリングガム",
+    "description": "噛むほどに草原の香りが広がる。不味ぃ。\n毒解除/HP15％継続回復(3T)/冒険中に3回使用可能。",
+    "price": 5,
+    "usesPerAdventure": 3,
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "cleanseType": "poison",
+        "type": "cleanse",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10
+      },
+      {
+        "amountMode": "percent",
+        "type": "regen_heal",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 15,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 3,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C002",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I031",
+    "name": "星彩のジュエルタルト",
+    "description": "宝石に見えるけど全部食べられます。\nHP50％回復/冒険中に3回使用可能。",
+    "price": 6,
+    "usesPerAdventure": 3,
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 50,
+        "duration": 0,
+        "amountMode": "percent",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I032",
+    "name": "至福のロイヤルパフェ",
+    "description": "底まで食べる頃には悩みも忘れそう。\nHP80％回復/能力低下解除/冒険中に2回使用可能。",
+    "price": 8,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 80,
+        "duration": 0,
+        "amountMode": "percent",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "dispel_debuff",
+        "amount": 1,
+        "duration": 0,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I033",
+    "name": "月夜のブルーベリークレープ",
+    "description": "月明かりを包んだような甘い一品。\nHP30％回復/被ダメージ25％軽減(3T)/冒険中に2回使用可能。",
+    "price": 5,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 30,
+        "duration": 0,
+        "amountMode": "percent",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "damage_reduction",
+        "amount": 25,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C002",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I034",
+    "name": "不死鳥マカロン",
+    "description": "焦げても再び焼き上がる不思議なマカロン。\n戦闘不能時にHP50％で復活/冒険中に1回使用可能。",
+    "price": 12,
+    "usesPerAdventure": 1,
+    "effects": [],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "revive",
+    "rescueHp": 50,
+    "rescueHpMode": "percent"
+  },
+  {
+    "id": "I035",
+    "name": "ビリビリ湿布",
+    "description": "刺激が強すぎて逆に目が覚める。\n麻痺解除/素早さ5上昇(3T)/冒険中に5回使用可能。",
+    "price": 5,
+    "usesPerAdventure": 5,
+    "effects": [
+      {
+        "type": "cleanse",
+        "amount": 1,
+        "duration": 0,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "auto_status",
+        "chance": 100,
+        "cleanseType": "paralysis"
+      },
+      {
+        "type": "stat_up",
+        "amount": 5,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "spd",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I036",
+    "name": "天使のウエティ",
+    "description": "汚れも厄もきれいさっぱり。\n全状態異常解除/能力低下解除/冒険中に3回使用可能。",
+    "price": 7,
+    "usesPerAdventure": 3,
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "cleanseType": "all",
+        "type": "cleanse",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10
+      },
+      {
+        "amountMode": "fixed",
+        "type": "dispel_debuff",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison"
+      },
+      {
+        "amountMode": "fixed",
+        "cleanseType": "sleep",
+        "type": "cleanse",
+        "trigger": "auto_status",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10
+      },
+      {
+        "amountMode": "fixed",
+        "cleanseType": "paralysis",
+        "type": "cleanse",
+        "trigger": "auto_status",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10
+      },
+      {
+        "amountMode": "fixed",
+        "cleanseType": "confusion",
+        "type": "cleanse",
+        "trigger": "auto_status",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I037",
+    "name": "サンライズエナジー",
+    "description": "朝日を一気飲みしたような爽快感。\n与ダメージ2倍(2T)/冒険中に1回使用可能。",
+    "price": 7,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "damage_multiplier",
+        "amount": 100,
+        "duration": 2,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I038",
+    "name": "明日から本気出すチョコ",
+    "description": "明日と言わず今すぐ本気を出そう。\n使用直後に3回追加行動/冒険中に1回使用可能。",
+    "price": 6,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "extra_turn",
+        "amount": 3,
+        "duration": 0,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I039",
+    "name": "美脚育成ステッパー",
+    "description": "踏めば踏むほど軽やかな足取りに。\n素早さ10上昇/敵の命中率15ポイント低下(3T)/冒険中に3回使用可能。",
+    "price": 5,
+    "usesPerAdventure": 3,
+    "effects": [
+      {
+        "type": "stat_up",
+        "amount": 10,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "spd",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "accuracy",
+        "amount": -15,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "enemy",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I040",
+    "name": "メンヘラハートポーション",
+    "description": "愛が重い。反動も重い。\n与ダメージ2倍/被ダメージ1.5倍(3T)/冒険中に1回使用可能。",
+    "price": 6,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "damage_multiplier",
+        "amount": 100,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "damage_reduction",
+        "amount": -50,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I041",
+    "name": "植えるとフリルが生える種",
+    "description": "土からフリルが生えてきた。どういうこと？\n防御力10上昇(3T)/冒険中に2回使用可能。",
+    "price": 6,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "type": "stat_up",
+        "amount": 10,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "def",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I042",
+    "name": "星月の未来視水晶",
+    "description": "次の一撃が見えた気がする。\n命中率50・クリティカル率30ポイント上昇(3T)/冒険中に2回使用可能。",
+    "price": 7,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "type": "accuracy",
+        "amount": 50,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "crit",
+        "amount": 30,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I043",
+    "name": "金木犀のティーセット",
+    "description": "香りにつられて仲間も集まる。\nHP10％回復/ゲスト自動スキル発動率30ポイント上昇(5T)/冒険中に2回使用可能。",
+    "price": 7,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 10,
+        "duration": 0,
+        "amountMode": "percent",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "guest_auto_rate_up",
+        "amount": 30,
+        "duration": 5,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I044",
+    "name": "幸せを育むジョウロ",
+    "description": "幸せにも毎日の水やりが必要らしい。\nHP15％継続回復(3T)/毒・火傷耐性50％/冒険中に2回使用可能。",
+    "price": 7,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "type": "regen_heal",
+        "amount": 15,
+        "duration": 3,
+        "amountMode": "percent",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 50,
+      "paralysis": 0,
+      "burn": 50,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I045",
+    "name": "氷月のメリーオルゴール",
+    "description": "冷たい旋律に足取りまで鈍くなる。\n敵の攻撃・素早さ5低下(3T)/冒険中に2回使用可能。",
+    "price": 6,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "type": "stat_down",
+        "amount": 5,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "enemy",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "stat_down",
+        "amount": 5,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "enemy",
+        "stat": "spd",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I046",
+    "name": "幻惑のミッドナイトカクテル",
+    "description": "夜空を混ぜたら酔いそうな色になった。\n敵の命中率50ポイント低下(3T)/敵に混乱付与(60％・3T・自傷率50％)/冒険中に2回使用可能。",
+    "price": 6,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "type": "accuracy",
+        "amount": -50,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "enemy",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "confusion",
+        "amount": 50,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "enemy",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100,
+        "inflictChance": 60
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I047",
+    "name": "天嶺に咲く奇跡の花",
+    "description": "どんな絶望にも一輪の希望を。\nHP全回復/全状態異常・能力低下解除/被ダメージ半減(3T)/冒険中に1回使用可能。",
+    "price": 15,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 100,
+        "duration": 0,
+        "amountMode": "percent",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "cleanse",
+        "amount": 1,
+        "duration": 0,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100,
+        "cleanseType": "all"
+      },
+      {
+        "type": "dispel_debuff",
+        "amount": 1,
+        "duration": 0,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "damage_reduction",
+        "amount": 50,
+        "duration": 3,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "cleanse",
+        "amount": 1,
+        "duration": 0,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "auto_status",
+        "chance": 100,
+        "cleanseType": "sleep"
+      },
+      {
+        "type": "cleanse",
+        "amount": 1,
+        "duration": 0,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "auto_status",
+        "chance": 100,
+        "cleanseType": "paralysis"
+      },
+      {
+        "type": "cleanse",
+        "amount": 1,
+        "duration": 0,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "auto_status",
+        "chance": 100,
+        "cleanseType": "confusion"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C006",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I048",
+    "name": "夢幻の燭台",
+    "description": "揺れる灯火が心を穏やかにする。\nHP20％継続回復(5T)/冒険中に1回使用可能。",
+    "price": 8,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "regen_heal",
+        "amount": 20,
+        "duration": 5,
+        "amountMode": "percent",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I049",
+    "name": "天桜の桜餅",
+    "description": "桜の香りまで包み込んだ春の味。\nHP30％回復/毒・火傷解除/冒険中に2回使用可能。",
+    "price": 5,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "amountMode": "percent",
+        "type": "heal",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 30,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison"
+      },
+      {
+        "amountMode": "fixed",
+        "cleanseType": "poison",
+        "type": "cleanse",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10
+      },
+      {
+        "amountMode": "fixed",
+        "cleanseType": "burn",
+        "type": "cleanse",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I050",
+    "name": "炙りみたらし団子",
+    "description": "香ばしい焦げ目がたまらない。\n攻撃力30％上昇(3T)/冒険中に2回使用可能。",
+    "price": 4,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "amountMode": "percent",
+        "type": "stat_up",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 30,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 3,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I051",
+    "name": "星降るミルクラテ",
+    "description": "カップの中にも星が降る。\nHP40％回復/沈黙・呪い解除/冒険中に2回使用可能。",
+    "price": 6,
+    "usesPerAdventure": 2,
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 40,
+        "duration": 0,
+        "amountMode": "percent",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "cleanse",
+        "amount": 1,
+        "duration": 0,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100,
+        "cleanseType": "silence"
+      },
+      {
+        "type": "cleanse",
+        "amount": 1,
+        "duration": 0,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100,
+        "cleanseType": "curse"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I052",
+    "name": "清流魚の炭火焼き",
+    "description": "骨まで食べれば丈夫になれるかも。\n防御力40％上昇(5T)/冒険中に1回使用可能。",
+    "price": 5,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "amountMode": "percent",
+        "type": "stat_up",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "def",
+        "amount": 40,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 5,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I053",
+    "name": "旅人のおむすび弁当",
+    "description": "旅先で食べるおむすびは格別。\nHP25％回復/冒険中に3回使用可能。",
+    "price": 4,
+    "usesPerAdventure": 3,
+    "effects": [
+      {
+        "amountMode": "percent",
+        "type": "heal",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 25,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I054",
+    "name": "黄金招福猫",
+    "description": "招くのは福か、それとも小銭か。\n装備中、戦闘勝利時に追加コイン1枚。",
+    "price": 15,
+    "usesPerAdventure": 0,
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "type": "bonus_coins",
+        "trigger": "passive",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I055",
+    "name": "幻桜の霊香炉",
+    "description": "淡い香りが意識をつなぎ止める。\n装備中、眠り・麻痺・混乱耐性50％。",
+    "price": 7,
+    "usesPerAdventure": 0,
+    "effects": [],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 50,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 50,
+      "confusion": 50
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I056",
+    "name": "星奏の蓄音機",
+    "description": "懐かしい旋律が仲間を奮い立たせる。\nゲスト自動スキル発動率50ポイント上昇(5T)/冒険中に1回使用可能。",
+    "price": 9,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "type": "guest_auto_rate_up",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 50,
+        "attackCount": 1,
+        "chance": 100,
+        "inflictChance": 100,
+        "duration": 5,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison"
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C006",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0,
+    "rescueHpMode": "fixed"
+  },
+  {
+    "id": "I057",
+    "name": "追憶のビデオカメラ",
+    "description": "大切な瞬間をもう一度。\n使用直後に3回追加行動/クリティカル率30ポイント上昇(2T)/冒険中に1回使用可能。",
+    "price": 12,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "extra_turn",
+        "amount": 3,
+        "duration": 0,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      },
+      {
+        "type": "crit",
+        "amount": 30,
+        "duration": 2,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I058",
+    "name": "星導コンパス",
+    "description": "針が指すのは北ではなくお宝。\n装備中、宝箱発見率30％上昇。",
+    "price": 10,
+    "usesPerAdventure": 0,
+    "effects": [],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 30,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
+    "id": "I059",
+    "name": "星詠みのレターセット",
+    "description": "星に宛てた手紙が幸運を呼ぶ。\nクリティカル率40ポイント上昇(5T)/冒険中に1回使用可能。",
+    "price": 8,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "crit",
+        "amount": 40,
+        "duration": 5,
+        "amountMode": "fixed",
+        "target": "self",
+        "stat": "atk",
+        "trigger": "on_use",
+        "chance": 100
+      }
+    ],
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "image": "",
+    "autoRescue": "",
+    "rescueHp": 0
+  },
+  {
     "id": "I900",
     "name": "月蝕の栞",
     "description": "『月影に沈む漆黒の森』を解放する栞。\nアイテムとして使用しても効果がある。",
@@ -1755,60 +3665,6 @@
     "image": "assets/items/I903.png"
   },
   {
-    "id": "I908",
-    "name": "禁書の栞",
-    "description": "『光なき夜の隠し書庫』を解放する栞。\nアイテムとして使用しても効果がある。",
-    "trapDisarm": 0,
-    "trapResist": 0,
-    "price": 5,
-    "usesPerAdventure": 1,
-    "autoRescue": "",
-    "rescueHp": 1,
-    "accuracyBonus": 0,
-    "dropRateBonus": 0,
-    "chestRateBonus": 0,
-    "useContext": "battle",
-    "keyRank": 0,
-    "availability": {
-      "shop": {
-        "type": "none",
-        "eventId": "",
-        "scenarioId": "C004",
-        "difficulty": "NORMAL",
-        "itemId": ""
-      }
-    },
-    "statusResistances": {
-      "poison": 0,
-      "paralysis": 0,
-      "burn": 0,
-      "blind": 0,
-      "silence": 0,
-      "curse": 0,
-      "sleep": 0
-    },
-    "effects": [
-      {
-        "attackCount": 1,
-        "amountMode": "percent",
-        "inflictChance": 100,
-        "immunityKind": "both",
-        "charges": 0,
-        "stealMode": "temporary",
-        "percent": 10,
-        "cleanseType": "poison",
-        "type": "silence",
-        "trigger": "on_use",
-        "target": "enemy",
-        "stat": "atk",
-        "amount": 100,
-        "chance": 100,
-        "duration": 2
-      }
-    ],
-    "image": "assets/items/I904.png"
-  },
-  {
     "id": "I904",
     "name": "桜祈の栞",
     "description": "『桜華咲き誇る神楽殿』を解放する栞。\nアイテムとして使用しても効果がある。",
@@ -1915,5 +3771,533 @@
       }
     ],
     "image": "assets/items/I906.png"
+  },
+  {
+    "id": "I908",
+    "name": "禁書の栞",
+    "description": "『光なき夜の隠し書庫』を解放する栞。\nアイテムとして使用しても効果がある。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "price": 5,
+    "usesPerAdventure": 1,
+    "autoRescue": "",
+    "rescueHp": 1,
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "percent",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "silence",
+        "trigger": "on_use",
+        "target": "enemy",
+        "stat": "atk",
+        "amount": 100,
+        "chance": 100,
+        "duration": 2
+      }
+    ],
+    "image": "assets/items/I904.png"
+  },
+  {
+    "id": "I060",
+    "name": "天煌の鍵",
+    "description": "天上の輝きを宿した黄金の鍵。\nその光は堅牢な封印さえも解き放つ。鍵LV.4\n",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "price": 25,
+    "usesPerAdventure": 3,
+    "autoRescue": "",
+    "rescueHp": 1,
+    "rescueHpMode": "fixed",
+    "accuracyBonus": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "useContext": "event",
+    "keyRank": 4,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "eventId": "",
+        "scenarioId": "C005",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "effects": [],
+    "image": "assets/items/I060.png"
+  },
+  {
+    "id": "I061",
+    "name": "冷静沈着ミント",
+    "description": "頭の中までスーッと爽快。\n混乱時に自動解除。\n冒険中に1回使用可能。",
+    "price": 4,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "cleanse",
+        "amount": 0,
+        "duration": 0,
+        "trigger": "auto_status",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed",
+        "cleanseType": "confusion"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C002",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I062",
+    "name": "魔法消しの消しゴム",
+    "description": "魔法の落書きもきれいさっぱり。\n敵の強化効果を解除。\n冒険中に1回使用可能。",
+    "price": 7,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "dispel_buff",
+        "amount": 0,
+        "duration": 0,
+        "trigger": "on_use",
+        "target": "enemy",
+        "chance": 100,
+        "amountMode": "fixed"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I063",
+    "name": "身代わりテディベア",
+    "description": "痛いのは僕に任せて。\n攻撃・スキルを1回無効化（3T）。\n冒険中に1回使用可能。",
+    "price": 8,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "action_immunity",
+        "amount": 1,
+        "duration": 3,
+        "trigger": "on_use",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed",
+        "charges": 1,
+        "immunityKind": "both"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I064",
+    "name": "反逆の手鏡",
+    "description": "その痛み、そっくりお返しします。\n被ダメージ30％反射（3T）。\n冒険中に1回使用可能。",
+    "price": 8,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "reflect_damage",
+        "amount": 30,
+        "duration": 3,
+        "trigger": "on_use",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I065",
+    "name": "呪いの砂時計",
+    "description": "敵に残された時間を奪う。\n敵の強化効果を2T短縮。\n冒険中に1回使用可能。",
+    "price": 6,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "shorten_buff",
+        "amount": 2,
+        "duration": 0,
+        "trigger": "on_use",
+        "target": "enemy",
+        "chance": 100,
+        "amountMode": "fixed"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I066",
+    "name": "忘れじの懐中時計",
+    "description": "忘れた技をもう一度。\n装備順に使用済みスキル1回復。\n冒険中に1回使用可能。",
+    "price": 12,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "restore_skill_uses",
+        "amount": 1,
+        "duration": 0,
+        "trigger": "on_use",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I067",
+    "name": "双子の万華鏡",
+    "description": "映る姿はいつも二人。\n通常攻撃が2回になる（3T）。\n冒険中に1回使用可能。",
+    "price": 10,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "double_normal",
+        "amount": 1,
+        "duration": 3,
+        "trigger": "on_use",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I068",
+    "name": "茨の誓約指輪",
+    "description": "追い詰められてこそ誓いは輝く。\n装備中、HP30％以下で与ダメージ50％上昇。",
+    "price": 10,
+    "usesPerAdventure": 0,
+    "effects": [
+      {
+        "type": "damage_multiplier",
+        "amount": 50,
+        "duration": 0,
+        "trigger": "conditional_passive",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed",
+        "conditionSide": "self",
+        "hpComparison": "lte",
+        "hpThreshold": 30
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I069",
+    "name": "吸血鬼の葡萄酒",
+    "description": "赤い一滴が命を潤す。\n通常攻撃で与えたダメージの30％を吸収（3T）。\n冒険中に1回使用可能。",
+    "price": 7,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "normal_drain",
+        "amount": 30,
+        "duration": 3,
+        "trigger": "on_use",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I070",
+    "name": "逆転のダイス",
+    "description": "運命はサイコロ任せ。\nHP30％回復・攻撃30％上昇（3T）・防御30％上昇（3T）のいずれか。\n冒険中に1回使用可能。",
+    "price": 5,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "random_luck",
+        "amount": 30,
+        "duration": 3,
+        "trigger": "on_use",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C002",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I071",
+    "name": "奇跡の四葉のクローバー",
+    "description": "四枚目の葉に願いを込めて。\n装備中、ドロップ率20％補正。",
+    "price": 10,
+    "usesPerAdventure": 0,
+    "effects": [],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL"
+      }
+    },
+    "dropRateBonus": 20
+  },
+  {
+    "id": "I072",
+    "name": "怪盗の白手袋",
+    "description": "お宝は音もなくいただきます。\n装備中、アイテム窃盗成功率20ポイント上昇。",
+    "price": 8,
+    "usesPerAdventure": 0,
+    "effects": [
+      {
+        "type": "steal_bonus",
+        "amount": 20,
+        "duration": 0,
+        "trigger": "passive",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C003",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I073",
+    "name": "トラップチェッカー",
+    "description": "怪しい仕掛けは見逃さない。\n装備中、罠解除能力30上昇。",
+    "price": 5,
+    "usesPerAdventure": 0,
+    "effects": [],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C001",
+        "difficulty": "NORMAL"
+      }
+    },
+    "trapDisarm": 30
+  },
+  {
+    "id": "I074",
+    "name": "ふかふかの救命クッション",
+    "description": "落ちてもふかふか。\n装備中、宝箱の罠ダメージ50％軽減。",
+    "price": 4,
+    "usesPerAdventure": 0,
+    "effects": [
+      {
+        "type": "trap_damage_cut",
+        "amount": 50,
+        "duration": 0,
+        "trigger": "passive",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C001",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I075",
+    "name": "絆のペアブレスレット",
+    "description": "離れていても心はひとつ。\n装備中、ゲスト自動スキル発動率20ポイント上昇。",
+    "price": 12,
+    "usesPerAdventure": 0,
+    "effects": [
+      {
+        "type": "guest_auto_rate_up",
+        "amount": 20,
+        "duration": 0,
+        "trigger": "passive",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C004",
+        "difficulty": "NORMAL"
+      }
+    }
+  },
+  {
+    "id": "I076",
+    "name": "おかわりランチボックス",
+    "description": "おかわりは仲間の分まで。\nゲスト手動スキルの残り使用回数を1回復。\n冒険中に1回使用可能。",
+    "price": 10,
+    "usesPerAdventure": 1,
+    "effects": [
+      {
+        "type": "restore_guest_uses",
+        "amount": 1,
+        "duration": 0,
+        "trigger": "on_use",
+        "target": "self",
+        "chance": 100,
+        "amountMode": "fixed"
+      }
+    ],
+    "image": "",
+    "useContext": "battle",
+    "keyRank": 0,
+    "availability": {
+      "shop": {
+        "type": "scenario_clear",
+        "scenarioId": "C005",
+        "difficulty": "NORMAL"
+      }
+    }
   }
 ]

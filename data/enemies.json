@@ -1,21 +1,91 @@
 [
   {
-    "id": "E087",
-    "name": "獄炎鬼王 酒呑童子",
-    "description": "",
-    "hp": 70,
-    "atk": 27,
-    "def": 13,
-    "spd": 16,
-    "coinReward": 3,
+    "id": "E115",
+    "name": "究極黄金聖揚神フライヤー",
+    "description": "究極黄金聖揚神フライヤー。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "hp": 100,
+    "atk": 33,
+    "def": 16,
+    "spd": 19,
+    "coinReward": 5,
     "medicineDropChance": 50,
     "sample": true,
-    "estimatedNokaLevel": 2,
+    "estimatedNokaLevel": 14,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
-    "bgmVolume": 25,
+    "bgm": "",
+    "bgmVolume": 40,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 30,
+        "amount": 4
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 6
+      }
+    ],
+    "imageOffsetY": 0,
+    "imageScale": 140,
+    "statusResistances": {
+      "poison": 40,
+      "paralysis": 40,
+      "burn": 40,
+      "blind": 40,
+      "silence": 40,
+      "curse": 40,
+      "sleep": 40,
+      "confusion": 0
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K336",
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 4,
+        "prepareTurns": 1,
+        "warning": "究極黄金聖揚神フライヤーが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K335",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E115.png"
+  },
+  {
+    "id": "E114",
+    "name": "黄金聖揚神フライヤー",
+    "description": "黄金聖揚神フライヤー。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "hp": 85,
+    "atk": 29,
+    "def": 17,
+    "spd": 14,
+    "coinReward": 5,
+    "medicineDropChance": 50,
+    "sample": true,
+    "estimatedNokaLevel": 14,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 40,
     "drops": [
       {
         "kind": "coins",
@@ -33,63 +103,565 @@
     "imageOffsetY": 0,
     "imageScale": 140,
     "statusResistances": {
+      "poison": 40,
+      "paralysis": 40,
+      "burn": 40,
+      "blind": 40,
+      "silence": 40,
+      "curse": 40,
+      "sleep": 40
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K334",
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 4,
+        "prepareTurns": 1,
+        "warning": "黄金聖揚神フライヤーが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K333",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E114.png"
+  },
+  {
+    "id": "E113",
+    "name": "黄金聖揚兵器フライガルド",
+    "description": "黄金聖揚兵器フライガルド。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "medicineDropChance": 10,
+    "hp": 58,
+    "atk": 27,
+    "def": 14,
+    "spd": 10,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": 5,
+    "imageScale": 115,
+    "statusResistances": {
+      "poison": 20,
+      "paralysis": 20,
+      "burn": 20,
+      "blind": 20,
+      "silence": 20,
+      "curse": 20,
+      "sleep": 20,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K332",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E113.png",
+    "estimatedNokaLevel": 14,
+    "coinReward": 3
+  },
+  {
+    "id": "E112",
+    "name": "聖母オストリア",
+    "description": "聖母オストリア。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "medicineDropChance": 10,
+    "hp": 61,
+    "atk": 25,
+    "def": 14,
+    "spd": 14,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      },
+      {
+        "kind": "equipment",
+        "id": "S083",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": 0,
+    "imageScale": 110,
+    "statusResistances": {
+      "poison": 20,
+      "paralysis": 20,
+      "burn": 20,
+      "blind": 20,
+      "silence": 20,
+      "curse": 20,
+      "sleep": 20,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K331",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E112.png",
+    "estimatedNokaLevel": 14,
+    "coinReward": 3
+  },
+  {
+    "id": "E111",
+    "name": "聖騎士団長メンチバルト",
+    "description": "聖騎士団長メンチバルト。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "medicineDropChance": 10,
+    "hp": 65,
+    "atk": 29,
+    "def": 15,
+    "spd": 15,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      },
+      {
+        "kind": "equipment",
+        "id": "S079",
+        "chance": 10
+      },
+      {
+        "kind": "equipment",
+        "id": "S086",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": -30,
+    "imageScale": 145,
+    "statusResistances": {
+      "poison": 20,
+      "paralysis": 20,
+      "burn": 20,
+      "blind": 20,
+      "silence": 20,
+      "curse": 20,
+      "sleep": 20,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K330",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E111.png",
+    "estimatedNokaLevel": 14,
+    "coinReward": 3
+  },
+  {
+    "id": "E110",
+    "name": "司祭タルタリア",
+    "description": "司祭タルタリア。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "medicineDropChance": 10,
+    "hp": 47,
+    "atk": 22,
+    "def": 12,
+    "spd": 12,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      },
+      {
+        "kind": "equipment",
+        "id": "S082",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": -10,
+    "imageScale": 110,
+    "statusResistances": {
       "poison": 0,
       "paralysis": 0,
       "burn": 0,
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
-    "actionPatterns": [
-      {
-        "schedule": "periodic",
-        "turn": 4,
-        "interval": 4,
-        "prepareTurns": 0,
-        "warning": "敵が力をためている……",
-        "type": "attack",
-        "voice": "assets/voices/voice_0120.mp3"
-      }
-    ],
+    "actionPatterns": [],
     "actions": [
       {
         "type": "attack",
-        "weight": 20,
-        "voice": "assets/voices/voice_0118.mp3"
+        "weight": 65
       },
       {
-        "type": "attack",
-        "weight": 20,
-        "voice": "assets/voices/voice_0119.mp3"
-      },
-      {
-        "type": "attack",
-        "weight": 20
+        "type": "skill",
+        "skillId": "K329",
+        "weight": 35
       }
     ],
     "specialEnd": {},
-    "killCounterId": "",
-    "killCounterAmount": 1,
-    "image": "assets/enemies/E087.png"
+    "image": "assets/enemies/E110.png",
+    "estimatedNokaLevel": 14,
+    "coinReward": 1
   },
   {
-    "id": "E086",
-    "name": "ボス",
-    "description": "",
-    "hp": 54,
-    "atk": 23,
-    "def": 11,
-    "spd": 10,
-    "coinReward": 3,
-    "medicineDropChance": 40,
-    "sample": true,
-    "estimatedNokaLevel": 4,
+    "id": "E109",
+    "name": "聖拳僧クラバス",
+    "description": "聖拳僧クラバス。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "medicineDropChance": 10,
+    "hp": 45,
+    "atk": 26,
+    "def": 9,
+    "spd": 13,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
-    "bgmVolume": 25,
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -20,
+    "imageScale": 110,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K328",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E109.png",
+    "estimatedNokaLevel": 14,
+    "coinReward": 1
+  },
+  {
+    "id": "E108",
+    "name": "聖槍騎士クロケット",
+    "description": "聖槍騎士クロケット。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "medicineDropChance": 10,
+    "hp": 44,
+    "atk": 24,
+    "def": 12,
+    "spd": 14,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      },
+      {
+        "kind": "equipment",
+        "id": "S080",
+        "chance": 10
+      },
+      {
+        "kind": "equipment",
+        "id": "S081",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": -15,
+    "imageScale": 100,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K327",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E108.png",
+    "estimatedNokaLevel": 14,
+    "coinReward": 1
+  },
+  {
+    "id": "E107",
+    "name": "双環のリングツインズ",
+    "description": "双環のリングツインズ。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "medicineDropChance": 10,
+    "hp": 39,
+    "atk": 22,
+    "def": 8,
+    "spd": 17,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -10,
+    "imageScale": 90,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K326",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E107.png",
+    "estimatedNokaLevel": 14,
+    "coinReward": 1
+  },
+  {
+    "id": "E106",
+    "name": "修道女アジリア",
+    "description": "修道女アジリア。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "medicineDropChance": 10,
+    "hp": 36,
+    "atk": 19,
+    "def": 9,
+    "spd": 13,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -10,
+    "imageScale": 100,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K325",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E106.png",
+    "estimatedNokaLevel": 14,
+    "coinReward": 1
+  },
+  {
+    "id": "E105",
+    "name": "聖歌隊ポテクワイア",
+    "description": "聖歌隊ポテクワイア。星流る丘の大聖堂に現れる黄金聖揚教団の勢力。",
+    "medicineDropChance": 10,
+    "hp": 35,
+    "atk": 19,
+    "def": 7,
+    "spd": 12,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -10,
+    "imageScale": 90,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K324",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E105.png",
+    "estimatedNokaLevel": 14,
+    "coinReward": 1
+  },
+  {
+    "id": "E104",
+    "name": "終星の聖骸カテドラリス",
+    "description": "終星の聖骸カテドラリス。星流る丘の大聖堂に現れる魔物。",
+    "hp": 76,
+    "atk": 29,
+    "def": 15,
+    "spd": 13,
+    "coinReward": 5,
+    "medicineDropChance": 40,
+    "sample": true,
+    "estimatedNokaLevel": 12,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 40,
     "drops": [
       {
         "kind": "coins",
@@ -105,17 +677,878 @@
       },
       {
         "kind": "equipment",
-        "id": "S055",
+        "id": "S078",
         "chance": 15
+      }
+    ],
+    "imageOffsetY": 0,
+    "imageScale": 140,
+    "statusResistances": {
+      "poison": 40,
+      "paralysis": 40,
+      "burn": 40,
+      "blind": 40,
+      "silence": 40,
+      "curse": 40,
+      "sleep": 40
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K323",
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 4,
+        "prepareTurns": 1,
+        "warning": "終星の聖骸カテドラリスが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K323",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E104.png"
+  },
+  {
+    "id": "E103",
+    "name": "星蝕の大聖奏デヴォアクレイドル",
+    "description": "星蝕の大聖奏デヴォアクレイドル。星流る丘の大聖堂に現れる魔物。",
+    "hp": 62,
+    "atk": 23,
+    "def": 12,
+    "spd": 13,
+    "coinReward": 5,
+    "medicineDropChance": 30,
+    "sample": true,
+    "estimatedNokaLevel": 12,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 40,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 20,
+        "amount": 3
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
       },
       {
         "kind": "equipment",
-        "id": "S056",
-        "chance": 15
+        "id": "S077",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": 0,
+    "imageScale": 135,
+    "statusResistances": {
+      "poison": 40,
+      "paralysis": 40,
+      "burn": 40,
+      "blind": 40,
+      "silence": 40,
+      "curse": 40,
+      "sleep": 40
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K322",
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 4,
+        "prepareTurns": 1,
+        "warning": "星蝕の大聖奏デヴォアクレイドルが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K322",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E103.png"
+  },
+  {
+    "id": "E101",
+    "name": "星巡りの黒鹿ケルヴィス",
+    "description": "星巡りの黒鹿ケルヴィス。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 56,
+    "atk": 24,
+    "def": 11,
+    "spd": 16,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
       },
       {
         "kind": "equipment",
-        "id": "S059",
+        "id": "S076",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": -10,
+    "imageScale": 155,
+    "statusResistances": {
+      "poison": 20,
+      "paralysis": 20,
+      "burn": 20,
+      "blind": 20,
+      "silence": 20,
+      "curse": 20,
+      "sleep": 20,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K320",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E101.png",
+    "estimatedNokaLevel": 12,
+    "coinReward": 3
+  },
+  {
+    "id": "E099",
+    "name": "宵闇の貴婦人ノクティリア",
+    "description": "宵闇の貴婦人ノクティリア。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 49,
+    "atk": 22,
+    "def": 10,
+    "spd": 18,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      },
+      {
+        "kind": "equipment",
+        "id": "S075",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": -10,
+    "imageScale": 115,
+    "statusResistances": {
+      "poison": 20,
+      "paralysis": 20,
+      "burn": 20,
+      "blind": 20,
+      "silence": 20,
+      "curse": 20,
+      "sleep": 20,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K319",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E099.png",
+    "estimatedNokaLevel": 12,
+    "coinReward": 3
+  },
+  {
+    "id": "E098",
+    "name": "星鱗の聖蛇",
+    "description": "星鱗の聖蛇。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 38,
+    "atk": 20,
+    "def": 9,
+    "spd": 13,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 85,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K318",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E098.png",
+    "estimatedNokaLevel": 12,
+    "coinReward": 1
+  },
+  {
+    "id": "E097",
+    "name": "ルナフォクシア",
+    "description": "ルナフォクシア。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 34,
+    "atk": 20,
+    "def": 7,
+    "spd": 17,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      },
+      {
+        "kind": "equipment",
+        "id": "S074",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": -35,
+    "imageScale": 95,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K317",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E097.png",
+    "estimatedNokaLevel": 12,
+    "coinReward": 1
+  },
+  {
+    "id": "E096",
+    "name": "クラックエンジェロー",
+    "description": "クラックエンジェロー。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 30,
+    "atk": 21,
+    "def": 5,
+    "spd": 18,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      },
+      {
+        "kind": "equipment",
+        "id": "S073",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": -65,
+    "imageScale": 80,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K316",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E096.png",
+    "estimatedNokaLevel": 12,
+    "coinReward": 1
+  },
+  {
+    "id": "E095",
+    "name": "フォールンドール",
+    "description": "フォールンドール。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 35,
+    "atk": 19,
+    "def": 7,
+    "spd": 15,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 85,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K315",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E095.png",
+    "estimatedNokaLevel": 12,
+    "coinReward": 1
+  },
+  {
+    "id": "E094",
+    "name": "星喰いバット",
+    "description": "星喰いバット。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 29,
+    "atk": 19,
+    "def": 5,
+    "spd": 19,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      },
+      {
+        "kind": "equipment",
+        "id": "S072",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": 15,
+    "imageScale": 145,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K314",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E094.png",
+    "estimatedNokaLevel": 10,
+    "coinReward": 1
+  },
+  {
+    "id": "E093",
+    "name": "セイントベル",
+    "description": "セイントベル。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 30,
+    "atk": 17,
+    "def": 8,
+    "spd": 13,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 70,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K313",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E093.png",
+    "estimatedNokaLevel": 10,
+    "coinReward": 1
+  },
+  {
+    "id": "E092",
+    "name": "ティアラム",
+    "description": "ティアラム。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 32,
+    "atk": 16,
+    "def": 7,
+    "spd": 12,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      },
+      {
+        "kind": "equipment",
+        "id": "S071",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 70,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K312",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E092.png",
+    "estimatedNokaLevel": 10,
+    "coinReward": 1
+  },
+  {
+    "id": "E091",
+    "name": "ステラキャンドル",
+    "description": "ステラキャンドル。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 28,
+    "atk": 18,
+    "def": 5,
+    "spd": 14,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 60,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K311",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E091.png",
+    "estimatedNokaLevel": 10,
+    "coinReward": 1
+  },
+  {
+    "id": "E090",
+    "name": "シスタードール",
+    "description": "シスタードール。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 34,
+    "atk": 16,
+    "def": 9,
+    "spd": 10,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      },
+      {
+        "kind": "equipment",
+        "id": "S070",
+        "chance": 10
+      }
+    ],
+    "imageOffsetY": -35,
+    "imageScale": 70,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K310",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E090.png",
+    "estimatedNokaLevel": 10,
+    "coinReward": 1
+  },
+  {
+    "id": "E089",
+    "name": "グラスパピヨン",
+    "description": "グラスパピヨン。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 25,
+    "atk": 17,
+    "def": 5,
+    "spd": 19,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -60,
+    "imageScale": 60,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K309",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E089.png",
+    "estimatedNokaLevel": 10,
+    "coinReward": 1
+  },
+  {
+    "id": "E088",
+    "name": "星屑ぷるりん",
+    "description": "星屑ぷるりん。星流る丘の大聖堂に現れる魔物。",
+    "medicineDropChance": 10,
+    "hp": 30,
+    "atk": 16,
+    "def": 6,
+    "spd": 12,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 10,
+        "amount": 1
+      }
+    ],
+    "imageOffsetY": -10,
+    "imageScale": 105,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "actionPatterns": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K308",
+        "weight": 35
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E088.png",
+    "estimatedNokaLevel": 10,
+    "coinReward": 1
+  },
+  {
+    "id": "E087",
+    "name": "獄炎鬼王 酒呑童子",
+    "description": "",
+    "hp": 82,
+    "atk": 30,
+    "def": 15,
+    "spd": 18,
+    "coinReward": 3,
+    "medicineDropChance": 50,
+    "sample": true,
+    "estimatedNokaLevel": 2,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "assets/backgrounds/V115_event.jpg",
+    "bgm": "assets/audio/bgm/bgm_enemies_E085.mp3",
+    "bgmVolume": 40,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 30,
+        "amount": 2
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 5
+      },
+      {
+        "kind": "equipment",
+        "id": "S065",
         "chance": 10
       }
     ],
@@ -130,8 +1563,124 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K307",
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 4,
+        "prepareTurns": 1,
+        "warning": "獄炎鬼王 酒呑童子が力をためている……！",
+        "voice": "assets/voices/voice_0120.mp3",
+        "prepareSe": "assets/audio/se/se_0032.mp3"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 1100,
+        "voice": "assets/voices/voice_0118.mp3"
+      },
+      {
+        "type": "attack",
+        "weight": 1100,
+        "voice": "assets/voices/voice_0119.mp3"
+      },
+      {
+        "type": "attack",
+        "weight": 1100
+      },
+      {
+        "type": "skill",
+        "skillId": "K304",
+        "weight": 1200
+      },
+      {
+        "type": "skill",
+        "skillId": "K305",
+        "weight": 900
+      },
+      {
+        "type": "skill",
+        "skillId": "K306",
+        "weight": 600
+      }
+    ],
+    "specialEnd": {},
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "image": "assets/enemies/E087.png"
+  },
+  {
+    "id": "E086",
+    "name": "豪将・金剛赤鬼",
+    "description": "",
+    "hp": 65,
+    "atk": 26,
+    "def": 14,
+    "spd": 10,
+    "coinReward": 3,
+    "medicineDropChance": 40,
+    "sample": true,
+    "estimatedNokaLevel": 4,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "assets/backgrounds/V109_event.jpg",
+    "bgm": "assets/audio/bgm/bgm_enemies_E085.mp3",
+    "bgmVolume": 40,
+    "drops": [
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 20,
+        "amount": 4
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 100,
+        "amount": 2
+      }
+    ],
+    "imageOffsetY": 0,
+    "imageScale": 140,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K303",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "豪将・金剛赤鬼が力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K301",
+        "weight": 20
+      },
+      {
+        "type": "skill",
+        "skillId": "K302",
+        "weight": 15
+      }
+    ],
     "specialEnd": {},
     "killCounterId": "",
     "killCounterAmount": 1,
@@ -139,21 +1688,21 @@
   },
   {
     "id": "E085",
-    "name": "ボス",
+    "name": "禍津土蜘蛛",
     "description": "",
-    "hp": 46,
-    "atk": 17,
-    "def": 10,
-    "spd": 14,
+    "hp": 52,
+    "atk": 19,
+    "def": 11,
+    "spd": 15,
     "coinReward": 3,
     "medicineDropChance": 30,
     "sample": true,
     "estimatedNokaLevel": 2,
     "accuracy": 100,
     "accuracyBonus": 0,
-    "battleBackground": "",
-    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
-    "bgmVolume": 25,
+    "battleBackground": "assets/backgrounds/V109_event.jpg",
+    "bgm": "assets/audio/bgm/bgm_enemies_E085.mp3",
+    "bgmVolume": 40,
     "drops": [
       {
         "kind": "coins",
@@ -179,8 +1728,28 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K300",
+        "schedule": "periodic",
+        "turn": 4,
+        "interval": 4,
+        "prepareTurns": 0,
+        "warning": ""
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 75
+      },
+      {
+        "type": "skill",
+        "skillId": "K299",
+        "weight": 25
+      }
+    ],
     "specialEnd": {},
     "killCounterId": "",
     "killCounterAmount": 1,
@@ -188,13 +1757,13 @@
   },
   {
     "id": "E084",
-    "name": "新規敵",
+    "name": "幻煙翁ぬらりひょん",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 50,
-    "atk": 15,
-    "def": 10,
-    "spd": 15,
+    "hp": 48,
+    "atk": 20,
+    "def": 9,
+    "spd": 16,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -210,8 +1779,8 @@
         "amount": 1
       }
     ],
-    "imageOffsetY": -60,
-    "imageScale": 60,
+    "imageOffsetY": -10,
+    "imageScale": 120,
     "statusResistances": {
       "poison": 0,
       "paralysis": 0,
@@ -219,13 +1788,34 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
-    "actionPatterns": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K298",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 0,
+        "warning": ""
+      }
+    ],
     "actions": [
       {
         "type": "attack",
-        "weight": 1
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K296",
+        "weight": 20
+      },
+      {
+        "type": "skill",
+        "skillId": "K297",
+        "weight": 15
       }
     ],
     "specialEnd": {},
@@ -233,13 +1823,13 @@
   },
   {
     "id": "E083",
-    "name": "新規敵",
+    "name": "化け葛籠",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 50,
+    "hp": 36,
     "atk": 15,
     "def": 10,
-    "spd": 15,
+    "spd": 9,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -255,8 +1845,8 @@
         "amount": 1
       }
     ],
-    "imageOffsetY": -60,
-    "imageScale": 60,
+    "imageOffsetY": -16,
+    "imageScale": 85,
     "statusResistances": {
       "poison": 0,
       "paralysis": 0,
@@ -264,13 +1854,19 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "actionPatterns": [],
     "actions": [
       {
         "type": "attack",
-        "weight": 1
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K295",
+        "weight": 20
       }
     ],
     "specialEnd": {},
@@ -278,13 +1874,13 @@
   },
   {
     "id": "E082",
-    "name": "新規敵",
+    "name": "骸獣鬼",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 50,
-    "atk": 15,
-    "def": 10,
-    "spd": 15,
+    "hp": 38,
+    "atk": 21,
+    "def": 7,
+    "spd": 12,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -300,8 +1896,8 @@
         "amount": 1
       }
     ],
-    "imageOffsetY": -60,
-    "imageScale": 60,
+    "imageOffsetY": -10,
+    "imageScale": 85,
     "statusResistances": {
       "poison": 0,
       "paralysis": 0,
@@ -309,7 +1905,8 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "actionPatterns": [],
     "actions": [
@@ -323,13 +1920,13 @@
   },
   {
     "id": "E081",
-    "name": "新規敵",
+    "name": "宵灯魚",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 50,
-    "atk": 15,
-    "def": 10,
-    "spd": 15,
+    "hp": 24,
+    "atk": 16,
+    "def": 5,
+    "spd": 17,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -346,7 +1943,7 @@
       }
     ],
     "imageOffsetY": -60,
-    "imageScale": 60,
+    "imageScale": 70,
     "statusResistances": {
       "poison": 0,
       "paralysis": 0,
@@ -354,13 +1951,19 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "actionPatterns": [],
     "actions": [
       {
         "type": "attack",
-        "weight": 1
+        "weight": 75
+      },
+      {
+        "type": "skill",
+        "skillId": "K294",
+        "weight": 25
       }
     ],
     "specialEnd": {},
@@ -368,13 +1971,13 @@
   },
   {
     "id": "E080",
-    "name": "新規敵",
+    "name": "呪毬喰らい",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 50,
-    "atk": 15,
-    "def": 10,
-    "spd": 15,
+    "hp": 29,
+    "atk": 17,
+    "def": 8,
+    "spd": 11,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -391,7 +1994,7 @@
       }
     ],
     "imageOffsetY": -60,
-    "imageScale": 60,
+    "imageScale": 110,
     "statusResistances": {
       "poison": 0,
       "paralysis": 0,
@@ -399,13 +2002,19 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "actionPatterns": [],
     "actions": [
       {
         "type": "attack",
-        "weight": 1
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K293",
+        "weight": 20
       }
     ],
     "specialEnd": {},
@@ -413,12 +2022,12 @@
   },
   {
     "id": "E079",
-    "name": "新規敵",
+    "name": "鎌法師",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 50,
-    "atk": 15,
-    "def": 10,
+    "hp": 27,
+    "atk": 20,
+    "def": 5,
     "spd": 15,
     "accuracy": 100,
     "accuracyBonus": 0,
@@ -435,8 +2044,8 @@
         "amount": 1
       }
     ],
-    "imageOffsetY": -60,
-    "imageScale": 60,
+    "imageOffsetY": -10,
+    "imageScale": 90,
     "statusResistances": {
       "poison": 0,
       "paralysis": 0,
@@ -444,13 +2053,19 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "actionPatterns": [],
     "actions": [
       {
         "type": "attack",
-        "weight": 1
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K292",
+        "weight": 20
       }
     ],
     "specialEnd": {},
@@ -458,13 +2073,13 @@
   },
   {
     "id": "E078",
-    "name": "新規敵",
+    "name": "紅角鈴鬼",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 50,
-    "atk": 15,
-    "def": 10,
-    "spd": 15,
+    "hp": 34,
+    "atk": 19,
+    "def": 6,
+    "spd": 13,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -480,8 +2095,8 @@
         "amount": 1
       }
     ],
-    "imageOffsetY": -60,
-    "imageScale": 60,
+    "imageOffsetY": -10,
+    "imageScale": 100,
     "statusResistances": {
       "poison": 0,
       "paralysis": 0,
@@ -489,13 +2104,19 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "actionPatterns": [],
     "actions": [
       {
         "type": "attack",
-        "weight": 1
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K291",
+        "weight": 20
       }
     ],
     "specialEnd": {},
@@ -503,13 +2124,13 @@
   },
   {
     "id": "E077",
-    "name": "新規敵",
+    "name": "河童童子",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 50,
-    "atk": 15,
-    "def": 10,
-    "spd": 15,
+    "hp": 30,
+    "atk": 16,
+    "def": 7,
+    "spd": 12,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -525,8 +2146,8 @@
         "amount": 1
       }
     ],
-    "imageOffsetY": -60,
-    "imageScale": 60,
+    "imageOffsetY": -10,
+    "imageScale": 80,
     "statusResistances": {
       "poison": 0,
       "paralysis": 0,
@@ -534,7 +2155,8 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "actionPatterns": [],
     "actions": [
@@ -548,13 +2170,13 @@
   },
   {
     "id": "E076",
-    "name": "新規敵",
+    "name": "鬼火提灯",
     "description": "",
     "medicineDropChance": 10,
-    "hp": 50,
+    "hp": 23,
     "atk": 15,
-    "def": 10,
-    "spd": 15,
+    "def": 4,
+    "spd": 16,
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
@@ -585,7 +2207,12 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 1
+        "weight": 75
+      },
+      {
+        "type": "skill",
+        "skillId": "K290",
+        "weight": 25
       }
     ],
     "specialEnd": {},
@@ -677,13 +2304,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K289",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -729,13 +2361,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K288",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -781,13 +2418,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K287",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -840,8 +2482,33 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K286",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "千魂の死霊アビス・セーラーが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 60
+      },
+      {
+        "type": "skill",
+        "skillId": "K284",
+        "weight": 20
+      },
+      {
+        "type": "skill",
+        "skillId": "K285",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E071.png",
     "killCounterId": "",
@@ -904,8 +2571,33 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K283",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "冥界の宣告者オーバーハーデスが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K281",
+        "weight": 20
+      },
+      {
+        "type": "skill",
+        "skillId": "K282",
+        "weight": 15
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E070.png",
     "killCounterId": "",
@@ -953,8 +2645,28 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K280",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "終刻の少女アビス・セーラーが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K279",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E069.png",
     "killCounterId": "",
@@ -995,13 +2707,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K278",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -1045,13 +2762,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K277",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -1100,13 +2822,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K276",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -1150,13 +2877,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K275",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -1205,13 +2937,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K274",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -1255,13 +2992,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K273",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -1305,13 +3047,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K272",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -1355,13 +3102,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K271",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -1405,13 +3157,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K270",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -1455,13 +3212,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K269",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -1508,8 +3270,33 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K268",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "甘美なる苺女帝ルクレツィアルージュが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K266",
+        "weight": 20
+      },
+      {
+        "type": "skill",
+        "skillId": "K267",
+        "weight": 15
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E058.png",
     "killCounterId": "",
@@ -1548,8 +3335,33 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K265",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "千層の尖竜ミルフィーユレヴィアが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 60
+      },
+      {
+        "type": "skill",
+        "skillId": "K263",
+        "weight": 20
+      },
+      {
+        "type": "skill",
+        "skillId": "K264",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E057.png",
     "killCounterId": "",
@@ -1588,8 +3400,28 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K262",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "暴走する焼成機ヴォルカノベイクが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 75
+      },
+      {
+        "type": "skill",
+        "skillId": "K261",
+        "weight": 25
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E056.png",
     "killCounterId": "",
@@ -1629,7 +3461,22 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 60
+      },
+      {
+        "type": "skill",
+        "skillId": "K259",
+        "weight": 25
+      },
+      {
+        "type": "skill",
+        "skillId": "K260",
+        "weight": 15
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E055.png",
     "killCounterId": "",
@@ -1669,7 +3516,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 75
+      },
+      {
+        "type": "skill",
+        "skillId": "K258",
+        "weight": 25
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E054.png",
     "killCounterId": "",
@@ -1709,7 +3566,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 75
+      },
+      {
+        "type": "skill",
+        "skillId": "K257",
+        "weight": 25
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E053.png",
     "killCounterId": "",
@@ -1754,7 +3621,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 75
+      },
+      {
+        "type": "skill",
+        "skillId": "K256",
+        "weight": 25
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E052.png",
     "killCounterId": "",
@@ -1798,8 +3675,28 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K255",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "クッキー総帥ケティーノが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K254",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E051.png",
     "killCounterId": "",
@@ -1849,7 +3746,22 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 60
+      },
+      {
+        "type": "skill",
+        "skillId": "K252",
+        "weight": 20
+      },
+      {
+        "type": "skill",
+        "skillId": "K253",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E050.png",
     "killCounterId": "",
@@ -1894,7 +3806,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 75
+      },
+      {
+        "type": "skill",
+        "skillId": "K251",
+        "weight": 25
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E049.png",
     "killCounterId": "",
@@ -1934,7 +3856,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K250",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E048.png",
     "killCounterId": "",
@@ -1974,7 +3906,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K249",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E047.png",
     "killCounterId": "",
@@ -2014,7 +3956,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K248",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E046.png",
     "killCounterId": "",
@@ -2059,7 +4011,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K247",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E045.png",
     "killCounterId": "",
@@ -2099,7 +4061,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K246",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E044.png",
     "killCounterId": "",
@@ -2139,7 +4111,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K245",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E043.png",
     "killCounterId": "",
@@ -2184,7 +4166,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K244",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E042.png",
     "killCounterId": "",
@@ -2224,7 +4216,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K243",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E041.png",
     "killCounterId": "",
@@ -2309,7 +4311,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K242",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E039.png",
     "killCounterId": "",
@@ -2349,7 +4361,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K241",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E038.png",
     "killCounterId": "counter_4",
@@ -2394,7 +4416,22 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 60
+      },
+      {
+        "type": "skill",
+        "skillId": "K239",
+        "weight": 25
+      },
+      {
+        "type": "skill",
+        "skillId": "K240",
+        "weight": 15
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E037.png",
     "killCounterId": "",
@@ -2439,7 +4476,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K238",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E036.png"
   },
@@ -2477,7 +4524,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K237",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E035.png"
   },
@@ -2520,7 +4577,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K236",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E034.png"
   },
@@ -2563,7 +4630,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K235",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E033.png"
   },
@@ -2601,7 +4678,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K234",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E032.png"
   },
@@ -2682,7 +4769,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K233",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E030.png"
   },
@@ -2720,7 +4817,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K232",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E029.png"
   },
@@ -2758,7 +4865,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K231",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E028.png"
   },
@@ -2796,7 +4913,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K230",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E027.png"
   },
@@ -2847,8 +4974,33 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K229",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "純潔一角獣にがぴよユニコーンEXが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 60
+      },
+      {
+        "type": "skill",
+        "skillId": "K227",
+        "weight": 20
+      },
+      {
+        "type": "skill",
+        "skillId": "K228",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E026.png"
   },
@@ -2899,8 +5051,33 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K226",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "天響を架ける虹竜が力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K224",
+        "weight": 20
+      },
+      {
+        "type": "skill",
+        "skillId": "K225",
+        "weight": 15
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E025.png"
   },
@@ -2951,8 +5128,28 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K223",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "狂愛最前列にがぴよユニコーンが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K222",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E024.png"
   },
@@ -2989,7 +5186,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K221",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E023.png"
   },
@@ -3020,7 +5227,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K220",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E022.png"
   },
@@ -3059,13 +5276,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K219",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -3109,13 +5331,18 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 10
+        "weight": 850
       },
       {
         "type": "skill",
-        "weight": 5,
+        "weight": 425,
         "amount": 2,
         "skillId": "K200"
+      },
+      {
+        "type": "skill",
+        "skillId": "K218",
+        "weight": 225
       }
     ],
     "specialEnd": {},
@@ -3509,7 +5736,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 85
+      },
+      {
+        "type": "skill",
+        "skillId": "K206",
+        "weight": 15
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E003.png",
     "imageOffsetY": -5,
@@ -3549,7 +5786,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 85
+      },
+      {
+        "type": "skill",
+        "skillId": "K207",
+        "weight": 15
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E004.png",
     "imageScale": 45,
@@ -3590,7 +5837,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 85
+      },
+      {
+        "type": "skill",
+        "skillId": "K208",
+        "weight": 15
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E005.png"
   },
@@ -3821,7 +6078,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K209",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E010.png",
     "killCounterId": "",
@@ -3864,7 +6131,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K210",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E011.png",
     "killCounterId": "",
@@ -3913,7 +6190,17 @@
       "sleep": 0
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 80
+      },
+      {
+        "type": "skill",
+        "skillId": "K211",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E012.png",
     "killCounterId": "",
@@ -3961,8 +6248,28 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K214",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "暴食の蟲女王グラトニークイーンが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 75
+      },
+      {
+        "type": "skill",
+        "skillId": "K213",
+        "weight": 25
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E014.png",
     "killCounterId": "",
@@ -4014,12 +6321,17 @@
     "actions": [
       {
         "type": "attack",
-        "weight": 4
+        "weight": 340
       },
       {
         "type": "skill",
-        "weight": 1,
+        "weight": 85,
         "skillId": "K204"
+      },
+      {
+        "type": "skill",
+        "skillId": "K212",
+        "weight": 75
       }
     ],
     "specialEnd": {},
@@ -4069,40 +6381,99 @@
       "curse": 0,
       "sleep": 0
     },
-    "actionPatterns": [],
-    "actions": [],
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K217",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "寄生暴喰姫グラトニーエンプレスが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 60
+      },
+      {
+        "type": "skill",
+        "skillId": "K215",
+        "weight": 20
+      },
+      {
+        "type": "skill",
+        "skillId": "K216",
+        "weight": 20
+      }
+    ],
     "specialEnd": {},
     "image": "assets/enemies/E015.png",
     "killCounterId": "",
     "killCounterAmount": 1
   },
   {
-    "id": "E149",
+    "id": "E102",
     "name": "蝋涙の白騎士ルミナリア",
-    "description": "忘却の時計塔に現れる強敵。",
-    "hp": 52,
-    "atk": 11,
-    "def": 3,
-    "spd": 4,
-    "coinReward": 8,
-    "medicineDropChance": 3,
+    "description": "蝋涙の白騎士ルミナリア。星流る丘の大聖堂に現れる魔物。",
+    "hp": 55,
+    "atk": 23,
+    "def": 13,
+    "spd": 12,
+    "coinReward": 3,
+    "medicineDropChance": 40,
     "sample": true,
     "estimatedNokaLevel": 14,
     "accuracy": 100,
     "accuracyBonus": 0,
     "bgm": "",
-    "drops": [],
+    "drops": [
+      {
+        "kind": "equipment",
+        "id": "S084",
+        "chance": 10
+      },
+      {
+        "kind": "equipment",
+        "id": "S085",
+        "chance": 10
+      },
+      {
+        "kind": "coins",
+        "id": "",
+        "chance": 15,
+        "amount": 3
+      }
+    ],
     "statusResistances": {
-      "poison": 0,
-      "paralysis": 0,
-      "burn": 0,
-      "blind": 0,
-      "silence": 0,
-      "curse": 0
+      "poison": 20,
+      "paralysis": 20,
+      "burn": 20,
+      "blind": 20,
+      "silence": 20,
+      "curse": 20,
+      "sleep": 20
     },
     "actionPatterns": [],
-    "actions": [],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 65
+      },
+      {
+        "type": "skill",
+        "skillId": "K321",
+        "weight": 35
+      }
+    ],
     "specialEnd": {},
-    "image": "assets/enemies/E149.png"
+    "image": "assets/enemies/E149.png",
+    "battleBackground": "",
+    "bgmVolume": 100,
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "imageOffsetY": 0,
+    "imageScale": 100
   }
 ]

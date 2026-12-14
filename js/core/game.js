@@ -828,15 +828,15 @@ $('gacha-equipment').onclick=()=>rollGacha('equipment');$('gacha-skills').onclic
 function renderStatus(){if(!state)return;const p=state.player;$('status-level').innerHTML=`<span>Lv.${p.level}</span><span class="status-coin-balance">${coinIconHTML(String(p.coins).padStart(3,'0'))}</span>`;const stats=$('stats');stats.replaceChildren();for(const [k,label] of [['hp','最大HP'],['atk','攻撃'],['def','防御'],['spd','素早さ']]){const cost=upgradeCost(k),row=document.createElement('div');row.className='stat-row';const val=k==='hp'?`${effective('maxHp')} / ${effective('maxHp')}`:`${effective(k)}${bonus(k)?`（装備補正 ${bonus(k)>0?'+':''}${bonus(k)}）`:''}`;row.innerHTML=`<span>${label}</span><strong>${val}</strong><span class="cost">${coinIconHTML(cost)}</span>`;const b=document.createElement('button');b.className='small-btn';b.textContent='＋';b.disabled=p.coins<cost;b.classList.toggle('unaffordable',p.coins<cost);b.onclick=()=>{if(p.coins<cost)return;p.coins-=cost;p.level++;if(k==='hp'){p.maxHp+=3;p.hp+=3;state.upgrades.hp++}else{p[k]++ ;state.upgrades[k]++}auto();update()};row.append(b);stats.append(row)}
 const slots=$('slots');slots.replaceChildren();for(const [kind,label,index] of [['equipment','装備①',-1],['equipment','装備②',-2],['items','アイテム①',-1],['items','アイテム②',-2],['guests','ゲスト①',-1],['guests','ゲスト②',-2],['skills','スキル①',0],['skills','スキル②',1],['skills','スキル③',2]]){const key=kind==='items'?'item':kind==='guests'?'guest':kind;const second=index===-2,unlocked=!second||state.slotUnlocks[key],id=index>=0?state.equipped.skills[index]:(unlocked?state.equipped[key+(second?'2':'')]:null),record=item(kind,id);const b=document.createElement('button');b.className='slot';b.innerHTML=second&&!unlocked?`<span>${label}</span>${commonAssets.images?.slotLocked?`<img class="locked-slot-art" alt="" src="${escape(commonAssets.images.slotLocked)}">`:''}<strong>解放 ${slotCost(key)}コイン</strong>`:index<0?(record?`<div class="slot-image">${imgHTML(kind,record)}</div>`:`<span>${label}</span><strong>未設定</strong>`):`<span>${label}</span><strong>${escape(record?.name||'未設定')}${record&&kind==='skills'?'  Lv.'+ownedLevel(kind,id):''}</strong>`;b.onclick=()=>{if(second&&!unlocked){const cost=slotCost(key);if(state.player.coins<cost){notice('コインが不足しています');return}modal(`${label}を${cost}コインで解放しますか？`,()=>{if(state.player.coins<cost)return;state.player.coins-=cost;state.slotUnlocks[key]=true;auto();update()});return}openPicker(kind,index)};slots.append(b)}}
 // Editorの効果タイプと同じ表示名を使用する（内部IDは表示しない）。
-const DETAIL_EFFECT_NAMES={heal:'HP回復',regen_heal:'継続HP回復',damage:'ダメージ',attack_multiplier:'攻撃力倍率ダメージ',stat_up:'能力値上昇',stat_down:'能力値低下',damage_multiplier:'与ダメージ増加率',damage_reduction:'被ダメージ軽減率',guest_auto_rate_up:'ゲスト自動スキル発動率アップ',crit:'クリティカル',extra_attack:'追加攻撃',extra_turn:'追加行動',accuracy:'命中率補正',poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り',cleanse:'状態異常解除',dispel_buff:'強化効果解除',dispel_debuff:'弱体効果解除',dispel_all:'能力変化解除',armor_pierce:'防御貫通',lifesteal:'吸収',action_immunity:'攻撃・スキル無効化',bonus_coins:'勝利時追加コイン',restore_item_uses:'アイテム使用回数回復',steal_coins:'コイン強奪',steal_item:'アイテム窃盗'};
-const DETAIL_STATUS_NAMES={poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り'};
+const DETAIL_EFFECT_NAMES={heal:'HP回復',regen_heal:'継続HP回復',damage:'ダメージ',attack_multiplier:'攻撃力倍率ダメージ',stat_up:'能力値上昇',stat_down:'能力値低下',damage_multiplier:'与ダメージ増加率',damage_reduction:'被ダメージ軽減率',guest_auto_rate_up:'ゲスト自動スキル発動率アップ',crit:'クリティカル',extra_attack:'追加攻撃',extra_turn:'追加行動',accuracy:'命中率補正',poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り',confusion:'混乱',cleanse:'状態異常解除',dispel_buff:'強化効果解除',dispel_debuff:'弱体効果解除',dispel_all:'能力変化解除',armor_pierce:'防御貫通',lifesteal:'吸収',action_immunity:'攻撃・スキル無効化',bonus_coins:'勝利時追加コイン',restore_item_uses:'アイテム使用回数回復',reflect_damage:'ダメージ反射',hp_cost:'HP消費（最大HP％）',revenge_attack:'残HP依存攻撃',restore_skill_uses:'スキル回数回復',last_stand:'HP1で耐える（冒険中1回）',dropRateBonus:'ドロップ率補正',chestRateBonus:'宝箱発見率補正',trapDisarm:'罠解除率補正',steal_coins:'コイン強奪',steal_item:'アイテム窃盗'};
+const DETAIL_STATUS_NAMES={poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り',confusion:'混乱'};
 function detailEffectText(e){
  if(typeof e==='string')return DETAIL_EFFECT_NAMES[e]||e;
  if(!e||typeof e!=='object')return '';
  if(e.description||e.name||e.label)return e.description||e.name||e.label;
  const name=DETAIL_EFFECT_NAMES[e.type]||e.type||'効果';
  const amount=Number(e.amount),chance=Number(e.chance),duration=Number(e.duration);
- const amountTypes=new Set(['heal','regen_heal','damage','attack_multiplier','stat_up','stat_down','damage_multiplier','damage_reduction','guest_auto_rate_up','crit','extra_attack','accuracy','poison','paralysis','burn','blind','silence','curse','sleep','armor_pierce','lifesteal','bonus_coins','restore_item_uses']);
+ const amountTypes=new Set(['heal','regen_heal','damage','attack_multiplier','stat_up','stat_down','damage_multiplier','damage_reduction','guest_auto_rate_up','crit','extra_attack','accuracy','poison','paralysis','burn','blind','silence','curse','sleep','confusion','armor_pierce','lifesteal','bonus_coins','restore_item_uses']);
  let result=name;
  if(['stat_up','stat_down'].includes(e.type))result+=`（${{hp:'HP',atk:'攻撃',def:'防御',spd:'素早さ'}[e.stat]||e.stat||'能力'}）`;
  if(e.type==='cleanse'&&e.cleanseType)result+=`（${DETAIL_STATUS_NAMES[e.cleanseType]|| (e.cleanseType==='all'?'すべて':e.cleanseType)}）`;
@@ -1093,7 +1093,7 @@ function finishAdventure(clear){const run=state.adventure;if(!run)return;
  state.adventure=null;state.player.hp=effective('maxHp');battle=null;go('home');
 }
 // Stage 63: exploration modifiers and gated drops.
-function explorationBonus(key){let sum=0;for(const [kind,ids] of [['equipment',equippedEquipmentIds()],['items',equippedItemIds()],['guests',equippedGuestIds()]])for(const id of ids){const row=kind==='guests'?guestStats(item(kind,id)):item(kind,id);sum+=Number(row?.[key])||0}return Math.max(-100,Math.min(200,sum))}
+function explorationBonus(key){let sum=0;for(const [kind,ids] of [['equipment',equippedEquipmentIds()],['items',equippedItemIds()],['guests',equippedGuestIds()]])for(const id of ids){const row=kind==='guests'?guestStats(item(kind,id)):item(kind,id);sum+=Number(row?.[key])||0}for(const row of equippedSkillChoices())if(row.skillType==='passive')for(const e of row.effects||[])if(e.type===key&&e.trigger==='passive')sum+=Number(e.amount)||0;return Math.max(-100,Math.min(200,sum))}
 function dropCondition(rule){if(!rule||!rule.id)return false;switch(rule.type){case 'equipment':return equippedEquipmentIds().includes(rule.id);case 'item':return equippedItemIds().includes(rule.id);case 'guest':return equippedGuestIds().includes(rule.id);case 'skill':return (state.equipped.skills||[]).includes(rule.id)||weaponSkillChoices().some(x=>x.id===rule.id);case 'flag':return !!state.flags?.[rule.id];default:return false}}
 function dropUnlocked(conditions){if(!conditions||!Array.isArray(conditions.rules)||!conditions.rules.length)return true;return conditions.operator==='OR'?conditions.rules.some(dropCondition):conditions.rules.every(dropCondition)}
 function bonusVictoryCoins(){
@@ -1103,6 +1103,7 @@ function bonusVictoryCoins(){
 }
 // Stage 124: one successful theft per enemy instance; failure permits another attempt.
 // Each drop retains its original chance. Owned uniques are misses, never rerolled.
+function itemPassiveAmount(type){return equippedItemIds().flatMap(id=>item('items',id)?.effects||[]).filter(e=>e.type===type&&e.trigger==='passive').reduce((n,e)=>n+(Number(e.amount)||0),0)}
 function stealEnemyDrop(){
  if(!battle||battle.ended)return '盗める敵がいない。';
  if(battle.stealSucceeded)return 'この敵からはもう盗めない！';
@@ -1117,7 +1118,7 @@ function stealEnemyDrop(){
  if(!hasStealableDrop)return '何も持っていなかった。';
  for(const d of enemy.drops||[]){
   if(!dropUnlocked(d.conditions))continue;
-  const chance=Math.max(0,Math.min(100,Number(d.chance)||0));
+  const chance=Math.max(0,Math.min(100,(Number(d.chance)||0)+itemPassiveAmount("steal_bonus")));
   if(Math.random()*100>=chance)continue;
   if(d.kind==='medicine'){
    state.player.medicine++;battle.stealSucceeded=true;
@@ -1281,7 +1282,7 @@ function showBattleContinue(b){
 function battleDamage(atk,def){return def>=atk*3?0:Math.max(1,Math.floor(atk-def))}
 function startBattle(e,inAdventure=false){if(!state)return;if(inAdventure)achievementAdd("battles");if(state.eventBattlePending&&state.eventProgress)state.eventBattlePendingPortrait=true;const difficulty=inAdventure?(state.adventure?.difficulty||'EASY'):'NORMAL';const scenario=inAdventure?item('scenarios',state.adventure?.scenarioId):null;const scale=scenario?scenarioStats(scenario,difficulty):DIFF_STATS.NORMAL;const scaled=scaledEnemyStats(e,scale);const hp=scaled.hp;battleLocked=false;$('battle-log').replaceChildren();$('battle-return').hidden=true;battle={visibleLogs:[],logHistoryOffset:0,logQueue:[],logBusy:false,inAdventure,uses:inAdventure?state.adventure.uses:{},buffs:[],statuses:[],regens:[],selection:null,enemy:e,enemyHP:hp,enemyMaxHP:hp,enemyATK:scaled.atk,enemyDEF:scaled.def,enemySPD:scaled.spd,playerHP:effective('maxHp'),playerMaxHP:effective('maxHp'),guard:false,enemyGuard:false,enemyTurn:0,round:0,stolenCoins:{wallet:0,run:0},stealSucceeded:false,ended:false,log:[]};if(inAdventure&&state.adventure){const pending=safeCount(state.adventure.pendingTrapDamage);battle.playerHP=Math.max(1,battle.playerMaxHP-pending);state.adventure.pendingTrapDamage=0;auto()}musicSync();$('battle-enemy-art').style.setProperty('--cq-enemy-offset-y',`${Math.max(-300,Math.min(300,Number(e.imageOffsetY)||0))}px`);$('battle-enemy-art').style.setProperty('--cq-enemy-scale',`${Math.max(25,Math.min(250,Number(e.imageScale)||100))/100}`);$('battle-enemy-art').classList.remove('enemy-defeated','enemy-hit-flash');$('battle-enemy-art').innerHTML=imgHTML('enemies',e);$('battle-enemy-art').style.removeProperty('--enemy-status-mask');const enemyImage=$('battle-enemy-art').querySelector('img');if(enemyImage){const maskPath=enemyImage.getAttribute('src');if(maskPath)$('battle-enemy-art').style.setProperty('--enemy-status-mask',`url("${maskPath.replaceAll('\"','%22')}")`)}logBattle(`${e.name||e.id} が現れた！`);for(const row of [...equippedSkillChoices(),...weaponSkillChoices()].filter(x=>x.skillType==='passive')){const msgs=[...processEffects(row,'passive',row.name),...processEffects(row,'battle_start',row.name)];if(msgs.length)msgs.forEach(msg=>logBattle(`${row.name}：${msg}`))}for(const [kind,ids] of [['equipment',equippedEquipmentIds()],['items',equippedItemIds()]])for(const id of ids){const row=item(kind,id);if(row){const msgs=processEffects(row,'battle_start',row.name,kind==='equipment');if(msgs.length)msgs.forEach(logBattle)}}for(const id of equippedGuestIds()){const guest=item('guests',id);if(!guest)continue;const start=[...processGuestAutoEffects(guest,'battle_start',guest.name)];if(Number(state.guestAffection?.[id]||0)>=10)start.push(...processGuestAutoEffects(guest.affectionBonus,'battle_start',guest.name+'の絆'));if(start.length)start.forEach(logBattle)}if(!endCheck()){drawBattle();go('battle')}}
 function renderHP(id,label,current,max){const pct=Math.max(0,Math.min(100,Math.round(current/Math.max(1,max)*100)));$(id).innerHTML=`<div class="hp-caption">${id==='battle-player-hp'?'<strong>前田ノカ</strong>':''}<span>${current} / ${max}</span></div><div class="hp-track"><div class="hp-fill" style="width:${pct}%"></div></div>`}
-function drawBattle(){if(!battle)return;const enemyArt=$('battle-enemy-art');enemyArt.classList.toggle('enemy-defeated',battle.enemyHP<=0&&battle.koHideReady===true);enemyArt.classList.toggle('enemy-poisoned',battle.statuses.some(x=>x.target==='enemy'&&x.type==='poison'));for(const kind of ['burn','blind','silence','curse','sleep'])enemyArt.classList.toggle('enemy-'+kind,statusOn('enemy',kind));enemyArt.classList.toggle('enemy-paralyzed',battle.statuses.some(x=>x.target==='enemy'&&x.type==='paralysis'));$('battle-enemy-name').textContent=battle.enemy.name||battle.enemy.id;renderHP('battle-enemy-hp','敵 HP',battle.enemyHP,battle.enemyMaxHP);renderHP('battle-player-hp','前田ノカ HP',battle.playerHP,battle.playerMaxHP);for(const id of ['battle-attack','battle-defend','battle-item','battle-skill'])$(id).disabled=battle.ended;$('battle-return').hidden=true;const locked=battleLocked||battle.ended||battle.logBusy||battle.logQueue.length;for(const id of ['battle-attack','battle-defend','battle-item','battle-skill'])$(id).disabled=locked}
+function drawBattle(){if(!battle)return;syncConditionalPassiveLogs();const enemyArt=$('battle-enemy-art');enemyArt.classList.toggle('enemy-defeated',battle.enemyHP<=0&&battle.koHideReady===true);enemyArt.classList.toggle('enemy-poisoned',battle.statuses.some(x=>x.target==='enemy'&&x.type==='poison'));for(const kind of ['burn','blind','silence','curse','sleep','confusion'])enemyArt.classList.toggle('enemy-'+kind,statusOn('enemy',kind));enemyArt.classList.toggle('enemy-paralyzed',battle.statuses.some(x=>x.target==='enemy'&&x.type==='paralysis'));$('battle-enemy-name').textContent=battle.enemy.name||battle.enemy.id;renderHP('battle-enemy-hp','敵 HP',battle.enemyHP,battle.enemyMaxHP);renderHP('battle-player-hp','前田ノカ HP',battle.playerHP,battle.playerMaxHP);for(const id of ['battle-attack','battle-defend','battle-item','battle-skill'])$(id).disabled=battle.ended;$('battle-return').hidden=true;const locked=battleLocked||battle.ended||battle.logBusy||battle.logQueue.length;for(const id of ['battle-attack','battle-defend','battle-item','battle-skill'])$(id).disabled=locked}
 function playSE(path,volume=100){if(typeof path!=='string'||!/^assets\/(?:audio\/)?se\/[\w.-]+\.mp3$/i.test(path))return;try{battleAudio.pause();battleAudio.currentTime=0;battleAudio.src=path;cqSetSE(battleAudio,Number(volume??100)/100);battleAudio.play().catch(e=>console.warn('SE再生失敗',path,e));}catch(e){console.warn('SE再生失敗',path,e)}}
 function actionSE(kind,row,action){if(kind==='attack'){for(const id of equippedEquipmentIds()){const weapon=item('equipment',id);const se=weapon?.attackSe||weapon?.se;if(se)return se;}return '';}if(kind==='enemy')return action?.se||row?.attackSe||row?.se||'';return row?.useSe||row?.se||''}
 function scaledEffectAmount(e,side,stat){
@@ -1292,10 +1293,10 @@ function scaledEffectAmount(e,side,stat){
  return Math.sign(raw)*(raw!==0?Math.max(1,value):0);
 }
 function numberEffect(e,defaultValue=0){const n=Number(e?.amount);return Number.isFinite(n)?n:defaultValue}
-const STATUS_NAMES={poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り'};
+const STATUS_NAMES={poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り',confusion:'混乱'};
 function statusOn(side,type){return !!battle?.statuses?.some(x=>x.target===side&&x.type===type)}
 function statusResist(side,type){const rows=side==='enemy'?[battle.enemy]:[...equippedEquipmentIds().map(id=>item('equipment',id)),...equippedItemIds().map(id=>item('items',id)),...equippedGuestStats()];return Math.max(0,Math.min(100,rows.reduce((sum,row)=>sum+Number(row?.statusResistances?.[type]||0),0)))}
-function statusApply(side,type,e){const failed=null;if(!(Number(e.amount)>0))return failed;if(Math.random()*100>=Math.max(0,Math.min(100,Number(e.inflictChance??100))))return failed;if(Math.random()*100<statusResist(side,type))return null;const duration=Math.max(1,Math.floor(Number(e.duration)||3));const old=battle.statuses.find(x=>x.target===side&&x.type===type);if(old){old.duration=Math.max(old.duration,duration);old.fresh=true;if(type==='paralysis')old.skipChance=Math.max(0,Math.min(100,Number(e.skipChance??50)));if(type==='poison'||type==='burn'){old.amount=Math.max(1,Math.floor(scaledEffectAmount(e,side)));old.amountMode=e.amountMode||'fixed';old.rawAmount=Number(e.amount)||1}}else battle.statuses.push({fresh:true,target:side,type,amount:type==='poison'||type==='burn'?Math.max(1,Math.floor(scaledEffectAmount(e,side))):Math.max(1,Number(e.amount)||1),amountMode:e.amountMode||'fixed',rawAmount:Number(e.amount)||1,skipChance:Number(e.skipChance??50),duration});return `${side==='enemy'?'敵は':''}${STATUS_NAMES[type]}状態になった！`}
+function statusApply(side,type,e){const failed=null;if(!(Number(e.amount)>0))return failed;if(Math.random()*100>=Math.max(0,Math.min(100,Number(e.inflictChance??100))))return failed;if(Math.random()*100<statusResist(side,type))return null;const duration=Math.max(1,Math.floor(Number(e.duration)||3));const old=battle.statuses.find(x=>x.target===side&&x.type===type);if(old){old.duration=Math.max(old.duration,duration);old.fresh=true;if(type==='confusion')old.amount=Math.max(1,Math.min(100,Number(e.amount)||50));if(type==='paralysis')old.skipChance=Math.max(0,Math.min(100,Number(e.skipChance??50)));if(type==='poison'||type==='burn'){old.amount=Math.max(1,Math.floor(scaledEffectAmount(e,side)));old.amountMode=e.amountMode||'fixed';old.rawAmount=Number(e.amount)||1}}else battle.statuses.push({fresh:true,target:side,type,amount:type==='poison'||type==='burn'?Math.max(1,Math.floor(scaledEffectAmount(e,side))):Math.max(1,Number(e.amount)||1),amountMode:e.amountMode||'fixed',rawAmount:Number(e.amount)||1,skipChance:Number(e.skipChance??50),duration});return `${side==='enemy'?'敵は':''}${STATUS_NAMES[type]}状態になった！`}
 function wakeOnDamage(side,amount){if(!(Number(amount)>0)||!battle?.statuses)return '';const before=battle.statuses.length;battle.statuses=battle.statuses.filter(x=>!(x.target===side&&x.type==='sleep'));return before!==battle.statuses.length?`${side==='enemy'?(battle.enemy?.name||'敵')+'は':''}目を覚ました！`:''}
 function cleanseStatus(side,e){const kinds=e.cleanseType==='all'?Object.keys(STATUS_NAMES):[e.cleanseType||'poison'];const removed=battle.statuses.filter(x=>x.target===side&&kinds.includes(x.type));battle.statuses=battle.statuses.filter(x=>!removed.includes(x));return removed.length?`${side==='enemy'?'敵の':''}${removed.map(x=>STATUS_NAMES[x.type]).join('・')}が治った！`:'解除する状態異常がない。'}
 function statusDamageMultiplier(side){return statusOn(side,'burn')?.8:1}
@@ -1327,13 +1328,20 @@ function buffEndMessage(side,stat){
  if(stat==='action_immunity')return `${subject}無効化バリアが消えた！`;
  return `${subject}${buffLabel(stat)}が元に戻った！`;
 }
-function applyEffect(e,source){if(!e||Math.random()*100>=Math.max(0,Math.min(100,Number(e.chance??100))))return null;const target=e.target==='enemy'?'enemy':'self';const type=e.type;const rawAmount=scaledEffectAmount(e,target,['stat_up','stat_down'].includes(type)?(e.stat||'atk'):null);const amount=['accuracy','stat_up','stat_down','damage_multiplier','damage_reduction','crit','armor_pierce','guest_auto_rate_up'].includes(type)?rawAmount:Math.max(0,rawAmount);if(type==='restore_item_uses'){
+function applyEffect(e,source){if(!e||Math.random()*100>=Math.max(0,Math.min(100,Number(e.chance??100))))return null;const target=e.target==='enemy'?'enemy':'self';const type=e.type;const rawAmount=scaledEffectAmount(e,target,['stat_up','stat_down'].includes(type)?(e.stat||'atk'):null);const amount=['accuracy','stat_up','stat_down','damage_multiplier','damage_reduction','crit','armor_pierce','guest_auto_rate_up'].includes(type)?rawAmount:Math.max(0,rawAmount);if(type==='shorten_buff'){let n=0;for(const b of battle.buffs)if(b.target===target&&(b.amount>0||b.stat==='action_immunity')){b.duration-=Math.floor(amount);n++;}battle.buffs=battle.buffs.filter(b=>b.duration>0);return `強化効果${n}件の時間を短縮した！`;}
+ if(['double_normal','normal_drain'].includes(type)){battle.buffs=battle.buffs.filter(b=>!(b.target==='self'&&b.stat===type));battle.buffs.push({fresh:true,target:'self',stat:type,amount,duration:Math.max(1,Number(e.duration)||1)});return '特殊効果が発動した！';}
+ if(type==='random_luck'){const roll=Math.floor(Math.random()*3);return applyEffect({...e,type:roll===0?'heal':'stat_up',amountMode:'percent',stat:roll===1?'atk':'def',chance:100},source);}
+ if(type==='restore_guest_uses'){const r=guestManualChoices().find(r=>remainingUses(r,'guest_skill')<Number(r.usesPerAdventure));if(!r)return '回復できるゲストスキルがない。';const n=Math.min(Math.floor(amount),Number(r.usesPerAdventure)-remainingUses(r,'guest_skill'));battle.uses['guest_skill:'+r.id]=remainingUses(r,'guest_skill')+n;return `${r.name}の使用回数が${n}回復した！`;}
+ if(type==='reflect_damage'){battle.buffs.push({fresh:true,target:'self',stat:type,amount:Math.min(100,amount),duration:Math.max(1,Number(e.duration)||1)});return `反射率${amount}％の効果を得た！`;}
+ if(type==='hp_cost'){const cost=Math.floor(battle.playerMaxHP*amount/100);battle.playerHP=Math.max(1,battle.playerHP-cost);return `HPを${cost}消費した！`;}
+ if(type==='restore_skill_uses'){const candidates=equippedSkillChoices().filter(r=>r.skillType!=='passive'&&r.id!==battle.selection?.id&&!(r.effects||[]).some(x=>x.type==='restore_skill_uses')&&remainingUses(r,'skill')<Number(r.usesPerAdventure||0));const r=candidates[0];if(!r)return '回復できるスキルがない。';const n=Math.min(Math.floor(amount),Number(r.usesPerAdventure)-remainingUses(r,'skill'));battle.uses['skill:'+r.id]=remainingUses(r,'skill')+n;return `${r.name}の使用回数が${n}回復した！`;}
+ if(type==='restore_item_uses'){
  const id=battle.selection?.restoreItemId,selected=id?item('items',id):null;
  if(!selected||!equippedItemIds().includes(id))return '対象アイテムが選択されていません。';
  const count=Math.max(0,Math.floor(Number(e.amount)||0));
  const key='item:'+id;battle.uses[key]=remainingUses(selected,'item')+count;
  return `${selected.name||id}の残り使用回数が${count}回増えた！`;
- }if(type==='steal_item')return stealEnemyDrop();if(type==='bonus_coins')return null;
+ }if(['last_stand','dropRateBonus','chestRateBonus','trapDisarm'].includes(type))return null;if(type==='steal_item')return stealEnemyDrop();if(type==='bonus_coins')return null;
  if(type==='guest_auto_rate_up'){
   const duration=Math.max(1,Math.floor(Number(e.duration)||1));
   const key=String(battle.currentEffectSourceId||source||'unknown');
@@ -1355,8 +1363,8 @@ function applyEffect(e,source){if(!e||Math.random()*100>=Math.max(0,Math.min(100
   const before=battle.playerHP;battle.playerHP=Math.min(battle.playerMaxHP,battle.playerHP+statusHealAmount('self',heal));
   if(turns>1)battle.regens.push({target,amount:Number(e.amount)||0,amountMode:e.amountMode||'fixed',remaining:turns-1});
   commonSE('heal');return `HPが${battle.playerHP-before}回復した。`;
- }if(type==='attack_multiplier'){
- const multiplier=Math.max(0,Number(e.amount)||0);
+ }if(type==='attack_multiplier'||type==='revenge_attack'){
+ const multiplier=Math.max(0,Number(e.amount)||0)*(type==='revenge_attack'?1+(1-battle.playerHP/battle.playerMaxHP):1);
  const attacker=target==='enemy'?'self':'enemy',defender=target;
  const atk=combatStat(attacker,'atk')*multiplier;
  const def=Math.max(0,combatStat(defender,'def')-battleBonus(attacker,'armor_pierce'));
@@ -1397,7 +1405,7 @@ function guestAutoRateBonus(){
   }
  }
  for(const b of battle.buffs||[])if(b.target==='self'&&b.stat==='guest_auto_rate_up')amount+=Number(b.amount)||0;
- return amount;
+ return amount+itemPassiveAmount('guest_auto_rate_up')+conditionalPassiveBonus('self','guest_auto_rate_up');
 }
 function processGuestAutoEffects(row,trigger,source){
  const messages=[];
@@ -1420,7 +1428,7 @@ function weaponSkillLevel(spec,weaponLv){
 }
 function weaponSkillChoices(){return equippedEquipmentIds().flatMap(id=>{const weapon=item('equipment',id),lv=ownedLevel('equipment',id);return (weapon?.weaponSkills||[]).map(x=>{const skillLv=weaponSkillLevel(x,lv);if(!skillLv)return null;const raw=catalog.skills?.find(s=>s.id===x.skillId);if(!raw)return null;const level=raw.levels?.[skillLv]||raw.levels?.[String(skillLv)]||{};return {...raw,...level,effects:Array.isArray(level.effects)?level.effects:raw.effects,id:'weapon-'+id+'-'+raw.id,name:raw.name,rank:raw.rank,weaponSkill:true,weaponName:weapon.name,skillLevel:skillLv}}).filter(Boolean)})}
 function equippedSkillChoices(){return state.equipped.skills.map(id=>item('skills',id)).filter(Boolean)}
-function skillIsAttack(row){return [...(row?.effects||[]),...(row?.randomEffectGroups||[]).flatMap(g=>(g.options||[]).map(o=>o.effect).filter(Boolean))].some(e=>(e.trigger||'on_use')==='on_use'&&['damage','attack_multiplier','extra_attack','lifesteal'].includes(e.type)&&e.target!=='self')}
+function skillIsAttack(row){return [...(row?.effects||[]),...(row?.randomEffectGroups||[]).flatMap(g=>(g.options||[]).map(o=>o.effect).filter(Boolean))].some(e=>(e.trigger||'on_use')==='on_use'&&['damage','attack_multiplier','revenge_attack','extra_attack','lifesteal'].includes(e.type)&&e.target!=='self')}
 function skillCriticalDamage(damage,side='self'){
  const rate=Math.max(0,Math.min(1,.05+((side==='self'?equipmentCriticalRateBonus():0)+battleBonus(side,'crit'))/100));
  if(damage>0&&Math.random()<rate){logBattle(side==='enemy'?'敵の会心の一撃！':'会心の一撃！');return Math.ceil(damage*1.5)}
@@ -1431,8 +1439,38 @@ function accuracyBonus(side){if(side==='enemy')return Number(battle.enemy.accura
 function hitCheck(rate){return Math.random()*100<Math.max(0,Math.min(100,rate))}
 function remainingUses(row,kind){const key=kind+':'+row.id;return battle.uses[key]??Math.max(0,Math.floor(Number(row.usesPerAdventure??1)))}
 function consumeUse(row,kind){const key=kind+':'+row.id;battle.uses[key]=remainingUses(row,kind)-1}
-function combatStat(side,stat){const base=side==='enemy'?battle['enemy'+stat.toUpperCase()]:effective(stat);return Math.max(0,base+battle.buffs.filter(b=>b.target===side&&b.stat===stat).reduce((sum,b)=>sum+b.amount,0))}
-function battleBonus(side,stat){return battle.buffs.filter(b=>b.target===side&&b.stat===stat).reduce((sum,b)=>sum+b.amount,0)}
+// Continuous skill modifiers: never inserted into timed buffs or saved state.
+function conditionalPassiveEntries(){
+ if(!battle||battle.ended)return [];
+ const entries=[];
+ for(const row of [...equippedSkillChoices(),...weaponSkillChoices(),...equippedItemIds().map(id=>({...item('items',id),skillType:'passive'}))]){
+  if(row.skillType!=='passive')continue;
+  for(const [index,e] of (row.effects||[]).entries()){
+   if(e.trigger!=='conditional_passive'||e.target==='enemy')continue;
+   const stat=e.type==='stat_up'?e.stat:e.type;
+   if(!['atk','def','spd','accuracy','crit','damage_multiplier','damage_reduction','armor_pierce','guest_auto_rate_up'].includes(stat))continue;
+   const hp=e.conditionSide==='enemy'?battle.enemyHP:battle.playerHP;
+   const max=e.conditionSide==='enemy'?battle.enemyMaxHP:battle.playerMaxHP;
+   const threshold=Number(e.hpThreshold??30);
+   if(!(max>0&&hp>0&&Number.isFinite(threshold)&&threshold>=0&&threshold<=100))continue;
+   if(!(e.hpComparison==='gte'?hp*100>=max*threshold:hp*100<=max*threshold))continue;
+   const amount=e.type==='stat_up'?scaledEffectAmount(e,'self',stat):Number(e.amount)||0;
+   entries.push({key:row.id+':'+index,name:row.name,stat,amount});
+  }
+ }
+ return entries;
+}
+function conditionalPassiveBonus(side,stat){return side==='self'?conditionalPassiveEntries().filter(e=>e.stat===stat).reduce((sum,e)=>sum+e.amount,0):0}
+function syncConditionalPassiveLogs(){
+ if(!battle||battle.ended)return;
+ const next=new Map(conditionalPassiveEntries().map(e=>[e.key,e.name]));
+ const prev=battle.conditionalPassiveActive||new Map();
+ battle.conditionalPassiveActive=next;
+ for(const [key,name] of next)if(!prev.has(key))logBattle(`${name}：条件付き効果が発動！`);
+ for(const [key,name] of prev)if(!next.has(key))logBattle(`${name}：条件付き効果が解除された。`);
+}
+function combatStat(side,stat){const base=side==='enemy'?battle['enemy'+stat.toUpperCase()]:effective(stat);return Math.max(0,base+battleBonus(side,stat))}
+function battleBonus(side,stat){return battle.buffs.filter(b=>b.target===side&&b.stat===stat).reduce((sum,b)=>sum+b.amount,0)+conditionalPassiveBonus(side,stat)}
 // Stage 77 continuation: action-type immunity. Charges are consumed per incoming action,
 // not per turn, so speed-based double actions and turn order are handled consistently.
 function immunityKind(type){return type==='attack'?'attack':'skill'}
@@ -1448,11 +1486,12 @@ function adjustedDamage(raw,attacker,defender){let d=Math.max(0,Number(raw)||0);
 // HP0で発動する装備中アイテム。冒険内の使用回数を消費する（所持品は消えない）。
 function tryAutoRescue(){
  if(!battle||battle.ended||battle.playerHP>0)return false;
+ for(const row of equippedSkillChoices()){if(row.skillType!=='passive'||!row.effects?.some(e=>e.type==='last_stand')||remainingUses({...row,usesPerAdventure:1},'skill')<=0)continue;consumeUse({...row,usesPerAdventure:1},'skill');battle.playerHP=1;logBattle(`${row.name}：HP1で踏みとどまった！`);return true;}
  const rows=equippedItemIds().map(id=>item('items',id)).filter(Boolean);
  for(const kind of ['substitute','revive']){
   for(const row of rows){if(row.autoRescue!==kind||remainingUses(row,'item')<=0)continue;
    consumeUse(row,'item');
-   const heal=Math.max(1,Math.floor(Number(row.rescueHp)||1));
+   const heal=Math.max(1,Math.floor(row.rescueHpMode==='percent'?battle.playerMaxHP*(Number(row.rescueHp)||1)/100:Number(row.rescueHp)||1));
    battle.playerHP=Math.min(battle.playerMaxHP,kind==='substitute'?heal:heal);
    logBattle(kind==='substitute'?`${row.name}が身代わりになった！ HP${battle.playerHP}で踏みとどまった！`:`${row.name}が自動発動！ HP${battle.playerHP}で復活した！`);
    return true;
@@ -1468,6 +1507,7 @@ function endCheck(){
   if(!tryAutoRescue()){endBattle(false);return true}
  }
  if(battle.enemyHP<=0){endBattle(true);return true}
+ syncConditionalPassiveLogs();
  return false;
 }
 function tickRegens(target){
@@ -1491,7 +1531,7 @@ function tickRegens(target){
 }
 function tickStatuses(target){const msg=[];for(const x of [...battle.statuses]){if(x.target!==target)continue;if(x.type==='poison'||x.type==='burn'){const tickAmount=x.amountMode==='percent'?Math.max(1,Math.floor((target==='enemy'?battle.enemyMaxHP:battle.playerMaxHP)*Math.max(0,Number(x.rawAmount)||0)/100)):x.amount;if(target==='enemy')battle.enemyHP=Math.max(0,battle.enemyHP-tickAmount);else battle.playerHP=Math.max(0,battle.playerHP-tickAmount);commonSE(x.type==='poison'?'poisonTick':'burnTick');msg.push(`${target==='enemy'?'敵は':''}${STATUS_NAMES[x.type]}で${tickAmount}ダメージ。`)}if(x.fresh){x.fresh=false;continue}x.duration--;if(x.duration<=0){battle.statuses.splice(battle.statuses.indexOf(x),1);msg.push(`${target==='enemy'?'敵の':''}${STATUS_NAMES[x.type]}が切れた。`)}}for(const b of [...battle.buffs]){if(b.target!==target)continue;if(b.fresh){b.fresh=false;continue}b.duration--;if(b.duration<=0){battle.buffs.splice(battle.buffs.indexOf(b),1);msg.push(buffEndMessage(target,b.stat))}}return msg}
 async function pauseBattle(ms){drawBattle();await sleep(ms)}
-async function doPlayerAction(action,first){if(action==='defend'){commonSE('defend');battle.guard=true;logBattle('防御した。');return}if(action==='item'||action==='skill'||action==='guest_skill'||action==='weapon_skill'){const row=battle.selection;if(!row)return;if(battle.extraTurnGranted?.p&&onlyExtraTurn(row)){logBattle('このターンは追加行動を再発動できない！');return}if(action!=='item'&&statusOn('self','silence')){logBattle('沈黙していてスキルを使えない！');return}commonSE('skill');randomVoice(action==='item'?'item':'skill');if(action==='guest_skill')playGuestSkillVoice(row.guestId,'manual');playSE(actionSE(action,row),row.seVolume??100);logBattle(`${row.name||row.id}を使用！`);await pauseBattle(BATTLE_DELAY.startup);const successRate=Math.max(0,Math.min(100,Number(row.successRate??100)+(skillIsAttack(row)?accuracyBonus('self')+statusHitPenalty('self')+(row.weaponSkill?Number(row.accuracyBonus||0):0):0)));const succeeded=battle.preemptiveEffects?battle.preemptiveSuccess:Math.random()*100<successRate;const blocked=succeeded&&skillIsAttack(row)&&blockIncoming('enemy','skill');const msgs=succeeded&&!blocked?[...processEffects(row,'on_use',row.name||row.id),...randomSkillEffects(row,row.name||row.id)]:[];consumeUse(row,action);battle.preemptiveEffects=null;delete battle.preemptiveSuccess;const successText=blocked?'敵はスキルを無効化した！':action==='guest_skill'&&row.successMessage?guestMessage(row.successMessage,row.guestName,row.name,msgs.join(' ')):(msgs.join(' ')||'効果が発動した。');const failText=action==='guest_skill'&&row.failureMessage?guestMessage(row.failureMessage,row.guestName,row.name):`${row.name||row.id}は失敗した！`;if(!succeeded)commonSE('skillFail');logBattle(succeeded?successText:failText);endCheck();return}commonSE('attack');randomVoice('attack');playSE(actionSE('attack'),item('equipment',equippedEquipmentIds().find(id=>{const w=item('equipment',id);return w?.attackSe||w?.se}))?.seVolume??100);logBattle('攻撃！');await pauseBattle(BATTLE_DELAY.startup);playerAttack();if(battle.ended)return;for(const id of equippedEquipmentIds()){const effects=processEffects(item('equipment',id),'on_attack','装備',true);effects.forEach(logBattle);}if(!endCheck())doGuestReactiveEffects('on_attack');endCheck()}
+async function doPlayerAction(action,first){if(action==='defend'){commonSE('defend');battle.guard=true;logBattle('防御した。');return}if(action==='item'||action==='skill'||action==='guest_skill'||action==='weapon_skill'){const row=battle.selection;if(!row)return;if(battle.extraTurnGranted?.p&&onlyExtraTurn(row)){logBattle('このターンは追加行動を再発動できない！');return}if(action!=='item'&&statusOn('self','silence')){logBattle('沈黙していてスキルを使えない！');return}commonSE('skill');randomVoice(action==='item'?'item':'skill');if(action==='guest_skill')playGuestSkillVoice(row.guestId,'manual');playSE(actionSE(action,row),row.seVolume??100);logBattle(`${row.name||row.id}を使用！`);await pauseBattle(BATTLE_DELAY.startup);const successRate=Math.max(0,Math.min(100,Number(row.successRate??100)+(skillIsAttack(row)?accuracyBonus('self')+statusHitPenalty('self')+(row.weaponSkill?Number(row.accuracyBonus||0):0):0)));const succeeded=battle.preemptiveEffects?battle.preemptiveSuccess:Math.random()*100<successRate;const blocked=succeeded&&skillIsAttack(row)&&blockIncoming('enemy','skill');const msgs=succeeded&&!blocked?[...processEffects(row,'on_use',row.name||row.id),...randomSkillEffects(row,row.name||row.id)]:[];consumeUse(row,action);battle.preemptiveEffects=null;delete battle.preemptiveSuccess;const successText=blocked?'敵はスキルを無効化した！':action==='guest_skill'&&row.successMessage?guestMessage(row.successMessage,row.guestName,row.name,msgs.join(' ')):(msgs.join(' ')||'効果が発動した。');const failText=action==='guest_skill'&&row.failureMessage?guestMessage(row.failureMessage,row.guestName,row.name):`${row.name||row.id}は失敗した！`;if(!succeeded)commonSE('skillFail');logBattle(succeeded?successText:failText);endCheck();return}commonSE('attack');randomVoice('attack');playSE(actionSE('attack'),item('equipment',equippedEquipmentIds().find(id=>{const w=item('equipment',id);return w?.attackSe||w?.se}))?.seVolume??100);logBattle('攻撃！');await pauseBattle(BATTLE_DELAY.startup);playerAttack();if(!battle.ended&&battleBonus('self','double_normal')>0)playerAttack();if(battle.ended)return;for(const id of equippedEquipmentIds()){const effects=processEffects(item('equipment',id),'on_attack','装備',true);effects.forEach(logBattle);}if(!endCheck())doGuestReactiveEffects('on_attack');endCheck()}
 // Stage 57: fixed / periodic enemy action scheduler. One enemy action = one turn.
 function scheduledEnemyMove(){
  const turn=battle.enemyTurn; if(battle.enemyScheduledThisRound)return {move:enemyMove(),preparing:false};battle.enemyScheduledThisRound=true;
@@ -1508,11 +1548,11 @@ function scheduledEnemyMove(){
  }
  return {move:enemyMove(),preparing:false};
 }
-function enemyMove(){const moves=Array.isArray(battle.enemy.actions)?battle.enemy.actions.filter(x=>x&&['attack','guard','heal','poison','paralysis','burn','blind','silence','curse','sleep','skill','steal_coins','escape','force_end'].includes(x.type)&&Number(x.weight??1)>0):[];if(!moves.length)return {type:'attack'};const total=moves.reduce((n,x)=>n+Number(x.weight??1),0);let roll=Math.random()*total;for(const move of moves){roll-=Number(move.weight??1);if(roll<0)return move}return moves[moves.length-1]}
+function enemyMove(){const moves=Array.isArray(battle.enemy.actions)?battle.enemy.actions.filter(x=>x&&['attack','guard','heal','poison','paralysis','burn','blind','silence','curse','sleep','confusion','skill','steal_coins','escape','force_end'].includes(x.type)&&Number(x.weight??1)>0):[];if(!moves.length)return {type:'attack'};const total=moves.reduce((n,x)=>n+Number(x.weight??1),0);let roll=Math.random()*total;for(const move of moves){roll-=Number(move.weight??1);if(roll<0)return move}return moves[moves.length-1]}
 async function enemySkill(move,name){
- const skill=item('skills',move.skillId);if(!skill){logBattle(`${name}は技を繰り出そうとしたが失敗した！`);return}
- const attack=skillIsAttack(skill),chance=Math.max(0,Math.min(100,Number(skill.successRate??100)+(attack?accuracyBonus('enemy')+statusHitPenalty('enemy'):0)));
- if(statusOn('enemy','silence')){logBattle(`${name}は沈黙していてスキルを使えない！`);return}if(Math.random()*100>=chance){logBattle(skill.failureMessage||`${skill.name}は失敗した！`);return}
+ const skill=catalog.skills?.find(x=>x.id===move.skillId);if(!skill){logBattle(`${name}は技を繰り出そうとしたが失敗した！`);return}
+ const attack=[...(skill.effects||[]),...(skill.randomEffectGroups||[]).flatMap(g=>(g.options||[]).map(o=>o.effect).filter(Boolean))].some(e=>(e.trigger||'on_use')==='on_use'&&['damage','attack_multiplier','extra_attack','lifesteal'].includes(e.type)&&e.target!=='enemy'),chance=Math.max(0,Math.min(100,Number(skill.successRate??100)+(attack?accuracyBonus('enemy')+statusHitPenalty('enemy'):0)));
+ if(statusOn('enemy','silence')){logBattle(`${name}は沈黙していてスキルを使えない！`);return}if(Math.random()*100>=chance){commonSE('skillFail');logBattle(skill.failureMessage||`${skill.name}は失敗した！`);return}
  const messages=[];
  if(attack&&blockIncoming('self','skill'))return;
  function executeEnemyEffect(effect){if((effect.trigger||'on_use')!=='on_use'||Math.random()*100>=Number(effect.chance??100))return null;
@@ -1548,10 +1588,10 @@ async function enemySkill(move,name){
   else if(effect.type==='damage'||effect.type==='extra_attack'||effect.type==='lifesteal'){
    const base=Math.max(0,scaledEffectAmount(effect,target==='enemy'?'enemy':'self'));let damage=effect.type==='extra_attack'?battleDamage(combatStat('enemy','atk'),combatStat('self','def')):base;
    damage=adjustedDamage(Math.floor(damage),'enemy','self');damage=skillCriticalDamage(damage,'enemy');if(battle.guard)damage=Math.ceil(damage/2);
-   battle.playerHP=Math.max(0,battle.playerHP-damage);const wake=wakeOnDamage('self',damage);if(wake)messages.push(wake);messages.push(`前田ノカに${damage}ダメージ！`);
-   if(effect.type==='lifesteal')battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+damage);
-  }else if(effect.type==='heal'){const n=Math.max(0,scaledEffectAmount(effect,'enemy'));battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+statusHealAmount('enemy',n));messages.push(`${name}はHPを回復した！`)}
-  else if(STATUS_NAMES[effect.type]){{const statusMessage=statusApply(target==='enemy'?'enemy':'self',effect.type,effect);if(statusMessage)messages.push(statusMessage)}}else if(effect.type==='cleanse'){messages.push(cleanseStatus(target==='enemy'?'enemy':'self',effect))}
+   battle.playerHP=Math.max(0,battle.playerHP-damage);if(damage>0)commonSE('damage');const wake=wakeOnDamage('self',damage);if(wake)messages.push(wake);messages.push(`前田ノカに${damage}ダメージ！`);
+   if(effect.type==='lifesteal'){battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+damage);commonSE('heal');}
+  }else if(effect.type==='heal'){const n=Math.max(0,scaledEffectAmount(effect,'enemy'));battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+statusHealAmount('enemy',n));commonSE('heal');messages.push(`${name}はHPを回復した！`)}
+  else if(STATUS_NAMES[effect.type]){{const statusMessage=statusApply(target==='enemy'?'enemy':'self',effect.type,effect);if(statusMessage){commonSE(effect.type);messages.push(statusMessage)}}}else if(effect.type==='cleanse'){commonSE('cleanse');messages.push(cleanseStatus(target==='enemy'?'enemy':'self',effect))}
   else if(effect.type==='stat_up'||effect.type==='stat_down'||effect.type==='accuracy'){const stat=effect.type==='accuracy'?'accuracy':effect.stat||'atk';if(!['atk','def','spd','accuracy'].includes(stat))return null;const direction=effect.type==='stat_down'?-1:1;const amount=(direction<0?-Math.abs(scaledEffectAmount(effect,target==='enemy'?'enemy':'self',stat)):scaledEffectAmount(effect,target==='enemy'?'enemy':'self',stat));battle.buffs.push({fresh:true,target:target==='enemy'?'enemy':'self',stat,amount,duration:Math.max(1,Number(effect.duration)||1)});messages.push(buffStartMessage(target,stat,amount))}
  return messages.length>before?messages.slice(before).join(' '):null;
  }
@@ -1559,11 +1599,11 @@ async function enemySkill(move,name){
  randomSkillEffects(skill,name,executeEnemyEffect);
  const template=skill.successMessage||'';logBattle(template?template.replaceAll('{skill}',skill.name).replaceAll('{effects}',messages.join(' ')).replaceAll('{guest}',name):`${name}の${skill.name}！ ${messages.join(' ')||'効果が発動した。'}`);
 }
-async function doEnemyAction(){const {move,preparing}=scheduledEnemyMove();const name=battle.enemy.name||'敵';if(checkSpecialBattleEnd('enemy'))return;if(preparing){logBattle(move.warning);await pauseBattle(Math.max(700,BATTLE_DELAY.result));return}// Action-specific voice: play once when the actual action starts, not during preparation.
+async function doEnemyAction(){const {move,preparing}=scheduledEnemyMove();const name=battle.enemy.name||'敵';if(checkSpecialBattleEnd('enemy'))return;if(preparing){logBattle(move.warning);playSE(move.prepareSe,Math.max(0,Math.min(100,Number(move.prepareSeVolume??100))));await pauseBattle(Math.max(700,BATTLE_DELAY.result));return}// Action-specific voice: play once when the actual action starts, not during preparation.
  if(typeof move.voice==='string'&&/^assets\/voices\/[\w./-]+\.mp3$/i.test(move.voice)){
   try{cqPlayVoice(new Audio(move.voice),Math.max(0,Math.min(100,Number(move.voiceVolume??100)))/100)}catch(e){console.warn('Enemy action voice could not start',e)}
  }
- const enemyUsedSkill=move.type==='skill'?item('skills',move.skillId):null;const enemyActionSe=enemyUsedSkill?(enemyUsedSkill.useSe||enemyUsedSkill.se||actionSE('enemy',battle.enemy,move)):actionSE('enemy',battle.enemy,move);const enemyActionSeVolume=enemyUsedSkill&&((enemyUsedSkill.useSe||enemyUsedSkill.se))?enemyUsedSkill.seVolume??100:move?.seVolume??battle.enemy?.seVolume??100;playSE(enemyActionSe,enemyActionSeVolume);logBattle(`${name}の行動！`);await pauseBattle(BATTLE_DELAY.startup);const hpBefore=battle.playerHP;if(move.type==='skill')await enemySkill(move,name);else if(move.type==='steal_coins'){logBattle(stealBattleCoins(move))}else if(move.type==='escape'){specialBattleEnd('escape',move)}else if(move.type==='force_end'){specialBattleEnd('special',move)}else if(move.type==='guard'){battle.enemyGuard=true;logBattle(`${name}は身を守った！`)}else if(move.type==='heal'){const n=Math.max(0,Math.floor(Number(move.amount)||0));const before=battle.enemyHP;battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+statusHealAmount('enemy',n));logBattle(`${name}はHPを${battle.enemyHP-before}回復した！`)}else if(STATUS_NAMES[move.type]){const msg=applyEffect({type:move.type,target:'self',amount:move.amount??1,duration:move.duration??3,chance:100,skipChance:move.skipChance??50},name);if(msg)logBattle(`${name}の特殊攻撃！ ${msg}`)}else{enemyAttack()}if(!battle.ended&&battle.playerHP<hpBefore){for(const id of equippedEquipmentIds()){const armor=item('equipment',id);processEffects(armor,'on_hit',armor?.name||'装備',true).forEach(logBattle);if(endCheck())break;}if(!battle.ended)doGuestReactiveEffects('on_hit');}endCheck()}
+ const enemyUsedSkill=move.type==='skill'?catalog.skills?.find(x=>x.id===move.skillId):null;const enemyActionSe=enemyUsedSkill?(enemyUsedSkill.useSe||enemyUsedSkill.se||actionSE('enemy',battle.enemy,move)):actionSE('enemy',battle.enemy,move);const enemyActionSeVolume=enemyUsedSkill&&((enemyUsedSkill.useSe||enemyUsedSkill.se))?enemyUsedSkill.seVolume??100:move?.seVolume??battle.enemy?.seVolume??100;if(enemyUsedSkill&&!enemyActionSe)commonSE('skill');playSE(enemyActionSe,enemyActionSeVolume);logBattle(`${name}の行動！`);await pauseBattle(BATTLE_DELAY.startup);const hpBefore=battle.playerHP;if(move.type==='skill')await enemySkill(move,name);else if(move.type==='steal_coins'){logBattle(stealBattleCoins(move))}else if(move.type==='escape'){specialBattleEnd('escape',move)}else if(move.type==='force_end'){specialBattleEnd('special',move)}else if(move.type==='guard'){battle.enemyGuard=true;logBattle(`${name}は身を守った！`)}else if(move.type==='heal'){const n=Math.max(0,Math.floor(Number(move.amount)||0));const before=battle.enemyHP;battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+statusHealAmount('enemy',n));logBattle(`${name}はHPを${battle.enemyHP-before}回復した！`)}else if(STATUS_NAMES[move.type]){const msg=applyEffect({type:move.type,target:'self',amount:move.amount??1,duration:move.duration??3,chance:100,skipChance:move.skipChance??50},name);if(msg)logBattle(`${name}の特殊攻撃！ ${msg}`)}else{enemyAttack()}if(!battle.ended&&battle.playerHP<hpBefore){const reflected=Math.floor((hpBefore-battle.playerHP)*Math.min(100,Math.max(0,battleBonus('self','reflect_damage')))/100);if(reflected>0){battle.enemyHP=Math.max(0,battle.enemyHP-reflected);flashEnemy();logBattle(`${reflected}ダメージを反射した！`);}for(const id of equippedEquipmentIds()){const armor=item('equipment',id);processEffects(armor,'on_hit',armor?.name||'装備',true).forEach(logBattle);if(endCheck())break;}if(!battle.ended)doGuestReactiveEffects('on_hit');}endCheck()}
 // ゲストのターン開始時自動効果。Lv別の効果は item() で解決済み。
 function doGuestReactiveEffects(trigger){
  if(!battle||battle.ended)return;
@@ -1662,7 +1702,7 @@ function endBattle(win){
   auto();drawBattle();
  }else{logBattle(win?'勝利！ （単独戦闘テスト）':'敗北… （単独戦闘テスト）');drawBattle()}
 }
-function playerAttack(){if(blockIncoming('enemy','attack'))return;if(!hitCheck(100+accuracyBonus('self')+statusHitPenalty('self'))){logBattle('攻撃は外れた！');return}let d=battleDamage(combatStat('self','atk'),Math.max(0,combatStat('enemy','def')-battleBonus('self','armor_pierce')));d=adjustedDamage(d,'self','enemy');if(Math.random()<Math.max(0,Math.min(1,.05+(equipmentCriticalRateBonus()+battleBonus('self','crit'))/100))&&d>0){d=Math.ceil(d*1.5);logBattle('会心の一撃！')}if(battle.enemyGuard)d=Math.ceil(d/2);battle.enemyGuard=false;battle.enemyHP=Math.max(0,battle.enemyHP-d);if(d>0){const wake=wakeOnDamage('enemy',d);if(wake)logBattle(wake)}// 武器の攻撃SEとは別チャンネルで、命中してダメージを与えた際の共通SEも再生する。
+function playerAttack(){if(blockIncoming('enemy','attack'))return;if(!hitCheck(100+accuracyBonus('self')+statusHitPenalty('self'))){logBattle('攻撃は外れた！');return}let d=battleDamage(combatStat('self','atk'),Math.max(0,combatStat('enemy','def')-battleBonus('self','armor_pierce')));d=adjustedDamage(d,'self','enemy');if(Math.random()<Math.max(0,Math.min(1,.05+(equipmentCriticalRateBonus()+battleBonus('self','crit'))/100))&&d>0){d=Math.ceil(d*1.5);logBattle('会心の一撃！')}if(battle.enemyGuard)d=Math.ceil(d/2);battle.enemyGuard=false;const dealt=Math.min(battle.enemyHP,d);battle.enemyHP=Math.max(0,battle.enemyHP-d);const drain=Math.floor(dealt*Math.min(100,Math.max(0,battleBonus('self','normal_drain')))/100);if(drain>0){const before=battle.playerHP;battle.playerHP=Math.min(battle.playerMaxHP,battle.playerHP+statusHealAmount('self',drain));logBattle(`HPを${battle.playerHP-before}吸収した！`);}if(d>0){const wake=wakeOnDamage('enemy',d);if(wake)logBattle(wake)}// 武器の攻撃SEとは別チャンネルで、命中してダメージを与えた際の共通SEも再生する。
 if(d>0)commonSE('damage');flashEnemy();logBattle(`攻撃！ ${d}ダメージ。`);if(battle.enemyHP===0)endBattle(true)}
 function enemyAttack(){if(blockIncoming('self','attack'))return;if(!hitCheck(Number(battle.enemy.accuracy??100)+accuracyBonus('enemy')+statusHitPenalty('enemy'))){logBattle(`${battle.enemy.name||'敵'}の攻撃は外れた！`);return}let d=battleDamage(combatStat('enemy','atk'),Math.max(0,combatStat('self','def')-battleBonus('enemy','armor_pierce')));d=adjustedDamage(d,'enemy','self');if(Math.random()<(.05+battleBonus('enemy','crit')/100)&&d>0){d=Math.ceil(d*1.5);logBattle('敵の会心の一撃！')}if(battle.guard)d=Math.ceil(d/2);battle.playerHP=Math.max(0,battle.playerHP-d);if(d>0){const wake=wakeOnDamage('self',d);if(wake)logBattle(wake)}if(d>0)commonSE('damage');logBattle(`${battle.enemy.name||'敵'}の攻撃！ ${d}ダメージ。`);if(battle.playerHP===0&&!tryAutoRescue())endBattle(false)}
 // コマンド選択時点で受け身系効果を有効化する（後攻でも先攻の攻撃に間に合う）。
@@ -1732,7 +1772,11 @@ async function takeTurn(action){
    const paralysis=battle.statuses.find(x=>x.target===(who==='p'?'self':'enemy')&&x.type==='paralysis');
    if(sleeping){logBattle(`${who==='p'?'前田ノカ':(battle.enemy?.name||'敵')}は眠っていて動けない！`);if(who==='p')acted=true;}
    else if(paralysis&&Math.random()*100<paralysis.skipChance){logBattle(`${who==='p'?'前田ノカ':'敵'}は麻痺で動けない！`);if(who==='p')acted=true;}
-   else if(who==='p'){
+   else if(statusOn(who==='p'?'self':'enemy','confusion')&&Math.random()*100<Math.min(100,battle.statuses.find(x=>x.target===(who==='p'?'self':'enemy')&&x.type==='confusion').amount)){
+    const side=who==='p'?'self':'enemy';const damage=battleDamage(combatStat(side,'atk'),combatStat(side,'def'));
+    if(who==='p'){acted=true;battle.playerHP=Math.max(0,battle.playerHP-damage);}else{battle.enemyHP=Math.max(0,battle.enemyHP-damage);if(damage)flashEnemy();}
+    if(commonAssets.se?.confusionSelfAttack?.path)commonSE('confusionSelfAttack');else if(damage)commonSE('damage');logBattle(`${who==='p'?'前田ノカ':battle.enemy.name||'敵'}は混乱して自分を攻撃した！ ${damage}ダメージ！`);
+   }else if(who==='p'){
     if(acted){battle.pendingOrder.unshift('p');break;}
     acted=true;
     await doPlayerAction(action);
@@ -1812,10 +1856,10 @@ function treasureEvent(step,progress){
  const close=()=>shade.remove();
  const skip=()=>{close();progress.skippedTreasure=true;progress.index=item('events',progress.id)?.steps?.length||0;notice('宝箱を開けずに先へ進んだ。',1800);auto();advanceEvent()};
  const open=(key)=>{close();if(key)spendEventItem(key);commonSE('chestOpen');notice(step.openText||'宝箱を開けた！',1300);
-  const sources=[['equipment',equippedEquipmentIds()],['items',equippedItemIds()],['guests',equippedGuestIds()]];let disarm=0,resist=0;for(const [kind,ids] of sources)for(const id of ids){const row=kind==='guests'?guestStats(item(kind,id)):item(kind,id);disarm+=Number(row?.trapDisarm)||0;resist+=Number(row?.trapResist)||0}
+  const sources=[['equipment',equippedEquipmentIds()],['items',equippedItemIds()],['guests',equippedGuestIds()]];let disarm=equippedSkillChoices().filter(r=>r.skillType==='passive').flatMap(r=>r.effects||[]).filter(e=>e.type==='trapDisarm'&&e.trigger==='passive').reduce((n,e)=>n+(Number(e.amount)||0),0),resist=0;for(const [kind,ids] of sources)for(const id of ids){const row=kind==='guests'?guestStats(item(kind,id)):item(kind,id);disarm+=Number(row?.trapDisarm)||0;resist+=Number(row?.trapResist)||0}
   const chance=Math.max(0,Math.min(100,disarm-Math.max(0,Number(step.trapDifficulty)||0)));
   const trap=Number(step.trapChance)>0;
-  if(trap&&Math.random()*100<chance)notice('宝箱の罠を解除した！');else if(trap&&Math.random()*100<Math.max(0,Math.min(100,Number(step.trapChance)||0))){commonSE('chestTrap');if(Math.random()*100<Math.min(100,resist))notice('罠耐性で被害を防いだ！');else{const damage=Math.max(0,Math.floor(Number(step.trapDamage)||0));if(state.adventure){state.adventure.pendingTrapDamage=safeCount(state.adventure.pendingTrapDamage)+damage;notice(`罠が発動！ 次の戦闘開始時に${damage}ダメージを受けた状態になる。`)}else{notice('罠が発動！！　ダメージ！')}}}
+  if(trap&&Math.random()*100<chance)notice('宝箱の罠を解除した！');else if(trap&&Math.random()*100<Math.max(0,Math.min(100,Number(step.trapChance)||0))){commonSE('chestTrap');if(Math.random()*100<Math.min(100,resist))notice('罠耐性で被害を防いだ！');else{const damage=Math.max(0,Math.floor((Number(step.trapDamage)||0)*(1-Math.min(100,Math.max(0,itemPassiveAmount("trap_damage_cut")))/100)));if(state.adventure){state.adventure.pendingTrapDamage=safeCount(state.adventure.pendingTrapDamage)+damage;notice(`罠が発動！ 次の戦闘開始時に${damage}ダメージを受けた状態になる。`)}else{notice('罠が発動！！　ダメージ！')}}}
   const proceed=()=>{if(Number.isInteger(step.onSuccess))progress.index=step.onSuccess;auto();advanceEvent()};if(Array.isArray(step.rewards)&&step.rewards.length)eventRandomReward(step,proceed);else proceed()};
  if(!rank)button('開ける',()=>open(null));else if(keys.length===1)button('鍵を使って開ける',()=>open(keys[0]));else for(const key of keys)button(key.name+'で開ける',()=>open(key));
  button('見送る',skip);$('stage').append(shade);commonSE('chestFound');randomVoice('chest');return false;

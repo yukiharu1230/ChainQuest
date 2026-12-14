@@ -398,7 +398,23 @@
       }
     },
     "difficultyAreaOverrides": {},
-    "chestEvents": []
+    "chestEvents": [
+      {
+        "eventId": "V139",
+        "weight": 5,
+        "difficulties": [
+          "EASY",
+          "NORMAL"
+        ]
+      },
+      {
+        "eventId": "V117",
+        "weight": 5,
+        "difficulties": [
+          "HARD"
+        ]
+      }
+    ]
   },
   {
     "id": "C005",
@@ -505,14 +521,44 @@
       "HARD": "復活した妖怪王を討伐せよ！"
     },
     "firstClearRewards": {
-      "EASY": {},
-      "NORMAL": {},
-      "HARD": {}
+      "EASY": {
+        "coins": 6,
+        "medicine": 2,
+        "equipment": [
+          "S067"
+        ]
+      },
+      "NORMAL": {
+        "coins": 7,
+        "medicine": 2,
+        "equipment": [
+          "S068"
+        ]
+      },
+      "HARD": {
+        "coins": 10,
+        "medicine": 5,
+        "equipment": [
+          "S069"
+        ],
+        "guests": [
+          "G013"
+        ]
+      }
     },
     "repeatClearRewards": {
-      "EASY": {},
-      "NORMAL": {},
-      "HARD": {}
+      "EASY": {
+        "coins": 4,
+        "medicine": 2
+      },
+      "NORMAL": {
+        "coins": 4,
+        "medicine": 2
+      },
+      "HARD": {
+        "coins": 7,
+        "medicine": 3
+      }
     },
     "difficultyAreas": {
       "EASY": [
@@ -632,20 +678,169 @@
     },
     "commonEventPools": {
       "EASY": {
-        "emptyWeight": 0,
-        "candidates": []
+        "emptyWeight": 10,
+        "candidates": [
+          {
+            "kind": "enemy",
+            "enemyId": "E076",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E077",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E078",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E079",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E080",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E081",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E082",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E083",
+            "weight": 10
+          }
+        ]
       },
       "NORMAL": {
-        "emptyWeight": 0,
-        "candidates": []
+        "emptyWeight": 10,
+        "candidates": [
+          {
+            "kind": "enemy",
+            "enemyId": "E076",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E077",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E078",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E079",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E080",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E081",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E082",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E083",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E084",
+            "weight": 10
+          }
+        ]
       },
       "HARD": {
-        "emptyWeight": 0,
-        "candidates": []
+        "emptyWeight": 10,
+        "candidates": [
+          {
+            "kind": "enemy",
+            "enemyId": "E076",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E077",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E078",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E079",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E080",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E081",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E082",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E083",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E084",
+            "weight": 10
+          }
+        ]
       }
     },
     "difficultyAreaOverrides": {},
-    "chestEvents": []
+    "chestEvents": [
+      {
+        "eventId": "V144",
+        "weight": 5,
+        "difficulties": [
+          "EASY",
+          "NORMAL"
+        ]
+      },
+      {
+        "eventId": "V145",
+        "weight": 5,
+        "difficulties": [
+          "HARD"
+        ]
+      }
+    ]
   },
   {
     "id": "C001",
@@ -1294,7 +1489,23 @@
         }
       ]
     },
-    "chestEvents": [],
+    "chestEvents": [
+      {
+        "eventId": "V140",
+        "weight": 5,
+        "difficulties": [
+          "EASY",
+          "NORMAL"
+        ]
+      },
+      {
+        "eventId": "V141",
+        "weight": 5,
+        "difficulties": [
+          "HARD"
+        ]
+      }
+    ],
     "difficultyStats": {
       "EASY": {
         "hp": 0.7,
@@ -1688,7 +1899,23 @@
         }
       ]
     },
-    "chestEvents": [],
+    "chestEvents": [
+      {
+        "eventId": "V142",
+        "weight": 5,
+        "difficulties": [
+          "EASY",
+          "NORMAL"
+        ]
+      },
+      {
+        "eventId": "V143",
+        "weight": 5,
+        "difficulties": [
+          "HARD"
+        ]
+      }
+    ],
     "difficultyStats": {
       "EASY": {
         "hp": 0.7,
@@ -2044,7 +2271,23 @@
         }
       ]
     },
-    "chestEvents": [],
+    "chestEvents": [
+      {
+        "eventId": "V146",
+        "weight": 5,
+        "difficulties": [
+          "EASY",
+          "NORMAL"
+        ]
+      },
+      {
+        "eventId": "V147",
+        "weight": 5,
+        "difficulties": [
+          "HARD"
+        ]
+      }
+    ],
     "difficultyStats": {
       "EASY": {
         "hp": 0.7,
@@ -2088,8 +2331,8 @@
     "illustrationY": 0,
     "adventureBackground": "assets/backgrounds/C006_adventure.jpg",
     "battleBackground": "assets/backgrounds/C006_battle.jpg",
-    "bgm": "",
-    "bgmVolume": 100,
+    "bgm": "assets/audio/bgm/bgm_scenarios_C006.mp3",
+    "bgmVolume": 35,
     "adventurePrompts": {
       "EASY": "星々を蝕む魔物を討て！",
       "NORMAL": "黒幕の正体を暴け！",
@@ -2102,16 +2345,164 @@
     },
     "commonEventPools": {
       "EASY": {
-        "emptyWeight": 0,
-        "candidates": []
+        "emptyWeight": 30,
+        "candidates": [
+          {
+            "kind": "enemy",
+            "enemyId": "E088",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E089",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E090",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E091",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E092",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E093",
+            "weight": 10
+          }
+        ]
       },
       "NORMAL": {
-        "emptyWeight": 0,
-        "candidates": []
+        "emptyWeight": 15,
+        "candidates": [
+          {
+            "kind": "enemy",
+            "enemyId": "E088",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E089",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E090",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E091",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E092",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E093",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E094",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E095",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E096",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E097",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E098",
+            "weight": 10
+          }
+        ]
       },
       "HARD": {
         "emptyWeight": 0,
-        "candidates": []
+        "candidates": [
+          {
+            "kind": "enemy",
+            "enemyId": "E094",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E095",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E096",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E097",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E098",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E105",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E106",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E107",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E108",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E109",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E110",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E113",
+            "weight": 10
+          }
+        ]
       }
     },
     "difficultyAreaOverrides": {}

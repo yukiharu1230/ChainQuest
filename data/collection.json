@@ -96,6 +96,34 @@
       "enabled": true
     },
     {
+      "id": "Q010",
+      "title": "萎えた聖角",
+      "description": "一部の珍品マニアの間で『純愛の聖角』なんて\n皮肉られてる物があるんだけど\nまあ興味があれば探してみてもいいかもな。",
+      "equipmentId": "S027",
+      "equipmentIds": [
+        "S027"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C001",
+      "order": 6,
+      "enabled": true
+    },
+    {
+      "id": "Q021",
+      "title": "折れない心、萎えない角",
+      "description": "どうやら、推しへの愛をこじらせにこじらせた\n幻獣のツノがあるらしい。\nどんな逆境にも決して萎えることがないんだとよ。\nその精神力だけは見習うべきなのかもな。",
+      "equipmentId": "S028",
+      "equipmentIds": [
+        "S028"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C002",
+      "order": 7,
+      "enabled": true
+    },
+    {
       "id": "Q006",
       "title": "天使の聖管",
       "description": "大盾と共に巨大な管楽器を構える奇妙な\n天使騎士を見たことあるか？\n音楽と骨董の収集家として、ぜひあの天上の音色を\nこの手で確かめたいって依頼が来てたぜ。",
@@ -106,21 +134,7 @@
       "hideItemName": true,
       "rewardCoins": 5,
       "unlockScenario": "C001",
-      "order": 6,
-      "enabled": true
-    },
-    {
-      "id": "Q007",
-      "title": "蒼穹の弦楽盾",
-      "description": "弓のような細剣とバイオリン型の盾を操る\n気高い女騎士を倒すと稀にその美しい盾を\n遺していくことがあるらしい。ロマンがあるぜ。\nまあ、生半可な腕じゃ返り討ちに遭うだろうけどな。",
-      "equipmentId": "S032",
-      "equipmentIds": [
-        "S032"
-      ],
-      "hideItemName": true,
-      "rewardCoins": 5,
-      "unlockScenario": "C001",
-      "order": 7,
+      "order": 8,
       "enabled": true
     },
     {
@@ -134,7 +148,21 @@
       "hideItemName": true,
       "rewardCoins": 5,
       "unlockScenario": "C001",
-      "order": 8,
+      "order": 9,
+      "enabled": true
+    },
+    {
+      "id": "Q007",
+      "title": "蒼穹の弦楽盾",
+      "description": "弓のような細剣とバイオリン型の盾を操る\n気高い女騎士を倒すと稀にその美しい盾を\n遺していくことがあるらしい。ロマンがあるぜ。\nまあ、生半可な腕じゃ返り討ちに遭うだろうけどな。",
+      "equipmentId": "S032",
+      "equipmentIds": [
+        "S032"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C001",
+      "order": 10,
       "enabled": true
     },
     {
@@ -148,21 +176,7 @@
       "hideItemName": true,
       "rewardCoins": 8,
       "unlockScenario": "C001",
-      "order": 9,
-      "enabled": true
-    },
-    {
-      "id": "Q010",
-      "title": "萎えた聖角",
-      "description": "一部の珍品マニアの間で『純愛の聖角』なんて\n皮肉られてる物があるんだけど\nまあ興味があれば探してみてもいいかもな。",
-      "equipmentId": "S027",
-      "equipmentIds": [
-        "S027"
-      ],
-      "hideItemName": true,
-      "rewardCoins": 5,
-      "unlockScenario": "C001",
-      "order": 10,
+      "order": 11,
       "enabled": true
     },
     {
@@ -176,7 +190,7 @@
       "hideItemName": true,
       "rewardCoins": 5,
       "unlockScenario": "C001",
-      "order": 11,
+      "order": 12,
       "enabled": true
     },
     {
@@ -190,31 +204,49 @@
       "hideItemName": true,
       "rewardCoins": 5,
       "unlockScenario": "C002",
-      "order": 12,
-      "enabled": true
-    },
-    {
-      "id": "Q013",
-      "title": "純潔信仰の聖角",
-      "description": "推しへの純潔信仰をこじらせて生えた幻獣のツノだ。\n虹色のオーラを放ち、妄執だけで形を保ってる代物らしい。",
-      "equipmentId": "",
-      "equipmentIds": [],
-      "hideItemName": true,
-      "rewardCoins": 10,
-      "unlockScenario": "C002",
       "order": 13,
       "enabled": true
     },
     {
-      "id": "Q014",
-      "title": "お菓子の杖",
-      "description": "甘党のセプターなんて呼ばれてる杖があるんだけど\n持ち主は威厳たっぷりのクッキーだって話だ。\nどうだ？　手に入りそうか？",
-      "equipmentId": "",
-      "equipmentIds": [],
+      "id": "Q025",
+      "title": "甘美なる鉄壁",
+      "description": "苺ソースとホイップで飾られた\nハート型の盾を構える騎士がいるらしい。\n見た目は完全にデコレーションケーキなんだが\n並の武器じゃ傷一つつけられないんだと。\n一体どんな生地を使ってるんだろうな。",
+      "equipmentId": "S043",
+      "equipmentIds": [
+        "S043"
+      ],
       "hideItemName": true,
       "rewardCoins": 5,
-      "unlockScenario": "C002",
+      "unlockScenario": "C003",
       "order": 14,
+      "enabled": true
+    },
+    {
+      "id": "Q023",
+      "title": "甘くない切れ味",
+      "description": "クッキーの将軍が携えている、砂糖細工のような短剣。\n可愛らしい見た目に反して、切れ味は相当なもんらしい。\n菓子の国じゃ「甘く見るな」って言葉にも\n妙な説得力があるよな。",
+      "equipmentId": "S044",
+      "equipmentIds": [
+        "S044"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C003",
+      "order": 15,
+      "enabled": true
+    },
+    {
+      "id": "Q024",
+      "title": "焼き立ての威厳",
+      "description": "市松模様のクッキーで作られた\n統率者の杖があるって話だ。\n振るうたびに焼き立ての香りが漂うらしいぜ。\nそんなもんを掲げて演説されたら\n俺なら腹が減って話どころじゃないな。",
+      "equipmentId": "S045",
+      "equipmentIds": [
+        "S045"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C003",
+      "order": 16,
       "enabled": true
     },
     {
@@ -228,19 +260,7 @@
       "hideItemName": true,
       "rewardCoins": 5,
       "unlockScenario": "C002",
-      "order": 15,
-      "enabled": true
-    },
-    {
-      "id": "Q016",
-      "title": "甘味王のカラメル戦斧",
-      "description": "カラメルソースを浴びたプリンがデカい斧を\n振り回してるらしい。\n甘党の夢を豪快に満たしてくれそうな斧だよな。",
-      "equipmentId": "",
-      "equipmentIds": [],
-      "hideItemName": true,
-      "rewardCoins": 5,
-      "unlockScenario": "C002",
-      "order": 16,
+      "order": 17,
       "enabled": true
     },
     {
@@ -254,7 +274,21 @@
       "hideItemName": true,
       "rewardCoins": 10,
       "unlockScenario": "C003",
-      "order": 17,
+      "order": 18,
+      "enabled": true
+    },
+    {
+      "id": "Q022",
+      "title": "甘党には重すぎる一品",
+      "description": "巨大なプリンにカラメルをたっぷりかけた\n見るからに美味そうな戦斧があるらしいぜ。\n菓子職人が作ったのか、鍛冶職人が作ったのか……\nどっちにしても職業を間違えてる気がするな。",
+      "equipmentId": "S048",
+      "equipmentIds": [
+        "S048"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C003",
+      "order": 19,
       "enabled": true
     },
     {
@@ -268,7 +302,7 @@
       "hideItemName": true,
       "rewardCoins": 5,
       "unlockScenario": "C003",
-      "order": 18,
+      "order": 20,
       "enabled": true
     },
     {
@@ -282,7 +316,7 @@
       "hideItemName": true,
       "rewardCoins": 5,
       "unlockScenario": "C003",
-      "order": 19,
+      "order": 21,
       "enabled": true
     },
     {
@@ -298,7 +332,220 @@
       "hideItemName": true,
       "rewardCoins": 10,
       "unlockScenario": "C003",
-      "order": 20,
+      "order": 22,
+      "enabled": true
+    },
+    {
+      "id": "Q026",
+      "title": "鬼哭の刃",
+      "description": "鬼の王が振るう、紅蓮の妖気を宿した剣。\n刀剣収集家なら誰もが欲しがりそうな逸品だが\n肝心の持ち主がとんでもない化け物でな。\n命を懸けてまで欲しがる奴はそうそういないぜ。\n……ま、お前なら期待してもいいか？",
+      "equipmentId": "S065",
+      "equipmentIds": [
+        "S065"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C005",
+      "order": 23,
+      "enabled": true
+    },
+    {
+      "id": "Q027",
+      "title": "物言わぬシスターの祈り",
+      "description": "修道服を着た人形が身につけている\n星をあしらった十字架があるらしい。\n人形が一体何を祈っているのかは知らないが\nあの十字架には不思議と心惹かれるものがあるな。",
+      "equipmentId": "S070",
+      "equipmentIds": [
+        "S070"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C006",
+      "order": 24,
+      "enabled": true
+    },
+    {
+      "id": "Q028",
+      "title": "瓶詰めの星空",
+      "description": "夜空をそのまま小瓶に閉じ込めたような\n綺麗な薬があるって噂だ。\n薬としての効能も気になるところだが\n飲んじまうには少々もったいない気がするな。",
+      "equipmentId": "S071",
+      "equipmentIds": [
+        "S071"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C006",
+      "order": 25,
+      "enabled": true
+    },
+    {
+      "id": "Q029",
+      "title": "星喰いファッション",
+      "description": "星を喰らうコウモリを模した\nちょっと小悪魔チックな頭飾りがあるらしいぜ。\nこういうのが好きな奴にはたまらないだろうな。\n手に入れたら試着してみてくれよ。",
+      "equipmentId": "S072",
+      "equipmentIds": [
+        "S072"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C006",
+      "order": 26,
+      "enabled": true
+    },
+    {
+      "id": "Q030",
+      "title": "恋の矢はお断り",
+      "description": "ひび割れた天使が持っている\n真っ赤なハートをあしらった弓があるらしい。\n恋のキューピッドってやつを連想するが\nあんな奴に射抜かれて始まる恋は\nあまり長続きしそうにないな。",
+      "equipmentId": "S073",
+      "equipmentIds": [
+        "S073"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C006",
+      "order": 27,
+      "enabled": true
+    },
+    {
+      "id": "Q031",
+      "title": "月夜の化粧鏡",
+      "description": "月明かりの下に現れる美しい狐が\n星飾りのついた手鏡を持っているそうだ。\n鏡に映るのは自分の顔か、それとも夜空か。\nどっちにしても洒落た代物だよな。",
+      "equipmentId": "S074",
+      "equipmentIds": [
+        "S074"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C006",
+      "order": 28,
+      "enabled": true
+    },
+    {
+      "id": "Q032",
+      "title": "夜空を差す貴婦人",
+      "description": "星の降る丘を優雅に舞う貴婦人が\n夜空を切り取ったような傘を差しているらしい。\n雨も日差しもない夜に傘を差すなんて\n随分と粋な趣味じゃないか。\n是非とも実物を拝んでみたいね。",
+      "equipmentId": "S075",
+      "equipmentIds": [
+        "S075"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C006",
+      "order": 29,
+      "enabled": true
+    },
+    {
+      "id": "Q033",
+      "title": "角に宿りし小宇宙",
+      "description": "星々を宿した立派な角を持つ黒鹿がいるそうだ。\nそいつにまつわる天球儀があるらしいんだが\n星の巡りを眺めるだけでも楽しめそうだよな。\n俺の部屋にも一つ飾ってみたいもんだ。",
+      "equipmentId": "S076",
+      "equipmentIds": [
+        "S076"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C006",
+      "order": 30,
+      "enabled": true
+    },
+    {
+      "id": "Q035",
+      "title": "星々に捧ぐ鎮魂歌",
+      "description": "星を蝕む巨大な聖楽器の魔物がいるそうだ。\nそいつに由来する小さなパイプオルガンを\n探してほしいって依頼が来てるぜ。\n奏でる音色まで不吉じゃなきゃいいんだけどな。",
+      "equipmentId": "S077",
+      "equipmentIds": [
+        "S077"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C006",
+      "order": 31,
+      "enabled": true
+    },
+    {
+      "id": "Q036",
+      "title": "終わりゆく星の聖櫃",
+      "description": "大聖堂を思わせる荘厳な造形の聖櫃。\nその中には、終わりゆく星の輝きが\n封じられているとも言われている。\n世界一つ分の輝きだとしたら\n値段なんてつけられそうにないな。",
+      "equipmentId": "S078",
+      "equipmentIds": [
+        "S078"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C006",
+      "order": 32,
+      "enabled": true
+    },
+    {
+      "id": "Q039",
+      "title": "金牛の誇り",
+      "description": "黄金の牛を象った剣と鎧を身につけた\n屈強な騎士団長がいるって話だ。\n持ち主がメンチカツだってことを除けば\n文句なしに格好いい武具なんだがな。\n是非とも一式揃えてみたいもんだ。",
+      "equipmentId": "S079",
+      "equipmentIds": [
+        "S079",
+        "S086"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 10,
+      "unlockScenario": "C006",
+      "order": 33,
+      "enabled": true
+    },
+    {
+      "id": "Q037",
+      "title": "揚げたての騎士武装",
+      "description": "アスパラのフライみたいな槍と\n立派な盾を構えたコロッケの騎士がいるらしい。\n武具の収集家からの依頼なんだが\n本当に武具として集めたいのかは怪しいところだ。\nとりあえず、槍と盾の両方を頼むぜ。",
+      "equipmentId": "S080",
+      "equipmentIds": [
+        "S080",
+        "S081"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 10,
+      "unlockScenario": "C006",
+      "order": 34,
+      "enabled": true
+    },
+    {
+      "id": "Q038",
+      "title": "秘伝の聖餐ソース",
+      "description": "とある教団ではタルタルソースまで\n神聖なものとして扱っているらしいぜ。\n司祭が大事に抱えている秘伝のソース……\n正直、今回ばかりは味の方が気になるな。",
+      "equipmentId": "S082",
+      "equipmentIds": [
+        "S082"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C006",
+      "order": 35,
+      "enabled": true
+    },
+    {
+      "id": "Q040",
+      "title": "聖母の隠し味",
+      "description": "揚げ物を崇める教団の最高指導者が\nレモンをあしらった杖を持っているらしい。\n揚げ物にレモンをかけるか否か……\n下手に意見したら異端者扱いされそうだな。\n杖だけ手に入れて帰ってくるのが賢明だぜ。",
+      "equipmentId": "S083",
+      "equipmentIds": [
+        "S083"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 5,
+      "unlockScenario": "C006",
+      "order": 36,
+      "enabled": true
+    },
+    {
+      "id": "Q034",
+      "title": "白蝋の騎士装束",
+      "description": "全身を白い蝋で覆った奇妙な騎士がいるらしい。\nそいつが携える細剣と、足元を固める脚甲。\nどちらも蝋細工とは思えないほど精巧な代物だ。\n片方だけじゃコレクションとして寂しいからな。\nどうせなら両方揃えてみないか？",
+      "equipmentId": "S084",
+      "equipmentIds": [
+        "S084",
+        "S085"
+      ],
+      "hideItemName": true,
+      "rewardCoins": 10,
+      "unlockScenario": "C006",
+      "order": 37,
       "enabled": true
     }
   ],

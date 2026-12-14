@@ -237,6 +237,14 @@
     "debuff": {
       "path": "assets/audio/se/common_se_debuff.mp3",
       "volume": 51
+    },
+    "confusion": {
+      "path": "assets/audio/se/common_se_confusion.mp3",
+      "volume": 100
+    },
+    "confusionSelfAttack": {
+      "path": "assets/audio/se/common_se_confusionSelfAttack.mp3",
+      "volume": 100
     }
   },
   "seMaster": 70,
