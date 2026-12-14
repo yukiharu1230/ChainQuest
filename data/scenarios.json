@@ -533,6 +533,9 @@
         "medicine": 2,
         "equipment": [
           "S068"
+        ],
+        "guests": [
+          "G012"
         ]
       },
       "HARD": {
@@ -2310,13 +2313,31 @@
     },
     "firstClearRewards": {
       "EASY": {
-        "coins": 12
+        "coins": 12,
+        "medicine": 3,
+        "equipment": [
+          "S087"
+        ]
       },
       "NORMAL": {
-        "coins": 20
+        "coins": 15,
+        "medicine": 5,
+        "equipment": [
+          "S088"
+        ],
+        "guests": [
+          "G014"
+        ]
       },
       "HARD": {
-        "coins": 30
+        "coins": 15,
+        "medicine": 8,
+        "equipment": [
+          "S089"
+        ],
+        "guests": [
+          "G015"
+        ]
       }
     },
     "estimatedNokaLevels": {
@@ -2339,9 +2360,18 @@
       "HARD": "黄金聖揚教団の侵攻を阻止せよ！"
     },
     "repeatClearRewards": {
-      "EASY": {},
-      "NORMAL": {},
-      "HARD": {}
+      "EASY": {
+        "coins": 7,
+        "medicine": 2
+      },
+      "NORMAL": {
+        "coins": 8,
+        "medicine": 3
+      },
+      "HARD": {
+        "coins": 10,
+        "medicine": 5
+      }
     },
     "commonEventPools": {
       "EASY": {
@@ -2444,31 +2474,6 @@
         "candidates": [
           {
             "kind": "enemy",
-            "enemyId": "E094",
-            "weight": 10
-          },
-          {
-            "kind": "enemy",
-            "enemyId": "E095",
-            "weight": 10
-          },
-          {
-            "kind": "enemy",
-            "enemyId": "E096",
-            "weight": 10
-          },
-          {
-            "kind": "enemy",
-            "enemyId": "E097",
-            "weight": 10
-          },
-          {
-            "kind": "enemy",
-            "enemyId": "E098",
-            "weight": 10
-          },
-          {
-            "kind": "enemy",
             "enemyId": "E105",
             "weight": 10
           },
@@ -2500,7 +2505,17 @@
           {
             "kind": "enemy",
             "enemyId": "E113",
-            "weight": 10
+            "weight": 5
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E111",
+            "weight": 5
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E112",
+            "weight": 5
           }
         ]
       }

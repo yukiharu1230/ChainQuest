@@ -2862,6 +2862,11 @@
         "id": "",
         "chance": 16,
         "amount": 1
+      },
+      {
+        "kind": "equipment",
+        "id": "S053",
+        "chance": 10
       }
     ],
     "statusResistances": {
@@ -2871,7 +2876,8 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "actionPatterns": [],
     "actions": [
@@ -2895,7 +2901,9 @@
     "bgmVolume": 100,
     "imageOffsetY": -70,
     "imageScale": 60,
-    "image": "assets/enemies/E065.png"
+    "image": "assets/enemies/E065.png",
+    "killCounterId": "",
+    "killCounterAmount": 1
   },
   {
     "id": "E064",

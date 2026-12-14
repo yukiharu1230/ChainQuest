@@ -61,8 +61,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_scenarios_C002.mp3",
-        "volume": 40,
+        "path": "assets/audio/bgm/bgm_0006.mp3",
+        "volume": 35,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -72,7 +72,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "虹色の雲の奥に何かあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -121,7 +121,7 @@
         "trapChance": 40,
         "trapDifficulty": 20,
         "trapDamage": 5,
-        "foundText": "虹色の雲の奥に、鍵のかかった宝箱が浮かんでいた！",
+        "foundText": "鍵のかかった宝箱が浮かんでいた！",
         "openText": "宝箱を開けた！"
       },
       {
@@ -659,11 +659,16 @@
         "scope": "save",
         "operator": "gte",
         "value": 3,
-        "onFalse": 3
+        "onFalse": 4
       },
       {
         "type": "GIVE_GUEST",
         "id": "G009",
+        "showReward": true
+      },
+      {
+        "type": "GIVE_EQUIPMENT",
+        "id": "S052",
         "showReward": true
       },
       {
@@ -709,7 +714,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "月明かりに照らされた茂みの奥に何かあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -752,7 +757,7 @@
         "trapChance": 40,
         "trapDifficulty": 20,
         "trapDamage": 5,
-        "foundText": "月明かりに照らされた茂みの奥に、鍵のかかった宝箱を発見した！",
+        "foundText": "鍵のかかった宝箱を発見した！",
         "openText": "宝箱を開けた！"
       },
       {
@@ -783,7 +788,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "木の根元に何かあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -802,7 +807,7 @@
         "trapChance": 30,
         "trapDifficulty": 10,
         "trapDamage": 2,
-        "foundText": "木の根元に、小さな宝箱が隠されていた！",
+        "foundText": "宝箱を発見した！",
         "openText": "宝箱を開けた！"
       },
       {
@@ -34939,8 +34944,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_scenarios_C002.mp3",
-        "volume": 40,
+        "path": "assets/audio/bgm/bgm_0006.mp3",
+        "volume": 35,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -34950,7 +34955,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "雲の隙間に何かあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -34969,7 +34974,7 @@
         "trapChance": 30,
         "trapDifficulty": 10,
         "trapDamage": 3,
-        "foundText": "雲の隙間に、小さな宝箱が浮かんでいた！",
+        "foundText": "宝箱が浮かんでいた！",
         "openText": "宝箱を開けた！"
       },
       {
@@ -34989,7 +34994,7 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_scenarios_C003.mp3",
+        "path": "assets/audio/bgm/bgm_0007.mp3",
         "volume": 25,
         "fadeMs": 500,
         "keepAfterEvent": false
@@ -35000,7 +35005,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "お菓子の山に、クッキーでできた何かがあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -35019,7 +35024,7 @@
         "trapChance": 30,
         "trapDifficulty": 15,
         "trapDamage": 4,
-        "foundText": "お菓子の山に、クッキーでできた小さな宝箱を発見した！",
+        "foundText": "宝箱を発見した！",
         "openText": "宝箱を開けた！"
       },
       {
@@ -35039,7 +35044,7 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_scenarios_C003.mp3",
+        "path": "assets/audio/bgm/bgm_0007.mp3",
         "volume": 25,
         "fadeMs": 500,
         "keepAfterEvent": false
@@ -35050,7 +35055,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "キャンディの茂みの奥に何かあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -35099,7 +35104,7 @@
         "trapChance": 50,
         "trapDifficulty": 30,
         "trapDamage": 8,
-        "foundText": "キャンディの茂みの奥に、鍵のかかった宝箱を発見した！",
+        "foundText": "鍵のかかった宝箱を発見した！",
         "openText": "宝箱を開けた！"
       },
       {
@@ -35130,7 +35135,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "古びた机の下に何かあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -35149,7 +35154,7 @@
         "trapChance": 30,
         "trapDifficulty": 15,
         "trapDamage": 5,
-        "foundText": "古びた机の下に、小さな宝箱が置かれていた！",
+        "foundText": "宝箱が置かれていた！",
         "openText": "宝箱を開けた！"
       },
       {
@@ -35180,7 +35185,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "薄暗い廊下のロッカーの中に何かあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -35229,13 +35234,19 @@
             "amount": 100,
             "weight": 3,
             "id": "I058"
+          },
+          {
+            "kind": "equipment",
+            "amount": 100,
+            "weight": 3,
+            "id": "S008"
           }
         ],
         "keyRank": 3,
         "trapChance": 60,
         "trapDifficulty": 40,
         "trapDamage": 10,
-        "foundText": "薄暗い廊下のロッカーの中に、鍵のかかった宝箱を発見した！",
+        "foundText": "鍵のかかった宝箱を発見した！",
         "openText": "宝箱を開けた！"
       },
       {
@@ -35255,7 +35266,7 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_scenarios_C005.mp3",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
         "volume": 30,
         "fadeMs": 500,
         "keepAfterEvent": false
@@ -35266,7 +35277,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "桜の木の根元に何かあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -35285,7 +35296,7 @@
         "trapChance": 30,
         "trapDifficulty": 20,
         "trapDamage": 7,
-        "foundText": "桜の木の根元に、小さな奉納箱を発見した！",
+        "foundText": "奉納箱を発見した！",
         "openText": "宝箱を開けた！"
       },
       {
@@ -35305,7 +35316,7 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_scenarios_C005.mp3",
+        "path": "assets/audio/bgm/bgm_0012.mp3",
         "volume": 30,
         "fadeMs": 500,
         "keepAfterEvent": false
@@ -35316,7 +35327,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "舞い散る桜の花びらの下に何かあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -35371,7 +35382,7 @@
         "trapChance": 70,
         "trapDifficulty": 50,
         "trapDamage": 15,
-        "foundText": "舞い散る桜の花びらの下に、鍵のかかった宝箱が眠っていた！",
+        "foundText": "鍵のかかった宝箱が眠っていた！",
         "openText": "宝箱を開けた！"
       },
       {
@@ -35391,8 +35402,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "",
-        "volume": 100,
+        "path": "assets/audio/bgm/bgm_0014.mp3",
+        "volume": 35,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -35402,7 +35413,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "流星の光が消えた場所に何かあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -35421,7 +35432,7 @@
         "trapChance": 30,
         "trapDifficulty": 25,
         "trapDamage": 8,
-        "foundText": "流星の光が消えた場所に、小さな宝箱が現れた！",
+        "foundText": "小さな宝箱が現れた！",
         "openText": "宝箱を開けた！"
       },
       {
@@ -35441,8 +35452,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "",
-        "volume": 100,
+        "path": "assets/audio/bgm/bgm_0014.mp3",
+        "volume": 35,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -35452,7 +35463,7 @@
           {
             "speaker": "",
             "expression": 0,
-            "text": "……。",
+            "text": "星明かりの降り注ぐ丘に何かあるぞ！",
             "keepStands": true,
             "hidePortrait": true
           }
@@ -35507,7 +35518,7 @@
         "trapChance": 70,
         "trapDifficulty": 60,
         "trapDamage": 20,
-        "foundText": "星明かりの降り注ぐ丘に、鍵のかかった宝箱が現れた！",
+        "foundText": "鍵のかかった宝箱が現れた！",
         "openText": "宝箱を開けた！"
       },
       {

@@ -1,23 +1,104 @@
 [
   {
-    "id": "G014",
-    "name": "リュシー",
-    "description": "",
-    "supportMessage": "{guest}の支援！ {effects}",
-    "activeSkill": {},
+    "id": "G015",
+    "name": "流星リュシー",
+    "description": "行動後、時々敵に追撃。",
+    "supportMessage": "リュシーが流星となってノカを癒す！ {effects}",
+    "activeSkill": {
+      "name": "シューティングスター☆",
+      "description": "敵の防御を貫く流星の一撃。",
+      "usesPerAdventure": 1,
+      "successRate": 100,
+      "unlockLevel": 1,
+      "effects": [
+        {
+          "amountMode": "fixed",
+          "armorPiercePercent": 30,
+          "attackCount": 1,
+          "inflictChance": 100,
+          "immunityKind": "both",
+          "charges": 0,
+          "stealMode": "temporary",
+          "percent": 10,
+          "cleanseType": "poison",
+          "type": "attack_multiplier",
+          "target": "enemy",
+          "stat": "atk",
+          "amount": 2.5,
+          "chance": 100,
+          "duration": 0,
+          "trigger": "on_use"
+        }
+      ],
+      "levels": {
+        "2": {
+          "usesPerAdventure": 1,
+          "effects": [
+            {
+              "amountMode": "fixed",
+              "armorPiercePercent": 40,
+              "attackCount": 1,
+              "inflictChance": 100,
+              "immunityKind": "both",
+              "charges": 0,
+              "stealMode": "temporary",
+              "percent": 10,
+              "cleanseType": "poison",
+              "type": "attack_multiplier",
+              "target": "enemy",
+              "stat": "atk",
+              "amount": 3,
+              "chance": 100,
+              "duration": 0,
+              "trigger": "on_use"
+            }
+          ]
+        },
+        "3": {
+          "usesPerAdventure": 1,
+          "effects": [
+            {
+              "amountMode": "fixed",
+              "armorPiercePercent": 50,
+              "attackCount": 1,
+              "inflictChance": 100,
+              "immunityKind": "both",
+              "charges": 0,
+              "stealMode": "temporary",
+              "percent": 10,
+              "cleanseType": "poison",
+              "type": "attack_multiplier",
+              "target": "enemy",
+              "stat": "atk",
+              "amount": 3.5,
+              "chance": 100,
+              "duration": 0,
+              "trigger": "on_use"
+            }
+          ]
+        }
+      },
+      "successMessage": "{guest}が{skill}を使用した！ {effects}",
+      "failureMessage": "{skill}は失敗した！"
+    },
     "trapDisarm": 0,
     "trapResist": 0,
-    "rank": "C",
+    "rank": "S",
     "dropRateBonus": 0,
     "chestRateBonus": 0,
     "hpBonus": 0,
-    "atkBonus": 0,
+    "atkBonus": 3,
     "defBonus": 0,
-    "spdBonus": 0,
-    "accuracyBonus": 0,
+    "spdBonus": 2,
+    "accuracyBonus": 10,
     "affectionEventId": "",
     "affectionBonus": {
-      "statusResistances": {}
+      "statusResistances": {
+        "blind": 50
+      },
+      "hpBonus": 5,
+      "atkBonus": 3,
+      "spdBonus": 2
     },
     "availability": {
       "gacha": {
@@ -32,18 +113,83 @@
       "poison": 0,
       "paralysis": 0,
       "burn": 0,
-      "blind": 0,
+      "blind": 50,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
-    "effects": [],
+    "effects": [
+      {
+        "amountMode": "percent",
+        "attackCount": 1,
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "regen_heal",
+        "trigger": "after_player_action",
+        "target": "self",
+        "stat": "atk",
+        "amount": 25,
+        "chance": 20,
+        "duration": 1
+      }
+    ],
     "levels": {
       "2": {
-        "effects": []
+        "hpBonus": 1,
+        "atkBonus": 4,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 15,
+        "effects": [
+          {
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "regen_heal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 25,
+            "chance": 25,
+            "duration": 1,
+            "trigger": "after_player_action"
+          }
+        ]
       },
       "3": {
-        "effects": []
+        "hpBonus": 2,
+        "atkBonus": 5,
+        "defBonus": 0,
+        "spdBonus": 4,
+        "accuracyBonus": 20,
+        "effects": [
+          {
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "regen_heal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 25,
+            "chance": 30,
+            "duration": 1,
+            "trigger": "after_player_action"
+          }
+        ]
       }
     },
     "affectionVoice": {
@@ -60,13 +206,228 @@
       "paths": [],
       "chance": 100,
       "volume": 100
-    }
+    },
+    "image": "assets/guests/G015.png"
+  },
+  {
+    "id": "G014",
+    "name": "リュシー",
+    "description": "行動前、時々攻撃力UP。",
+    "supportMessage": "リュシーの輝きがノカを照らす！ {effects}",
+    "activeSkill": {
+      "name": "ぺかぁー！",
+      "description": "眩い光を放ち、敵の命中率を低下させる。",
+      "usesPerAdventure": 1,
+      "successRate": 100,
+      "unlockLevel": 1,
+      "effects": [
+        {
+          "amountMode": "fixed",
+          "attackCount": 1,
+          "inflictChance": 100,
+          "immunityKind": "both",
+          "charges": 0,
+          "stealMode": "temporary",
+          "percent": 10,
+          "cleanseType": "poison",
+          "type": "accuracy",
+          "target": "enemy",
+          "stat": "atk",
+          "amount": -30,
+          "chance": 100,
+          "duration": 3,
+          "trigger": "on_use"
+        }
+      ],
+      "levels": {
+        "2": {
+          "usesPerAdventure": 1,
+          "effects": [
+            {
+              "amountMode": "fixed",
+              "attackCount": 1,
+              "inflictChance": 100,
+              "immunityKind": "both",
+              "charges": 0,
+              "stealMode": "temporary",
+              "percent": 10,
+              "cleanseType": "poison",
+              "type": "accuracy",
+              "target": "enemy",
+              "stat": "atk",
+              "amount": -40,
+              "chance": 100,
+              "duration": 3,
+              "trigger": "on_use"
+            }
+          ]
+        },
+        "3": {
+          "usesPerAdventure": 1,
+          "effects": [
+            {
+              "amountMode": "fixed",
+              "attackCount": 1,
+              "inflictChance": 100,
+              "immunityKind": "both",
+              "charges": 0,
+              "stealMode": "temporary",
+              "percent": 10,
+              "cleanseType": "poison",
+              "type": "accuracy",
+              "target": "enemy",
+              "stat": "atk",
+              "amount": -50,
+              "chance": 100,
+              "duration": 3,
+              "trigger": "on_use"
+            }
+          ]
+        }
+      },
+      "successMessage": "{guest}が{skill}を使用した！ {effects}",
+      "failureMessage": "{skill}は失敗した！"
+    },
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "A",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "hpBonus": 0,
+    "atkBonus": 1,
+    "defBonus": 0,
+    "spdBonus": 1,
+    "accuracyBonus": 5,
+    "affectionEventId": "",
+    "affectionBonus": {
+      "statusResistances": {
+        "blind": 50
+      },
+      "hpBonus": 5,
+      "atkBonus": 3
+    },
+    "availability": {
+      "gacha": {
+        "type": "",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 50,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "effects": [
+      {
+        "amountMode": "percent",
+        "attackCount": 1,
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "stat_up",
+        "trigger": "turn_start",
+        "target": "self",
+        "stat": "atk",
+        "amount": 20,
+        "chance": 20,
+        "duration": 2
+      }
+    ],
+    "levels": {
+      "2": {
+        "hpBonus": 1,
+        "atkBonus": 2,
+        "defBonus": 0,
+        "spdBonus": 2,
+        "accuracyBonus": 10,
+        "effects": [
+          {
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "stat_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 30,
+            "chance": 25,
+            "duration": 2,
+            "trigger": "turn_start"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 2,
+        "atkBonus": 3,
+        "defBonus": 0,
+        "spdBonus": 3,
+        "accuracyBonus": 15,
+        "effects": [
+          {
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "stat_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 40,
+            "chance": 30,
+            "duration": 2,
+            "trigger": "turn_start"
+          }
+        ]
+      }
+    },
+    "affectionVoice": {
+      "paths": [
+        "assets/voices/voice_0125.mp3",
+        "assets/voices/voice_0126.mp3"
+      ],
+      "chance": 100,
+      "volume": 100
+    },
+    "autoSkillVoice": {
+      "paths": [
+        "assets/voices/voice_0127.mp3",
+        "assets/voices/voice_0128.mp3"
+      ],
+      "chance": 100,
+      "volume": 100
+    },
+    "manualSkillVoice": {
+      "paths": [
+        "assets/voices/voice_0129.mp3"
+      ],
+      "chance": 100,
+      "volume": 100
+    },
+    "image": "assets/guests/G014.png"
   },
   {
     "id": "G013",
     "name": "雛森さくら（CS）",
     "description": "行動後、敵の能力低下。",
-    "supportMessage": "{guest}の支援！ {effects}",
+    "supportMessage": "さくらの霊力が敵の力を封じる！ {effects}",
     "activeSkill": {
       "name": "サクラエネルギー☆",
       "usesPerAdventure": 1,
@@ -320,7 +681,7 @@
     "id": "G012",
     "name": "雛森さくら",
     "description": "被ダメ時、時々HPを回復。",
-    "supportMessage": "{guest}の支援！ {effects}",
+    "supportMessage": "さくらの優しい祈りが傷を癒す！ {effects}",
     "activeSkill": {
       "name": "マジカルヒール☆",
       "usesPerAdventure": 1,
@@ -522,7 +883,7 @@
     "id": "G011",
     "name": "紫雲しあ（ギャゥ）",
     "description": "行動前、時々攻撃無効化。",
-    "supportMessage": "{guest}の支援！ {effects}",
+    "supportMessage": "しあがノカを守る！ {effects}",
     "activeSkill": {},
     "trapDisarm": 0,
     "trapResist": 0,
@@ -657,7 +1018,7 @@
     "id": "G010",
     "name": "紫雲しあ",
     "description": "行動後、時々沈黙を付与。",
-    "supportMessage": "{guest}の支援！ {effects}",
+    "supportMessage": "しあが敵を黙らせる！ {effects}",
     "activeSkill": {},
     "trapDisarm": 0,
     "trapResist": 0,
@@ -793,7 +1154,7 @@
     "id": "G009",
     "name": "星飴あゆき（白）",
     "description": "行動後、時々HPを回復。",
-    "supportMessage": "{guest}の支援！ {effects}",
+    "supportMessage": "あゆきの白い魔力が傷を癒す！ {effects}",
     "activeSkill": {},
     "trapDisarm": 0,
     "trapResist": 0,
@@ -927,7 +1288,7 @@
     "id": "G008",
     "name": "星飴あゆき（黒）",
     "description": "攻撃時、時々敵の攻撃力低下。",
-    "supportMessage": "{guest}の支援！ {effects}",
+    "supportMessage": "あゆきの黒い魔力が敵を蝕む！ {effects}",
     "activeSkill": {},
     "trapDisarm": 10,
     "trapResist": 10,
@@ -1061,7 +1422,7 @@
     "id": "G007",
     "name": "星飴あゆき（団子）",
     "description": "行動後、時々毒を付与。",
-    "supportMessage": "{guest}の支援！ {effects}",
+    "supportMessage": "あゆきが怪しいお団子をお見舞いする！ {effects}",
     "activeSkill": {},
     "trapDisarm": 0,
     "trapResist": 0,
@@ -1195,7 +1556,7 @@
     "id": "G006",
     "name": "星飴あゆき",
     "description": "行動前、時々クリティカル率UP。",
-    "supportMessage": "{guest}の支援！ {effects}",
+    "supportMessage": "あゆきが甘い魔法をかける！ {effects}",
     "activeSkill": {},
     "trapDisarm": 0,
     "trapResist": 0,
@@ -1330,7 +1691,7 @@
     "id": "G005",
     "name": "ユウママ",
     "description": "行動前、時々被ダメージ軽減付与。\n毎ターン、HP回復。",
-    "supportMessage": "{guest}の支援！ {effects}",
+    "supportMessage": "ユウママの愛情がノカを包み込む！ {effects}",
     "activeSkill": {},
     "trapDisarm": 0,
     "trapResist": 0,
@@ -1509,7 +1870,7 @@
     "id": "G004",
     "name": "綿飴ユウちゃん",
     "description": "行動前、時々被ダメージ軽減付与。",
-    "supportMessage": "{guest}の支援！ {effects}",
+    "supportMessage": "ユウちゃんの優しい歌声が響く！ {effects}",
     "activeSkill": {},
     "trapDisarm": 0,
     "trapResist": 0,
@@ -1644,7 +2005,7 @@
     "id": "G003",
     "name": "紅狼ユキハル",
     "description": "相手が持っているアイテムを隙あらば盗む。",
-    "supportMessage": "{guest}の窃盗！ {effects}",
+    "supportMessage": "幸治が獲物を奪い取る！ {effects}",
     "activeSkill": {
       "name": "瞬迅の獣性",
       "usesPerAdventure": 3,
@@ -1853,7 +2214,7 @@
     "id": "G002",
     "name": "根占幸治",
     "description": "相手が持っているアイテムを隙あらば盗む。",
-    "supportMessage": "{guest}の窃盗！ {effects}",
+    "supportMessage": "幸治が敵の隙を突く！ {effects}",
     "activeSkill": {},
     "trapDisarm": 20,
     "trapResist": 20,
@@ -2034,7 +2395,7 @@
       }
     },
     "activeSkill": {},
-    "supportMessage": "{guest}の支援！ {effects}",
+    "supportMessage": "メディが癒しの力を注ぐ！ {effects}",
     "statusResistances": {
       "poison": 0,
       "paralysis": 0,

@@ -1301,7 +1301,7 @@ function wakeOnDamage(side,amount){if(!(Number(amount)>0)||!battle?.statuses)ret
 function cleanseStatus(side,e){const kinds=e.cleanseType==='all'?Object.keys(STATUS_NAMES):[e.cleanseType||'poison'];const removed=battle.statuses.filter(x=>x.target===side&&kinds.includes(x.type));battle.statuses=battle.statuses.filter(x=>!removed.includes(x));return removed.length?`${side==='enemy'?'敵の':''}${removed.map(x=>STATUS_NAMES[x.type]).join('・')}が治った！`:'解除する状態異常がない。'}
 function statusDamageMultiplier(side){return statusOn(side,'burn')?.8:1}
 function statusHitPenalty(side){return statusOn(side,'blind')?-30:0}
-function statusHealAmount(side,amount){return statusOn(side,'curse')?Math.floor(amount/2):amount}
+function statusHealAmount(side,amount){const boosted=side==='self'?Math.floor(amount*Math.max(0,1+gearPassiveBonus('heal_bonus')/100)):amount;return statusOn(side,'curse')?Math.floor(boosted/2):boosted}
 function hasExtraTurnEffect(row){return [...(row?.effects||[]),...(row?.randomEffectGroups||[]).flatMap(g=>(g.options||[]).map(o=>o.effect))].some(e=>e?.type==='extra_turn'&&(e.trigger||'on_use')==='on_use')}
 function onlyExtraTurn(row){const effects=[...(row?.effects||[]).filter(e=>(e.trigger||'on_use')==='on_use'),...(row?.randomEffectGroups||[]).flatMap(g=>(g.options||[]).map(o=>o.effect)).filter(Boolean)];return effects.length>0&&effects.every(e=>e.type==='extra_turn')}
 function grantExtraTurns(target,amount){if(!battle||battle.ended)return null;const who=target==='enemy'?'e':'p';if(battle.extraTurnGranted?.[who])return 'このターンは追加行動を再発動できない！';const n=Math.min(3,Math.max(1,Math.floor(Number(amount)||1)));battle.extraTurnGranted??={p:false,e:false};battle.extraTurnGranted[who]=true;const order=battle.pendingOrder||[];if(who==='p')battle.pendingOrder=order.filter(x=>x!=='p');else battle.pendingOrder=order.filter(x=>x!=='e');battle.pendingOrder.unshift(...Array(n).fill(who));return `${who==='p'?'前田ノカ':'敵'}は直後に${n}回追加行動できる！`}
@@ -1367,7 +1367,7 @@ function applyEffect(e,source){if(!e||Math.random()*100>=Math.max(0,Math.min(100
  const multiplier=Math.max(0,Number(e.amount)||0)*(type==='revenge_attack'?1+(1-battle.playerHP/battle.playerMaxHP):1);
  const attacker=target==='enemy'?'self':'enemy',defender=target;
  const atk=combatStat(attacker,'atk')*multiplier;
- const def=Math.max(0,combatStat(defender,'def')-battleBonus(attacker,'armor_pierce'));
+ const def=Math.max(0,combatStat(defender,'def')*(1-Math.min(100,Math.max(0,battleBonus(attacker,'armor_pierce_percent')+Number(e.armorPiercePercent||0)))/100)-battleBonus(attacker,'armor_pierce'));
  let damage=adjustedDamage(battleDamage(atk,def),attacker,defender);
  damage=skillCriticalDamage(damage,attacker);
  if(target==='enemy'){
@@ -1440,10 +1440,14 @@ function hitCheck(rate){return Math.random()*100<Math.max(0,Math.min(100,rate))}
 function remainingUses(row,kind){const key=kind+':'+row.id;return battle.uses[key]??Math.max(0,Math.floor(Number(row.usesPerAdventure??1)))}
 function consumeUse(row,kind){const key=kind+':'+row.id;battle.uses[key]=remainingUses(row,kind)-1}
 // Continuous skill modifiers: never inserted into timed buffs or saved state.
+function gearPassiveBonus(stat){
+ if(!battle)return 0;
+ return equippedEquipmentIds().flatMap(id=>item('equipment',id)?.effects||[]).filter(e=>e.trigger==='passive'&&e.target!=='enemy'&&(e.type==='stat_up'?e.stat:e.type)===stat).reduce((sum,e)=>sum+(e.type==='stat_up'?scaledEffectAmount(e,'self',stat):Number(e.amount)||0),0);
+}
 function conditionalPassiveEntries(){
  if(!battle||battle.ended)return [];
  const entries=[];
- for(const row of [...equippedSkillChoices(),...weaponSkillChoices(),...equippedItemIds().map(id=>({...item('items',id),skillType:'passive'}))]){
+ for(const row of [...equippedSkillChoices(),...weaponSkillChoices(),...equippedItemIds().map(id=>({...item('items',id),skillType:'passive'})),...equippedEquipmentIds().map(id=>({...item('equipment',id),skillType:'passive'}))]){
   if(row.skillType!=='passive')continue;
   for(const [index,e] of (row.effects||[]).entries()){
    if(e.trigger!=='conditional_passive'||e.target==='enemy')continue;
@@ -1470,7 +1474,7 @@ function syncConditionalPassiveLogs(){
  for(const [key,name] of prev)if(!next.has(key))logBattle(`${name}：条件付き効果が解除された。`);
 }
 function combatStat(side,stat){const base=side==='enemy'?battle['enemy'+stat.toUpperCase()]:effective(stat);return Math.max(0,base+battleBonus(side,stat))}
-function battleBonus(side,stat){return battle.buffs.filter(b=>b.target===side&&b.stat===stat).reduce((sum,b)=>sum+b.amount,0)+conditionalPassiveBonus(side,stat)}
+function battleBonus(side,stat){return battle.buffs.filter(b=>b.target===side&&b.stat===stat).reduce((sum,b)=>sum+b.amount,0)+conditionalPassiveBonus(side,stat)+(side==='self'?gearPassiveBonus(stat):0)}
 // Stage 77 continuation: action-type immunity. Charges are consumed per incoming action,
 // not per turn, so speed-based double actions and turn order are handled consistently.
 function immunityKind(type){return type==='attack'?'attack':'skill'}
@@ -1486,6 +1490,7 @@ function adjustedDamage(raw,attacker,defender){let d=Math.max(0,Number(raw)||0);
 // HP0で発動する装備中アイテム。冒険内の使用回数を消費する（所持品は消えない）。
 function tryAutoRescue(){
  if(!battle||battle.ended||battle.playerHP>0)return false;
+ for(const id of equippedEquipmentIds()){const row=item('equipment',id);if(!row?.effects?.some(e=>e.type==='last_stand'&&e.trigger==='passive'))continue;const key='gearLastStand:'+id;battle.gearRescues??=new Set();if(battle.gearRescues.has(key))continue;battle.gearRescues.add(key);battle.playerHP=1;logBattle(`${row.name}：HP1で踏みとどまった！`);return true;}
  for(const row of equippedSkillChoices()){if(row.skillType!=='passive'||!row.effects?.some(e=>e.type==='last_stand')||remainingUses({...row,usesPerAdventure:1},'skill')<=0)continue;consumeUse({...row,usesPerAdventure:1},'skill');battle.playerHP=1;logBattle(`${row.name}：HP1で踏みとどまった！`);return true;}
  const rows=equippedItemIds().map(id=>item('items',id)).filter(Boolean);
  for(const kind of ['substitute','revive']){
@@ -1568,7 +1573,7 @@ async function enemySkill(move,name){
    const defender=target==='enemy'?'enemy':'self';
    const attacker=defender==='self'?'enemy':'self';
    const atk=combatStat(attacker,'atk')*multiplier;
-   const def=Math.max(0,combatStat(defender,'def')-battleBonus(attacker,'armor_pierce'));
+   const def=Math.max(0,combatStat(defender,'def')*(1-Math.min(100,Math.max(0,battleBonus(attacker,'armor_pierce_percent')))/100)-battleBonus(attacker,'armor_pierce'));
    let damage=adjustedDamage(battleDamage(atk,def),attacker,defender);
    damage=skillCriticalDamage(damage,attacker);
    if(defender==='self'){
@@ -1702,8 +1707,8 @@ function endBattle(win){
   auto();drawBattle();
  }else{logBattle(win?'勝利！ （単独戦闘テスト）':'敗北… （単独戦闘テスト）');drawBattle()}
 }
-function playerAttack(){if(blockIncoming('enemy','attack'))return;if(!hitCheck(100+accuracyBonus('self')+statusHitPenalty('self'))){logBattle('攻撃は外れた！');return}let d=battleDamage(combatStat('self','atk'),Math.max(0,combatStat('enemy','def')-battleBonus('self','armor_pierce')));d=adjustedDamage(d,'self','enemy');if(Math.random()<Math.max(0,Math.min(1,.05+(equipmentCriticalRateBonus()+battleBonus('self','crit'))/100))&&d>0){d=Math.ceil(d*1.5);logBattle('会心の一撃！')}if(battle.enemyGuard)d=Math.ceil(d/2);battle.enemyGuard=false;const dealt=Math.min(battle.enemyHP,d);battle.enemyHP=Math.max(0,battle.enemyHP-d);const drain=Math.floor(dealt*Math.min(100,Math.max(0,battleBonus('self','normal_drain')))/100);if(drain>0){const before=battle.playerHP;battle.playerHP=Math.min(battle.playerMaxHP,battle.playerHP+statusHealAmount('self',drain));logBattle(`HPを${battle.playerHP-before}吸収した！`);}if(d>0){const wake=wakeOnDamage('enemy',d);if(wake)logBattle(wake)}// 武器の攻撃SEとは別チャンネルで、命中してダメージを与えた際の共通SEも再生する。
-if(d>0)commonSE('damage');flashEnemy();logBattle(`攻撃！ ${d}ダメージ。`);if(battle.enemyHP===0)endBattle(true)}
+function playerAttack(){if(blockIncoming('enemy','attack'))return;if(!hitCheck(100+accuracyBonus('self')+statusHitPenalty('self'))){logBattle('攻撃は外れた！');return}let d=battleDamage(combatStat('self','atk'),Math.max(0,combatStat('enemy','def')*(1-Math.min(100,Math.max(0,battleBonus('self','armor_pierce_percent')))/100)-battleBonus('self','armor_pierce')));d=adjustedDamage(d,'self','enemy');if(Math.random()<Math.max(0,Math.min(1,.05+(equipmentCriticalRateBonus()+battleBonus('self','crit'))/100))&&d>0){d=Math.ceil(d*1.5);logBattle('会心の一撃！')}if(battle.enemyGuard)d=Math.ceil(d/2);battle.enemyGuard=false;const dealt=Math.min(battle.enemyHP,d);battle.enemyHP=Math.max(0,battle.enemyHP-d);const drain=Math.floor(dealt*Math.min(100,Math.max(0,battleBonus('self','normal_drain')))/100);if(drain>0){const before=battle.playerHP;battle.playerHP=Math.min(battle.playerMaxHP,battle.playerHP+statusHealAmount('self',drain));logBattle(`HPを${battle.playerHP-before}吸収した！`);}if(d>0){const wake=wakeOnDamage('enemy',d);if(wake)logBattle(wake)}// 武器の攻撃SEとは別チャンネルで、命中してダメージを与えた際の共通SEも再生する。
+if(d>0)commonSE('damage');flashEnemy();logBattle(`攻撃！ ${d}ダメージ。`);if(battle.enemyHP>0&&dealt>0){for(const id of equippedEquipmentIds()){const row=item('equipment',id);processEffects(row,'on_attack',row?.name||'装備',true).forEach(logBattle);if(battle.enemyHP<=0)break;}}if(battle.enemyHP===0)endBattle(true)}
 function enemyAttack(){if(blockIncoming('self','attack'))return;if(!hitCheck(Number(battle.enemy.accuracy??100)+accuracyBonus('enemy')+statusHitPenalty('enemy'))){logBattle(`${battle.enemy.name||'敵'}の攻撃は外れた！`);return}let d=battleDamage(combatStat('enemy','atk'),Math.max(0,combatStat('self','def')-battleBonus('enemy','armor_pierce')));d=adjustedDamage(d,'enemy','self');if(Math.random()<(.05+battleBonus('enemy','crit')/100)&&d>0){d=Math.ceil(d*1.5);logBattle('敵の会心の一撃！')}if(battle.guard)d=Math.ceil(d/2);battle.playerHP=Math.max(0,battle.playerHP-d);if(d>0){const wake=wakeOnDamage('self',d);if(wake)logBattle(wake)}if(d>0)commonSE('damage');logBattle(`${battle.enemy.name||'敵'}の攻撃！ ${d}ダメージ。`);if(battle.playerHP===0&&!tryAutoRescue())endBattle(false)}
 // コマンド選択時点で受け身系効果を有効化する（後攻でも先攻の攻撃に間に合う）。
 // 攻撃など他の効果は従来どおり本人の行動順に実行する。

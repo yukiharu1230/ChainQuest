@@ -1,5 +1,371 @@
 [
   {
+    "id": "S089",
+    "name": "薔薇の髪飾り",
+    "description": "星明かりの下、誇り高く咲き誇る一輪の薔薇。\nその美しさは、いかなる運命にも屈しない。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "S",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 3,
+    "defBonus": 2,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 10,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "conditionSide": "self",
+        "hpComparison": "gte",
+        "hpThreshold": 100,
+        "attackCount": 1,
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "damage_multiplier",
+        "trigger": "on_use",
+        "target": "self",
+        "stat": "atk",
+        "amount": 20,
+        "chance": 100,
+        "duration": 0
+      }
+    ],
+    "levels": {
+      "2": {
+        "atkBonus": 4,
+        "defBonus": 3,
+        "criticalRateBonus": 15,
+        "effects": [
+          {
+            "amountMode": "fixed",
+            "conditionSide": "self",
+            "hpComparison": "gte",
+            "hpThreshold": 100,
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "voice": "",
+            "voiceVolume": 100,
+            "type": "damage_multiplier",
+            "target": "self",
+            "stat": "atk",
+            "amount": 30,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "conditional_passive"
+          }
+        ]
+      },
+      "3": {
+        "atkBonus": 5,
+        "defBonus": 4,
+        "criticalRateBonus": 20,
+        "effects": [
+          {
+            "amountMode": "fixed",
+            "conditionSide": "self",
+            "hpComparison": "gte",
+            "hpThreshold": 100,
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "voice": "",
+            "voiceVolume": 100,
+            "type": "damage_multiplier",
+            "target": "self",
+            "stat": "atk",
+            "amount": 40,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "conditional_passive"
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S089.png"
+  },
+  {
+    "id": "S088",
+    "name": "ハートのガーターベルト",
+    "description": "可愛さだって立派な武器。ときめく心は、誰にも止められない。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "A",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 0,
+    "atkBonus": 1,
+    "defBonus": 0,
+    "spdBonus": 2,
+    "accuracyBonus": 0,
+    "criticalRateBonus": 5,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "effects": [
+      {
+        "amountMode": "fixed",
+        "attackCount": 1,
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "guest_auto_rate_up",
+        "trigger": "passive",
+        "target": "self",
+        "stat": "atk",
+        "amount": 10,
+        "chance": 100,
+        "duration": 0
+      }
+    ],
+    "levels": {
+      "2": {
+        "atkBonus": 2,
+        "spdBonus": 3,
+        "criticalRateBonus": 10,
+        "effects": [
+          {
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 30,
+            "voice": "",
+            "voiceVolume": 100,
+            "type": "guest_auto_rate_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 15,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "passive"
+          }
+        ]
+      },
+      "3": {
+        "atkBonus": 3,
+        "spdBonus": 4,
+        "criticalRateBonus": 15,
+        "effects": [
+          {
+            "amountMode": "fixed",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 30,
+            "voice": "",
+            "voiceVolume": 100,
+            "type": "guest_auto_rate_up",
+            "target": "self",
+            "stat": "atk",
+            "amount": 20,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "passive"
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S088.png"
+  },
+  {
+    "id": "S087",
+    "name": "星の雫",
+    "description": "夜空から零れ落ちた、小さな流星の欠片。\nその淡い輝きは、旅人の進むべき道を照らす。",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "B",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "gachaWeight": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "hpBonus": 2,
+    "atkBonus": 0,
+    "defBonus": 0,
+    "spdBonus": 1,
+    "accuracyBonus": 5,
+    "criticalRateBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "EASY",
+        "itemId": ""
+      }
+    },
+    "gachaAuto": false,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "effects": [
+      {
+        "amountMode": "percent",
+        "attackCount": 1,
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "heal",
+        "trigger": "turn_start",
+        "target": "self",
+        "stat": "atk",
+        "amount": 3,
+        "chance": 100,
+        "duration": 0
+      }
+    ],
+    "levels": {
+      "2": {
+        "hpBonus": 3,
+        "spdBonus": 2,
+        "accuracyBonus": 10,
+        "effects": [
+          {
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 30,
+            "voice": "",
+            "voiceVolume": 100,
+            "type": "heal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 4,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "turn_start"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 4,
+        "spdBonus": 3,
+        "accuracyBonus": 15,
+        "effects": [
+          {
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 30,
+            "voice": "",
+            "voiceVolume": 100,
+            "type": "heal",
+            "target": "self",
+            "stat": "atk",
+            "amount": 5,
+            "chance": 100,
+            "duration": 0,
+            "trigger": "turn_start"
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S087.png"
+  },
+  {
     "id": "S086",
     "name": "金牛の聖装鎧",
     "description": "金牛の紋章を刻んだ聖装鎧。",
@@ -1154,7 +1520,7 @@
   {
     "id": "S068",
     "name": "応援わんたろう",
-    "description": "雛森さくらの頭の上にのる犬",
+    "description": "フレーフレー！☆　って感じです。",
     "trapDisarm": 0,
     "trapResist": 0,
     "rank": "B",
@@ -1188,7 +1554,8 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "effects": [],
     "levels": {
@@ -1214,7 +1581,7 @@
   {
     "id": "S067",
     "name": "桜のペンライト",
-    "description": "雛森さくらにちなんだアイテム",
+    "description": "周りの迷惑にならない範囲で一生懸命、振り回しましょう。",
     "trapDisarm": 0,
     "trapResist": 0,
     "rank": "C",
@@ -1248,7 +1615,8 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "effects": [],
     "levels": {
@@ -1334,7 +1702,7 @@
   {
     "id": "S065",
     "name": "鬼哭啾々・紅蓮",
-    "description": "酒吞童子の剣",
+    "description": "鬼哭を刃に、怨嗟を炎に。万象を紅蓮へと還す獄炎の妖刀。",
     "trapDisarm": 0,
     "trapResist": 0,
     "rank": "S",
@@ -1377,7 +1745,8 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "effects": [],
     "levels": {
