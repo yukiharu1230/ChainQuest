@@ -924,3 +924,6 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 .ach-guest-image{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
 .ach-guest-image img{width:100%;height:100%;object-fit:contain}
 .ach-bond{font-size:19px;color:#ffc4dc;white-space:nowrap}
+
+/* Release version: 28px on the 1920px logical stage (14px at half scale). */
+#cq-version{position:absolute;right:28px;bottom:22px;color:rgba(255,255,255,.7);font-size:28px;line-height:1.2;text-shadow:0 1px 4px #000,0 0 6px #000;pointer-events:none;z-index:10;font-variant-numeric:tabular-nums}
