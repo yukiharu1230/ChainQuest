@@ -435,7 +435,7 @@ function pickHomeDialogue(){
 }
 
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`scale(${s})`;}addEventListener('resize',fit);fit();
-const SLOT_UNLOCK_COST={equipment:20,item:20,guest:20};
+const SLOT_UNLOCK_COST={equipment:30,item:30,guest:30};
 function slotCost(kind){return Math.max(0,Math.floor(Number(commonAssets.slotUnlockCosts?.[kind]??SLOT_UNLOCK_COST[kind])||0))}
 function fresh(){return {version:1,player:{level:1,hp:10,maxHp:10,atk:1,def:1,spd:1,coins:0,medicine:0},inventory:{equipment:[],items:[],guests:[],skills:[]},equipped:{equipment:null,item:null,guest:null,equipment2:null,item2:null,guest2:null,skills:[null,null,null]},flags:{},counters:{save:{},scenario:{}},eventDrawPools:{save:{},scenario:{}},scenarios:{},homeDialogue:{pending:null},adventure:null,battle:null,novel:null,upgrades:{hp:0,atk:0,def:0,spd:0},slotUnlocks:{equipment:false,item:false,guest:false},redeemedCodes:[],shopUnlocks:{},collectionReports:{},achievements:{},collectionBook:{equipment:[],items:[],skills:[],guests:[]},itemLevels:{},bookmarksUnlocked:{},guestAffection:{},guestEventsDone:{},pendingGuestEvent:null,pendingGuestEvents:[],eventProgress:null,eventBattlePending:false}}
 // Stage 41: defensive save validation and last-known-good backup per slot.
