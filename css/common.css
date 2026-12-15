@@ -4,13 +4,13 @@
 /* Stage 5 layout refinements */
 .menu{gap:16px}.menu button{min-width:195px;min-height:95px;font-size:28px}
 .shop-caption{font-size:32px;font-weight:bold;padding:5px 10px 17px;border-bottom:1px solid #88724d}
-.shop-list{height:570px}.product-detail{gap:12px}.product-heading{display:flex;align-items:baseline;gap:28px;flex-wrap:wrap}.product-price{font-size:25px;color:#e9ca83}.product-description{font-size:23px;color:#cfcac0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;min-height:62px;margin:0}
+.shop-list{height:570px}.product-detail{gap:12px}.product-heading{display:flex;align-items:baseline;gap:28px;flex-wrap:wrap}.product-price{font-size:25px;color:#e9ca83}.product-description{font-size:23px;color:#cfcac0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;min-height:62px;margin:0}
 .status-frame{top:145px;height:835px;overflow:hidden}.status-frame .slots{margin-top:27px}.slot{min-height:154px}.slot-image{width:110px;height:110px}.slot:has(.slot-image){padding:8px}.slot:has(.slot-image) .slot-image{width:120px;height:120px}
 .small-btn.unaffordable{opacity:.3;cursor:pointer}.stat-row .small-btn:disabled{cursor:pointer}
 .gacha-panels{position:absolute;left:250px;right:250px;top:300px;display:grid;grid-template-columns:1fr 1fr;gap:45px}.gacha-panel{min-height:485px;background:#10192bea;border:2px solid #c8aa6b;border-radius:24px;text-align:center;padding:40px}.gacha-panel h3{font-size:48px;margin:10px}.gacha-panel p{font-size:28px;min-height:85px}.gacha-panel .gacha-cost{font-size:36px;color:#e9ca83;min-height:60px}.gacha-panel .btn{font-size:30px}.gacha-panel .btn:disabled{opacity:.4}
 
 /* Stage 6: compact consumables list above two in-shop gachas */
-.shop-frame{top:130px;height:490px}.shop-caption{padding:3px 10px 12px}.shop-list{height:408px}.shop-row{min-height:133px;padding:7px 6px}.product-art{width:108px;height:108px}.product-detail strong{font-size:27px}.product-description{font-size:20px;line-height:1.25;min-height:50px}.product-price{font-size:23px}.shop-gacha{position:absolute;left:760px;top:638px;width:1070px;height:290px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.shop-gacha-card{background:#10192bea;border:2px solid #c8aa6b;border-radius:18px;text-align:center;padding:12px 20px;display:flex;flex-direction:column;align-items:center;justify-content:space-around}.shop-gacha-card h3{font-size:27px;margin:0}.gacha-mini-art{height:72px;width:170px;border:1px solid #756c5a;border-radius:8px;display:grid;place-items:center;font-size:22px;color:#d4c6a4;background:#19253b}.gacha-mini-art img{width:100%;height:100%;object-fit:contain}.gacha-mini-status{font-size:18px;min-height:23px;margin:0}.gacha-roll{font-size:23px;padding:9px 26px}.gacha-roll:disabled{opacity:.35}.shop-coins{z-index:2}.shop-frame .shop-list{scrollbar-width:thin}
+.shop-frame{top:130px;height:490px}.shop-caption{padding:3px 10px 12px}.shop-list{height:408px}.shop-row{min-height:133px;padding:7px 6px}.shop-row .product-detail{gap:6px}.product-art{width:108px;height:108px}.product-detail strong{font-size:27px}.product-description{font-size:18px;line-height:1.2;min-height:64.8px}.product-price{font-size:23px}.shop-gacha{position:absolute;left:760px;top:638px;width:1070px;height:290px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.shop-gacha-card{background:#10192bea;border:2px solid #c8aa6b;border-radius:18px;text-align:center;padding:12px 20px;display:flex;flex-direction:column;align-items:center;justify-content:space-around}.shop-gacha-card h3{font-size:27px;margin:0}.gacha-mini-art{height:72px;width:170px;border:1px solid #756c5a;border-radius:8px;display:grid;place-items:center;font-size:22px;color:#d4c6a4;background:#19253b}.gacha-mini-art img{width:100%;height:100%;object-fit:contain}.gacha-mini-status{font-size:18px;min-height:23px;margin:0}.gacha-roll{font-size:23px;padding:9px 26px}.gacha-roll:disabled{opacity:.35}.shop-coins{z-index:2}.shop-frame .shop-list{scrollbar-width:thin}
 .battle-test-menu{top:255px;height:580px;overflow:auto}.battle-test-menu p{margin:0 0 18px}.enemy-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.enemy-picker .btn{font-size:26px;padding:15px}.battle-enemy{position:absolute;top:70px;left:420px;width:1080px;text-align:center;font-size:30px}.battle-enemy-art{height:385px;display:grid;place-items:center;font-size:32px}.battle-enemy-art img{height:100%;max-width:100%;object-fit:contain}.battle-enemy h2{font-size:42px;margin:10px}.battle-bottom{position:absolute;left:160px;right:160px;bottom:45px;height:440px;background:#10192bf0;border:2px solid #c8aa6b;border-radius:22px;padding:25px;font-size:30px}.battle-log{height:195px;overflow:auto;font-size:26px;line-height:1.5;white-space:pre-line}.battle-actions{display:flex;gap:18px}.battle-actions .btn{flex:1;font-size:28px;padding:15px}.battle-return{position:absolute;bottom:20px;right:25px;font-size:25px;padding:15px 30px}
 
 /* Stage 7: fixed single-line battle feedback, HP gauges, no log scroller */
@@ -982,3 +982,16 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 .status-title-badge[data-rank=A]{border-color:#bc86ee;color:#bc86ee}
 .status-title-badge[data-rank=S]{border-color:#f2ca72;color:#f2ca72;box-shadow:inset 0 0 10px #f2ca7220}
 .status-title-badge:focus-visible{outline:2px solid white;outline-offset:2px}
+
+/* Performance phase 3: restart impact animation without synchronous layout. */
+@keyframes cq-enemy-hit-alt{0%,24%,50%,74%{opacity:1}12%,37%,62%,87%{opacity:.14}100%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+ #battle .battle-enemy-art.enemy-hit-flash.enemy-hit-alternate img{animation-name:cq-enemy-hit-alt}
+}
+/* Touch devices: avoid a full-screen live blur during combat. Retain dark overlay. */
+@media (hover:none) and (pointer:coarse){
+ #battle.scenario-blurred-backdrop::before{filter:none}
+ #battle .battle-enemy h2{text-shadow:0 2px 3px #000}
+}
+/* Do not rasterize a status mask while no status tint is visible. */
+#battle .battle-enemy-art:not(.enemy-poisoned):not(.enemy-paralyzed)::after{ -webkit-mask-image:none;mask-image:none;background:transparent; }

@@ -35929,6 +35929,10 @@
         ]
       },
       {
+        "type": "BATTLE",
+        "enemyId": "E122"
+      },
+      {
         "type": "EVENT_END"
       }
     ],
@@ -36053,6 +36057,10 @@
             "voice": "assets/voices/V149_009.mp3"
           }
         ]
+      },
+      {
+        "type": "BATTLE",
+        "enemyId": "E123"
       },
       {
         "type": "EVENT_END"
