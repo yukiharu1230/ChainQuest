@@ -552,6 +552,11 @@
             "kind": "enemy",
             "enemyId": "E034",
             "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V154",
+            "weight": 5
           }
         ]
       },
@@ -601,6 +606,11 @@
           {
             "kind": "event",
             "eventId": "V096",
+            "weight": 5
+          },
+          {
+            "kind": "event",
+            "eventId": "V154",
             "weight": 5
           }
         ]
@@ -652,6 +662,11 @@
             "kind": "event",
             "eventId": "V096",
             "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V154",
+            "weight": 5
           }
         ]
       }
@@ -673,7 +688,8 @@
           "HARD"
         ]
       }
-    ]
+    ],
+    "developmentLocked": false
   },
   {
     "id": "C005",
@@ -1102,7 +1118,8 @@
           "HARD"
         ]
       }
-    ]
+    ],
+    "developmentLocked": false
   },
   {
     "id": "C001",
@@ -1980,7 +1997,8 @@
         ]
       }
     },
-    "difficultyAreaOverrides": {}
+    "difficultyAreaOverrides": {},
+    "developmentLocked": false
   },
   {
     "id": "C004",
@@ -2665,6 +2683,21 @@
             "kind": "enemy",
             "enemyId": "E093",
             "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V155",
+            "weight": 5
+          },
+          {
+            "kind": "event",
+            "eventId": "V156",
+            "weight": 5
+          },
+          {
+            "kind": "event",
+            "eventId": "V157",
+            "weight": 5
           }
         ]
       },
@@ -2725,6 +2758,21 @@
             "kind": "enemy",
             "enemyId": "E098",
             "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V155",
+            "weight": 5
+          },
+          {
+            "kind": "event",
+            "eventId": "V156",
+            "weight": 5
+          },
+          {
+            "kind": "event",
+            "eventId": "V157",
+            "weight": 5
           }
         ]
       },
@@ -2775,6 +2823,21 @@
             "kind": "enemy",
             "enemyId": "E112",
             "weight": 10
+          },
+          {
+            "kind": "event",
+            "eventId": "V155",
+            "weight": 5
+          },
+          {
+            "kind": "event",
+            "eventId": "V156",
+            "weight": 5
+          },
+          {
+            "kind": "event",
+            "eventId": "V157",
+            "weight": 5
           }
         ]
       }

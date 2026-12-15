@@ -169,5 +169,149 @@
     "image": "assets/characters/03cherry_00.png",
     "unlockMode": "event",
     "eventId": "V097"
+  },
+  {
+    "id": "P020",
+    "name": "神結",
+    "description": "天桜の地を治める姫巫女。威厳たっぷりに振る舞うが、救世主には調子を狂わされがち。",
+    "cv": "ベーグルばく",
+    "image": "assets/characters/05kamiyui01_00.png",
+    "unlockMode": "event",
+    "eventId": "V099"
+  },
+  {
+    "id": "P021",
+    "name": "妖華",
+    "description": "妖艶な笑みを浮かべる底知れぬ妖怪。何を考えているのかは、本人のみぞ知る。",
+    "cv": "くうねる あそぶ",
+    "image": "assets/characters/05ayaka01_00.png",
+    "unlockMode": "event",
+    "eventId": "V109"
+  },
+  {
+    "id": "P022",
+    "name": "酒呑童子",
+    "description": "かつて人と妖怪を恐怖に陥れた獄炎鬼王。お酒も強者も大好物。",
+    "cv": "黒守九十九",
+    "image": "assets/characters/05syuten01_00.png",
+    "unlockMode": "event",
+    "eventId": "V114"
+  },
+  {
+    "id": "P023",
+    "name": "エトワリーヌ",
+    "description": "普段は優秀な大聖堂の修道女。救世主と導き手を前にすると、信仰心が大暴走する。",
+    "cv": "うるとら",
+    "image": "assets/characters/06eto_00.png",
+    "unlockMode": "event",
+    "eventId": "V118"
+  },
+  {
+    "id": "P024",
+    "name": "リオネル",
+    "description": "星々を見守る大聖堂の観測者。眺めるだけではなく、自らも輝くことを夢見ている。",
+    "cv": "黒守九十九",
+    "image": "assets/characters/06rioneru_00.png",
+    "unlockMode": "event",
+    "eventId": "V118"
+  },
+  {
+    "id": "P025",
+    "name": "シュリンベル",
+    "description": "万物聖揚を掲げる黄金聖揚教団の枢機卿。選別はいい意味でしない主義です。",
+    "cv": "折原幸平",
+    "image": "assets/characters/06ebi_00.png",
+    "unlockMode": "event",
+    "eventId": "V132"
+  },
+  {
+    "id": "P026",
+    "name": "ポテクワイア",
+    "description": "黄金の救済を歌い上げる聖歌隊。シナシナよりもカリッカリッ派！",
+    "cv": "ちそら",
+    "image": "assets/enemies/E105.png",
+    "unlockMode": "event",
+    "eventId": "V126"
+  },
+  {
+    "id": "P027",
+    "name": "アジリア",
+    "description": "揚神への信仰心が厚い聖職者。魂までサクサクであればそれでよいのです！",
+    "cv": "永井あめ",
+    "image": "assets/enemies/E106.png",
+    "unlockMode": "event",
+    "eventId": "V130"
+  },
+  {
+    "id": "P028",
+    "name": "リングツインズ",
+    "description": "黄金の輪を救済の象徴とする双子。オードブルの彩りには欠かせないらしい。",
+    "cv": "湊海咲",
+    "image": "assets/enemies/E107.png",
+    "unlockMode": "event",
+    "eventId": "V131"
+  },
+  {
+    "id": "P029",
+    "name": "クロケット",
+    "description": "黄金聖揚教団の一員。黄金色の衣に身を包み、鋭い槍でカラッと揚げます。",
+    "cv": "空りんご",
+    "image": "assets/enemies/E108.png",
+    "unlockMode": "event",
+    "eventId": "V135"
+  },
+  {
+    "id": "P034",
+    "name": "クラバス",
+    "description": "聖油の熱に耐えてこそ魂は完成する！\n迷いも薄衣も拳で打ち砕く聖拳僧。",
+    "cv": "",
+    "image": "assets/enemies/E109.png",
+    "unlockMode": "event",
+    "eventId": "V131"
+  },
+  {
+    "id": "P035",
+    "name": "メンチバルト",
+    "description": "揚神に仕える聖騎士団長。\n強者には敬意を払うが、挨拶より先に一撃が飛んでくる。",
+    "cv": "",
+    "image": "assets/enemies/E111.png",
+    "unlockMode": "event",
+    "eventId": "V133"
+  },
+  {
+    "id": "P030",
+    "name": "テラグランツ",
+    "description": "数多の世界を巡り、その記録を集める淑女。まだ見ぬ世界の話を楽しみにしている。",
+    "cv": "骸世トウ",
+    "image": "assets/characters/s05_012.webp",
+    "unlockMode": "event",
+    "eventId": "V155"
+  },
+  {
+    "id": "P031",
+    "name": "シェルフィーナ",
+    "description": "人々が育む絆の輝きを見守る貴婦人。美しい絆は真珠にも勝るのです。",
+    "cv": "あやおか はな",
+    "image": "assets/characters/s06_30.webp",
+    "unlockMode": "event",
+    "eventId": "V157"
+  },
+  {
+    "id": "P032",
+    "name": "サバーニ",
+    "description": "速さとイケてる見た目が自慢のナイスガイ！　イカしているサバです。",
+    "cv": "此花周",
+    "image": "assets/characters/s02_025.webp",
+    "unlockMode": "event",
+    "eventId": "V154"
+  },
+  {
+    "id": "P033",
+    "name": "ステラローヌ",
+    "description": "外の世界に憧れる深窓の令嬢。好奇心が高じて、おてんば娘になっちゃいそう！",
+    "cv": "水瀬凪咲",
+    "image": "assets/characters/s06_29.webp",
+    "unlockMode": "event",
+    "eventId": "V156"
   }
 ]

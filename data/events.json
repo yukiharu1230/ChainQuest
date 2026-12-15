@@ -32189,7 +32189,7 @@
         "type": "NOVEL",
         "lines": [
           {
-            "speaker": "黄金衣の聖騎士",
+            "speaker": "クロケット",
             "expression": 0,
             "text": "聞け、衣なき者たちよ！　我らは揚神フライヤーに仕える黄金聖揚教団！\nこの地に黄金の救済をもたらすべく、参上した！",
             "keepStands": true,
@@ -32240,7 +32240,7 @@
             "voice": "assets/voices/V129_006.mp3"
           },
           {
-            "speaker": "黄金衣の聖騎士",
+            "speaker": "クロケット",
             "expression": 0,
             "text": "話は後だ、協力者よ！　まずはこの地に聖油の祝福を行き渡らせねばならぬ！",
             "keepStands": true,
@@ -32340,7 +32340,7 @@
             "voice": "assets/voices/V129_011.mp3"
           },
           {
-            "speaker": "黄金衣の聖騎士",
+            "speaker": "クロケット",
             "expression": 0,
             "text": "万物聖揚！　すべての者に黄金の救済を！",
             "keepStands": true,
@@ -36262,5 +36262,738 @@
         "type": "EVENT_END"
       }
     ]
+  },
+  {
+    "id": "V154",
+    "name": "サバーニ",
+    "description": "報酬条件: @sub:spd >= 25",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0003.mp3",
+        "volume": 25,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "サバーニ",
+            "expression": 1,
+            "text": "ヘーイ！　そこの可愛いお嬢ちゃん！\n俺様はサバーニ！　速さとイケてる見た目が自慢のナイスガイさ！",
+            "keepStands": true,
+            "voice": "assets/voices/V154_001.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/s02_025.webp",
+                "position": "center",
+                "expression": 0,
+                "scale": 65,
+                "offsetX": 0,
+                "offsetY": 100
+              }
+            ]
+          },
+          {
+            "speaker": "サバーニ",
+            "expression": 0,
+            "text": "どうだい？　俺様とスピード勝負してみないか？",
+            "keepStands": true,
+            "voice": "assets/voices/V154_002.mp3",
+            "choices": [
+              {
+                "text": "いいよ",
+                "eventNext": 2
+              },
+              {
+                "text": "いやだよ",
+                "eventNext": 11
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "いいよー。",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0037.mp3",
+            "genericDialogueId": "generic_1"
+          }
+        ]
+      },
+      {
+        "type": "CHECK_CONDITION",
+        "flag": "@sub:spd",
+        "operator": "gte",
+        "equals": 25,
+        "onTrue": 6,
+        "onFalse": 4
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "サバーニ",
+            "expression": 2,
+            "text": "ヘイヘイ！　まだまだ遅いぜ！\nそんなんじゃ俺様には追いつけないぜ？",
+            "keepStands": true,
+            "voice": "assets/voices/V154_004.mp3"
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 13
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "サバーニ",
+            "expression": 3,
+            "text": "なっ！？　俺様より速いだとぉ！？\nハッハー！　最高にイカしてるじゃねぇか！",
+            "keepStands": true,
+            "voice": "assets/voices/V154_005.mp3"
+          },
+          {
+            "speaker": "サバーニ",
+            "expression": 1,
+            "text": "って、誰がイカだ！",
+            "keepStands": true,
+            "voice": "assets/voices/V154_006.mp3"
+          }
+        ]
+      },
+      {
+        "type": "GIVE_EQUIPMENT",
+        "id": "S033",
+        "showReward": true
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "サバーニ",
+            "expression": 4,
+            "text": "最高にサバしてるぜぇい！　ヒャッホー！",
+            "keepStands": true,
+            "voice": "assets/voices/V154_007.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_COMPLETE"
+      },
+      {
+        "type": "EVENT_END"
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 3,
+            "text": "いやだよ。",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0038.mp3",
+            "genericDialogueId": "generic_2"
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "サバーニ",
+            "expression": 3,
+            "text": "おっと、振られちまったぜ！　罪な女だねぇ！",
+            "keepStands": true,
+            "voice": "assets/voices/V154_009.mp3"
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "サバーニ",
+            "expression": 0,
+            "text": "んじゃ！　潮が満ちたらまた会おう！",
+            "keepStands": true,
+            "voice": "assets/voices/V154_010.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "until_complete",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/C002_battle.jpg"
+  },
+  {
+    "id": "V155",
+    "name": "テラグランツ",
+    "description": "報酬条件: @sub:normal >= 6",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0014.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "テラグランツ",
+            "expression": 0,
+            "text": "おや……君も世界を巡る旅人かい？\n失礼。私の名はテラグランツ。世界の記録を集めている者だ。",
+            "keepStands": true,
+            "voice": "assets/voices/V155_001.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/s05_012.webp",
+                "position": "center",
+                "expression": 0,
+                "scale": 75,
+                "offsetX": 0
+              }
+            ]
+          },
+          {
+            "speaker": "テラグランツ",
+            "expression": 1,
+            "text": "よければ君が旅してきた世界について、聞かせてくれないか？",
+            "keepStands": true,
+            "voice": "assets/voices/V155_002.mp3",
+            "choices": [
+              {
+                "text": "いいよ",
+                "eventNext": 2
+              },
+              {
+                "text": "いやだよ",
+                "eventNext": 11
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 1,
+            "text": "いいよー。",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0037.mp3",
+            "genericDialogueId": "generic_1"
+          }
+        ]
+      },
+      {
+        "type": "CHECK_CONDITION",
+        "flag": "@sub:normal",
+        "operator": "gte",
+        "equals": 6,
+        "onTrue": 6,
+        "onFalse": 4
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "テラグランツ",
+            "expression": 3,
+            "text": "なるほど。実に興味深い話だ。\nだが、君の冒険はまだ道半ばのようだね。",
+            "keepStands": true,
+            "voice": "assets/voices/V155_004.mp3"
+          },
+          {
+            "speaker": "テラグランツ",
+            "expression": 1,
+            "text": "数多の世界を踏破した君の話を私は楽しみに待っているよ。",
+            "keepStands": true,
+            "voice": "assets/voices/V155_005.mp3"
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 13
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "テラグランツ",
+            "expression": 3,
+            "text": "素晴らしい……！　六つの世界を巡り、そのすべてで試練を乗り越えたというのか！\n君の歩んだ軌跡には、私の地図にも記せぬ価値がある。",
+            "keepStands": true,
+            "voice": "assets/voices/V155_006.mp3"
+          },
+          {
+            "speaker": "テラグランツ",
+            "expression": 1,
+            "text": "おっと、どうやら羅針盤が君を選んだようだ。",
+            "keepStands": true,
+            "voice": "assets/voices/V155_007.mp3"
+          }
+        ]
+      },
+      {
+        "type": "GIVE_EQUIPMENT",
+        "id": "S122",
+        "showReward": true
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "テラグランツ",
+            "expression": 4,
+            "text": "君の旅路が、さらなる未知へと続かんことを",
+            "keepStands": true,
+            "voice": "assets/voices/V155_008.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_COMPLETE"
+      },
+      {
+        "type": "EVENT_END"
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 3,
+            "text": "いやだよ。",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0038.mp3",
+            "genericDialogueId": "generic_2"
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "テラグランツ",
+            "expression": 1,
+            "text": "そうだね。旅の記憶は君だけのものだからね。",
+            "keepStands": true,
+            "voice": "assets/voices/V155_010.mp3"
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "テラグランツ",
+            "expression": 0,
+            "text": "世界は広い。だが、君の可能性はそれ以上に広大なはずだよ。",
+            "keepStands": true,
+            "voice": "assets/voices/V155_011.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "until_complete",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/C006_adventure.jpg"
+  },
+  {
+    "id": "V156",
+    "name": "ステラローヌ",
+    "description": "報酬条件: @sub:items >= 40",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0014.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ステラローヌ",
+            "expression": 0,
+            "text": "あら……！　もしかして、冒険者の方ですの？\nわたくし、ステラローヌと申しますわ。",
+            "keepStands": true,
+            "voice": "assets/voices/V156_001.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/s06_29.webp",
+                "position": "center",
+                "expression": 0,
+                "scale": 75,
+                "offsetX": 0
+              }
+            ]
+          },
+          {
+            "speaker": "ステラローヌ",
+            "expression": 1,
+            "text": "幼い頃から屋敷の外へ出ることを許されず、外の世界には疎いのです。\nあなたが旅先で見つけた珍しいアイテムを、わたくしにも見せてくださらない？",
+            "keepStands": true,
+            "voice": "assets/voices/V156_002.mp3",
+            "choices": [
+              {
+                "text": "いいよ",
+                "eventNext": 2
+              },
+              {
+                "text": "いやだよ",
+                "eventNext": 11
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 1,
+            "text": "いいよ。",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0037.mp3",
+            "genericDialogueId": "generic_1"
+          }
+        ]
+      },
+      {
+        "type": "CHECK_CONDITION",
+        "flag": "@sub:items",
+        "operator": "gte",
+        "equals": 40,
+        "onTrue": 6,
+        "onFalse": 4
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ステラローヌ",
+            "expression": 1,
+            "text": "まあ！　初めて見るものばかりですわ！\n外の世界には、もっとたくさんの宝物が眠っているのでしょうね。",
+            "keepStands": true,
+            "voice": "assets/voices/V156_004.mp3"
+          },
+          {
+            "speaker": "ステラローヌ",
+            "expression": 0,
+            "text": "また珍しいアイテムを見つけられましたら\n是非、わたくしに見せてくださいね。",
+            "keepStands": true,
+            "voice": "assets/voices/V156_005.mp3"
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 13
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ステラローヌ",
+            "expression": 3,
+            "text": "まあ！　まあまあまあっ！\nこんなにもたくさんの宝物が！　これは一体なんですの！？",
+            "keepStands": true,
+            "voice": "assets/voices/V156_006.mp3"
+          },
+          {
+            "speaker": "ステラローヌ",
+            "expression": 1,
+            "text": "……わたくし、もう我慢できませんわ！",
+            "keepStands": true,
+            "voice": "assets/voices/V156_007.mp3"
+          },
+          {
+            "speaker": "ステラローヌ",
+            "expression": 0,
+            "text": "今日から、わたくし、おてんば娘！！",
+            "keepStands": true,
+            "voice": "assets/voices/V156_008.mp3"
+          }
+        ]
+      },
+      {
+        "type": "GIVE_EQUIPMENT",
+        "id": "S123",
+        "showReward": true
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ステラローヌ",
+            "expression": 4,
+            "text": "窓の向こうへ、わたくしを連れていってくださいませ！",
+            "keepStands": true,
+            "voice": "assets/voices/V156_009.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_COMPLETE"
+      },
+      {
+        "type": "EVENT_END"
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 3,
+            "text": "いやだよ。",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0038.mp3",
+            "genericDialogueId": "generic_2"
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ステラローヌ",
+            "expression": 0,
+            "text": "そうですわよね。貴重で大切なものですものね。\nこうしてお会い出来ただけでも嬉しく思いますわ。",
+            "keepStands": true,
+            "voice": "assets/voices/V156_011.mp3"
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ステラローヌ",
+            "expression": 1,
+            "text": "今日はとても素敵な日になりましたわ。ありがとう。",
+            "keepStands": true,
+            "voice": "assets/voices/V156_012.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "until_complete",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/C006_battle.jpg"
+  },
+  {
+    "id": "V157",
+    "name": "シェルフィーナ",
+    "description": "報酬条件: @sub:bond >= 4",
+    "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0014.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シェルフィーナ",
+            "expression": 0,
+            "text": "ごきげんよう。旅のお方。\nわたくしはシェルフィーナ。人々が育む絆の輝きを見守る者です。",
+            "keepStands": true,
+            "voice": "assets/voices/V157_001.mp3",
+            "stands": [
+              {
+                "image": "assets/characters/s06_30.webp",
+                "position": "center",
+                "expression": 0,
+                "scale": 75,
+                "offsetX": 0
+              }
+            ]
+          },
+          {
+            "speaker": "シェルフィーナ",
+            "expression": 1,
+            "text": "真珠は長い時をかけて美しく育つもの。人と人との絆も同様です。\nあなたが育んできた絆を、わたくしに見せていただけませんか？",
+            "keepStands": true,
+            "voice": "assets/voices/V157_002.mp3",
+            "choices": [
+              {
+                "text": "いいよ",
+                "eventNext": 2
+              },
+              {
+                "text": "いやだよ",
+                "eventNext": 11
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 0,
+            "text": "いいよー。",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0037.mp3",
+            "genericDialogueId": "generic_1"
+          }
+        ]
+      },
+      {
+        "type": "CHECK_CONDITION",
+        "flag": "@sub:bond",
+        "operator": "gte",
+        "equals": 4,
+        "onTrue": 6,
+        "onFalse": 4
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シェルフィーナ",
+            "expression": 3,
+            "text": "まだ幼い輝きですが、とても美しい絆ですね。\nあなたならば、より深い絆を育めることでしょう。",
+            "keepStands": true,
+            "voice": "assets/voices/V157_004.mp3"
+          },
+          {
+            "speaker": "シェルフィーナ",
+            "expression": 0,
+            "text": "その時、あなたの絆は何よりも美しい宝石となるのです。",
+            "keepStands": true,
+            "voice": "assets/voices/V157_005.mp3"
+          }
+        ]
+      },
+      {
+        "type": "JUMP_EVENT",
+        "next": 13
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シェルフィーナ",
+            "expression": 3,
+            "text": "まあ……なんて美しい輝きなのでしょう。\nあなたは、仲間と大切な時間を過ごし分かち合ったのですね。",
+            "keepStands": true,
+            "voice": "assets/voices/V157_006.mp3"
+          },
+          {
+            "speaker": "シェルフィーナ",
+            "expression": 1,
+            "text": "素晴らしい輝き……、これはあなた達の絆から産まれた真珠です。",
+            "keepStands": true,
+            "voice": "assets/voices/V157_007.mp3"
+          }
+        ]
+      },
+      {
+        "type": "GIVE_EQUIPMENT",
+        "id": "S124",
+        "showReward": true
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シェルフィーナ",
+            "expression": 4,
+            "text": "あなたと仲間たちの絆が、いつまでも輝き続けますように",
+            "keepStands": true,
+            "voice": "assets/voices/V157_008.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_COMPLETE"
+      },
+      {
+        "type": "EVENT_END"
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "前田ノカ",
+            "expression": 3,
+            "text": "いやだよ。",
+            "keepStands": true,
+            "voice": "assets/voices/voice_0038.mp3",
+            "genericDialogueId": "generic_2"
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シェルフィーナ",
+            "expression": 1,
+            "text": "ふふ……想いや繋がりは、胸の内に秘めておくものかもしれませんね。",
+            "keepStands": true,
+            "voice": "assets/voices/V157_010.mp3"
+          }
+        ]
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "シェルフィーナ",
+            "expression": 0,
+            "text": "どうか忘れないでください。あなたは決して、一人ではないのです。",
+            "keepStands": true,
+            "voice": "assets/voices/V157_011.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "until_complete",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/C006_battle.jpg"
   }
 ]

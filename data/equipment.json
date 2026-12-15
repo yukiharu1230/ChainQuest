@@ -9788,5 +9788,353 @@
     },
     "image": "assets/items/S121.png",
     "criticalRateBonus": 0
+  },
+  {
+    "id": "S122",
+    "name": "万界の羅針盤",
+    "description": "六つの世界を巡った者に贈られる羅針盤。未知なる世界への道を指し示す。",
+    "gachaWeight": 0,
+    "hpBonus": 0,
+    "atkBonus": 3,
+    "defBonus": 3,
+    "spdBonus": 3,
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "fixed",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "bonus_coins",
+        "trigger": "passive",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1,
+        "chance": 100,
+        "duration": 0
+      }
+    ],
+    "rank": "S",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none"
+      },
+      "shop": {
+        "type": "none"
+      }
+    },
+    "gachaAuto": false,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 0,
+        "atkBonus": 4,
+        "defBonus": 4,
+        "spdBonus": 4,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "bonus_coins",
+            "trigger": "passive",
+            "target": "self",
+            "stat": "atk",
+            "amount": 2,
+            "chance": 100,
+            "duration": 0
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 0,
+        "atkBonus": 5,
+        "defBonus": 5,
+        "spdBonus": 5,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "bonus_coins",
+            "trigger": "passive",
+            "target": "self",
+            "stat": "atk",
+            "amount": 3,
+            "chance": 100,
+            "duration": 0
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S122.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S123",
+    "name": "ステラローヌ",
+    "description": "外の世界に憧れる深窓の令嬢。まだ見ぬ宝物を求め、あなたと共に旅をする。",
+    "gachaWeight": 0,
+    "hpBonus": 10,
+    "atkBonus": 0,
+    "defBonus": 2,
+    "spdBonus": 0,
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "percent",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "heal_bonus",
+        "trigger": "passive",
+        "target": "self",
+        "stat": "atk",
+        "amount": 10,
+        "chance": 100,
+        "duration": 0
+      }
+    ],
+    "rank": "S",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none"
+      },
+      "shop": {
+        "type": "none"
+      }
+    },
+    "gachaAuto": false,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 12,
+        "atkBonus": 0,
+        "defBonus": 3,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "heal_bonus",
+            "trigger": "passive",
+            "target": "self",
+            "stat": "atk",
+            "amount": 15,
+            "chance": 100,
+            "duration": 0
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 15,
+        "atkBonus": 0,
+        "defBonus": 4,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "percent",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "heal_bonus",
+            "trigger": "passive",
+            "target": "self",
+            "stat": "atk",
+            "amount": 20,
+            "chance": 100,
+            "duration": 0
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S123.png",
+    "criticalRateBonus": 0
+  },
+  {
+    "id": "S124",
+    "name": "真珠の絆飾り",
+    "description": "深い絆が結晶となった美しい真珠。共に歩む仲間の力を引き出す。",
+    "gachaWeight": 0,
+    "hpBonus": 8,
+    "atkBonus": 3,
+    "defBonus": 3,
+    "spdBonus": 0,
+    "effects": [
+      {
+        "attackCount": 1,
+        "amountMode": "fixed",
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "type": "guest_auto_rate_up",
+        "trigger": "passive",
+        "target": "self",
+        "stat": "atk",
+        "amount": 20,
+        "chance": 100,
+        "duration": 0
+      }
+    ],
+    "rank": "S",
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "cvEnabled": false,
+    "cvText": "",
+    "accuracyBonus": 0,
+    "level3EventId": "",
+    "availability": {
+      "gacha": {
+        "type": "none"
+      },
+      "shop": {
+        "type": "none"
+      }
+    },
+    "gachaAuto": false,
+    "weaponSkills": [],
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 0
+    },
+    "levels": {
+      "2": {
+        "hpBonus": 10,
+        "atkBonus": 4,
+        "defBonus": 4,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "guest_auto_rate_up",
+            "trigger": "passive",
+            "target": "self",
+            "stat": "atk",
+            "amount": 25,
+            "chance": 100,
+            "duration": 0
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 12,
+        "atkBonus": 5,
+        "defBonus": 5,
+        "spdBonus": 0,
+        "accuracyBonus": 0,
+        "criticalRateBonus": 0,
+        "effects": [
+          {
+            "attackCount": 1,
+            "amountMode": "fixed",
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "type": "guest_auto_rate_up",
+            "trigger": "passive",
+            "target": "self",
+            "stat": "atk",
+            "amount": 30,
+            "chance": 100,
+            "duration": 0
+          }
+        ]
+      }
+    },
+    "image": "assets/items/S124.png",
+    "criticalRateBonus": 0
   }
 ]

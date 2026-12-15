@@ -6746,7 +6746,7 @@
   },
   {
     "id": "K327",
-    "name": "翠槍貫通",
+    "name": "アースッパランス！",
     "description": "防御貫通3（攻撃時のみ）／攻撃力120%攻撃",
     "rank": "C",
     "gachaWeight": 0,
@@ -6768,28 +6768,56 @@
     "randomEffectGroups": [],
     "effects": [
       {
-        "type": "armor_pierce",
-        "amount": 3,
-        "target": "self",
-        "duration": 0,
         "inflictChance": 100,
-        "chance": 100,
-        "trigger": "on_use",
         "amountMode": "fixed",
-        "pierceScope": "attack"
+        "pierceScope": "attack",
+        "type": "armor_pierce",
+        "target": "self",
+        "stat": "atk",
+        "amount": 3,
+        "attackCount": 1,
+        "chance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "trigger": "on_use",
+        "conditionSide": "self",
+        "hpComparison": "lte",
+        "hpThreshold": 30
       },
       {
-        "type": "attack_multiplier",
-        "amount": 1.2,
-        "target": "self",
-        "duration": 0,
         "inflictChance": 100,
+        "amountMode": "fixed",
+        "type": "attack_multiplier",
+        "target": "self",
+        "stat": "atk",
+        "amount": 1.2,
+        "attackCount": 1,
         "chance": 100,
+        "duration": 0,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
         "trigger": "on_use",
-        "amountMode": "fixed"
+        "conditionSide": "self",
+        "hpComparison": "lte",
+        "hpThreshold": 30,
+        "pierceScope": "turn"
       }
     ],
-    "levels": {},
+    "levels": {
+      "2": {
+        "effects": []
+      },
+      "3": {
+        "effects": []
+      }
+    },
     "se": ""
   },
   {
@@ -7586,7 +7614,7 @@
   },
   {
     "id": "K111",
-    "name": "翠聖穿撃",
+    "name": "アースッパランス！",
     "description": "翠の聖槍を一直線に突き出し、敵の装甲を穿つ。",
     "rank": "S",
     "gachaWeight": 10,
@@ -7616,17 +7644,17 @@
         "percent": 10,
         "cleanseType": "poison",
         "attackCount": 1,
+        "conditionSide": "self",
+        "hpComparison": "lte",
+        "hpThreshold": 30,
+        "pierceScope": "attack",
         "type": "armor_pierce",
         "target": "self",
         "stat": "atk",
         "amount": 4,
         "chance": 100,
         "duration": 0,
-        "trigger": "on_use",
-        "conditionSide": "self",
-        "hpComparison": "lte",
-        "hpThreshold": 30,
-        "pierceScope": "attack"
+        "trigger": "on_use"
       },
       {
         "amountMode": "fixed",
@@ -7637,6 +7665,9 @@
         "percent": 10,
         "cleanseType": "poison",
         "attackCount": 1,
+        "conditionSide": "self",
+        "hpComparison": "lte",
+        "hpThreshold": 30,
         "type": "attack_multiplier",
         "target": "enemy",
         "stat": "atk",
@@ -7644,9 +7675,7 @@
         "chance": 100,
         "duration": 0,
         "trigger": "on_use",
-        "conditionSide": "self",
-        "hpComparison": "lte",
-        "hpThreshold": 30
+        "pierceScope": "turn"
       }
     ],
     "levels": {
@@ -7661,17 +7690,17 @@
             "percent": 10,
             "cleanseType": "poison",
             "attackCount": 1,
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 30,
+            "pierceScope": "attack",
             "type": "armor_pierce",
             "target": "self",
             "stat": "atk",
             "amount": 6,
             "chance": 100,
             "duration": 0,
-            "trigger": "on_use",
-            "conditionSide": "self",
-            "hpComparison": "lte",
-            "hpThreshold": 30,
-            "pierceScope": "attack"
+            "trigger": "on_use"
           },
           {
             "amountMode": "fixed",
@@ -7682,6 +7711,9 @@
             "percent": 10,
             "cleanseType": "poison",
             "attackCount": 1,
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 30,
             "type": "attack_multiplier",
             "target": "enemy",
             "stat": "atk",
@@ -7689,9 +7721,7 @@
             "chance": 100,
             "duration": 0,
             "trigger": "on_use",
-            "conditionSide": "self",
-            "hpComparison": "lte",
-            "hpThreshold": 30
+            "pierceScope": "turn"
           }
         ],
         "usesPerAdventure": 2
@@ -7707,17 +7737,17 @@
             "percent": 10,
             "cleanseType": "poison",
             "attackCount": 1,
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 30,
+            "pierceScope": "attack",
             "type": "armor_pierce",
             "target": "self",
             "stat": "atk",
             "amount": 8,
             "chance": 100,
             "duration": 0,
-            "trigger": "on_use",
-            "conditionSide": "self",
-            "hpComparison": "lte",
-            "hpThreshold": 30,
-            "pierceScope": "attack"
+            "trigger": "on_use"
           },
           {
             "amountMode": "fixed",
@@ -7728,6 +7758,9 @@
             "percent": 10,
             "cleanseType": "poison",
             "attackCount": 1,
+            "conditionSide": "self",
+            "hpComparison": "lte",
+            "hpThreshold": 30,
             "type": "attack_multiplier",
             "target": "enemy",
             "stat": "atk",
@@ -7735,9 +7768,7 @@
             "chance": 100,
             "duration": 0,
             "trigger": "on_use",
-            "conditionSide": "self",
-            "hpComparison": "lte",
-            "hpThreshold": 30
+            "pierceScope": "turn"
           }
         ],
         "usesPerAdventure": 3
