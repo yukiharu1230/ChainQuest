@@ -1628,14 +1628,14 @@
     "description": "",
     "steps": [
       {
-        "type": "EVENT_END"
-      },
-      {
         "type": "BATTLE",
         "enemyId": "E026"
       },
       {
         "type": "SCENARIO_CLEAR"
+      },
+      {
+        "type": "EVENT_END"
       }
     ],
     "repeatMode": "always",
@@ -1667,14 +1667,14 @@
     "description": "",
     "steps": [
       {
-        "type": "EVENT_END"
-      },
-      {
         "type": "BATTLE",
         "enemyId": "E024"
       },
       {
         "type": "SCENARIO_CLEAR"
+      },
+      {
+        "type": "EVENT_END"
       }
     ],
     "repeatMode": "always",
