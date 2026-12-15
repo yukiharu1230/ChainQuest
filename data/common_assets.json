@@ -38,8 +38,8 @@
   ],
   "openingEventId": "V001",
   "initialLoadout": {
-    "coins": 5,
-    "medicine": 0,
+    "coins": 10,
+    "medicine": 3,
     "equipment": [
       "S001"
     ],
@@ -47,14 +47,17 @@
       "I900"
     ],
     "guests": [],
-    "skills": [],
+    "skills": [
+      "K002",
+      "K001"
+    ],
     "equipped": {
       "equipment": "S001"
     }
   },
   "slotUnlockCosts": {
     "equipment": 40,
-    "item": 30,
+    "item": 40,
     "guest": 50
   },
   "images": {
