@@ -17,11 +17,12 @@ const cqClampVolume=n=>Math.max(0,Math.min(1,Number(n)||0));
 let cqAudioContext=null;
 const cqAudioNodes=new WeakMap(),cqSEPlayers=new Map();
 function cqResumeAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!cqAudioContext&&C)cqAudioContext=new C();if(cqAudioContext&&cqAudioContext.state!=='running')cqAudioContext.resume().catch(()=>{});}catch{}}
-function cqSetAudio(audio,value){value=cqClampVolume(value);let node=cqAudioNodes.get(audio);if(!node&&cqAudioContext){try{const gain=cqAudioContext.createGain();const source=cqAudioContext.createMediaElementSource(audio);source.connect(gain);gain.connect(cqAudioContext.destination);node={gain,value};cqAudioNodes.set(audio,node);audio.volume=1;}catch{}}if(node){node.value=value;node.gain.gain.value=value;}else audio.volume=value;}
+function cqSetAudio(audio,value){value=cqClampVolume(value);let node=cqAudioNodes.get(audio);if(!node&&cqAudioContext){try{const gain=cqAudioContext.createGain();const source=cqAudioContext.createMediaElementSource(audio);source.connect(gain);gain.connect(cqAudioContext.destination);node={gain,source,value,connected:true};cqAudioNodes.set(audio,node);audio.volume=1;}catch{}}if(node){if(!node.connected){node.source.connect(node.gain);node.gain.connect(cqAudioContext.destination);node.connected=true;}node.value=value;node.gain.gain.value=value;}else audio.volume=value;}
+function cqDisconnectAudio(audio){const node=cqAudioNodes.get(audio);if(node?.connected){node.source.disconnect();node.gain.disconnect();node.connected=false;}}
 function cqGetAudio(audio){return audio?(cqAudioNodes.get(audio)?.value??audio.volume):0;}
 const cqSERegistered=new WeakSet();
-function cqSetSE(audio,level=1){cqSEPlayers.set(audio,level);cqSetAudio(audio,seVolume*level);if(!cqSERegistered.has(audio)){cqSERegistered.add(audio);const cleanup=()=>cqSEPlayers.delete(audio);audio.addEventListener('ended',cleanup);audio.addEventListener('error',cleanup);}}
-function cqRefreshSE(){for(const [audio,level] of cqSEPlayers){if(audio.paused||audio.ended)cqSEPlayers.delete(audio);else cqSetAudio(audio,seVolume*level);}}
+function cqSetSE(audio,level=1){cqSEPlayers.set(audio,level);cqSetAudio(audio,seVolume*level);if(!cqSERegistered.has(audio)){cqSERegistered.add(audio);const cleanup=()=>{cqSEPlayers.delete(audio);cqDisconnectAudio(audio);};audio.addEventListener('ended',cleanup);audio.addEventListener('error',cleanup);}}
+function cqRefreshSE(){for(const [audio,level] of cqSEPlayers){if(audio.paused||audio.ended){cqSEPlayers.delete(audio);cqDisconnectAudio(audio);}else cqSetAudio(audio,seVolume*level);}}
 for(const event of ['pointerdown','touchend','click','keydown'])document.addEventListener(event,cqResumeAudio,{capture:true,passive:true});
 let voiceVolume=cqClampVolume(Number(localStorage.getItem('cq-voice-volume')??100)/100);
 const cqVoiceLevel=individual=>cqClampVolume(voiceVolume*cqClampVolume(individual));
@@ -30,7 +31,7 @@ function cqPlayVoice(audio,individual=1){
  const level=cqClampVolume(individual);
  cqSetAudio(audio,cqVoiceLevel(level));
  cqVoicePlayers.set(audio,level);
- const cleanup=()=>cqVoicePlayers.delete(audio);
+ const cleanup=()=>{cqVoicePlayers.delete(audio);cqDisconnectAudio(audio);};
  audio.addEventListener('ended',cleanup,{once:true});
  audio.addEventListener('error',cleanup,{once:true});
  audio.play().catch(()=>{cleanup();audio.dispatchEvent(new Event("cq-play-failed"));});
@@ -39,7 +40,7 @@ function cqPlayVoice(audio,individual=1){
 function cqSetVoiceVolume(percent){
  voiceVolume=cqClampVolume(Number(percent)/100);
  localStorage.setItem('cq-voice-volume',String(Math.round(voiceVolume*100)));
- for(const [audio,individual] of cqVoicePlayers){if(audio.ended||audio.paused){cqVoicePlayers.delete(audio);continue}cqSetAudio(audio,cqVoiceLevel(individual))}
+ for(const [audio,individual] of cqVoicePlayers){if(audio.ended||audio.paused){cqVoicePlayers.delete(audio);cqDisconnectAudio(audio);continue}cqSetAudio(audio,cqVoiceLevel(individual))}
 }
 
 let state=null,screen='title',busy=false,bubbleTimer=null,voice=null,previous=-1,shopType='items',pickType=null;
@@ -114,6 +115,7 @@ function musicSync(){
   if(old&&old!==next)old.pause();
   // Prevent canceled crossfades from leaving extra tracks playing or the target paused.
   for(const [path,track] of music.tracks)if(path!==target&&!track.paused)track.pause();
+  for(const [path,track] of music.tracks){if(path!==target){track.pause();cqDisconnectAudio(track);track.removeAttribute('src');track.load();music.tracks.delete(path);}}
   music.fading=false;
   if(next){cqSetAudio(next,musicOutputVolume(target));if(music.unlocked&&next.paused)next.play().catch(e=>console.warn('BGM復帰失敗',target,e))}
  }
@@ -150,7 +152,7 @@ function restoreEventBgm(force=false){
 }
 function eventSeStep(step){const path=String(step.path||'');if(!/^assets\/(?:audio\/)?se\/[\w.-]+\.mp3$/.test(path)){console.warn('イベントSEのパスが不正です',path);return}try{const audio=new Audio(path);if(recallOriginal){recallEventAudio.add(audio);audio.addEventListener('ended',()=>recallEventAudio.delete(audio),{once:true})}cqSetSE(audio,Number(step.volume??100)/100);audio.play().catch(()=>{})}catch(e){console.warn('イベントSEの再生失敗',e)}}
 function musicUnlock(){music.unlocked=true;musicSync()}
-setInterval(()=>{musicWatchdog();for(const a of cqSEPlayers.keys())if(a.paused||a.ended)cqSEPlayers.delete(a);for(const a of cqVoicePlayers.keys())if(a.paused||a.ended)cqVoicePlayers.delete(a);},3000);
+setInterval(()=>{musicWatchdog();for(const a of cqSEPlayers.keys())if(a.paused||a.ended){cqSEPlayers.delete(a);cqDisconnectAudio(a);}for(const a of cqVoicePlayers.keys())if(a.paused||a.ended){cqVoicePlayers.delete(a);cqDisconnectAudio(a);}},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){cqResumeAudio();musicWatchdog()}});
 window.addEventListener('focus',()=>{cqResumeAudio();musicWatchdog()});
 window.addEventListener('pageshow',()=>{cqResumeAudio();musicWatchdog()});
@@ -310,12 +312,12 @@ function applyCommonImages(){
  applyEventBackground();
  applyCollectionBackground();
  const homeButtons={save:document.getElementById('save'),shop:document.querySelector('#home [data-go=shop]'),adventure:document.querySelector('#home [data-go=adventure]'),status:document.querySelector('#home [data-go=status]'),items:document.querySelector('#home [data-go=items-page]'),collection:document.querySelector('#home [data-go=collection]')};
- for(const [key,node] of Object.entries(homeButtons)){if(!node)continue;node.querySelector('.custom-button-art')?.remove();node.classList.remove('has-button-image');const src=commonAssets.images?.['homeButton_'+key];if(src){const im=document.createElement('img');im.className='custom-button-art';im.alt='';im.src=src;im.onload=()=>node.classList.add('has-button-image');im.onerror=()=>{im.remove();node.classList.remove('has-button-image')};node.append(im)}}
+ for(const [key,node] of Object.entries(homeButtons)){if(!node)continue;const src=commonAssets.images?.['homeButton_'+key];const existing=node.querySelector('.custom-button-art');if(existing&&existing.getAttribute('src')===src)continue;existing?.remove();node.classList.remove('has-button-image');if(src){const im=document.createElement('img');im.className='custom-button-art';im.alt='';im.src=src;im.onload=()=>node.classList.add('has-button-image');im.onerror=()=>{im.remove();node.classList.remove('has-button-image')};node.append(im)}}
  const noka=document.querySelector('#status .status-art img');if(noka&&commonAssets.images?.noka){const frame=noka.closest('.status-art');frame?.classList.remove('missing-art');noka.hidden=false;noka.onerror=()=>{noka.hidden=true;frame?.classList.add('missing-art')};noka.onload=()=>{noka.hidden=false;frame?.classList.remove('missing-art')};noka.src=commonAssets.images.noka}
- const mini=$('hero'),miniSrc=commonAssets.images?.homeMiniNoka;if(mini){mini.querySelector('img')?.remove();mini.classList.toggle('mini-noka',!!miniSrc);if(miniSrc){const im=document.createElement('img');im.src=miniSrc;im.alt='前田ノカ';im.onerror=()=>{im.remove();mini.classList.remove('mini-noka')};mini.append(im)}}
+ const mini=$('hero'),miniSrc=commonAssets.images?.homeMiniNoka;if(mini&&(!miniSrc||mini.querySelector('img')?.getAttribute('src')!==miniSrc)){mini.querySelector('img')?.remove();mini.classList.toggle('mini-noka',!!miniSrc);if(miniSrc){const im=document.createElement('img');im.src=miniSrc;im.alt='前田ノカ';im.onerror=()=>{im.remove();mini.classList.remove('mini-noka')};mini.append(im)}}
  const shopNode=document.querySelector('#shop .shop-npc');
  if(shopNode){const src=shopPortraitType==='B'?(shopExpression||commonAssets.images?.shopNpcB||commonAssets.images?.shopNpc):commonAssets.images?.shopNpc;const pos=collectionConfig.shopPortraitSettings||{};const settings=pos[shopPortraitType]||{};shopNode.style.setProperty('--portrait-x',`${Number(settings.x)||0}px`);shopNode.style.setProperty('--portrait-scale',`${Math.max(25,Math.min(250,Number(settings.scale)||100))/100}`);swapPortraitImage(shopNode,src,'shop-portrait-layer');}
- for(const [selector,key] of [['#gacha-art-equipment','shopGachaEquipment'],['#gacha-art-skills','shopGachaSkills']]){const node=document.querySelector(selector);if(!node)continue;node.querySelector('.common-custom-art')?.remove();const src=commonAssets.images?.[key];if(src){const im=document.createElement('img');im.className='common-custom-art';im.alt='';im.src=src;im.onload=()=>node.classList.add('custom-art-ready');im.onerror=()=>{im.remove();node.classList.remove('custom-art-ready')};node.append(im)}else node.classList.remove('custom-art-ready')}
+ for(const [selector,key] of [['#gacha-art-equipment','shopGachaEquipment'],['#gacha-art-skills','shopGachaSkills']]){const node=document.querySelector(selector);if(!node)continue;const src=commonAssets.images?.[key];const existing=node.querySelector('.common-custom-art');if(existing&&existing.getAttribute('src')===src)continue;existing?.remove();if(src){const im=document.createElement('img');im.className='common-custom-art';im.alt='';im.src=src;im.onload=()=>node.classList.add('custom-art-ready');im.onerror=()=>{im.remove();node.classList.remove('custom-art-ready')};node.append(im)}else node.classList.remove('custom-art-ready')}
 
 }
 function swapPortraitImage(node,src,cls){
@@ -700,7 +702,7 @@ function upgradeCost(stat){const n=stat==='hp'?state.upgrades.hp:state.player.le
 function update(){
  if(screen==='title'||!state){$('continue').disabled=!load(AUTO)&&!load(MANUAL);return}
  syncCollectionBook();
- if(screen==='home')$('coin').innerHTML=currencyHTML();
+ if(screen==='home'){$('coin').innerHTML=currencyHTML();const button=$('collection-home-button');if(button)button.hidden=!collectionUnlocked();}
  else if(screen==='status')renderStatus();
  else if(screen==='shop'){renderShop();renderGacha()}
  else if(screen==='items-page')renderItemPage();
