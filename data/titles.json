@@ -1325,5 +1325,165 @@
         "amount": 3
       }
     ]
+  },
+  {
+    "id": "T064",
+    "name": "因果応報",
+    "rank": "A",
+    "category": "冒険・シナリオ系",
+    "conditionText": "マゴポクルを見殺しにする",
+    "effectText": "攻撃+2",
+    "condition": {
+      "type": "counter",
+      "value": 100,
+      "target": "counter_2"
+    },
+    "hidden": true,
+    "effects": [
+      {
+        "type": "atk",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T065",
+    "name": "宵越しの銭は持たない",
+    "rank": "C",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "コインを使い切って冒険に出る",
+    "effectText": "コイン獲得量+2%",
+    "condition": {
+      "type": "zeroStreak",
+      "value": 1,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "coins",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T066",
+    "name": "自転車操業",
+    "rank": "A",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "5回連続でコインを使い切って出発",
+    "effectText": "コイン獲得量+5%",
+    "condition": {
+      "type": "zeroStreak",
+      "value": 5,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "coins",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "T067",
+    "name": "一文無しの救世主",
+    "rank": "S",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "10回連続でコインを使い切って出発",
+    "effectText": "コイン獲得量+10%",
+    "condition": {
+      "type": "zeroStreak",
+      "value": 10,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "coins",
+        "amount": 10
+      }
+    ]
+  },
+  {
+    "id": "T068",
+    "name": "貯金が趣味",
+    "rank": "B",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "100コイン所持",
+    "effectText": "防御+2",
+    "condition": {
+      "type": "wallet",
+      "value": 100,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "def",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T069",
+    "name": "歩く金庫",
+    "rank": "S",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "500コイン所持",
+    "effectText": "コイン獲得量+5%",
+    "condition": {
+      "type": "wallet",
+      "value": 500,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "coins",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "T070",
+    "name": "浪費家",
+    "rank": "A",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "ホームで累計250コイン消費",
+    "effectText": "コイン獲得量+5%",
+    "condition": {
+      "type": "coinsSpent",
+      "value": 250,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "coins",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "T071",
+    "name": "経済を回す者",
+    "rank": "S",
+    "category": "アイテム・コイン・ガチャ系",
+    "conditionText": "ホームで累計500コイン消費",
+    "effectText": "コイン獲得量+8%",
+    "condition": {
+      "type": "coinsSpent",
+      "value": 500,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "coins",
+        "amount": 8
+      }
+    ]
   }
 ]
