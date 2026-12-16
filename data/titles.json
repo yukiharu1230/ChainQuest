@@ -1485,5 +1485,53 @@
         "amount": 8
       }
     ]
+  },
+  {
+    "id": "T072",
+    "name": "百錬の救世主",
+    "rank": "S",
+    "category": "戦闘系",
+    "conditionText": "ノカがLv.100に到達",
+    "effectText": "最大HP+5、攻撃+2",
+    "condition": {
+      "type": "playerLevel",
+      "value": 100,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 5
+      },
+      {
+        "type": "atk",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "T073",
+    "name": "流星に願わず",
+    "rank": "S",
+    "category": "冒険・シナリオ系",
+    "conditionText": "流星リュシーを両枠とも外して神の書架の全10戦に勝利しクリア（更新後の撃破を記録、再挑戦可）",
+    "effectText": "攻撃+3、素早さ+2",
+    "condition": {
+      "type": "finalWithoutMeteor",
+      "value": 10,
+      "target": null
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "atk",
+        "amount": 3
+      },
+      {
+        "type": "spd",
+        "amount": 2
+      }
+    ]
   }
 ]

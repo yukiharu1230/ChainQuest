@@ -527,6 +527,15 @@ function saveSafe(){return !recallOriginal&&!!state&&!state.adventure&&!state.ev
 function recordTitleDamage(n){if(!state||(!battle?.inAdventure&&!(TEST_MODE&&battle))||recallOriginal||state.eventProgress?.recall)return;state.achievements??={};state.achievements.maxDamage=Math.max(state.achievements.maxDamage||0,Math.max(0,Number(n)||0));}
 function titleCollectionCounts(){const rows=catalog.titles||[],owned=new Set(state?.titles?.unlocked||[]);return [rows.filter(r=>owned.has(r.id)).length,rows.length];}
 function titleProgress(row,cache={}){
+ if(row.condition.type==='playerLevel'){
+  const current=Number(state.player.level)||0,goal=row.condition.value;
+  return {current,goal,complete:current>=goal};
+ }
+ if(row.condition.type==='finalWithoutMeteor'){
+  const complete=!!state.flags?.['C007:withoutMeteor:clear'];
+  const current=complete?10:FINAL_LEGACY_BOSSES.filter(id=>state.flags?.['C007:withoutMeteor:'+id]).length;
+  return {current,goal:10,complete};
+ }
  const {type,value,target}=row.condition;const a=state.achievements||{}, f=state.flags||{};
  if(type==='counter'){const n=Number(state.counters?.save?.[target]||0);return {current:n,goal:value,complete:value>0&&n>=value};}
  if(type==='wallet'){const n=Number(state.player.coins||0);return {current:n,goal:value,complete:n>=value};}
@@ -1269,6 +1278,12 @@ function showFinalPage(done){
 
 function finishAdventure(clear){const run=state.adventure;if(!run)return;
  if(clear){
+  // Only prior verified victories may substitute for a skipped book.
+  if(run.scenarioId==='C007'&&!recallOriginal&&!state.eventProgress?.recall&&!equippedGuestIds().includes('G015')
+    &&run.withoutMeteorFirst&&run.withoutMeteorSecond
+    &&FINAL_LEGACY_BOSSES.every(id=>state.flags?.['C007:withoutMeteor:'+id])){
+   state.flags['C007:withoutMeteor:clear']=true;
+  }
   const conditionWorldsBefore=new Set(catalog.scenarios.filter(c=>c.unlock?.type==='all_clear'&&scenarioUnlocked(c)).map(c=>c.id));
   const bookmarkShopBefore=new Set(bookmarkShopItems().filter(row=>!state.inventory.items.includes(row.id)&&rewardUnlocked(row,'shop')).map(row=>row.id));
   state.player.coins+=run.coins;achievementAdd("coins",run.coins);
@@ -1969,6 +1984,12 @@ function endBattle(win){
  if(battle.inAdventure && state.adventure){
   const run=state.adventure;run.hp=effective('maxHp');run.uses=battle.uses;
   if(win&&battle.enemyHP<=0&&run.scenarioId==='C007'&&!recallOriginal&&!state.eventProgress?.recall){state.flags??={};state.flags['C007:defeated:'+battle.enemy.id]=true;
+  if(!equippedGuestIds().includes('G015')){
+   const id=battle.enemy.id;
+   if(FINAL_LEGACY_BOSSES.includes(id))state.flags['C007:withoutMeteor:'+id]=true;
+   if(id==='E124')run.withoutMeteorFirst=true;
+   if(id==='E125')run.withoutMeteorSecond=true;
+  }
   // Keep the battle and adventure on the same fresh pool through takeTurn's finally.
   battle.uses=run.uses={};run.pendingTrapDamage=0;
   battle.playerHP=battle.playerMaxHP;

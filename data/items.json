@@ -2130,13 +2130,13 @@
   {
     "id": "I037",
     "name": "サンライズエナジー",
-    "description": "朝日を一気飲みしたような爽快感。\n与ダメージ2倍(2T)/冒険中に1回使用可能。",
+    "description": "朝日を一気飲みしたような爽快感。\n与ダメージ1.5倍(2T)/冒険中に1回使用可能。",
     "price": 9,
     "usesPerAdventure": 1,
     "effects": [
       {
         "type": "damage_multiplier",
-        "amount": 100,
+        "amount": 50,
         "duration": 2,
         "amountMode": "fixed",
         "target": "self",

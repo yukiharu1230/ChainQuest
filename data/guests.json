@@ -25,7 +25,7 @@
           "type": "attack_multiplier",
           "target": "enemy",
           "stat": "atk",
-          "amount": 2.2,
+          "amount": 1.8,
           "chance": 100,
           "duration": 0,
           "trigger": "on_use"
@@ -49,7 +49,7 @@
               "type": "attack_multiplier",
               "target": "enemy",
               "stat": "atk",
-              "amount": 2.6,
+              "amount": 2.1,
               "chance": 100,
               "duration": 0,
               "trigger": "on_use"
@@ -73,7 +73,7 @@
               "type": "attack_multiplier",
               "target": "enemy",
               "stat": "atk",
-              "amount": 3.0,
+              "amount": 2.5,
               "chance": 100,
               "duration": 0,
               "trigger": "on_use"
