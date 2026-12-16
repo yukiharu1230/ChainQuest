@@ -264,7 +264,7 @@
     "id": "P034",
     "name": "クラバス",
     "description": "聖油の熱に耐えてこそ魂は完成する！\n迷いも薄衣も拳で打ち砕く聖拳僧。",
-    "cv": "",
+    "cv": "ねこ",
     "image": "assets/enemies/E109.png",
     "unlockMode": "event",
     "eventId": "V131"
@@ -273,7 +273,7 @@
     "id": "P035",
     "name": "メンチバルト",
     "description": "揚神に仕える聖騎士団長。\n強者には敬意を払うが、挨拶より先に一撃が飛んでくる。",
-    "cv": "",
+    "cv": "ねこ",
     "image": "assets/enemies/E111.png",
     "unlockMode": "event",
     "eventId": "V133"

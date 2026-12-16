@@ -77,7 +77,7 @@ function musicOutputVolume(path){
 }
 const musicPath=p=>typeof p==='string'&&/^assets\/audio\/bgm\/[a-zA-Z0-9_-]+\.mp3$/.test(p)?p:'';
 function musicSave(){try{localStorage.setItem('chainquest_bgm_settings',JSON.stringify({volume:music.volume,muted:music.muted}))}catch{}}
-function musicTarget(){if(!state||['title','select'].includes(screen))return '';if(screen==='battle'){if(!battle||battle.ended)return ''; // 勝敗時はBGMを停止し、共通SEのみ再生
+function musicTarget(){if(finalPageActive)return '';if(!state||['title','select'].includes(screen))return '';if(screen==='battle'){if(!battle||battle.ended)return ''; // 勝敗時はBGMを停止し、共通SEのみ再生
 return musicPath(battle?.enemy?.bgm)||musicPath(music.settings.battle)}if(music.eventOverride!==null)return music.eventOverride;if(['novel','adventure'].includes(screen)||state.adventure&&screen!=='home'&&screen!=='shop'&&screen!=='status'&&screen!=='items-page'){const scenario=item('scenarios',state.adventure?.scenarioId);return musicPath(scenario?.bgm)||musicPath(music.settings.adventure)}return musicPath(music.settings.home)}
 // Recover only the currently requested track; never revive an intentionally stopped BGM.
 function musicResume(track,path){
@@ -164,7 +164,9 @@ fetch('data/bgm.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(v=>{mus
 // Stage 65: common visual/audio configuration. Individual scenario/enemy BGM takes precedence.
 const commonAssets={images:{},bgm:{},bgmVolume:{},se:{},seMaster:70};let counterDefinitions=[];fetch('data/counters.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(rows=>{counterDefinitions=Array.isArray(rows)?rows:[]}).catch(()=>{});let seVolume=Math.max(0,Math.min(1,Number(localStorage.getItem('cq-se-volume')??70)/100));
 const commonImg=(key,fallback)=>commonAssets.images?.[key]||fallback;
-function commonSE(key){const row=commonAssets.se?.[key];if(!row?.path)return;try{const audio=new Audio(row.path);cqSetSE(audio,(Number(commonAssets.seMaster??70)/100)*Number(row.volume??100)/100);audio.play().catch(e=>console.warn('共通SE再生失敗',key,row.path,e))}catch(e){console.warn('共通SE再生失敗',key,e)}}
+const cqBattleSEPool=new Map(),cqBattleSEKeys=new Set(['damage','heal','buff','debuff','defend','skill','skillFail']);
+function cqBattleSE(path){let audio=cqBattleSEPool.get(path);if(audio){if(!audio.paused&&!audio.ended)return new Audio(path);try{audio.currentTime=0}catch{}return audio;}if(cqBattleSEPool.size>=7)return new Audio(path);audio=new Audio(path);audio.preload='auto';cqBattleSEPool.set(path,audio);return audio;}
+function commonSE(key){const row=commonAssets.se?.[key];if(!row?.path)return;try{const audio=screen==='battle'&&cqBattleSEKeys.has(key)?cqBattleSE(row.path):new Audio(row.path);cqSetSE(audio,(Number(commonAssets.seMaster??70)/100)*Number(row.volume??100)/100);audio.play().catch(e=>{cqSEPlayers.delete(audio);cqDisconnectAudio(audio);console.warn('共通SE再生失敗',key,row.path,e)})}catch(e){console.warn('共通SE再生失敗',key,e)}}
 // Common random voices play concurrently with existing SE (B setting).
 // An active voice is not interrupted by a subsequent trigger.
 let randomVoiceAudio=null;
@@ -437,7 +439,7 @@ function pickHomeDialogue(){
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`scale(${s})`;}addEventListener('resize',fit);fit();
 const SLOT_UNLOCK_COST={equipment:30,item:30,guest:30};
 function slotCost(kind){return Math.max(0,Math.floor(Number(commonAssets.slotUnlockCosts?.[kind]??SLOT_UNLOCK_COST[kind])||0))}
-function fresh(){return {version:1,player:{level:1,hp:10,maxHp:10,atk:1,def:1,spd:1,coins:0,medicine:0},inventory:{equipment:[],items:[],guests:[],skills:[]},equipped:{equipment:null,item:null,guest:null,equipment2:null,item2:null,guest2:null,skills:[null,null,null]},flags:{},counters:{save:{},scenario:{}},eventDrawPools:{save:{},scenario:{}},scenarios:{},homeDialogue:{pending:null},adventure:null,battle:null,novel:null,upgrades:{hp:0,atk:0,def:0,spd:0},slotUnlocks:{equipment:false,item:false,guest:false},redeemedCodes:[],shopUnlocks:{},collectionReports:{},achievements:{},collectionBook:{equipment:[],items:[],skills:[],guests:[]},itemLevels:{},bookmarksUnlocked:{},guestAffection:{},guestEventsDone:{},pendingGuestEvent:null,pendingGuestEvents:[],eventProgress:null,eventBattlePending:false}}
+function fresh(){return {version:1,player:{level:1,hp:10,maxHp:10,atk:1,def:1,spd:1,coins:10,medicine:0},inventory:{equipment:[],items:[],guests:[],skills:[]},equipped:{equipment:null,item:null,guest:null,equipment2:null,item2:null,guest2:null,skills:[null,null,null]},flags:{},counters:{save:{},scenario:{}},eventDrawPools:{save:{},scenario:{}},scenarios:{},homeDialogue:{pending:null},adventure:null,battle:null,novel:null,upgrades:{hp:0,atk:0,def:0,spd:0},slotUnlocks:{equipment:false,item:false,guest:false},redeemedCodes:[],shopUnlocks:{},collectionReports:{},achievements:{},collectionBook:{equipment:[],items:[],skills:[],guests:[]},itemLevels:{},bookmarksUnlocked:{},guestAffection:{},guestEventsDone:{},pendingGuestEvent:null,pendingGuestEvents:[],eventProgress:null,eventBattlePending:false}}
 // Stage 41: defensive save validation and last-known-good backup per slot.
 const saveBackupKey=key=>key+'_backup';
 const safeRecord=o=>o&&typeof o==='object'&&!Array.isArray(o);
@@ -524,21 +526,20 @@ function saveSafe(){return !recallOriginal&&!!state&&!state.adventure&&!state.ev
 
 function recordTitleDamage(n){if(!state||(!battle?.inAdventure&&!(TEST_MODE&&battle))||recallOriginal||state.eventProgress?.recall)return;state.achievements??={};state.achievements.maxDamage=Math.max(state.achievements.maxDamage||0,Math.max(0,Number(n)||0));}
 function titleCollectionCounts(){const rows=catalog.titles||[],owned=new Set(state?.titles?.unlocked||[]);return [rows.filter(r=>owned.has(r.id)).length,rows.length];}
-function titleProgress(row){
+function titleProgress(row,cache={}){
  const {type,value,target}=row.condition;const a=state.achievements||{}, f=state.flags||{};
  if(type==='counter'){const n=Number(state.counters?.save?.[target]||0);return {current:n,goal:value,complete:value>0&&n>=value};}
  if(type==='wallet'){const n=Number(state.player.coins||0);return {current:n,goal:value,complete:n>=value};}
  if(!['all','collection','requests','guest','affectionHalf','affectionMax','allAffection','scenario'].includes(type)){const n=Number(a[type]||0);return {current:n,goal:value,complete:value>0&&n>=value};}
  const known=k=>{const all=(catalog[k]||[]).filter(r=>k!=='skills'||!/^K(?:[2-9]\d{2}|\d{4,})$/i.test(r.id));const ids=new Set([...(state.collectionBook?.[k]||[]),...(state.inventory?.[k]||[])]);return [all.filter(r=>ids.has(r.id)||f['obtained:'+r.id]).length,all.length]};
- const req=(collectionConfig.requests||[]).filter(r=>r.enabled!==false);const requests=[req.filter(r=>state.collectionReports?.[r.id]).length,req.length];
- const recall=new Set();for(const c of catalog.scenarios||[])for(const d of scenarioDifficulties(c))for(const area of scenarioAreas(c,d)){const ev=item('events',area.eventId);if(area.mode==='EVENT'&&ev?.steps?.some(x=>x.type==='NOVEL'))recall.add(ev.id)}
- const recalls=[[...recall].filter(id=>f['event-viewed:'+id]).length,recall.size];
- const pairs={requests,recall:recalls};for(const k of ['equipment','items','skills','guests'])pairs[k]=known(k);
+ const getRequests=()=>cache.requests??=(function(){const req=(collectionConfig.requests||[]).filter(r=>r.enabled!==false);return [req.filter(r=>state.collectionReports?.[r.id]).length,req.length]})();
+ const getRecalls=()=>cache.recall??=(function(){const recall=new Set();for(const c of catalog.scenarios||[])for(const d of scenarioDifficulties(c))for(const area of scenarioAreas(c,d)){const ev=item('events',area.eventId);if(area.mode==='EVENT'&&ev?.steps?.some(x=>x.type==='NOVEL'))recall.add(ev.id)}return [[...recall].filter(id=>f['event-viewed:'+id]).length,recall.size]})();
+ const pair=k=>k==='requests'?getRequests():k==='recall'?getRecalls():['equipment','items','skills','guests'].includes(k)?(cache[k]??=known(k)):[0,0];
  const aff=(catalog.guests||[]).map(g=>Number(state.guestAffection?.[g.id]||0));
  let n=0,goal=value;
- if(type==='all'){[n,goal]=pairs[target]||[0,0];}
- else if(type==='collection'){const p=[...Object.values(pairs),[characterRows.filter(characterUnlocked).length,characterRows.length]];const total=p.reduce((s,x)=>s+x[1],0);n=total?100*p.reduce((s,x)=>s+x[0],0)/total:0;}
- else if(type==='requests')n=requests[0];
+ if(type==='all'){[n,goal]=pair(target);}
+ else if(type==='collection'){const p=[...['requests','recall','equipment','items','skills','guests'].map(pair),[characterRows.filter(characterUnlocked).length,characterRows.length]];const total=p.reduce((s,x)=>s+x[1],0);n=total?100*p.reduce((s,x)=>s+x[0],0)/total:0;}
+ else if(type==='requests')n=getRequests()[0];
  else if(type==='guest')n=Number(state.guestAffection?.[target]||0);
  else if(type==='affectionHalf')n=aff.filter(x=>x>=10).length;
  else if(type==='affectionMax'||type==='allAffection'){n=aff.filter(x=>x>=20).length;if(type==='allAffection')goal=aff.length;}
@@ -546,9 +547,9 @@ function titleProgress(row){
  else n=Number(a[type]||0);
  return {current:n,goal,complete:goal>0&&n>=goal};
 }
-function unlockTitles(){if(!state||recallOriginal||!saveSafe())return [];state.titles??={unlocked:[],equipped:null};const added=[];for(const row of catalog.titles||[]){if(!state.titles.unlocked.includes(row.id)&&titleProgress(row).complete){state.titles.unlocked.push(row.id);(state.titles.pending??=[]).push(row.id);added.push(row.id);}}return added;}
+function unlockTitles(){if(!state||recallOriginal||!saveSafe())return [];state.titles??={unlocked:[],equipped:null};const added=[],cache={};for(const row of catalog.titles||[]){if(!state.titles.unlocked.includes(row.id)&&titleProgress(row,cache).complete){state.titles.unlocked.push(row.id);(state.titles.pending??=[]).push(row.id);added.push(row.id);}}return added;}
 
-function auto(){if(saveSafe()){syncCollectionBook();write(AUTO)}}
+function auto(){if(saveSafe())write(AUTO)}
 // Pending notifications belong to the save, not to a transient screen or battle.
 function renderTitleNotification(){
  const box=$('title-unlock-notice');if(!box)return;
@@ -624,7 +625,8 @@ $('save-import').onclick=()=>$('save-import-file').click();
 $('save-import-file').onchange=e=>{const file=e.target.files?.[0];e.target.value='';importSaves(file)};
 
 function escape(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function item(k,id){const raw=catalog[k]?.find(x=>x.id===id);if(!raw||!['equipment','guests','skills'].includes(k))return raw;const lv=state?.itemLevels?.[k+':'+id]||1;const override=raw.levels?.[lv]||raw.levels?.[String(lv)]||{};return {...raw,...override,id:raw.id,name:raw.name,rank:raw.rank,levels:raw.levels}}
+const cqCatalogIndexes=new WeakMap();
+function item(k,id){const rows=catalog[k];let index=rows&&cqCatalogIndexes.get(rows);if(rows&&!index){index=new Map();for(const row of rows)if(!index.has(row.id))index.set(row.id,row);cqCatalogIndexes.set(rows,index);}const raw=index?.get(id);if(!raw||!['equipment','guests','skills'].includes(k))return raw;const lv=state?.itemLevels?.[k+':'+id]||1;const override=raw.levels?.[lv]||raw.levels?.[String(lv)]||{};return {...raw,...override,id:raw.id,name:raw.name,rank:raw.rank,levels:raw.levels}}
 const UPGRADE_COST={C:[3,5],B:[5,8],A:[8,12],S:[12,18]};
 let itemCategory='equipment',itemSelected=null;
 function ownedLevel(k,id){return state.itemLevels?.[k+':'+id]||1}
@@ -1229,6 +1231,35 @@ function applyScenarioRewards(rewards,presentation=[]){
  }
  return summary;
 }
+let finalPageActive=false;
+function showFinalPage(done){
+ const card=document.createElement('dialog');
+ card.setAttribute('aria-label','ChainQuest　終幕');
+ card.style.cssText='position:fixed;inset:0;margin:auto;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:#faf6ff url("assets/backgrounds/V150_ending.jpg") center/cover no-repeat;color:#39284e;box-sizing:border-box';
+ card.innerHTML=`<button type="button" aria-label="終幕を閉じてホームへ" style="all:unset;cursor:pointer;display:grid;place-content:center;text-align:center;width:100%;height:100%;background:radial-gradient(ellipse at center,#fffdfaec,transparent 72%);font-family:Georgia,'Yu Mincho','Hiragino Mincho ProN',serif">
+ <span style="font-size:clamp(32px,min(10vw,13vh),86px);letter-spacing:.055em;line-height:1.4">ChainQuest</span>
+ <span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;gap:14px;margin:2.5vh 0;color:#94682b"><i style="width:29%;height:1px;background:linear-gradient(90deg,transparent,#ba945b)"></i>✧<i style="width:29%;height:1px;background:linear-gradient(90deg,#ba945b,transparent)"></i></span>
+ <span style="font-size:clamp(14px,min(4vw,4vh),25px);letter-spacing:.12em">最後まで読んでくれて、ありがとう。</span>
+ </button>`;
+ document.body.append(card);
+ let closing=false;
+ const close=()=>{
+  if(closing)return;
+  closing=true;
+  card.style.transition='opacity 700ms ease';
+  card.style.opacity='0';
+  setTimeout(()=>{if(card.open)card.close();card.remove();finalPageActive=false;musicSync();done()},720);
+ };
+ card.addEventListener('cancel',e=>{e.preventDefault();close()});
+ if(card.showModal)card.showModal();
+ else{card.setAttribute('open','');card.style.zIndex='2147483647'}
+ setTimeout(()=>card.addEventListener('click',close),900);
+ setTimeout(close,5700);
+ for(const [i,part] of [...card.querySelectorAll('span')].entries()){
+  part.animate?.([{opacity:0},{opacity:1}],{duration:1150,delay:300+i*650,fill:'both',easing:'ease-in-out'});
+ }
+}
+
 function finishAdventure(clear){const run=state.adventure;if(!run)return;
  if(clear){
   const conditionWorldsBefore=new Set(catalog.scenarios.filter(c=>c.unlock?.type==='all_clear'&&scenarioUnlocked(c)).map(c=>c.id));
@@ -1239,7 +1270,7 @@ function finishAdventure(clear){const run=state.adventure;if(!run)return;
   const previousClears=Math.max(0,Math.floor(Number(record.difficulties[diff].clears)||0));const first=previousClears===0;record.difficulties[diff].clears=previousClears+1;state.scenarios[run.scenarioId]=record;
   const c=item('scenarios',run.scenarioId);
   const rewards=first?c?.firstClearRewards?.[diff]:c?.repeatClearRewards?.[diff];
-  const presentation=[];const summary=applyScenarioRewards(rewards,presentation);commonSE('scenarioClear');randomVoice('clear');const affections=grantAffection();
+  const presentation=[];const summary=applyScenarioRewards(rewards,presentation);if(!finalPageActive){commonSE('scenarioClear');randomVoice('clear');}const affections=grantAffection();
   const unlocked=summary.some(x=>x.includes('冒険の書を解放'));
   const newlyAvailableBookmarks=bookmarkShopItems().filter(row=>!state.inventory.items.includes(row.id)&&!bookmarkShopBefore.has(row.id)&&rewardUnlocked(row,'shop'));
   const newWorlds=catalog.scenarios.filter(c=>c.unlock?.type==='all_clear'&&scenarioUnlocked(c)&&!conditionWorldsBefore.has(c.id));
@@ -1252,8 +1283,9 @@ function finishAdventure(clear){const run=state.adventure;if(!run)return;
    }else afterBookmarkAnnouncement();
   };
   const message=[...(run.coins>0?[`冒険中の獲得：コイン×${run.coins}`]:[]),...(summary.length?[(first?'初回クリア報酬：':'周回クリア報酬：')+summary.join('、')]:[])].join('\n')||'シナリオをクリアしました！';
-  setTimeout(()=>notifyDialog('シナリオクリア！',message,null,()=>acquisitionQueue(presentation,afterClear)),550);
- }else{notice('敗北……冒険中に獲得したコインを失った。');}
+  const results=()=>notifyDialog('シナリオクリア！',message,null,()=>acquisitionQueue(presentation,afterClear));
+  if(finalPageActive)showFinalPage(results);else setTimeout(results,550);
+ }else{const reward=Math.ceil(run.coins/2);state.player.coins+=reward;achievementAdd('coins',reward);notice(`敗北……冒険中の獲得コインから${reward}コインを持ち帰った。`);}
  state.adventure=null;state.player.hp=effective('maxHp');battle=null;go('home');
 }
 // Stage 63: exploration modifiers and gated drops.
@@ -1397,7 +1429,7 @@ function skipUnavailableAreaEvent(){
  notice('発生可能なイベントがないため、このエリアを通過しました。');
 }
 $('run-next').onclick=()=>{const run=state?.adventure;if(!run||battleLocked)return;if(run.areaResolved){if(run.area+1>=run.areaCount){finishAdventure(true);return}run.area++;run.areaResolved=false}if(state.eventProgress){advanceEvent();return}const c=item('scenarios',run.scenarioId);const area=scenarioAreas(c,run.difficulty)[run.area];const enemy=item('enemies',area?.enemyId);if(area?.mode==='CHANCE_BATTLE'||area?.mode==='FIXED'){const picked=pickAreaBattle(area);if(picked){auto();startBattle(picked,true);return}run.areaResolved=true;auto();renderAdventure();$('run-notice').textContent='何事もなく先に進んだ！';return}if(area?.mode==='COMMON_EVENT'){auto();runCommonEventArea(c,run.difficulty);return}if(area?.mode==='RANDOM'){const chest=randomChestEvent(c,area);if(chest){auto();if(chest.kind==='enemy'){const picked=item('enemies',chest.id);if(picked)startBattle(picked,true);else skipUnavailableAreaEvent()}else if(!runEvent(chest.id,{returnTo:'adventure',areaEvent:true}))skipUnavailableAreaEvent();return}if(area.enemyId){auto();startBattle(enemy,true);return}if(area.eventId&&eventAvailable(area.eventId)){auto();runEvent(area.eventId,{returnTo:'adventure',areaEvent:true});return}run.areaResolved=true;auto();renderAdventure();return}auto();if(area?.mode==='EVENT'||area?.eventId){restoreFinalEventCompletion(run,area);const next=resolvedAreaEvent(area.eventId);if(next.kind==='event'){if(!runEvent(next.id,{returnTo:'adventure',areaEvent:true}))skipUnavailableAreaEvent()}else if(next.kind==='random')drawConsumedAreaEvent(c,area);else skipUnavailableAreaEvent();return}if(enemy){startBattle(enemy,true)}else{run.areaResolved=true;auto();renderAdventure();$('run-notice').textContent='このエリアには戦闘がありません。'}};
-$('run-return').onclick=()=>modal('帰還しますか？\n冒険中に獲得したコインの半分を失います。',()=>{const run=state.adventure;if(!run)return;state.player.coins+=Math.max(0,run.coins-Math.floor(run.coins/2));achievementAdd("coins",Math.max(0,run.coins-Math.floor(run.coins/2)));state.adventure=null;state.player.hp=effective('maxHp');auto();go('home');randomVoice('return')});
+$('run-return').onclick=()=>modal('帰還しますか？\n冒険中に獲得したコインをすべて持ち帰ります。',()=>{const run=state.adventure;if(!run)return;state.player.coins+=Math.max(0,run.coins);achievementAdd("coins",Math.max(0,run.coins));state.adventure=null;state.player.hp=effective('maxHp');auto();go('home');randomVoice('return')});
 /* Stage 6: isolated battle test. No rewards or adventure progress are changed. */
 function renderEnemyPicker(){const root=$('enemy-picker');if(!root)return;root.replaceChildren();if(!catalog.enemies.length){root.textContent='敵が未登録です。Editorの「敵」で登録してください。';return}for(const e of catalog.enemies){const b=document.createElement('button');b.className='btn';b.textContent=e.name||e.id;b.onclick=()=>startBattle(e,false);root.append(b)}}
 function enemyNumber(e,keys,fallback){for(const k of keys){if(e[k]!==undefined&&Number.isFinite(Number(e[k])))return Math.max(0,Number(e[k]))}return fallback}
@@ -1925,10 +1957,16 @@ function endBattle(win){
  const returned=win?returnStolenCoins():0;
  if(battle.inAdventure && state.adventure){
   const run=state.adventure;run.hp=effective('maxHp');run.uses=battle.uses;
-  if(win&&battle.enemyHP<=0&&run.scenarioId==='C007'&&!recallOriginal&&!state.eventProgress?.recall){state.flags??={};state.flags['C007:defeated:'+battle.enemy.id]=true;run.uses={};run.pendingTrapDamage=0;logBattle('HPとすべての使用回数が回復した！');}
+  if(win&&battle.enemyHP<=0&&run.scenarioId==='C007'&&!recallOriginal&&!state.eventProgress?.recall){state.flags??={};state.flags['C007:defeated:'+battle.enemy.id]=true;
+  // Keep the battle and adventure on the same fresh pool through takeTurn's finally.
+  battle.uses=run.uses={};run.pendingTrapDamage=0;
+  battle.playerHP=battle.playerMaxHP;
+  battle.gearRescues?.clear();
+  battle.statuses=[];battle.buffs=[];battle.regens=[];
+  logBattle('HPとすべての使用回数が回復した！');}
   if(win&&battle.enemyHP<=0&&!state.eventProgress?.recall){const id=String(battle.enemy.killCounterId||'').trim();const def=counterDefinitions.find(row=>row.id===id);const amount=Number(battle.enemy.killCounterAmount??1);if(def&&Number.isSafeInteger(amount)&&amount>0)changeCounter({counterId:id,scope:def.scope,operation:'add',amount});}
   if(win){const hasCoinDrop=(battle.enemy.drops||[]).some(d=>d.kind==='coins');const coinChance=hasCoinDrop?0:Math.max(0,Math.min(100,Number(battle.enemy.coinDropChance??100)));const coinDropped=Math.random()*100<coinChance;const reward=coinDropped?titleCoins(Math.max(0,Math.floor(Number(battle.enemy.coinReward??1)||0))):0;const extra=titleCoins(bonusVictoryCoins());run.coins+=reward+extra;if(!state.eventBattlePending)run.areaResolved=true;const drop=Math.max(0,Math.min(100,Number(battle.enemy.medicineDropChance??3)));const gotMedicine=Math.random()*100<Math.min(100,drop*(1+explorationBonus('dropRateBonus')/100));if(gotMedicine){state.player.medicine++;battle.rewardDrops??=[];battle.rewardDrops.push({name:'おくすり',image:commonImgSrc('assets/ui/medicine.png')});}const drops=battleDrops(battle.enemy,run);logBattle(`勝利！ ${coinDropped?`${reward}コインを獲得！`:(hasCoinDrop?"":"コインのドロップなし。")}${extra?` 追加報酬＋${extra}コイン！`:''}${gotMedicine?' おくすり×1を入手！':''}${drops.length?' ドロップ：'+drops.join('、'):''}`)}
-  else logBattle('敗北… 冒険中に獲得したコインを失った。');
+  else logBattle('敗北…');
   auto();drawBattle();
  }else{logBattle(win?'勝利！ （単独戦闘テスト）':'敗北… （単独戦闘テスト）');drawBattle()}
 }
@@ -2304,6 +2342,7 @@ function runEventDarkWait(step,progress){
   overlay.style.opacity='1';
   await wait(fadeOut);
   if(!valid())return;
+  if(step.revealBackground){progress.backgroundOverride=step.revealBackground;applyEventBackground()}
   await wait(hold);
   if(!valid())return;
   overlay.style.transition=`opacity ${fadeIn}ms linear`;
@@ -2366,7 +2405,8 @@ function advanceEvent(){const progress=state?.eventProgress;if(!progress)return;
  const granted=eventStepGrant(kind,st.id||st.itemId);auto();update();
  if(granted&&st.showReward!==false){eventRewardPopup(type,st,()=>setTimeout(advanceEvent,280));return}
  }else if(type==='RESTORE_SKILL_USES'){const restored=restoreEventSkillUses(st);if(restored.length){auto();if(st.announce!==false)notice(restored.join(' / '),Math.max(2200,restored.length*1000))}
- }else if(type==='EVENT_COMPLETE'){state.flags['event-complete:'+progress.id]=true;auto()}else if(type==='CHANGE_AFFECTION'){const id=String(st.guestId||'');if(item('guests',id)){state.guestAffection??={};const old=Math.max(0,Math.min(20,Number(state.guestAffection[id])||0));const amount=Math.max(0,Math.floor(Number(st.amount)||0));const value=st.operation==='set'?amount:st.operation==='subtract'?old-amount:old+amount;state.guestAffection[id]=Math.max(0,Math.min(20,value));auto();update()}}else if(type==='CHANGE_HP'){state.player.hp=Math.min(effective('maxHp'),Math.max(0,(state.player.hp||0)+(Number(st.amount)||0)))}else if(type==='SET_FLAG'){if(st.key)state.flags[st.key]=st.value??true}else if(type==='COUNTER_CHANGE'){changeCounter(st)}else if(type==='COUNTER_CHECK'){const ok=checkCounter(st);if(ok&&Number.isInteger(st.onTrue))progress.index=st.onTrue;else if(!ok&&Number.isInteger(st.onFalse))progress.index=st.onFalse}else if(type==='CHECK_CONDITION'){const ok=st.flag?flagMatches(state.flags[st.flag],st):false;if(!ok&&Number.isInteger(st.onFalse))progress.index=st.onFalse;else if(ok&&Number.isInteger(st.onTrue))progress.index=st.onTrue}else if(type==='EVENT_END'||type==='SCENARIO_CLEAR'){if(type==='EVENT_END'&&st.complete===true)state.flags['event-complete:'+progress.id]=true;if(type==='SCENARIO_CLEAR'&&state.adventure){state.flags['event:'+progress.id]=true;if(ev.repeatMode==='until_complete')state.flags['event-complete:'+progress.id]=true;state.eventProgress=null;restoreEventBgm();auto();finishAdventure(true);return}break}else if(type==='BATTLE'){progress.index--;auto();const enemy=item('enemies',st.enemyId);if(enemy){state.eventBattlePending=true;auto();startBattle(enemy,!!state.adventure);return}else{notice('イベントで指定された敵が見つかりません。');progress.index--;auto();return}}}if(progress.recall){finishRecall();return}clearEventStepImage();const completed=state.eventProgress;if(completed&&(ev.repeatMode!=='until_complete'||state.flags['event-complete:'+completed.id]))state.flags['event:'+completed.id]=true;state.eventProgress=null;if(completed?.areaEvent&&(ev.repeatMode!=='until_complete'||state.flags['event-complete:'+completed.id])&&state.adventure?.scenarioId===completed.scenarioId&&state.adventure.area===completed.areaIndex){state.adventure.areaResolved=true;auto();if(state.adventure.area+1>=state.adventure.areaCount){finishAdventure(true);return}state.adventure.area++;state.adventure.areaResolved=false;auto();}if(completed?.skippedTreasure&&completed.areaEvent&&ev.repeatMode==='until_complete'&&!state.flags['event-complete:'+completed.id]&&state.adventure?.scenarioId===completed.scenarioId&&state.adventure.area===completed.areaIndex){state.adventure.areaResolved=true;auto();if(state.adventure.area+1>=state.adventure.areaCount){finishAdventure(true);return}state.adventure.area++;state.adventure.areaResolved=false;auto();}restoreEventBgm();auto();go(completed?.returnTo||'adventure');update();if(completed?.guestChain)setTimeout(()=>nextGuestAffectionEvent(),200)}
+ }else if(type==='EVENT_COMPLETE'){state.flags['event-complete:'+progress.id]=true;auto()}else if(type==='CHANGE_AFFECTION'){const id=String(st.guestId||'');if(item('guests',id)){state.guestAffection??={};const old=Math.max(0,Math.min(20,Number(state.guestAffection[id])||0));const amount=Math.max(0,Math.floor(Number(st.amount)||0));const value=st.operation==='set'?amount:st.operation==='subtract'?old-amount:old+amount;state.guestAffection[id]=Math.max(0,Math.min(20,value));auto();update()}}else if(type==='CHANGE_HP'){state.player.hp=Math.min(effective('maxHp'),Math.max(0,(state.player.hp||0)+(Number(st.amount)||0)))}else if(type==='SET_FLAG'){if(st.key)state.flags[st.key]=st.value??true}else if(type==='COUNTER_CHANGE'){changeCounter(st)}else if(type==='COUNTER_CHECK'){const ok=checkCounter(st);if(ok&&Number.isInteger(st.onTrue))progress.index=st.onTrue;else if(!ok&&Number.isInteger(st.onFalse))progress.index=st.onFalse}else if(type==='CHECK_CONDITION'){const ok=st.flag?flagMatches(state.flags[st.flag],st):false;if(!ok&&Number.isInteger(st.onFalse))progress.index=st.onFalse;else if(ok&&Number.isInteger(st.onTrue))progress.index=st.onTrue}else if(type==='EVENT_END'||type==='SCENARIO_CLEAR'){if(type==='EVENT_END'&&st.complete===true)state.flags['event-complete:'+progress.id]=true;if(type==='SCENARIO_CLEAR'&&state.adventure){state.flags['event:'+progress.id]=true;if(ev.repeatMode==='until_complete')state.flags['event-complete:'+progress.id]=true;finalPageActive=progress.id==='V150'&&state.adventure.scenarioId==='C007'&&!state.scenarios?.C007?.clears;
+state.eventProgress=null;restoreEventBgm();auto();finishAdventure(true);return}break}else if(type==='BATTLE'){progress.index--;auto();const enemy=item('enemies',st.enemyId);if(enemy){state.eventBattlePending=true;auto();startBattle(enemy,!!state.adventure);return}else{notice('イベントで指定された敵が見つかりません。');progress.index--;auto();return}}}if(progress.recall){finishRecall();return}clearEventStepImage();const completed=state.eventProgress;if(completed&&(ev.repeatMode!=='until_complete'||state.flags['event-complete:'+completed.id]))state.flags['event:'+completed.id]=true;state.eventProgress=null;if(completed?.areaEvent&&(ev.repeatMode!=='until_complete'||state.flags['event-complete:'+completed.id])&&state.adventure?.scenarioId===completed.scenarioId&&state.adventure.area===completed.areaIndex){state.adventure.areaResolved=true;auto();if(state.adventure.area+1>=state.adventure.areaCount){finishAdventure(true);return}state.adventure.area++;state.adventure.areaResolved=false;auto();}if(completed?.skippedTreasure&&completed.areaEvent&&ev.repeatMode==='until_complete'&&!state.flags['event-complete:'+completed.id]&&state.adventure?.scenarioId===completed.scenarioId&&state.adventure.area===completed.areaIndex){state.adventure.areaResolved=true;auto();if(state.adventure.area+1>=state.adventure.areaCount){finishAdventure(true);return}state.adventure.area++;state.adventure.areaResolved=false;auto();}restoreEventBgm();auto();go(completed?.returnTo||'adventure');update();if(completed?.guestChain)setTimeout(()=>nextGuestAffectionEvent(),200)}
 
 // Stage 17: standalone novel renderer. Event integration will call ChainQuestNovel.play(steps, options).
 let novelLastRenderedAt=0;const NOVEL_MIN_READ_MS=420;

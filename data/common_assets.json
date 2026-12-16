@@ -38,7 +38,7 @@
   ],
   "openingEventId": "V001",
   "initialLoadout": {
-    "coins": 5,
+    "coins": 10,
     "medicine": 0,
     "equipment": [
       "S001"
