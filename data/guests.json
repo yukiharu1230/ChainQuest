@@ -25,7 +25,7 @@
           "type": "attack_multiplier",
           "target": "enemy",
           "stat": "atk",
-          "amount": 2.5,
+          "amount": 2.2,
           "chance": 100,
           "duration": 0,
           "trigger": "on_use"
@@ -49,7 +49,7 @@
               "type": "attack_multiplier",
               "target": "enemy",
               "stat": "atk",
-              "amount": 3,
+              "amount": 2.6,
               "chance": 100,
               "duration": 0,
               "trigger": "on_use"
@@ -73,7 +73,7 @@
               "type": "attack_multiplier",
               "target": "enemy",
               "stat": "atk",
-              "amount": 3.5,
+              "amount": 3.0,
               "chance": 100,
               "duration": 0,
               "trigger": "on_use"
@@ -137,7 +137,7 @@
         "trigger": "after_player_action",
         "target": "self",
         "stat": "atk",
-        "amount": 25,
+        "amount": 20,
         "chance": 20,
         "duration": 1
       }
@@ -163,7 +163,7 @@
             "type": "regen_heal",
             "target": "self",
             "stat": "atk",
-            "amount": 25,
+            "amount": 20,
             "chance": 25,
             "duration": 1,
             "trigger": "after_player_action"
@@ -190,7 +190,7 @@
             "type": "regen_heal",
             "target": "self",
             "stat": "atk",
-            "amount": 25,
+            "amount": 20,
             "chance": 30,
             "duration": 1,
             "trigger": "after_player_action"
