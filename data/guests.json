@@ -21,6 +21,7 @@
           "stealMode": "temporary",
           "percent": 10,
           "cleanseType": "poison",
+          "pierceScope": "turn",
           "type": "attack_multiplier",
           "target": "enemy",
           "stat": "atk",
@@ -44,6 +45,7 @@
               "stealMode": "temporary",
               "percent": 10,
               "cleanseType": "poison",
+              "pierceScope": "turn",
               "type": "attack_multiplier",
               "target": "enemy",
               "stat": "atk",
@@ -67,6 +69,7 @@
               "stealMode": "temporary",
               "percent": 10,
               "cleanseType": "poison",
+              "pierceScope": "turn",
               "type": "attack_multiplier",
               "target": "enemy",
               "stat": "atk",
@@ -78,7 +81,7 @@
           ]
         }
       },
-      "successMessage": "{guest}が{skill}を使用した！ {effects}",
+      "successMessage": "{guest}の{skill}が降り注ぐ！ {effects}",
       "failureMessage": "{skill}は失敗した！"
     },
     "trapDisarm": 0,
@@ -129,6 +132,7 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
+        "pierceScope": "turn",
         "type": "regen_heal",
         "trigger": "after_player_action",
         "target": "self",
@@ -155,6 +159,7 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "pierceScope": "turn",
             "type": "regen_heal",
             "target": "self",
             "stat": "atk",
@@ -181,6 +186,7 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "pierceScope": "turn",
             "type": "regen_heal",
             "target": "self",
             "stat": "atk",
@@ -193,17 +199,25 @@
       }
     },
     "affectionVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0134.mp3",
+        "assets/voices/voice_0135.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
     "autoSkillVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0136.mp3",
+        "assets/voices/voice_0137.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
     "manualSkillVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0138.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
@@ -230,6 +244,7 @@
           "stealMode": "temporary",
           "percent": 10,
           "cleanseType": "poison",
+          "pierceScope": "turn",
           "type": "accuracy",
           "target": "enemy",
           "stat": "atk",
@@ -252,6 +267,7 @@
               "stealMode": "temporary",
               "percent": 10,
               "cleanseType": "poison",
+              "pierceScope": "turn",
               "type": "accuracy",
               "target": "enemy",
               "stat": "atk",
@@ -274,6 +290,7 @@
               "stealMode": "temporary",
               "percent": 10,
               "cleanseType": "poison",
+              "pierceScope": "turn",
               "type": "accuracy",
               "target": "enemy",
               "stat": "atk",
@@ -285,7 +302,7 @@
           ]
         }
       },
-      "successMessage": "{guest}が{skill}を使用した！ {effects}",
+      "successMessage": "{guest}が{skill}っと輝いた！ {effects}",
       "failureMessage": "{skill}は失敗した！"
     },
     "trapDisarm": 0,
@@ -335,6 +352,7 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
+        "pierceScope": "turn",
         "type": "stat_up",
         "trigger": "turn_start",
         "target": "self",
@@ -361,6 +379,7 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "pierceScope": "turn",
             "type": "stat_up",
             "target": "self",
             "stat": "atk",
@@ -387,6 +406,7 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "pierceScope": "turn",
             "type": "stat_up",
             "target": "self",
             "stat": "atk",
@@ -706,6 +726,7 @@
               "amount": 75,
               "chance": 100,
               "duration": 0,
+              "pierceScope": "turn",
               "trigger": "on_use"
             }
           ]
@@ -728,12 +749,13 @@
               "amount": 100,
               "chance": 100,
               "duration": 0,
+              "pierceScope": "turn",
               "trigger": "on_use"
             }
           ]
         }
       },
-      "successMessage": "{guest}が{skill}を使用した！ {effects}",
+      "successMessage": "{guest}が{skill}を唱えた！ {effects}",
       "failureMessage": "{skill}は失敗した！",
       "effects": [
         {
@@ -751,6 +773,7 @@
           "amount": 50,
           "chance": 100,
           "duration": 0,
+          "pierceScope": "turn",
           "trigger": "on_use"
         }
       ]
@@ -787,7 +810,8 @@
       "blind": 20,
       "silence": 20,
       "curse": 20,
-      "sleep": 20
+      "sleep": 20,
+      "confusion": 0
     },
     "effects": [
       {
@@ -805,7 +829,8 @@
         "stat": "atk",
         "amount": 10,
         "chance": 20,
-        "duration": 0
+        "duration": 0,
+        "pierceScope": "turn"
       }
     ],
     "levels": {
@@ -826,7 +851,8 @@
             "amount": 15,
             "chance": 25,
             "duration": 0,
-            "trigger": "on_hit"
+            "trigger": "on_hit",
+            "pierceScope": "turn"
           }
         ]
       },
@@ -847,7 +873,8 @@
             "amount": 20,
             "chance": 30,
             "duration": 0,
-            "trigger": "on_hit"
+            "trigger": "on_hit",
+            "pierceScope": "turn"
           }
         ]
       }
@@ -2037,6 +2064,7 @@
               "amount": 2,
               "chance": 100,
               "duration": 0,
+              "pierceScope": "turn",
               "trigger": "on_use"
             }
           ]
@@ -2058,12 +2086,13 @@
               "amount": 3,
               "chance": 100,
               "duration": 0,
+              "pierceScope": "turn",
               "trigger": "on_use"
             }
           ]
         }
       },
-      "successMessage": "{guest}の{skill}が発動！ {effects}",
+      "successMessage": "{guest}が{skill}で駆け抜ける！ {effects}",
       "failureMessage": "{skill}は失敗した！",
       "effects": [
         {
@@ -2081,6 +2110,7 @@
           "amount": 2,
           "chance": 100,
           "duration": 0,
+          "pierceScope": "turn",
           "trigger": "on_use"
         }
       ]
@@ -2118,7 +2148,8 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "effects": [
       {
@@ -2136,7 +2167,8 @@
         "stat": "atk",
         "amount": 1,
         "chance": 30,
-        "duration": 0
+        "duration": 0,
+        "pierceScope": "turn"
       }
     ],
     "levels": {
@@ -2157,7 +2189,8 @@
             "amount": 1,
             "chance": 35,
             "duration": 0,
-            "trigger": "after_player_action"
+            "trigger": "after_player_action",
+            "pierceScope": "turn"
           }
         ],
         "hpBonus": 0,
@@ -2182,7 +2215,8 @@
             "amount": 1,
             "chance": 40,
             "duration": 0,
-            "trigger": "after_player_action"
+            "trigger": "after_player_action",
+            "pierceScope": "turn"
           }
         ],
         "hpBonus": 0,

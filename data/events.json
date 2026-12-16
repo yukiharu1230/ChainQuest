@@ -1,5 +1,63 @@
 [
   {
+    "id": "V160",
+    "name": "HARD10r（大聖堂）",
+    "description": "",
+    "steps": [
+      {
+        "type": "BATTLE",
+        "enemyId": "E114"
+      },
+      {
+        "type": "BATTLE",
+        "enemyId": "E115"
+      },
+      {
+        "type": "SCENARIO_CLEAR"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V134_event.jpg"
+  },
+  {
+    "id": "V159",
+    "name": "NORMAL10r（大聖堂）",
+    "description": "",
+    "steps": [
+      {
+        "type": "BATTLE",
+        "enemyId": "E104"
+      },
+      {
+        "type": "SCENARIO_CLEAR"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V121_event.jpg"
+  },
+  {
+    "id": "V158",
+    "name": "EASY10r（大聖堂）",
+    "description": "",
+    "steps": [
+      {
+        "type": "BATTLE",
+        "enemyId": "E103"
+      },
+      {
+        "type": "SCENARIO_CLEAR"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": "assets/backgrounds/V126_event.jpg"
+  },
+  {
     "id": "V138",
     "name": "HARD10r（神楽殿）",
     "description": "",
@@ -30263,8 +30321,8 @@
       }
     ],
     "repeatMode": "once",
-    "afterOnceMode": "random",
-    "afterOnceEventId": "",
+    "afterOnceMode": "event",
+    "afterOnceEventId": "V158",
     "eventBackground": "assets/backgrounds/V118_event.jpg"
   },
   {
@@ -32396,8 +32454,8 @@
       }
     ],
     "repeatMode": "once",
-    "afterOnceMode": "random",
-    "afterOnceEventId": "",
+    "afterOnceMode": "event",
+    "afterOnceEventId": "V159",
     "eventBackground": "assets/backgrounds/V126_event.jpg"
   },
   {
@@ -35555,8 +35613,8 @@
       }
     ],
     "repeatMode": "once",
-    "afterOnceMode": "random",
-    "afterOnceEventId": "",
+    "afterOnceMode": "event",
+    "afterOnceEventId": "V160",
     "eventBackground": "assets/backgrounds/V121_event.jpg"
   },
   {
