@@ -1531,7 +1531,7 @@ function battleEffectRows(side){
  }
  for(const b of battle.buffs.filter(x=>x.target===side)){
   if(b.stat==='action_immunity')rows.push({name:'無効化バリア',value:({attack:'通常攻撃',skill:'スキル',both:'通常攻撃・スキル'})[b.immunityKind]||'攻撃',time:`${b.duration}T${b.charges!=null?' / 残り'+b.charges+'回':''}`});
-  else add(b.stat,b.amount,`${b.duration}T`);
+  else add(b.stat,b.amount,`${b.duration}T`,b.strongestOnly&&strongestTimedBuff(side,b.stat)!==b?'重複中・効果なし':'');
  }
  for(const x of battle.statuses.filter(x=>x.target===side)){
   const value= x.type==='poison'||x.type==='burn'?`HP ${x.amountMode==='percent'?x.rawAmount+'%':x.amount} ダメージ${x.type==='burn'?' / 与ダメージ−20%':''}`:x.type==='paralysis'?`行動不能 ${x.skipChance??50}%`:x.type==='blind'?'命中率−30pt':x.type==='curse'?'回復量半減':x.type==='silence'?'スキル使用不可':x.type==='sleep'?'行動不能':x.type==='confusion'?`混乱 ${x.amount}%`:'状態異常';
@@ -1577,9 +1577,35 @@ function statusHealAmount(side,amount){const boosted=side==='self'?Math.floor(am
 function hasExtraTurnEffect(row){return [...(row?.effects||[]),...(row?.randomEffectGroups||[]).flatMap(g=>(g.options||[]).map(o=>o.effect))].some(e=>e?.type==='extra_turn'&&(e.trigger||'on_use')==='on_use')}
 function onlyExtraTurn(row){const effects=[...(row?.effects||[]).filter(e=>(e.trigger||'on_use')==='on_use'),...(row?.randomEffectGroups||[]).flatMap(g=>(g.options||[]).map(o=>o.effect)).filter(Boolean)];return effects.length>0&&effects.every(e=>e.type==='extra_turn')}
 function grantExtraTurns(target,amount){if(!battle||battle.ended)return null;const who=target==='enemy'?'e':'p';if(battle.extraTurnGranted?.[who])return 'このターンは追加行動を再発動できない！';const n=Math.min(3,Math.max(1,Math.floor(Number(amount)||1)));battle.extraTurnGranted??={p:false,e:false};battle.extraTurnGranted[who]=true;const order=battle.pendingOrder||[];if(who==='p')battle.pendingOrder=order.filter(x=>x!=='p');else battle.pendingOrder=order.filter(x=>x!=='e');battle.pendingOrder.unshift(...Array(n).fill(who));return `${who==='p'?'前田ノカ':'敵'}は直後に${n}回追加行動できる！`}
+// Keep individual durations for positive, timed, player-side buffs.
+const EXCLUSIVE_TIMED_BUFF_STATS=new Set(['atk','def','spd','accuracy','crit','damage_multiplier','damage_reduction','armor_pierce','armor_pierce_percent','guest_auto_rate_up','double_normal','normal_drain','reflect_damage']);
+function strongestTimedBuff(side,stat){
+ let best=null;
+ for(const b of battle.buffs){
+  if(!b.strongestOnly||b.target!==side||b.stat!==stat)continue;
+  if(!best||b.amount>best.amount||b.amount===best.amount&&b.duration+Number(!!b.fresh)>best.duration+Number(!!best.fresh))best=b;
+ }
+ return best;
+}
+function timedBattleBonus(side,stat){
+ let other=0,strongest=0;
+ for(const b of battle.buffs){
+  if(b.target!==side||b.stat!==stat)continue;
+  if(b.strongestOnly)strongest=Math.max(strongest,b.amount);
+  else other+=b.amount;
+ }
+ return other+strongest;
+}
+function addTimedBuff(entry,message){
+ if(entry.target==='self'&&entry.amount>0&&EXCLUSIVE_TIMED_BUFF_STATS.has(entry.stat))entry.strongestOnly=true;
+ battle.buffs.push(entry);
+ if(entry.strongestOnly&&strongestTimedBuff(entry.target,entry.stat)!==entry)
+  return `${buffLabel(entry.stat)}の強化は、同等以上の効果が優先されている！`;
+ return message?message():buffStartMessage(entry.target,entry.stat,entry.amount);
+}
 function buffOwner(side){return side==='enemy'?'敵':''}
 function buffSubject(side){return side==='enemy'?'敵の':''}
-function buffLabel(stat){return ({atk:'攻撃力',def:'防御力',spd:'素早さ',accuracy:'命中率',damage_multiplier:'与えるダメージ',damage_reduction:'受けるダメージ',crit:'会心率',armor_pierce:'防御貫通',armor_pierce_percent:'防御貫通（％）',action_immunity:'攻撃無効化'})[stat]||stat}
+function buffLabel(stat){return ({atk:'攻撃力',def:'防御力',spd:'素早さ',accuracy:'命中率',damage_multiplier:'与えるダメージ',damage_reduction:'受けるダメージ',crit:'会心率',armor_pierce:'防御貫通',armor_pierce_percent:'防御貫通（％）',action_immunity:'攻撃無効化',guest_auto_rate_up:'ゲスト自動スキル発動率',double_normal:'通常攻撃追加',normal_drain:'通常攻撃HP吸収',reflect_damage:'ダメージ反射'})[stat]||stat}
 // 同一処理内の複数能力変化はSEを種類ごとにまとめる。
 const pendingBuffSE=new Set();
 function queueBuffSE(amount){if(!amount)return;const key=amount<0?'debuff':'buff';if(pendingBuffSE.has(key))return;pendingBuffSE.add(key);queueMicrotask(()=>{pendingBuffSE.delete(key);commonSE(key)})}
@@ -1590,7 +1616,7 @@ function buffStartMessage(side,stat,amount){
  if(stat==='damage_reduction')return `${subject}受けるダメージが${Math.abs(n)}%${n<0?'増加':'軽減'}した！`;
  if(stat==='accuracy'||stat==='crit')return `${subject}${buffLabel(stat)}が${Math.abs(n)}%${n<0?'低下':'上昇'}した！`;
  if(stat==='armor_pierce'||stat==='armor_pierce_percent')return `${subject}防御貫通効果が付与された！`;
- if(stat==='guest_auto_rate_up')return 'ゲスト自動スキル発動率アップの効果が切れた！';
+ if(stat==='guest_auto_rate_up')return `ゲスト自動スキル発動率が${Math.abs(n)}ポイント${n<0?'低下':'上昇'}した！`;
  if(stat==='action_immunity')return `${owner?owner+'は':''}無効化バリアを展開した！`;
  return `${subject}${buffLabel(stat)}が${Math.abs(n)}${n<0?'低下':'上昇'}した！`;
 }
@@ -1602,13 +1628,13 @@ function buffEndMessage(side,stat){
 }
 // 攻撃限定の貫通は効果処理の間だけ保持し、既存バフには触れない。
 function withPierceScope(fn){const b=battle,previous=b.actionPierce;b.actionPierce=[];try{return fn()}finally{b.actionPierce=previous}}
-function applyPierce(e,side){const stat=e.type,amount=Number(e.amount)||0;if(e.pierceScope==='attack'&&battle.actionPierce){battle.actionPierce.push({target:side,stat,amount});return `今回の攻撃に防御貫通${amount}${stat==='armor_pierce_percent'?'％':''}！`;}if(e.pierceScope==='attack')return null;battle.buffs.push({fresh:true,target:side,stat,amount,duration:Math.max(1,Math.floor(Number(e.duration)||1))});return buffStartMessage(side,stat,amount)}
+function applyPierce(e,side){const stat=e.type,amount=Number(e.amount)||0;if(e.pierceScope==='attack'&&battle.actionPierce){battle.actionPierce.push({target:side,stat,amount});return `今回の攻撃に防御貫通${amount}${stat==='armor_pierce_percent'?'％':''}！`;}if(e.pierceScope==='attack')return null;return addTimedBuff({fresh:true,target:side,stat,amount,duration:Math.max(1,Math.floor(Number(e.duration)||1))})}
 function piercedDefense(attacker,defender,extraPercent=0){return Math.max(0,combatStat(defender,'def')*(1-Math.min(100,Math.max(0,battleBonus(attacker,'armor_pierce_percent')+Number(extraPercent||0)))/100)-battleBonus(attacker,'armor_pierce'))}
 function applyEffect(e,source,report){if(!e||Math.random()*100>=Math.max(0,Math.min(100,Number(e.chance??100)))){if(report&&e&&STATUS_NAMES[e.type])report(statusMiss(e.target,e.type));return null}const target=e.target==='enemy'?'enemy':'self';const type=e.type;const rawAmount=scaledEffectAmount(e,target,['stat_up','stat_down'].includes(type)?(e.stat||'atk'):null);const amount=['accuracy','stat_up','stat_down','damage_multiplier','damage_reduction','crit','armor_pierce','guest_auto_rate_up'].includes(type)?rawAmount:Math.max(0,rawAmount);if(type==='shorten_buff'){let n=0;for(const b of battle.buffs)if(b.target===target&&(b.amount>0||b.stat==='action_immunity')){b.duration-=Math.floor(amount);n++;}battle.buffs=battle.buffs.filter(b=>b.duration>0);return `強化効果${n}件の時間を短縮した！`;}
- if(['double_normal','normal_drain'].includes(type)){battle.buffs=battle.buffs.filter(b=>!(b.target==='self'&&b.stat===type));battle.buffs.push({fresh:true,target:'self',stat:type,amount,duration:Math.max(1,Number(e.duration)||1)});return '特殊効果が発動した！';}
+ if(['double_normal','normal_drain'].includes(type)){if(amount<=0)battle.buffs=battle.buffs.filter(b=>!(b.target==='self'&&b.stat===type&&!b.strongestOnly));return addTimedBuff({fresh:true,target:'self',stat:type,amount,duration:Math.max(1,Number(e.duration)||1)},()=> '特殊効果が発動した！');}
  if(type==='random_luck'){const roll=Math.floor(Math.random()*3);return applyEffect({...e,type:roll===0?'heal':'stat_up',amountMode:'percent',stat:roll===1?'atk':'def',chance:100},source);}
  if(type==='restore_guest_uses'){const r=guestManualChoices().find(r=>remainingUses(r,'guest_skill')<Number(r.usesPerAdventure));if(!r)return '回復できるゲストスキルがない。';const n=Math.min(Math.floor(amount),Number(r.usesPerAdventure)-remainingUses(r,'guest_skill'));battle.uses['guest_skill:'+r.id]=remainingUses(r,'guest_skill')+n;return `${r.name}の使用回数が${n}回復した！`;}
- if(type==='reflect_damage'){battle.buffs.push({fresh:true,target:'self',stat:type,amount:Math.min(100,amount),duration:Math.max(1,Number(e.duration)||1)});return `反射率${amount}％の効果を得た！`;}
+ if(type==='reflect_damage'){return addTimedBuff({fresh:true,target:'self',stat:type,amount:Math.min(100,amount),duration:Math.max(1,Number(e.duration)||1)},()=>`反射率${amount}％の効果を得た！`);}
  if(type==='hp_cost'){const cost=Math.floor(battle.playerMaxHP*amount/100);battle.playerHP=Math.max(1,battle.playerHP-cost);return `HPを${cost}消費した！`;}
  if(type==='restore_skill_uses'){const candidates=equippedSkillChoices().filter(r=>r.skillType!=='passive'&&r.id!==battle.selection?.id&&!(r.effects||[]).some(x=>x.type==='restore_skill_uses')&&remainingUses(r,'skill')<Number(r.usesPerAdventure||0));const r=candidates[0];if(!r)return '回復できるスキルがない。';const n=Math.min(Math.floor(amount),Number(r.usesPerAdventure)-remainingUses(r,'skill'));battle.uses['skill:'+r.id]=remainingUses(r,'skill')+n;return `${r.name}の使用回数が${n}回復した！`;}
  if(type==='restore_item_uses'){
@@ -1623,9 +1649,10 @@ function applyEffect(e,source,report){if(!e||Math.random()*100>=Math.max(0,Math.
   const key=String(battle.currentEffectSourceId||source||'unknown');
   // 同じアイテム／スキルの再使用は効果量を重複させず、持続時間を更新する。
   battle.buffs=battle.buffs.filter(b=>!(b.stat==='guest_auto_rate_up'&&b.sourceKey===key));
-  battle.buffs.push({fresh:true,target:'self',stat:'guest_auto_rate_up',amount:Number(e.amount)||0,duration,sourceKey:key});
-  queueBuffSE(Number(e.amount)||0);
-  return `ゲスト自動スキル発動率が${Math.abs(Number(e.amount)||0)}ポイント${Number(e.amount)<0?'低下':'上昇'}！（${duration}ターン）`;
+  return addTimedBuff({fresh:true,target:'self',stat:'guest_auto_rate_up',amount:Number(e.amount)||0,duration,sourceKey:key},()=>{
+   queueBuffSE(Number(e.amount)||0);
+   return `ゲスト自動スキル発動率が${Math.abs(Number(e.amount)||0)}ポイント${Number(e.amount)<0?'低下':'上昇'}！（${duration}ターン）`;
+  });
  }
  if(type==='action_immunity'){const duration=Math.max(1,Math.floor(Number(e.duration)||1));const charges=Math.max(0,Math.floor(Number(e.charges??e.amount??0)));battle.buffs.push({fresh:true,target,stat:'action_immunity',immunityKind:['attack','skill','both'].includes(e.immunityKind)?e.immunityKind:'both',charges:charges||null,duration});return buffStartMessage(target,'action_immunity',0);}if(type==='extra_turn')return grantExtraTurns(target,amount);if(['dispel_buff','dispel_debuff','dispel_all'].includes(type)){const old=battle.buffs.length;battle.buffs=battle.buffs.filter(b=>b.target!==target||type==='dispel_buff'&&b.amount<=0||type==='dispel_debuff'&&b.amount>=0);return `${target==='enemy'?'敵の':''}能力変化を${old-battle.buffs.length}件解除した！`}if(type==='cleanse'){const msg=cleanseStatus(target,e);if(!msg.includes('解除する'))commonSE('cleanse');return msg}if(STATUS_NAMES[type]){const msg=statusApply(target,type,e,report);if(msg?.includes('状態になった'))commonSE(type);return msg}if(type==='regen_heal'){
   // 使用ターンを1回目とし、残りは次のプレイヤー行動開始時に回復する。
@@ -1656,7 +1683,7 @@ function applyEffect(e,source,report){if(!e||Math.random()*100>=Math.max(0,Math.
  battle.playerHP=Math.max(0,battle.playerHP-damage);
  if(damage>0){commonSE('damage');const wake=wakeOnDamage('self',damage);if(wake)logBattle(wake)}
  return `前田ノカに${damage}ダメージ！`;
-}if(type==='heal'){commonSE('heal');if(target==='enemy'){const before=battle.enemyHP;battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+statusHealAmount('enemy',amount));return `敵のHPが${battle.enemyHP-before}回復した。`}const before=battle.playerHP;battle.playerHP=Math.min(battle.playerMaxHP,battle.playerHP+statusHealAmount('self',amount));return `HPが${battle.playerHP-before}回復した。`;}if(type==='damage'){const d=skillCriticalDamage(amount,target==='enemy'?'self':'enemy');if(d>0)commonSE('damage');if(target==='enemy'){flashEnemy();recordTitleDamage(d);battle.enemyHP=Math.max(0,battle.enemyHP-d);const wake=wakeOnDamage('enemy',d);return `敵に${d}ダメージ！${wake?' '+wake:''}`;}battle.playerHP=Math.max(0,battle.playerHP-d);const wake=wakeOnDamage('self',d);return `前田ノカに${d}ダメージ！${wake?' '+wake:''}`;}if(type==='accuracy'){battle.buffs.push({fresh:true,target,stat:'accuracy',amount,duration:Math.max(1,Math.floor(Number(e.duration)||1))});return buffStartMessage(target,'accuracy',amount);}if(type==='armor_pierce'||type==='armor_pierce_percent'){if(e.trigger==='passive'&&battle.currentEffectSourceId&&equippedEquipmentIds().includes(battle.currentEffectSourceId))return null;return applyPierce(e,target);}if(type==='damage_reduction'||type==='damage_multiplier'||type==='crit'){const stat=type,duration=Math.max(1,Math.floor(Number(e.duration)||1));battle.buffs.push({fresh:true,target,stat,amount,duration});return buffStartMessage(target,type,amount);}if(type==='lifesteal'){flashEnemy();const dealt=Math.min(battle.enemyHP,skillCriticalDamage(amount));battle.enemyHP-=dealt;const wake=wakeOnDamage('enemy',dealt);if(wake)logBattle(wake);const before=battle.playerHP;battle.playerHP=Math.min(battle.playerMaxHP,battle.playerHP+dealt);return `敵に${dealt}ダメージ、HPを${battle.playerHP-before}吸収！`;}if(type==='extra_attack'){
+}if(type==='heal'){commonSE('heal');if(target==='enemy'){const before=battle.enemyHP;battle.enemyHP=Math.min(battle.enemyMaxHP,battle.enemyHP+statusHealAmount('enemy',amount));return `敵のHPが${battle.enemyHP-before}回復した。`}const before=battle.playerHP;battle.playerHP=Math.min(battle.playerMaxHP,battle.playerHP+statusHealAmount('self',amount));return `HPが${battle.playerHP-before}回復した。`;}if(type==='damage'){const d=skillCriticalDamage(amount,target==='enemy'?'self':'enemy');if(d>0)commonSE('damage');if(target==='enemy'){flashEnemy();recordTitleDamage(d);battle.enemyHP=Math.max(0,battle.enemyHP-d);const wake=wakeOnDamage('enemy',d);return `敵に${d}ダメージ！${wake?' '+wake:''}`;}battle.playerHP=Math.max(0,battle.playerHP-d);const wake=wakeOnDamage('self',d);return `前田ノカに${d}ダメージ！${wake?' '+wake:''}`;}if(type==='accuracy'){return addTimedBuff({fresh:true,target,stat:'accuracy',amount,duration:Math.max(1,Math.floor(Number(e.duration)||1))});}if(type==='armor_pierce'||type==='armor_pierce_percent'){if(e.trigger==='passive'&&battle.currentEffectSourceId&&equippedEquipmentIds().includes(battle.currentEffectSourceId))return null;return applyPierce(e,target);}if(type==='damage_reduction'||type==='damage_multiplier'||type==='crit'){const stat=type,duration=Math.max(1,Math.floor(Number(e.duration)||1));return addTimedBuff({fresh:true,target,stat,amount,duration});}if(type==='lifesteal'){flashEnemy();const dealt=Math.min(battle.enemyHP,skillCriticalDamage(amount));battle.enemyHP-=dealt;const wake=wakeOnDamage('enemy',dealt);if(wake)logBattle(wake);const before=battle.playerHP;battle.playerHP=Math.min(battle.playerMaxHP,battle.playerHP+dealt);return `敵に${dealt}ダメージ、HPを${battle.playerHP-before}吸収！`;}if(type==='extra_attack'){
  const count=Math.max(1,Math.min(20,Math.floor(Number(e.attackCount??1)||1)));
  const percent=Math.max(0,Number(e.amount??100));
  const hits=[];
@@ -1669,7 +1696,7 @@ function applyEffect(e,source,report){if(!e||Math.random()*100>=Math.max(0,Math.
   hits.push(`${d}ダメージ`);
  }
  return `追加攻撃！ ${hits.join('、')}！`;
- }if(type==='stat_down'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力低下は未対応です。';battle.buffs.push({fresh:true,target,stat,amount:-Math.abs(amount),duration});return buffStartMessage(target,stat,-Math.abs(amount));}if(type==='stat_up'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力上昇はまだ未対応です。';battle.buffs.push({fresh:true,target,stat,amount,duration});return buffStartMessage(target,stat,amount);}return `${source}の「${type}」は今後の拡張対象です。`}
+ }if(type==='stat_down'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力低下は未対応です。';battle.buffs.push({fresh:true,target,stat,amount:-Math.abs(amount),duration});return buffStartMessage(target,stat,-Math.abs(amount));}if(type==='stat_up'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力上昇はまだ未対応です。';return addTimedBuff({fresh:true,target,stat,amount,duration});}return `${source}の「${type}」は今後の拡張対象です。`}
 function randomSkillEffects(row,source,executor){const messages=[];for(const group of row?.randomEffectGroups||[]){let roll=Math.random()*100;for(const option of group.options||[]){roll-=Math.max(0,Number(option.probability)||0);if(roll<0){const e=option.effect;if(e&&(e.trigger||'on_use')==='on_use'&&!battle?.preemptiveEffects?.has(e)){const message=executor?executor(e):applyEffect(e,source,m=>messages.push(m));if(message)messages.push(message)}break}}}return messages}
 function guestAutoRateBonus(id){
  if(!battle)return 0;
@@ -1680,7 +1707,7 @@ function guestAutoRateBonus(id){
    if(e.type==='guest_auto_rate_up'&&['passive','always'].includes(e.trigger||'passive'))amount+=Number(e.amount)||0;
   }
  }
- for(const b of battle.buffs||[])if(b.target==='self'&&b.stat==='guest_auto_rate_up')amount+=Number(b.amount)||0;
+ amount+=timedBattleBonus('self','guest_auto_rate_up');
  return amount+titleBonus('guest',id)+itemPassiveAmount('guest_auto_rate_up')+conditionalPassiveBonus('self','guest_auto_rate_up');
 }
 function processGuestAutoEffects(row,trigger,source,id=row?.id){return withPierceScope(()=>processGuestAutoEffectsScoped(row,trigger,source,id))}
@@ -1752,7 +1779,7 @@ function syncConditionalPassiveLogs(){
  for(const [key,name] of prev)if(!next.has(key))logBattle(`${name}：条件付き効果が解除された。`);
 }
 function combatStat(side,stat){const base=side==='enemy'?battle['enemy'+stat.toUpperCase()]:effective(stat);return Math.max(0,base+battleBonus(side,stat))}
-function battleBonus(side,stat){return [...battle.buffs,...(battle.actionPierce||[])].filter(b=>b.target===side&&b.stat===stat).reduce((sum,b)=>sum+b.amount,0)+conditionalPassiveBonus(side,stat)+(side==='self'?gearPassiveBonus(stat):0)}
+function battleBonus(side,stat){return timedBattleBonus(side,stat)+(battle.actionPierce||[]).filter(b=>b.target===side&&b.stat===stat).reduce((sum,b)=>sum+b.amount,0)+conditionalPassiveBonus(side,stat)+(side==='self'?gearPassiveBonus(stat):0)}
 // Stage 77 continuation: action-type immunity. Charges are consumed per incoming action,
 // not per turn, so speed-based double actions and turn order are handled consistently.
 function immunityKind(type){return type==='attack'?'attack':'skill'}
@@ -1812,7 +1839,26 @@ function tickRegens(target){
  }
  return messages;
 }
-function tickStatuses(target){const msg=[];for(const x of [...battle.statuses]){if(x.target!==target)continue;if(x.type==='poison'||x.type==='burn'){const tickAmount=x.amountMode==='percent'?Math.max(1,Math.floor((target==='enemy'?battle.enemyMaxHP:battle.playerMaxHP)*Math.max(0,Number(x.rawAmount)||0)/100)):x.amount;if(target==='enemy')battle.enemyHP=Math.max(0,battle.enemyHP-tickAmount);else battle.playerHP=Math.max(0,battle.playerHP-tickAmount);commonSE(x.type==='poison'?'poisonTick':'burnTick');msg.push(`${target==='enemy'?'敵は':''}${STATUS_NAMES[x.type]}で${tickAmount}ダメージ。`)}if(x.fresh){x.fresh=false;continue}x.duration--;if(x.duration<=0){battle.statuses.splice(battle.statuses.indexOf(x),1);msg.push(`${target==='enemy'?'敵の':''}${STATUS_NAMES[x.type]}が切れた。`)}}for(const b of [...battle.buffs]){if(b.target!==target)continue;if(b.fresh){b.fresh=false;continue}b.duration--;if(b.duration<=0){battle.buffs.splice(battle.buffs.indexOf(b),1);msg.push(buffEndMessage(target,b.stat))}}return msg}
+function tickStatuses(target){const msg=[];for(const x of [...battle.statuses]){if(x.target!==target)continue;if(x.type==='poison'||x.type==='burn'){const tickAmount=x.amountMode==='percent'?Math.max(1,Math.floor((target==='enemy'?battle.enemyMaxHP:battle.playerMaxHP)*Math.max(0,Number(x.rawAmount)||0)/100)):x.amount;if(target==='enemy')battle.enemyHP=Math.max(0,battle.enemyHP-tickAmount);else battle.playerHP=Math.max(0,battle.playerHP-tickAmount);commonSE(x.type==='poison'?'poisonTick':'burnTick');msg.push(`${target==='enemy'?'敵は':''}${STATUS_NAMES[x.type]}で${tickAmount}ダメージ。`)}if(x.fresh){x.fresh=false;continue}x.duration--;if(x.duration<=0){battle.statuses.splice(battle.statuses.indexOf(x),1);msg.push(`${target==='enemy'?'敵の':''}${STATUS_NAMES[x.type]}が切れた。`)}}const prior=new Map();
+ for(const b of battle.buffs)if(b.target===target&&b.strongestOnly)prior.set(b.stat,Math.max(prior.get(b.stat)||0,b.amount));
+ const expired=[];
+ for(const b of battle.buffs){
+  if(b.target!==target)continue;
+  if(b.fresh){b.fresh=false;continue}
+  if(--b.duration<=0)expired.push(b);
+ }
+ if(expired.length){
+  const removed=new Set(expired);
+  battle.buffs=battle.buffs.filter(b=>!removed.has(b));
+  for(const b of expired)if(!b.strongestOnly)msg.push(buffEndMessage(target,b.stat));
+  for(const [stat,previous] of prior){
+   const next=strongestTimedBuff(target,stat);
+   if(!next)msg.push(buffEndMessage(target,stat));
+   else if(next.amount<previous)msg.push(`${buffLabel(stat)}の強い効果が切れ、残りの強化に切り替わった！`);
+  }
+ }
+ return msg;
+}
 async function pauseBattle(ms){drawBattle();await sleep(ms)}
 async function doPlayerAction(action,first){if(action==='defend'){commonSE('defend');battle.guard=true;logBattle('防御した。');return}if(action==='item'||action==='skill'||action==='guest_skill'||action==='weapon_skill'){const row=battle.selection;if(!row)return;if(battle.extraTurnGranted?.p&&onlyExtraTurn(row)){logBattle('このターンは追加行動を再発動できない！');return}if(action!=='item'&&statusOn('self','silence')){logBattle('沈黙していてスキルを使えない！');return}commonSE('skill');randomVoice(action==='item'?'item':'skill');if(action==='guest_skill')playGuestSkillVoice(row.guestId,'manual');playSE(actionSE(action,row),row.seVolume??100);logBattle(`${row.name||row.id}を使用！`);await pauseBattle(BATTLE_DELAY.startup);const successRate=Math.max(0,Math.min(100,Number(row.successRate??100)+(skillIsAttack(row)?accuracyBonus('self')+statusHitPenalty('self')+(row.weaponSkill?Number(row.accuracyBonus||0):0):0)));const succeeded=battle.preemptiveEffects?battle.preemptiveSuccess:Math.random()*100<successRate;const blocked=succeeded&&skillIsAttack(row)&&blockIncoming('enemy','skill');const msgs=succeeded&&!blocked?withPierceScope(()=>[...processEffects(row,'on_use',row.name||row.id),...randomSkillEffects(row,row.name||row.id)]):[];consumeUse(row,action);battle.preemptiveEffects=null;delete battle.preemptiveSuccess;const successText=blocked?'敵はスキルを無効化した！':action==='guest_skill'&&row.successMessage?guestMessage(row.successMessage,row.guestName,row.name,msgs.join(' ')):(msgs.join(' ')||'効果が発動した。');const failText=action==='guest_skill'&&row.failureMessage?guestMessage(row.failureMessage,row.guestName,row.name):`${row.name||row.id}は失敗した！`;if(!succeeded)commonSE('skillFail');logBattle(succeeded?successText:failText);endCheck();return}commonSE('attack');randomVoice('attack');playSE(actionSE('attack'),item('equipment',equippedEquipmentIds().find(id=>{const w=item('equipment',id);return w?.attackSe||w?.se}))?.seVolume??100);logBattle('攻撃！');await pauseBattle(BATTLE_DELAY.startup);playerAttack();if(!battle.ended&&battleBonus('self','double_normal')>0)playerAttack();if(battle.ended)return;for(const id of equippedEquipmentIds()){const effects=processEffects(item('equipment',id),'on_attack','装備',true);effects.forEach(logBattle);}if(!endCheck())doGuestReactiveEffects('on_attack');endCheck()}
 // Stage 57: fixed / periodic enemy action scheduler. One enemy action = one turn.
