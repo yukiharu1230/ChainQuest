@@ -1010,3 +1010,7 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 /* Equipment picker: left-aligned text block and lines. */
 #picker .picker-description{width:100%;max-width:100%;margin:0;text-align:left;overflow-wrap:anywhere;}
 #picker .picker-detail .picker-special-skill{color:#f6dc91;font-weight:600;}
+
+#preset-list .preset-title-row{display:flex;align-items:center;gap:14px;min-height:36px;padding:4px 10px;background:#ffffff08;border-radius:8px;color:#eee;font-size:20px}
+#preset-list .preset-title-row .preset-label{margin:0;color:#d9c8f0;white-space:nowrap}
+#preset-list .preset-title-row button{font-size:20px;min-height:34px;padding:3px 12px;text-align:left}

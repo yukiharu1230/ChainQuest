@@ -237,7 +237,7 @@
     "id": "P027",
     "name": "アジリア",
     "description": "揚神への信仰心が厚い聖職者。魂までサクサクであればそれでよいのです！",
-    "cv": "永井あめ",
+    "cv": "",
     "image": "assets/enemies/E106.png",
     "unlockMode": "event",
     "eventId": "V130"
