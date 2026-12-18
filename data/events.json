@@ -28484,11 +28484,6 @@
         ]
       },
       {
-        "type": "PLAY_SE",
-        "path": "assets/audio/se/se_0020.mp3",
-        "volume": 30
-      },
-      {
         "type": "NOVEL",
         "lines": [
           {
@@ -28633,11 +28628,6 @@
         ]
       },
       {
-        "type": "PLAY_SE",
-        "path": "assets/audio/se/se_0020.mp3",
-        "volume": 32
-      },
-      {
         "type": "NOVEL",
         "lines": [
           {
@@ -28702,11 +28692,11 @@
             "choices": [
               {
                 "text": "数えきれないほどの世界があるんだね",
-                "eventNext": 4
+                "eventNext": 3
               },
               {
                 "text": "旅行先に困らないね",
-                "eventNext": 6
+                "eventNext": 5
               }
             ],
             "voice": "assets/voices/V119_005.mp3",
@@ -28758,7 +28748,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 8
+        "next": 7
       },
       {
         "type": "NOVEL",
@@ -28793,7 +28783,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 8
+        "next": 7
       },
       {
         "type": "NOVEL",
@@ -28908,17 +28898,19 @@
         ]
       },
       {
-        "type": "PLAY_SE",
-        "path": "assets/audio/se/se_0025.mp3",
-        "volume": 42
+        "type": "SHOW_IMAGE",
+        "imageAction": "hide",
+        "path": "",
+        "scale": 100,
+        "x": 0,
+        "y": 0,
+        "advance": "click",
+        "seconds": 3,
+        "hideTarget": "center"
       },
       {
-        "type": "COLOR_FLASH",
-        "color": "#d8efff",
-        "opacity": 38,
-        "onSeconds": 0.1,
-        "offSeconds": 0.28,
-        "count": 1
+        "type": "BATTLE",
+        "enemyId": "E094"
       },
       {
         "type": "NOVEL",
@@ -29552,8 +29544,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 34,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 25,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -29764,8 +29756,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0014.mp3",
-        "volume": 40,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 25,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -29775,7 +29767,7 @@
           {
             "speaker": "エトワリーヌ",
             "expression": 0,
-            "text": "星々を傷つけていたのはあなたたちでしたのね。星神様の御膝元を穢し\nあまつさえ尊い星に牙を剥くなど……、世界を災厄に陥れたその罪、この聖域の観測者として\n決して許すわけにはまいりませんわ！",
+            "text": "星々を傷つけていたのはあなたたちでしたのね。星神様の御膝元を穢しあまつさえ\n尊い星に牙を剥くなど……、世界を災厄に陥れたその罪、この聖域の観測者として\n決して許すわけにはまいりませんわ！",
             "keepStands": true,
             "voice": "assets/voices/V122_001.mp3",
             "speakerPositions": [
@@ -29788,25 +29780,38 @@
                 "expression": 0,
                 "scale": 70,
                 "offsetX": -590
-              },
-              {
-                "image": "assets/enemies/E094.png",
-                "position": "center",
-                "expression": 0,
-                "scale": 82,
-                "offsetX": 0
               }
             ]
           }
         ]
       },
       {
-        "type": "CHANGE_BGM",
-        "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 34,
-        "fadeMs": 500,
-        "keepAfterEvent": false
+        "type": "SHOW_IMAGE",
+        "imageAction": "show",
+        "path": "assets/enemies/E103.png",
+        "scale": 130,
+        "x": 0,
+        "y": 0,
+        "advance": "auto",
+        "seconds": 0.5
+      },
+      {
+        "type": "SCREEN_SHAKE",
+        "strength": 10,
+        "seconds": 0.5,
+        "speed": "fast",
+        "direction": "all",
+        "flashEnabled": false,
+        "flashColor": "#ffffff",
+        "flashOpacity": 80,
+        "flashOnSeconds": 0.1,
+        "flashOffSeconds": 0.3,
+        "flashCount": 1
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0018.mp3",
+        "volume": 40
       },
       {
         "type": "NOVEL",
@@ -29819,11 +29824,11 @@
             "choices": [
               {
                 "text": "星の嘆きをその身で味わうがいい！",
-                "eventNext": 4
+                "eventNext": 6
               },
               {
                 "text": "星に代わっておしおきよ！",
-                "eventNext": 6
+                "eventNext": 8
               }
             ],
             "voice": "assets/voices/V122_002.mp3",
@@ -29875,7 +29880,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 8
+        "next": 10
       },
       {
         "type": "NOVEL",
@@ -29907,7 +29912,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 8
+        "next": 10
       },
       {
         "type": "NOVEL",
@@ -29982,15 +29987,6 @@
                 "position": "right",
                 "expression": 6
               }
-            ],
-            "stands": [
-              {
-                "image": "assets/enemies/E094.png",
-                "position": "center",
-                "expression": 0,
-                "scale": 82,
-                "offsetX": 0
-              }
             ]
           }
         ]
@@ -30001,7 +29997,7 @@
       },
       {
         "type": "BATTLE",
-        "enemyId": "E094"
+        "enemyId": "E103"
       },
       {
         "type": "EVENT_COMPLETE"
@@ -30053,11 +30049,6 @@
         ]
       },
       {
-        "type": "PLAY_SE",
-        "path": "assets/audio/se/se_0020.mp3",
-        "volume": 30
-      },
-      {
         "type": "NOVEL",
         "lines": [
           {
@@ -30106,11 +30097,11 @@
             "choices": [
               {
                 "text": "厄災を払い除ける、目力で！",
-                "eventNext": 4
+                "eventNext": 3
               },
               {
                 "text": "どんな運命でも変えられるはずだよ",
-                "eventNext": 6
+                "eventNext": 5
               }
             ],
             "voice": "assets/voices/V123_004.mp3",
@@ -30178,7 +30169,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 8
+        "next": 7
       },
       {
         "type": "NOVEL",
@@ -30213,7 +30204,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 8
+        "next": 7
       },
       {
         "type": "WAIT",
@@ -30382,11 +30373,6 @@
         ]
       },
       {
-        "type": "PLAY_SE",
-        "path": "assets/audio/se/se_0021.mp3",
-        "volume": 32
-      },
-      {
         "type": "NOVEL",
         "lines": [
           {
@@ -30416,11 +30402,11 @@
             "choices": [
               {
                 "text": "まずは被害状況の確認と目撃者の聞き込みからだ！",
-                "eventNext": 4
+                "eventNext": 3
               },
               {
                 "text": "こっちのホシ（犯人）はノカに任せな、なんつって",
-                "eventNext": 6
+                "eventNext": 5
               }
             ],
             "voice": "assets/voices/V124_004.mp3",
@@ -30466,7 +30452,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 8
+        "next": 7
       },
       {
         "type": "NOVEL",
@@ -30501,7 +30487,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 8
+        "next": 7
       },
       {
         "type": "NOVEL",
@@ -30751,8 +30737,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 34,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 25,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -30925,11 +30911,6 @@
         ]
       },
       {
-        "type": "PLAY_SE",
-        "path": "assets/audio/se/se_0021.mp3",
-        "volume": 42
-      },
-      {
         "type": "NOVEL",
         "lines": [
           {
@@ -30997,11 +30978,11 @@
             "choices": [
               {
                 "text": "サイドメニューは結構です！",
-                "eventNext": 4
+                "eventNext": 3
               },
               {
                 "text": "しなしなorカリカ～リ？",
-                "eventNext": 6
+                "eventNext": 5
               }
             ],
             "voice": "assets/voices/V126_006.mp3",
@@ -31047,7 +31028,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 8
+        "next": 7
       },
       {
         "type": "NOVEL",
@@ -31082,13 +31063,13 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 8
+        "next": 7
       },
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 34,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 30,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -31134,11 +31115,6 @@
             ]
           }
         ]
-      },
-      {
-        "type": "PLAY_SE",
-        "path": "assets/audio/se/se_0027.mp3",
-        "volume": 35
       },
       {
         "type": "BATTLE",
@@ -31362,9 +31338,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06eto_00.png",
+                "image": "assets/characters/06eto_01.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -31471,9 +31447,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06rioneru_00.png",
+                "image": "assets/characters/06rioneru_01.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -31500,8 +31476,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 34,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 30,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -31519,9 +31495,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06rioneru_00.png",
+                "image": "assets/characters/06rioneru_01.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -31538,9 +31514,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06eto_00.png",
+                "image": "assets/characters/06eto_01.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -31557,9 +31533,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06rioneru_00.png",
+                "image": "assets/characters/06rioneru_01.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -31576,9 +31552,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06eto_00.png",
+                "image": "assets/characters/06eto_01.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -31614,9 +31590,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06eto_00.png",
+                "image": "assets/characters/06eto_01.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -31682,9 +31658,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06rioneru_00.png",
+                "image": "assets/characters/06rioneru_01.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -31701,9 +31677,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06eto_00.png",
+                "image": "assets/characters/06eto_01.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -31720,9 +31696,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06rioneru_00.png",
+                "image": "assets/characters/06rioneru_01.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -31755,9 +31731,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06rioneru_00.png",
+                "image": "assets/characters/06rioneru_01.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -31779,9 +31755,9 @@
             ],
             "stands": [
               {
-                "image": "assets/characters/06eto_00.png",
+                "image": "assets/characters/06eto_01.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -31809,8 +31785,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0014.mp3",
-        "volume": 40,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 30,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -31830,7 +31806,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -31849,7 +31825,7 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -31868,7 +31844,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -31887,7 +31863,7 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -31906,7 +31882,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -31935,7 +31911,7 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -31966,7 +31942,7 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -32001,7 +31977,7 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -32048,21 +32024,13 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
             ]
           }
         ]
-      },
-      {
-        "type": "CHANGE_BGM",
-        "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 34,
-        "fadeMs": 500,
-        "keepAfterEvent": false
       },
       {
         "type": "PLAY_SE",
@@ -32093,7 +32061,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               },
@@ -32101,8 +32069,9 @@
                 "image": "assets/enemies/E104.png",
                 "position": "center",
                 "expression": 0,
-                "scale": 82,
-                "offsetX": 0
+                "scale": 105,
+                "offsetX": 0,
+                "offsetY": -100
               }
             ]
           },
@@ -32119,16 +32088,9 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -535
-              },
-              {
-                "image": "assets/enemies/E104.png",
-                "position": "center",
-                "expression": 0,
-                "scale": 82,
-                "offsetX": 0
               }
             ]
           }
@@ -32171,8 +32133,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0014.mp3",
-        "volume": 40,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 30,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -32211,7 +32173,7 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -32230,25 +32192,13 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
             ]
           }
         ]
-      },
-      {
-        "type": "CHANGE_BACKGROUND",
-        "path": "assets/backgrounds/V129_event_1797248371455.jpg"
-      },
-      {
-        "type": "CHANGE_BGM",
-        "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 34,
-        "fadeMs": 500,
-        "keepAfterEvent": false
       },
       {
         "type": "PLAY_SE",
@@ -32262,6 +32212,35 @@
         "speed": "fast",
         "direction": "all",
         "flashEnabled": false
+      },
+      {
+        "type": "WAIT",
+        "seconds": 0.5
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0007.mp3",
+        "volume": 50
+      },
+      {
+        "type": "WAIT",
+        "seconds": 0.5
+      },
+      {
+        "type": "CHANGE_BACKGROUND",
+        "path": "assets/backgrounds/V129_event_1797248371455.jpg"
+      },
+      {
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1
+      },
+      {
+        "type": "WAIT",
+        "seconds": 1
       },
       {
         "type": "NOVEL",
@@ -32282,13 +32261,6 @@
                 "expression": 0,
                 "scale": 76,
                 "offsetX": 0
-              },
-              {
-                "image": "assets/characters/06rioneru_00.png",
-                "position": "left",
-                "expression": 0,
-                "scale": 70,
-                "offsetX": -545
               }
             ]
           },
@@ -32321,7 +32293,7 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -545
               }
@@ -32359,7 +32331,7 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -545
               }
@@ -32403,7 +32375,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -32487,7 +32459,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -32496,13 +32468,29 @@
         ]
       },
       {
+        "type": "SHOW_IMAGE",
+        "imageAction": "hide",
+        "path": "",
+        "scale": 100,
+        "x": 0,
+        "y": 0,
+        "advance": "click",
+        "seconds": 3,
+        "hideTarget": "left",
+        "hideWaitSeconds": 0.3
+      },
+      {
         "type": "CHANGE_BACKGROUND",
         "path": "assets/backgrounds/V130_event_1797248609388.jpg"
       },
       {
-        "type": "PLAY_SE",
-        "path": "assets/audio/se/se_0021.mp3",
-        "volume": 35
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1,
+        "Color": "#000000"
       },
       {
         "type": "NOVEL",
@@ -32524,6 +32512,9 @@
                 "scale": 72,
                 "offsetX": 0
               }
+            ],
+            "exitStands": [
+              "left"
             ]
           },
           {
@@ -32577,11 +32568,11 @@
             "choices": [
               {
                 "text": "いやポテト衣纏ってないじゃん",
-                "eventNext": 6
+                "eventNext": 7
               },
               {
                 "text": "視界が茶色すぎて胃もたれしちゃうでしょうが！",
-                "eventNext": 8
+                "eventNext": 9
               }
             ],
             "voice": "assets/voices/V130_005.mp3",
@@ -32592,7 +32583,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -32652,7 +32643,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 10
+        "next": 11
       },
       {
         "type": "NOVEL",
@@ -32687,13 +32678,13 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 10
+        "next": 11
       },
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 34,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 30,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -32732,7 +32723,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -32804,8 +32795,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0014.mp3",
-        "volume": 40,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 30,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -32845,7 +32836,7 @@
                 "image": "assets/enemies/E109.png",
                 "position": "left",
                 "expression": 0,
-                "scale": 80,
+                "scale": 90,
                 "offsetX": -530
               }
             ]
@@ -32882,7 +32873,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -32943,7 +32934,7 @@
                 "image": "assets/enemies/E109.png",
                 "position": "center",
                 "expression": 0,
-                "scale": 80,
+                "scale": 90,
                 "offsetX": 0
               }
             ]
@@ -33019,7 +33010,7 @@
                 "image": "assets/enemies/E109.png",
                 "position": "center",
                 "expression": 0,
-                "scale": 80,
+                "scale": 90,
                 "offsetX": 0
               }
             ]
@@ -33054,8 +33045,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0014.mp3",
-        "volume": 40,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 30,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -33065,7 +33056,7 @@
           {
             "speaker": "リオネル",
             "expression": 0,
-            "text": "説明してもらおうか、シュリンベル。観測者たちを捕らえ、妙な儀式を始めるなんて聞いてないぞ！",
+            "text": "説明してもらおうか、シュリンベル。\n観測者たちを捕らえ、妙な儀式を始めるなんて聞いてないぞ！",
             "keepStands": true,
             "voice": "assets/voices/V132_001.mp3",
             "speakerPositions": [
@@ -33075,21 +33066,14 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -400
               }
-            ]
+            ],
+            "hidePortrait": true
           }
         ]
-      },
-      {
-        "type": "CHANGE_BGM",
-        "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 34,
-        "fadeMs": 500,
-        "keepAfterEvent": false
       },
       {
         "type": "NOVEL",
@@ -33097,7 +33081,7 @@
           {
             "speaker": "シュリンベル",
             "expression": 0,
-            "text": "クククッ、我ら黄金聖揚教団の悲願は万物聖揚。あらゆる世界を黄金の衣で包み、救済することです。\nここを行き交う星々の力を用いれば、我らが神の招来も可能となるでしょう。これほど価値ある聖域を\nなぜ破壊せねばならないのです？",
+            "text": "クククッ、我ら黄金聖揚教団の悲願は万物聖揚。あらゆる世界を黄金の衣で包み\n救済することです。ここを行き交う星々の力を用いれば、我らが神の招来も可能となるでしょう。\nこれほど価値ある聖域をなぜ破壊せねばならないのです？",
             "keepStands": true,
             "voice": "assets/voices/V132_002.mp3",
             "speakerPositions": [
@@ -33111,7 +33095,8 @@
                 "scale": 82,
                 "offsetX": 400
               }
-            ]
+            ],
+            "hidePortrait": true
           },
           {
             "speaker": "リオネル",
@@ -33126,11 +33111,12 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -400
               }
-            ]
+            ],
+            "hidePortrait": true
           },
           {
             "speaker": "シュリンベル",
@@ -33149,7 +33135,8 @@
                 "scale": 82,
                 "offsetX": 400
               }
-            ]
+            ],
+            "hidePortrait": true
           },
           {
             "speaker": "リオネル",
@@ -33164,16 +33151,17 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -400
               }
-            ]
+            ],
+            "hidePortrait": true
           },
           {
             "speaker": "シュリンベル",
             "expression": 0,
-            "text": "地獄、ですか……。ククッ、神の祝福を知らぬお方らしい、実に哀れな発想ですね。\nいいでしょう、迷える子羊がどれほど牙を剥こうとも、私ども聖職者は決して見捨てたりはいたしません。\nその魂、救済して差し上げましょう。",
+            "text": "地獄、ですか……。ククッ、神の祝福を知らぬお方らしい、実に哀れな発想ですね。\nいいでしょう、迷える子羊がどれほど牙を剥こうとも、私ども聖職者は決して見捨てたりは\nいたしません。その魂、救済して差し上げましょう。",
             "keepStands": true,
             "voice": "assets/voices/V132_006.mp3",
             "speakerPositions": [
@@ -33187,9 +33175,21 @@
                 "scale": 82,
                 "offsetX": 400
               }
-            ]
+            ],
+            "hidePortrait": true
           }
         ]
+      },
+      {
+        "type": "SHOW_IMAGE",
+        "imageAction": "hide",
+        "path": "",
+        "scale": 100,
+        "x": 0,
+        "y": 0,
+        "advance": "click",
+        "seconds": 3,
+        "hideTarget": "stands"
       },
       {
         "type": "PLAY_SE",
@@ -33213,6 +33213,56 @@
         "flashEnabled": false
       },
       {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0028.mp3",
+        "volume": 50
+      },
+      {
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1,
+        "OffSeconds": 0.5,
+        "Color": "#fef15d",
+        "OnSeconds": 0.2,
+        "Count": 3
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0024.mp3",
+        "volume": 60
+      },
+      {
+        "type": "SCREEN_SHAKE",
+        "strength": 10,
+        "seconds": 0.5,
+        "speed": "fast",
+        "direction": "all",
+        "flashEnabled": false,
+        "flashColor": "#ffffff",
+        "flashOpacity": 80,
+        "flashOnSeconds": 0.1,
+        "flashOffSeconds": 0.3,
+        "flashCount": 1
+      },
+      {
+        "type": "WAIT",
+        "seconds": 0.5
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0018.mp3",
+        "volume": 50
+      },
+      {
+        "type": "DARK_WAIT",
+        "fadeOutSeconds": 0.5,
+        "holdSeconds": 0.5,
+        "fadeInSeconds": 0.5
+      },
+      {
         "type": "NOVEL",
         "lines": [
           {
@@ -33231,21 +33281,13 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
             ]
           }
         ]
-      },
-      {
-        "type": "CHANGE_BGM",
-        "action": "play",
-        "path": "assets/audio/bgm/bgm_0011.mp3",
-        "volume": 34,
-        "fadeMs": 500,
-        "keepAfterEvent": false
       },
       {
         "type": "NOVEL",
@@ -33301,7 +33343,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -33309,7 +33351,7 @@
           },
           {
             "speaker": "リオネル",
-            "expression": 0,
+            "expression": 1,
             "text": "……魔導書を奪われた。……奴らは星の力を使って、亜神を招来するつもりだ……。",
             "keepStands": true,
             "voice": "assets/voices/V132_011.mp3",
@@ -33334,11 +33376,11 @@
             "choices": [
               {
                 "text": "厄介なお客さんにはお帰り願おう！",
-                "eventNext": 10
+                "eventNext": 16
               },
               {
                 "text": "揚げ物はまとめて出禁だ、バッキャロォ～！",
-                "eventNext": 12
+                "eventNext": 18
               }
             ],
             "voice": "assets/voices/V132_012.mp3",
@@ -33349,7 +33391,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -33387,7 +33429,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 14
+        "next": 20
       },
       {
         "type": "NOVEL",
@@ -33419,7 +33461,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 14
+        "next": 20
       },
       {
         "type": "NOVEL",
@@ -33437,7 +33479,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -33475,7 +33517,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -33554,8 +33596,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0014.mp3",
-        "volume": 40,
+        "path": "assets/audio/bgm/bgm_0011.mp3",
+        "volume": 35,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -33584,14 +33626,6 @@
         ]
       },
       {
-        "type": "CHANGE_BGM",
-        "action": "play",
-        "path": "assets/audio/bgm/bgm_0011.mp3",
-        "volume": 34,
-        "fadeMs": 500,
-        "keepAfterEvent": false
-      },
-      {
         "type": "NOVEL",
         "lines": [
           {
@@ -33607,7 +33641,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -33645,7 +33679,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -33654,16 +33688,16 @@
           {
             "speaker": "リオネル",
             "expression": 1,
-            "text": "……美しい星々の輝き、か。……ねえ、救世主。君にとって、この世界はどんなふうに見えているんだい？",
+            "text": "……美しい星々の輝き、か。……ねえ、救世主。\n君にとって、この世界はどんなふうに見えているんだい？",
             "keepStands": true,
             "choices": [
               {
                 "text": "どこにいたって関係ないよ、君の立つ場所がステージなんだ",
-                "eventNext": 5
+                "eventNext": 4
               },
               {
                 "text": "全てが舞台の上なんだよ、ここもその一つに過ぎない",
-                "eventNext": 7
+                "eventNext": 6
               }
             ],
             "voice": "assets/voices/V133_005.mp3",
@@ -33719,7 +33753,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 9
+        "next": 8
       },
       {
         "type": "NOVEL",
@@ -33754,7 +33788,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 9
+        "next": 8
       },
       {
         "type": "NOVEL",
@@ -33816,7 +33850,7 @@
           {
             "speaker": "リオネル",
             "expression": 0,
-            "text": "……それでも、この世界に僕の望むものがないことには変わりはない。\n……これが僕の物語だとしたならば、その筋書きを変えたいと願ってしまう……そんな自分が\nまだここにいるんだよ。",
+            "text": "……それでも、この世界に僕の望むものがないことには変わりはない。\n……これが僕の物語だとしたならば、その筋書きを変えたいと願ってしまう……\nそんな自分がまだここにいるんだよ。",
             "keepStands": true,
             "voice": "assets/voices/V133_013.mp3",
             "speakerPositions": [
@@ -33845,7 +33879,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -33854,7 +33888,7 @@
           {
             "speaker": "リオネル",
             "expression": 0,
-            "text": "だけど、君が愛しているこの世界を壊してまで、手に入れるべきものではなかった……本当にすまない。",
+            "text": "だけど、君が愛しているこの世界を壊してまで、手に入れるべきものではなかった。\n……本当にすまない。",
             "keepStands": true,
             "voice": "assets/voices/V133_015.mp3",
             "speakerPositions": [
@@ -33883,7 +33917,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -33911,10 +33945,40 @@
         ]
       },
       {
+        "type": "WAIT",
+        "seconds": 0.5
+      },
+      {
+        "type": "SHOW_IMAGE",
+        "imageAction": "hide",
+        "path": "",
+        "scale": 100,
+        "x": 0,
+        "y": 0,
+        "advance": "click",
+        "seconds": 3,
+        "hideTarget": "stands"
+      },
+      {
+        "type": "CHANGE_BACKGROUND",
+        "path": "assets/backgrounds/V129_event_1797248371455.jpg"
+      },
+      {
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1,
+        "Color": "#000000",
+        "OnSeconds": 0.5,
+        "OffSeconds": 1
+      },
+      {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 34,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 30,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -33940,6 +34004,15 @@
                 "position": "right",
                 "expression": 4
               }
+            ],
+            "stands": [
+              {
+                "image": "assets/characters/lucie_00.png",
+                "position": "right",
+                "expression": 4,
+                "scale": 130,
+                "offsetX": 575
+              }
             ]
           }
         ]
@@ -33953,12 +34026,46 @@
         "flashEnabled": false
       },
       {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0025.mp3",
+        "volume": 50
+      },
+      {
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1
+      },
+      {
+        "type": "WAIT",
+        "seconds": 0.5
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0010.mp3",
+        "volume": 50
+      },
+      {
+        "type": "WAIT",
+        "seconds": 0.7
+      },
+      {
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1
+      },
+      {
         "type": "NOVEL",
         "lines": [
           {
             "speaker": "メンチバルト",
             "expression": 0,
-            "text": "……ほう、見切ったか。我が一撃をいなしきるとは……見事。……どうやら退屈はしなさそうだ。",
+            "text": "……ほう、見切ったか。我が一撃をいなしきるとは……見事。\n……どうやら退屈はしなさそうだ。",
             "keepStands": true,
             "voice": "assets/voices/V133_019.mp3",
             "speakerPositions": [
@@ -33969,7 +34076,7 @@
                 "image": "assets/enemies/E111.png",
                 "position": "center",
                 "expression": 0,
-                "scale": 82,
+                "scale": 90,
                 "offsetX": 0
               }
             ]
@@ -33993,7 +34100,7 @@
           {
             "speaker": "メンチバルト",
             "expression": 0,
-            "text": "ふむ、認めよう。騎士として礼を欠いた。貴殿に強者として敬意を表し、名乗らせてもらおう！\n我が名はメンチバルト、これより先は揚神様の降臨を迎える神聖なる地！　何人たりとも通すわけにはいかぬ！",
+            "text": "認めよう。騎士として礼を欠いた。貴殿に強者として敬意を表し、名乗らせてもらおう！\n我が名はメンチバルト、これより先は揚神様の降臨を迎える神聖なる地！\n何人たりとも通すわけにはいかぬ！",
             "keepStands": true,
             "voice": "assets/voices/V133_021.mp3",
             "speakerPositions": [
@@ -34004,7 +34111,7 @@
                 "image": "assets/enemies/E111.png",
                 "position": "center",
                 "expression": 0,
-                "scale": 82,
+                "scale": 90,
                 "offsetX": 0
               }
             ]
@@ -34055,8 +34162,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0014.mp3",
-        "volume": 40,
+        "path": "assets/audio/bgm/bgm_0015.mp3",
+        "volume": 30,
         "fadeMs": 500,
         "keepAfterEvent": false
       },
@@ -34083,14 +34190,6 @@
             ]
           }
         ]
-      },
-      {
-        "type": "CHANGE_BGM",
-        "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 34,
-        "fadeMs": 500,
-        "keepAfterEvent": false
       },
       {
         "type": "NOVEL",
@@ -34146,7 +34245,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -34212,6 +34311,19 @@
         ]
       },
       {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0029.mp3",
+        "volume": 42
+      },
+      {
+        "type": "COLOR_FLASH",
+        "color": "#fff1c5",
+        "opacity": 48,
+        "onSeconds": 0.1,
+        "offSeconds": 0.28,
+        "count": 1
+      },
+      {
         "type": "NOVEL",
         "lines": [
           {
@@ -34274,6 +34386,17 @@
         ]
       },
       {
+        "type": "SHOW_IMAGE",
+        "imageAction": "hide",
+        "path": "",
+        "scale": 100,
+        "x": 0,
+        "y": 0,
+        "advance": "click",
+        "seconds": 3,
+        "hideTarget": "center"
+      },
+      {
         "type": "PLAY_SE",
         "path": "assets/audio/se/se_0029.mp3",
         "volume": 42
@@ -34295,6 +34418,39 @@
         "flashEnabled": false
       },
       {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0018.mp3",
+        "volume": 70
+      },
+      {
+        "type": "SHOW_IMAGE",
+        "imageAction": "show",
+        "path": "assets/enemies/E114.png",
+        "scale": 110,
+        "x": 0,
+        "y": 0,
+        "advance": "auto",
+        "seconds": 0.5
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0028.mp3",
+        "volume": 50
+      },
+      {
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1,
+        "Color": "#ffee38"
+      },
+      {
+        "type": "WAIT",
+        "seconds": 1
+      },
+      {
         "type": "NOVEL",
         "lines": [
           {
@@ -34313,13 +34469,6 @@
                 "expression": 0,
                 "scale": 82,
                 "offsetX": -540
-              },
-              {
-                "image": "assets/enemies/E114.png",
-                "position": "center",
-                "expression": 0,
-                "scale": 82,
-                "offsetX": 0
               }
             ]
           },
@@ -34352,7 +34501,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -34401,11 +34550,11 @@
             "choices": [
               {
                 "text": "そんな安っぽいメッキをありがたがるなんてね",
-                "eventNext": 9
+                "eventNext": 16
               },
               {
                 "text": "不都合なものを衣で覆い隠しているだけでしょ？",
-                "eventNext": 11
+                "eventNext": 18
               }
             ],
             "voice": "assets/voices/V134_016.mp3",
@@ -34457,7 +34606,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 13
+        "next": 20
       },
       {
         "type": "NOVEL",
@@ -34492,7 +34641,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 13
+        "next": 20
       },
       {
         "type": "NOVEL",
@@ -34515,7 +34664,43 @@
                 "offsetX": 0
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0007.mp3",
+        "volume": 50
+      },
+      {
+        "type": "SCREEN_SHAKE",
+        "strength": 10,
+        "seconds": 0.5,
+        "speed": "fast",
+        "direction": "all",
+        "flashEnabled": false,
+        "flashColor": "#ffffff",
+        "flashOpacity": 80,
+        "flashOnSeconds": 0.1,
+        "flashOffSeconds": 0.3,
+        "flashCount": 1
+      },
+      {
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0024.mp3",
+        "volume": 50
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
           {
             "speaker": "シュリンベル",
             "expression": 0,
@@ -34548,7 +34733,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -34592,7 +34777,7 @@
           {
             "speaker": "シュリンベル",
             "expression": 0,
-            "text": "本当に望むものなど誰にもわからない。代弁者気取りで知ったふうに\n語っている貴女も……、本質的にはすでに理解しているのです。救済とは感情や納得の上に\nあるものではないということをね。",
+            "text": "本当に望むものなど誰にもわからない。代弁者気取りで知ったふうに語っている\n貴女も……。本質的にはすでに理解しているのです。救済とは感情や納得の上に\nあるものではないということをね。",
             "keepStands": true,
             "voice": "assets/voices/V134_026.mp3",
             "speakerPositions": [
@@ -34648,6 +34833,31 @@
         "count": 1
       },
       {
+        "type": "SHOW_IMAGE",
+        "imageAction": "hide",
+        "path": "",
+        "scale": 100,
+        "x": 0,
+        "y": 0,
+        "advance": "click",
+        "seconds": 3
+      },
+      {
+        "type": "SHOW_IMAGE",
+        "imageAction": "hide",
+        "path": "",
+        "scale": 100,
+        "x": 0,
+        "y": 0,
+        "advance": "click",
+        "seconds": 3,
+        "hideTarget": "center"
+      },
+      {
+        "type": "BATTLE",
+        "enemyId": "E114"
+      },
+      {
         "type": "NOVEL",
         "lines": [
           {
@@ -34666,13 +34876,6 @@
                 "expression": 0,
                 "scale": 82,
                 "offsetX": -540
-              },
-              {
-                "image": "assets/enemies/E114.png",
-                "position": "center",
-                "expression": 0,
-                "scale": 82,
-                "offsetX": 0
               }
             ]
           },
@@ -34695,6 +34898,60 @@
         ]
       },
       {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0018.mp3",
+        "volume": 60
+      },
+      {
+        "type": "SCREEN_SHAKE",
+        "strength": 10,
+        "seconds": 0.5,
+        "speed": "fast",
+        "direction": "all",
+        "flashEnabled": false,
+        "flashColor": "#ffffff",
+        "flashOpacity": 80,
+        "flashOnSeconds": 0.1,
+        "flashOffSeconds": 0.3,
+        "flashCount": 1
+      },
+      {
+        "type": "SHOW_IMAGE",
+        "imageAction": "show",
+        "path": "assets/enemies/E115.png",
+        "scale": 110,
+        "x": 0,
+        "y": 0,
+        "advance": "auto",
+        "seconds": 1.3
+      },
+      {
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0024.mp3",
+        "volume": 70
+      },
+      {
+        "type": "WAIT",
+        "seconds": 0.5
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0015.mp3",
+        "volume": 60
+      },
+      {
+        "type": "WAIT",
+        "seconds": 0.5
+      },
+      {
         "type": "NOVEL",
         "lines": [
           {
@@ -34713,13 +34970,6 @@
                 "expression": 0,
                 "scale": 82,
                 "offsetX": -540
-              },
-              {
-                "image": "assets/enemies/E114.png",
-                "position": "center",
-                "expression": 0,
-                "scale": 82,
-                "offsetX": 0
               }
             ]
           }
@@ -34730,19 +34980,29 @@
         "seconds": 0.28
       },
       {
-        "type": "BATTLE",
-        "enemyId": "E114"
-      },
-      {
         "type": "PLAY_SE",
         "path": "assets/audio/se/se_0030.mp3",
         "volume": 42
+      },
+      {
+        "type": "WAIT",
+        "seconds": 0.28
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0024.mp3",
+        "volume": 70
       },
       {
         "type": "DARK_WAIT",
         "fadeOutSeconds": 0.25,
         "holdSeconds": 0.18,
         "fadeInSeconds": 0.28
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0015.mp3",
+        "volume": 60
       },
       {
         "type": "NOVEL",
@@ -34756,21 +35016,8 @@
             "speakerPositions": [
               "left"
             ],
-            "stands": [
-              {
-                "image": "assets/characters/06ebi_00.png",
-                "position": "left",
-                "expression": 0,
-                "scale": 82,
-                "offsetX": -540
-              },
-              {
-                "image": "assets/enemies/E115.png",
-                "position": "center",
-                "expression": 0,
-                "scale": 82,
-                "offsetX": 0
-              }
+            "exitStands": [
+              "left"
             ]
           }
         ]
@@ -34842,13 +35089,27 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
             ]
           }
         ]
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0007.mp3",
+        "volume": 50
+      },
+      {
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1,
+        "Color": "#a600ff"
       },
       {
         "type": "NOVEL",
@@ -34880,6 +35141,15 @@
         "volume": 36
       },
       {
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1,
+        "Color": "#a600ff"
+      },
+      {
         "type": "NOVEL",
         "lines": [
           {
@@ -34895,7 +35165,7 @@
               {
                 "image": "assets/characters/06eto_00.png",
                 "position": "left",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": -590
               }
@@ -34932,16 +35202,7 @@
             "standExpressionChanges": [
               {
                 "position": "right",
-                "expression": 6
-              }
-            ],
-            "stands": [
-              {
-                "image": "assets/enemies/E115.png",
-                "position": "center",
-                "expression": 0,
-                "scale": 82,
-                "offsetX": 0
+                "expression": 0
               }
             ]
           }
@@ -34950,6 +35211,16 @@
       {
         "type": "WAIT",
         "seconds": 0.28
+      },
+      {
+        "type": "SHOW_IMAGE",
+        "imageAction": "hide",
+        "path": "",
+        "scale": 100,
+        "x": 0,
+        "y": 0,
+        "advance": "click",
+        "seconds": 3
       },
       {
         "type": "BATTLE",
@@ -35022,14 +35293,6 @@
             ]
           }
         ]
-      },
-      {
-        "type": "CHANGE_BGM",
-        "action": "play",
-        "path": "assets/audio/bgm/bgm_0011.mp3",
-        "volume": 34,
-        "fadeMs": 500,
-        "keepAfterEvent": false
       },
       {
         "type": "NOVEL",
@@ -35228,7 +35491,7 @@
           {
             "speaker": "エトワリーヌ",
             "expression": 0,
-            "text": "あなたが望むのであれば、再び輪廻の流れへと還り、別の世界で新たな命を紡ぐことも叶うそうです。",
+            "text": "あなたが望むのであれば、再び輪廻の流れへと還り\n別の世界で新たな命を紡ぐことも叶うそうです。",
             "keepStands": true,
             "voice": "assets/voices/V135_012.mp3",
             "speakerPositions": [
@@ -35271,11 +35534,11 @@
             "choices": [
               {
                 "text": "選択なんて思い込みなのかもね",
-                "eventNext": 8
+                "eventNext": 7
               },
               {
                 "text": "キミは、これからどうしたい？",
-                "eventNext": 10
+                "eventNext": 9
               }
             ],
             "voice": "assets/voices/V135_014.mp3",
@@ -35327,7 +35590,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 12
+        "next": 11
       },
       {
         "type": "NOVEL",
@@ -35362,7 +35625,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 12
+        "next": 11
       },
       {
         "type": "WAIT",
@@ -36217,6 +36480,14 @@
     "description": "神との邂逅",
     "steps": [
       {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_scenarios_C007.mp3",
+        "volume": 40,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
         "type": "NOVEL",
         "lines": [
           {
@@ -36335,6 +36606,14 @@
     "description": "救世主の真実",
     "steps": [
       {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_scenarios_C007.mp3",
+        "volume": 100,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
+      {
         "type": "NOVEL",
         "lines": [
           {
@@ -36356,13 +36635,6 @@
             ]
           }
         ]
-      },
-      {
-        "type": "CHANGE_BGM",
-        "action": "play",
-        "path": "assets/audio/bgm/bgm_0002.mp3",
-        "volume": 32,
-        "fadeMs": 700
       },
       {
         "type": "NOVEL",
@@ -36417,11 +36689,6 @@
             "voice": "assets/voices/V149_005.mp3"
           }
         ]
-      },
-      {
-        "type": "CHANGE_BGM",
-        "action": "stop",
-        "fadeMs": 800
       },
       {
         "type": "NOVEL",
@@ -36528,8 +36795,8 @@
       {
         "type": "CHANGE_BGM",
         "action": "play",
-        "path": "assets/audio/bgm/bgm_0011.mp3",
-        "volume": 32,
+        "path": "assets/audio/bgm/bgm_scenarios_C007.mp3",
+        "volume": 40,
         "fadeMs": 700
       },
       {
@@ -36605,6 +36872,11 @@
         ]
       },
       {
+        "type": "CHANGE_BGM",
+        "action": "stop",
+        "fadeMs": 1700
+      },
+      {
         "type": "SHOW_IMAGE",
         "imageAction": "hide",
         "hideTarget": "stands",
@@ -36652,11 +36924,6 @@
             "voice": "assets/voices/V150_006.mp3"
           }
         ]
-      },
-      {
-        "type": "CHANGE_BGM",
-        "action": "stop",
-        "fadeMs": 1700
       },
       {
         "type": "SCENARIO_CLEAR"
@@ -36722,7 +36989,8 @@
       {
         "type": "EVENT_END"
       }
-    ]
+    ],
+    "eventBackground": ""
   },
   {
     "id": "V154",

@@ -30,8 +30,8 @@
         "amount": 11
       }
     ],
-    "imageOffsetY": 0,
-    "imageScale": 140,
+    "imageOffsetY": 30,
+    "imageScale": 170,
     "statusResistances": {
       "poison": 40,
       "paralysis": 40,
@@ -109,7 +109,7 @@
       }
     ],
     "imageOffsetY": 0,
-    "imageScale": 140,
+    "imageScale": 150,
     "statusResistances": {
       "poison": 40,
       "paralysis": 40,
@@ -117,7 +117,8 @@
       "blind": 40,
       "silence": 40,
       "curse": 40,
-      "sleep": 40
+      "sleep": 40,
+      "confusion": 0
     },
     "actionPatterns": [
       {
@@ -762,7 +763,7 @@
       }
     ],
     "imageOffsetY": 0,
-    "imageScale": 140,
+    "imageScale": 150,
     "statusResistances": {
       "poison": 40,
       "paralysis": 40,
@@ -770,7 +771,8 @@
       "blind": 40,
       "silence": 40,
       "curse": 40,
-      "sleep": 40
+      "sleep": 40,
+      "confusion": 0
     },
     "actionPatterns": [
       {
@@ -836,7 +838,7 @@
       }
     ],
     "imageOffsetY": 0,
-    "imageScale": 135,
+    "imageScale": 160,
     "statusResistances": {
       "poison": 40,
       "paralysis": 40,
@@ -844,7 +846,8 @@
       "blind": 40,
       "silence": 40,
       "curse": 40,
-      "sleep": 40
+      "sleep": 40,
+      "confusion": 0
     },
     "actionPatterns": [
       {
@@ -7557,7 +7560,7 @@
       }
     ],
     "imageOffsetY": 0,
-    "imageScale": 100,
+    "imageScale": 150,
     "statusResistances": {
       "poison": 50,
       "paralysis": 50,
@@ -7642,8 +7645,8 @@
         "chance": 25
       }
     ],
-    "imageOffsetY": 0,
-    "imageScale": 100,
+    "imageOffsetY": 35,
+    "imageScale": 160,
     "statusResistances": {
       "poison": 50,
       "paralysis": 50,
@@ -7730,8 +7733,8 @@
     "bgm": "",
     "bgmVolume": 40,
     "drops": [],
-    "imageOffsetY": 0,
-    "imageScale": 100,
+    "imageOffsetY": 45,
+    "imageScale": 160,
     "statusResistances": {
       "poison": 50,
       "paralysis": 50,
@@ -7810,11 +7813,11 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
+    "bgm": "assets/audio/bgm/bgm_enemies_E125.mp3",
     "bgmVolume": 40,
     "drops": [],
-    "imageOffsetY": 0,
-    "imageScale": 100,
+    "imageOffsetY": 50,
+    "imageScale": 155,
     "statusResistances": {
       "poison": 60,
       "paralysis": 60,
