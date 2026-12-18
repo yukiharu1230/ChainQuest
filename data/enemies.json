@@ -13,9 +13,9 @@
     "estimatedNokaLevel": 14,
     "accuracy": 100,
     "accuracyBonus": 0,
-    "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 40,
+    "battleBackground": "assets/backgrounds/V134_event.jpg",
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
     "drops": [
       {
         "kind": "coins",
@@ -91,9 +91,9 @@
     "estimatedNokaLevel": 14,
     "accuracy": 100,
     "accuracyBonus": 0,
-    "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 40,
+    "battleBackground": "assets/backgrounds/V134_event.jpg",
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
     "drops": [
       {
         "kind": "coins",
@@ -465,7 +465,8 @@
       {
         "type": "skill",
         "skillId": "K328",
-        "weight": 40
+        "weight": 40,
+        "voice": "assets/voices/voice_0141.mp3"
       }
     ],
     "specialEnd": {},
@@ -534,7 +535,8 @@
       {
         "type": "skill",
         "skillId": "K327",
-        "weight": 40
+        "weight": 40,
+        "voice": "assets/voices/voice_0139.mp3"
       }
     ],
     "specialEnd": {},
@@ -593,7 +595,8 @@
       {
         "type": "skill",
         "skillId": "K326",
-        "weight": 40
+        "weight": 40,
+        "voice": "assets/voices/voice_0140.mp3"
       }
     ],
     "specialEnd": {},

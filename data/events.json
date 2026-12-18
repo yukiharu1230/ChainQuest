@@ -12827,8 +12827,8 @@
     "name": "NORMAL5（お菓子）",
     "description": "",
     "repeatMode": "until_complete",
-    "afterOnceMode": "random",
-    "afterOnceEventId": "",
+    "afterOnceMode": "event",
+    "afterOnceEventId": "V161",
     "steps": [
       {
         "type": "CHANGE_BGM",
@@ -13266,8 +13266,8 @@
     "name": "NORMAL9（お菓子）",
     "description": "",
     "repeatMode": "until_complete",
-    "afterOnceMode": "random",
-    "afterOnceEventId": "",
+    "afterOnceMode": "event",
+    "afterOnceEventId": "V162",
     "steps": [
       {
         "type": "CHANGE_BGM",
@@ -14308,8 +14308,8 @@
     "name": "HARD5（お菓子）",
     "description": "",
     "repeatMode": "once",
-    "afterOnceMode": "event",
-    "afterOnceEventId": "V161",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
     "steps": [
       {
         "type": "CHANGE_BGM",
@@ -14997,8 +14997,8 @@
     "name": "HARD9（お菓子）",
     "description": "",
     "repeatMode": "until_complete",
-    "afterOnceMode": "event",
-    "afterOnceEventId": "V162",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
     "steps": [
       {
         "type": "CHANGE_BGM",

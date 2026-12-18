@@ -885,7 +885,7 @@
     "rank": "A",
     "category": "アイテム・コイン・ガチャ系",
     "conditionText": "累計500コイン獲得",
-    "effectText": "獲得コイン+3%",
+    "effectText": "コイン獲得量＋30％",
     "condition": {
       "type": "coins",
       "value": 500,
@@ -895,7 +895,7 @@
     "effects": [
       {
         "type": "coins",
-        "amount": 3
+        "amount": 30
       }
     ]
   },
@@ -945,7 +945,7 @@
     "rank": "S",
     "category": "アイテム・コイン・ガチャ系",
     "conditionText": "累計1000コイン獲得",
-    "effectText": "獲得コイン+5%",
+    "effectText": "コイン獲得量＋50％",
     "condition": {
       "type": "coins",
       "value": 1000,
@@ -955,7 +955,7 @@
     "effects": [
       {
         "type": "coins",
-        "amount": 5
+        "amount": 50
       }
     ]
   },
@@ -1352,7 +1352,7 @@
     "rank": "C",
     "category": "アイテム・コイン・ガチャ系",
     "conditionText": "コインを使い切って冒険に出る",
-    "effectText": "コイン獲得量+2%",
+    "effectText": "コイン獲得量＋10％",
     "condition": {
       "type": "zeroStreak",
       "value": 1,
@@ -1362,7 +1362,7 @@
     "effects": [
       {
         "type": "coins",
-        "amount": 2
+        "amount": 10
       }
     ]
   },
@@ -1372,7 +1372,7 @@
     "rank": "A",
     "category": "アイテム・コイン・ガチャ系",
     "conditionText": "5回連続でコインを使い切って出発",
-    "effectText": "コイン獲得量+5%",
+    "effectText": "コイン獲得量＋30％",
     "condition": {
       "type": "zeroStreak",
       "value": 5,
@@ -1382,7 +1382,7 @@
     "effects": [
       {
         "type": "coins",
-        "amount": 5
+        "amount": 30
       }
     ]
   },
@@ -1392,7 +1392,7 @@
     "rank": "S",
     "category": "アイテム・コイン・ガチャ系",
     "conditionText": "10回連続でコインを使い切って出発",
-    "effectText": "コイン獲得量+10%",
+    "effectText": "コイン獲得量＋50％",
     "condition": {
       "type": "zeroStreak",
       "value": 10,
@@ -1402,7 +1402,7 @@
     "effects": [
       {
         "type": "coins",
-        "amount": 10
+        "amount": 50
       }
     ]
   },
@@ -1432,7 +1432,7 @@
     "rank": "S",
     "category": "アイテム・コイン・ガチャ系",
     "conditionText": "500コイン所持",
-    "effectText": "コイン獲得量+5%",
+    "effectText": "コイン獲得量＋50％",
     "condition": {
       "type": "wallet",
       "value": 500,
@@ -1442,7 +1442,7 @@
     "effects": [
       {
         "type": "coins",
-        "amount": 5
+        "amount": 50
       }
     ]
   },
@@ -1452,7 +1452,7 @@
     "rank": "A",
     "category": "アイテム・コイン・ガチャ系",
     "conditionText": "ホームで累計250コイン消費",
-    "effectText": "コイン獲得量+5%",
+    "effectText": "コイン獲得量＋30％",
     "condition": {
       "type": "coinsSpent",
       "value": 250,
@@ -1462,7 +1462,7 @@
     "effects": [
       {
         "type": "coins",
-        "amount": 5
+        "amount": 30
       }
     ]
   },
@@ -1472,7 +1472,7 @@
     "rank": "S",
     "category": "アイテム・コイン・ガチャ系",
     "conditionText": "ホームで累計500コイン消費",
-    "effectText": "コイン獲得量+8%",
+    "effectText": "コイン獲得量＋50％",
     "condition": {
       "type": "coinsSpent",
       "value": 500,
@@ -1482,7 +1482,7 @@
     "effects": [
       {
         "type": "coins",
-        "amount": 8
+        "amount": 50
       }
     ]
   },
