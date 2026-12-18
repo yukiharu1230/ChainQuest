@@ -557,6 +557,11 @@
             "kind": "event",
             "eventId": "V154",
             "weight": 5
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E023",
+            "weight": 10
           }
         ]
       },
@@ -2773,6 +2778,21 @@
             "kind": "event",
             "eventId": "V157",
             "weight": 5
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E101",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E099",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E102",
+            "weight": 10
           }
         ]
       },
@@ -2782,22 +2802,22 @@
           {
             "kind": "enemy",
             "enemyId": "E105",
-            "weight": 2
+            "weight": 10
           },
           {
             "kind": "enemy",
             "enemyId": "E106",
-            "weight": 6
+            "weight": 10
           },
           {
             "kind": "enemy",
             "enemyId": "E107",
-            "weight": 8
+            "weight": 10
           },
           {
             "kind": "enemy",
             "enemyId": "E108",
-            "weight": 9
+            "weight": 10
           },
           {
             "kind": "enemy",
@@ -2812,12 +2832,12 @@
           {
             "kind": "enemy",
             "enemyId": "E113",
-            "weight": 10
+            "weight": 5
           },
           {
             "kind": "enemy",
             "enemyId": "E111",
-            "weight": 10
+            "weight": 5
           },
           {
             "kind": "enemy",
@@ -2838,10 +2858,21 @@
             "kind": "event",
             "eventId": "V157",
             "weight": 5
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E099",
+            "weight": 10
+          },
+          {
+            "kind": "enemy",
+            "enemyId": "E102",
+            "weight": 10
           }
         ]
       }
     },
-    "difficultyAreaOverrides": {}
+    "difficultyAreaOverrides": {},
+    "developmentLocked": false
   }
 ]

@@ -1,5 +1,41 @@
 [
   {
+    "id": "V162",
+    "name": "NORMAL9r（お菓子）",
+    "description": "",
+    "steps": [
+      {
+        "type": "BATTLE",
+        "enemyId": "E051"
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
+    "id": "V161",
+    "name": "NORMAL5r（お菓子）",
+    "description": "",
+    "steps": [
+      {
+        "type": "BATTLE",
+        "enemyId": "E050"
+      },
+      {
+        "type": "EVENT_END"
+      }
+    ],
+    "repeatMode": "always",
+    "afterOnceMode": "random",
+    "afterOnceEventId": "",
+    "eventBackground": ""
+  },
+  {
     "id": "V160",
     "name": "HARD10r（大聖堂）",
     "description": "",
@@ -941,6 +977,9 @@
         "enemyId": "E058"
       },
       {
+        "type": "SCENARIO_CLEAR"
+      },
+      {
         "type": "EVENT_END"
       }
     ],
@@ -959,6 +998,9 @@
         "enemyId": "E057"
       },
       {
+        "type": "SCENARIO_CLEAR"
+      },
+      {
         "type": "EVENT_END"
       }
     ],
@@ -975,6 +1017,9 @@
       {
         "type": "BATTLE",
         "enemyId": "E056"
+      },
+      {
+        "type": "SCENARIO_CLEAR"
       },
       {
         "type": "EVENT_END"
@@ -14263,8 +14308,8 @@
     "name": "HARD5（お菓子）",
     "description": "",
     "repeatMode": "once",
-    "afterOnceMode": "random",
-    "afterOnceEventId": "",
+    "afterOnceMode": "event",
+    "afterOnceEventId": "V161",
     "steps": [
       {
         "type": "CHANGE_BGM",
@@ -14952,8 +14997,8 @@
     "name": "HARD9（お菓子）",
     "description": "",
     "repeatMode": "until_complete",
-    "afterOnceMode": "random",
-    "afterOnceEventId": "",
+    "afterOnceMode": "event",
+    "afterOnceEventId": "V162",
     "steps": [
       {
         "type": "CHANGE_BGM",
