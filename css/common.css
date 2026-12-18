@@ -1006,3 +1006,7 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 #picker .picker-detail h3{margin:8px 0}
 #picker .picker-art{height:138px}
 #picker .picker-actions .btn{white-space:nowrap;flex-shrink:0}
+
+/* Equipment picker: left-aligned text block and lines. */
+#picker .picker-description{width:100%;max-width:100%;margin:0;text-align:left;overflow-wrap:anywhere;}
+#picker .picker-detail .picker-special-skill{color:#f6dc91;font-weight:600;}

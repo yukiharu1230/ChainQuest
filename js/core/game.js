@@ -1129,7 +1129,13 @@ function openPicker(kind,index){
   const row=item(kind,id);detail.replaceChildren();
   if(row&&kind!=='skills'){const art=document.createElement('div');art.className='picker-art';art.innerHTML=imgHTML(kind,row);detail.append(art)}
   const title=document.createElement('h3');title.textContent=row?row.name+(['equipment','guests','skills'].includes(kind)?'  Lv.'+ownedLevel(kind,id):''):'外す／未設定';detail.append(title);
-  for(const line of detailLines(kind,row)){const p=document.createElement('p');p.textContent=line;detail.append(p)}
+  const copy=document.createElement('div');copy.className='picker-description';
+  for(const line of detailLines(kind,row)){
+   const p=document.createElement('p');p.textContent=line;
+   if(['equipment','guests'].includes(kind)&&line.startsWith('スキル：'))p.className='picker-special-skill';
+   copy.append(p);
+  }
+  detail.append(copy);
  };
  for(const id of choices){const row=item(kind,id);if(id&&!row)continue;
   const b=document.createElement('button');b.className='pick-entry';b.textContent=id?(row.name||id)+(['equipment','guests','skills'].includes(kind)?'  Lv.'+ownedLevel(kind,id):''):'外す／未設定';
