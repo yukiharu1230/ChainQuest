@@ -145,7 +145,7 @@
     "rank": "S",
     "category": "戦闘系",
     "conditionText": "300勝",
-    "effectText": "攻撃+3",
+    "effectText": "攻撃+5",
     "condition": {
       "type": "wins",
       "value": 300,
@@ -155,7 +155,7 @@
     "effects": [
       {
         "type": "atk",
-        "amount": 3
+        "amount": 5
       }
     ]
   },
@@ -165,7 +165,7 @@
     "rank": "S",
     "category": "戦闘系",
     "conditionText": "500勝",
-    "effectText": "攻撃+4",
+    "effectText": "攻撃+8",
     "condition": {
       "type": "wins",
       "value": 500,
@@ -175,7 +175,7 @@
     "effects": [
       {
         "type": "atk",
-        "amount": 4
+        "amount": 8
       }
     ]
   },
@@ -325,7 +325,7 @@
     "rank": "S",
     "category": "敗北系",
     "conditionText": "300敗",
-    "effectText": "HP+8",
+    "effectText": "最大HP+15、防御+3",
     "condition": {
       "type": "losses",
       "value": 300,
@@ -335,7 +335,11 @@
     "effects": [
       {
         "type": "maxHp",
-        "amount": 8
+        "amount": 15
+      },
+      {
+        "type": "def",
+        "amount": 3
       }
     ]
   },
@@ -437,7 +441,7 @@
     "rank": "S",
     "category": "冒険・シナリオ系",
     "conditionText": "冒険200回",
-    "effectText": "素早さ+3",
+    "effectText": "素早さ+5",
     "condition": {
       "type": "adventures",
       "value": 200,
@@ -447,7 +451,7 @@
     "effects": [
       {
         "type": "spd",
-        "amount": 3
+        "amount": 5
       }
     ]
   },
@@ -457,7 +461,7 @@
     "rank": "S",
     "category": "冒険・シナリオ系",
     "conditionText": "既存6世界の全難易度クリア",
-    "effectText": "全基本能力+2",
+    "effectText": "全基本能力+4",
     "condition": {
       "type": "scenario",
       "value": 1,
@@ -467,19 +471,19 @@
     "effects": [
       {
         "type": "maxHp",
-        "amount": 2
+        "amount": 4
       },
       {
         "type": "atk",
-        "amount": 2
+        "amount": 4
       },
       {
         "type": "def",
-        "amount": 2
+        "amount": 4
       },
       {
         "type": "spd",
-        "amount": 2
+        "amount": 4
       }
     ]
   },
@@ -521,7 +525,7 @@
     "rank": "S",
     "category": "冒険・シナリオ系",
     "conditionText": "神の書架5回クリア",
-    "effectText": "全状態異常耐性+10pt",
+    "effectText": "全状態異常耐性+25pt",
     "condition": {
       "type": "scenario",
       "value": 5,
@@ -531,7 +535,7 @@
     "effects": [
       {
         "type": "resist",
-        "amount": 10
+        "amount": 25
       }
     ]
   },
@@ -641,7 +645,7 @@
     "rank": "S",
     "category": "収集・依頼系",
     "conditionText": "図鑑100%",
-    "effectText": "全基本能力+2",
+    "effectText": "全基本能力+5",
     "condition": {
       "type": "collection",
       "value": 100,
@@ -651,19 +655,19 @@
     "effects": [
       {
         "type": "maxHp",
-        "amount": 2
+        "amount": 5
       },
       {
         "type": "atk",
-        "amount": 2
+        "amount": 5
       },
       {
         "type": "def",
-        "amount": 2
+        "amount": 5
       },
       {
         "type": "spd",
-        "amount": 2
+        "amount": 5
       }
     ]
   },
@@ -673,7 +677,7 @@
     "rank": "S",
     "category": "収集・依頼系",
     "conditionText": "全武器収集",
-    "effectText": "攻撃+3",
+    "effectText": "攻撃+7",
     "condition": {
       "type": "all",
       "value": 1,
@@ -683,7 +687,7 @@
     "effects": [
       {
         "type": "atk",
-        "amount": 3
+        "amount": 7
       }
     ]
   },
@@ -693,7 +697,7 @@
     "rank": "S",
     "category": "収集・依頼系",
     "conditionText": "全アイテム収集",
-    "effectText": "HP+5",
+    "effectText": "最大HP+10、回復量+15%",
     "condition": {
       "type": "all",
       "value": 1,
@@ -703,7 +707,11 @@
     "effects": [
       {
         "type": "maxHp",
-        "amount": 5
+        "amount": 10
+      },
+      {
+        "type": "heal",
+        "amount": 15
       }
     ]
   },
@@ -713,7 +721,7 @@
     "rank": "S",
     "category": "収集・依頼系",
     "conditionText": "全プレイヤースキル収集",
-    "effectText": "会心率+4pt",
+    "effectText": "会心率+10pt",
     "condition": {
       "type": "all",
       "value": 1,
@@ -723,7 +731,7 @@
     "effects": [
       {
         "type": "crit",
-        "amount": 4
+        "amount": 10
       }
     ]
   },
@@ -765,7 +773,7 @@
     "rank": "S",
     "category": "収集・依頼系",
     "conditionText": "全回想解放",
-    "effectText": "全状態異常耐性+5pt",
+    "effectText": "全状態異常耐性+15pt",
     "condition": {
       "type": "all",
       "value": 1,
@@ -775,7 +783,7 @@
     "effects": [
       {
         "type": "resist",
-        "amount": 5
+        "amount": 15
       }
     ]
   },
@@ -865,7 +873,7 @@
     "rank": "B",
     "category": "アイテム・コイン・ガチャ系",
     "conditionText": "おくすり100回使用",
-    "effectText": "回復量+3%",
+    "effectText": "回復量+15%",
     "condition": {
       "type": "medicine",
       "value": 100,
@@ -875,7 +883,7 @@
     "effects": [
       {
         "type": "heal",
-        "amount": 3
+        "amount": 15
       }
     ]
   },
@@ -985,7 +993,7 @@
     "rank": "S",
     "category": "アイテム・コイン・ガチャ系",
     "conditionText": "ガチャ100回",
-    "effectText": "会心率+3pt",
+    "effectText": "会心率+6pt",
     "condition": {
       "type": "gacha",
       "value": 100,
@@ -995,7 +1003,7 @@
     "effects": [
       {
         "type": "crit",
-        "amount": 3
+        "amount": 6
       }
     ]
   },
@@ -1005,7 +1013,7 @@
     "rank": "S",
     "category": "アイテム・コイン・ガチャ系",
     "conditionText": "おくすり250回使用",
-    "effectText": "回復量+5%",
+    "effectText": "回復量+25%",
     "condition": {
       "type": "medicine",
       "value": 250,
@@ -1015,7 +1023,7 @@
     "effects": [
       {
         "type": "heal",
-        "amount": 5
+        "amount": 25
       }
     ]
   },
@@ -1105,7 +1113,7 @@
     "rank": "S",
     "category": "ゲスト・好感度系",
     "conditionText": "ゲスト10人の好感度MAX",
-    "effectText": "自動スキル発動率+4pt",
+    "effectText": "自動スキル発動率+8pt",
     "condition": {
       "type": "affectionMax",
       "value": 10,
@@ -1115,7 +1123,7 @@
     "effects": [
       {
         "type": "guest",
-        "amount": 4
+        "amount": 8
       }
     ]
   },
@@ -1125,7 +1133,7 @@
     "rank": "S",
     "category": "ゲスト・好感度系",
     "conditionText": "全ゲストの好感度MAX",
-    "effectText": "自動スキル発動率+5pt",
+    "effectText": "自動スキル発動率+12pt",
     "condition": {
       "type": "allAffection",
       "value": 1,
@@ -1135,7 +1143,7 @@
     "effects": [
       {
         "type": "guest",
-        "amount": 5
+        "amount": 12
       }
     ]
   },
@@ -1145,7 +1153,7 @@
     "rank": "A",
     "category": "ゲスト固有称号",
     "conditionText": "綿飴ユウの好感度MAX",
-    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
     "condition": {
       "type": "guest",
       "value": 20,
@@ -1155,7 +1163,7 @@
     "effects": [
       {
         "type": "guest",
-        "amount": 5,
+        "amount": 15,
         "target": "G004"
       }
     ]
@@ -1166,7 +1174,7 @@
     "rank": "A",
     "category": "ゲスト固有称号",
     "conditionText": "星飴あゆきの好感度MAX",
-    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
     "condition": {
       "type": "guest",
       "value": 20,
@@ -1176,7 +1184,7 @@
     "effects": [
       {
         "type": "guest",
-        "amount": 5,
+        "amount": 15,
         "target": "G006"
       }
     ]
@@ -1187,7 +1195,7 @@
     "rank": "A",
     "category": "ゲスト固有称号",
     "conditionText": "紫雲しあの好感度MAX",
-    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
     "condition": {
       "type": "guest",
       "value": 20,
@@ -1197,7 +1205,7 @@
     "effects": [
       {
         "type": "guest",
-        "amount": 5,
+        "amount": 15,
         "target": "G010"
       }
     ]
@@ -1208,7 +1216,7 @@
     "rank": "A",
     "category": "ゲスト固有称号",
     "conditionText": "雛森さくらの好感度MAX",
-    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
     "condition": {
       "type": "guest",
       "value": 20,
@@ -1218,7 +1226,7 @@
     "effects": [
       {
         "type": "guest",
-        "amount": 5,
+        "amount": 15,
         "target": "G012"
       }
     ]
@@ -1229,7 +1237,7 @@
     "rank": "A",
     "category": "ゲスト固有称号",
     "conditionText": "リュシーの好感度MAX",
-    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
     "condition": {
       "type": "guest",
       "value": 20,
@@ -1239,7 +1247,7 @@
     "effects": [
       {
         "type": "guest",
-        "amount": 5,
+        "amount": 15,
         "target": "G014"
       }
     ]
@@ -1250,7 +1258,7 @@
     "rank": "A",
     "category": "ゲスト固有称号",
     "conditionText": "紅狼ユキハルの好感度MAX",
-    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
     "condition": {
       "type": "guest",
       "value": 20,
@@ -1260,7 +1268,7 @@
     "effects": [
       {
         "type": "guest",
-        "amount": 5,
+        "amount": 15,
         "target": "G003"
       }
     ]
@@ -1271,7 +1279,7 @@
     "rank": "A",
     "category": "ゲスト固有称号",
     "conditionText": "メディの好感度MAX",
-    "effectText": "対象ゲスト自動スキル発動率+5pt",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
     "condition": {
       "type": "guest",
       "value": 20,
@@ -1281,7 +1289,7 @@
     "effects": [
       {
         "type": "guest",
-        "amount": 5,
+        "amount": 15,
         "target": "G001"
       }
     ]
@@ -1492,7 +1500,7 @@
     "rank": "S",
     "category": "戦闘系",
     "conditionText": "ノカがLv.100に到達",
-    "effectText": "最大HP+5、攻撃+2",
+    "effectText": "最大HP+10、攻撃+4",
     "condition": {
       "type": "playerLevel",
       "value": 100,
@@ -1502,11 +1510,11 @@
     "effects": [
       {
         "type": "maxHp",
-        "amount": 5
+        "amount": 10
       },
       {
         "type": "atk",
-        "amount": 2
+        "amount": 4
       }
     ]
   },
@@ -1516,7 +1524,7 @@
     "rank": "S",
     "category": "冒険・シナリオ系",
     "conditionText": "流星リュシーを両枠とも外して神の書架の全10戦に勝利しクリア（更新後の撃破を記録、再挑戦可）",
-    "effectText": "攻撃+3、素早さ+2",
+    "effectText": "攻撃+6、素早さ+4",
     "condition": {
       "type": "finalWithoutMeteor",
       "value": 10,
@@ -1526,11 +1534,11 @@
     "effects": [
       {
         "type": "atk",
-        "amount": 3
+        "amount": 6
       },
       {
         "type": "spd",
-        "amount": 2
+        "amount": 4
       }
     ]
   }

@@ -1019,28 +1019,79 @@ $('preset-open').onclick=()=>{presetPreview=false;openPresets()};$('preset-close
 
 function renderStatus(){if(!state)return;const p=state.player;$('status-level').innerHTML=`<span>Lv.${p.level}</span><span class="status-coin-balance">${coinIconHTML(String(p.coins).padStart(3,'0'))}</span>`;const title=activeTitle();if(title){const badge=document.createElement("button");badge.type="button";badge.className="status-title-badge";badge.dataset.rank=title.rank;badge.textContent=title.name;badge.title=title.name;badge.setAttribute("aria-label",`装着称号：${title.name}。称号変更を開く`);badge.onclick=()=>{$("titles-category").value="すべて";$("titles-filter").value="all";$("titles-open").click()};$("status-level").insertBefore(badge,$("status-level").lastElementChild)}const stats=$('stats');stats.replaceChildren();for(const [k,label] of [['hp','最大HP'],['atk','攻撃'],['def','防御'],['spd','素早さ']]){const cost=upgradeCost(k),row=document.createElement('div');row.className='stat-row';const val=k==='hp'?`${effective('maxHp')} / ${effective('maxHp')}`:`${effective(k)}${bonus(k)?`（装備補正 ${bonus(k)>0?'+':''}${bonus(k)}）`:''}`;row.innerHTML=`<span>${label}</span><strong>${val}</strong><span class="cost">${coinIconHTML(cost)}</span>`;const b=document.createElement('button');b.className='small-btn';b.textContent='＋';b.disabled=p.coins<cost;b.classList.toggle('unaffordable',p.coins<cost);b.onclick=()=>{if(p.coins<cost)return;spendHomeCoins(cost);p.level++;if(k==='hp'){p.maxHp+=3;p.hp+=3;state.upgrades.hp++}else{p[k]++ ;state.upgrades[k]++}auto();update()};row.append(b);stats.append(row)}
 const slots=$('slots');slots.replaceChildren();for(const [kind,label,index] of [['equipment','装備①',-1],['equipment','装備②',-2],['items','アイテム①',-1],['items','アイテム②',-2],['guests','ゲスト①',-1],['guests','ゲスト②',-2],['skills','スキル①',0],['skills','スキル②',1],['skills','スキル③',2]]){const key=kind==='items'?'item':kind==='guests'?'guest':kind;const second=index===-2,unlocked=!second||state.slotUnlocks[key],id=index>=0?state.equipped.skills[index]:(unlocked?state.equipped[key+(second?'2':'')]:null),record=item(kind,id);const b=document.createElement('button');b.className='slot';b.innerHTML=second&&!unlocked?`<span>${label}</span>${commonAssets.images?.slotLocked?`<img class="locked-slot-art" alt="" src="${escape(commonAssets.images.slotLocked)}">`:''}<strong>解放 ${slotCost(key)}コイン</strong>`:index<0?(record?`<div class="slot-image">${imgHTML(kind,record)}</div>`:`<span>${label}</span><strong>未設定</strong>`):`<span>${label}</span><strong>${escape(record?.name||'未設定')}${record&&kind==='skills'?'  Lv.'+ownedLevel(kind,id):''}</strong>`;b.onclick=()=>{if(second&&!unlocked){const cost=slotCost(key);if(state.player.coins<cost){notice('コインが不足しています');return}modal(`${label}を${cost}コインで解放しますか？`,()=>{if(state.player.coins<cost)return;spendHomeCoins(cost);state.slotUnlocks[key]=true;auto();update()});return}openPicker(kind,index)};slots.append(b)}}
-// Editorの効果タイプと同じ表示名を使用する（内部IDは表示しない）。
-const DETAIL_EFFECT_NAMES={heal:'HP回復',regen_heal:'継続HP回復',damage:'ダメージ',attack_multiplier:'攻撃力倍率ダメージ',stat_up:'能力値上昇',stat_down:'能力値低下',damage_multiplier:'与ダメージ増加率',damage_reduction:'被ダメージ軽減率',guest_auto_rate_up:'ゲスト自動スキル発動率アップ',crit:'クリティカル',extra_attack:'追加攻撃',extra_turn:'追加行動',accuracy:'命中率補正',poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り',confusion:'混乱',cleanse:'状態異常解除',dispel_buff:'強化効果解除',dispel_debuff:'弱体効果解除',dispel_all:'能力変化解除',armor_pierce:'防御貫通',armor_pierce_percent:'防御貫通（％）',lifesteal:'吸収',action_immunity:'攻撃・スキル無効化',bonus_coins:'勝利時追加コイン',restore_item_uses:'アイテム使用回数回復',reflect_damage:'ダメージ反射',hp_cost:'HP消費（最大HP％）',revenge_attack:'残HP依存攻撃',restore_skill_uses:'スキル回数回復',last_stand:'HP1で耐える（冒険中1回）',dropRateBonus:'ドロップ率補正',chestRateBonus:'宝箱発見率補正',trapDisarm:'罠解除率補正',steal_coins:'コイン強奪',steal_item:'アイテム窃盗'};
+// Player-facing labels. Internal IDs remain unchanged in the catalog and editor.
+const DETAIL_EFFECT_NAMES={heal:'HP回復',regen_heal:'継続HP回復',damage:'ダメージ',attack_multiplier:'攻撃力倍率ダメージ',stat_up:'能力値上昇',stat_down:'能力値低下',damage_multiplier:'与ダメージ増加率',damage_reduction:'被ダメージ軽減率',guest_auto_rate_up:'ゲスト自動スキル発動率アップ',crit:'クリティカル',extra_attack:'追加攻撃',extra_turn:'追加行動',accuracy:'命中率補正',poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り',confusion:'混乱',cleanse:'状態異常解除',dispel_buff:'強化効果解除',dispel_debuff:'弱体効果解除',dispel_all:'能力変化解除',armor_pierce:'防御貫通',armor_pierce_percent:'防御貫通（％）',lifesteal:'吸収',action_immunity:'攻撃・スキル無効化',bonus_coins:'勝利時追加コイン',restore_item_uses:'アイテム使用回数回復',reflect_damage:'ダメージ反射',hp_cost:'HP消費（最大HP％）',revenge_attack:'残HP依存攻撃',restore_skill_uses:'スキル回数回復',last_stand:'HP1で耐える（冒険中1回）',dropRateBonus:'ドロップ率補正',chestRateBonus:'宝箱発見率補正',trapDisarm:'罠解除率補正',steal_coins:'コイン強奪',steal_item:'敵のドロップアイテムを盗む',
+ heal_bonus:'受けるHP回復量',shorten_buff:'強化効果の残り時間を短縮',double_normal:'通常攻撃を追加',
+ normal_drain:'通常攻撃でHP吸収',random_luck:'ランダムにHP回復・攻撃力上昇・防御力上昇',
+ restore_guest_uses:'ゲストスキル使用回数回復',steal_bonus:'アイテム窃盗成功率',trap_damage_cut:'罠ダメージ軽減',
+ trapResist:'罠耐性',maxHp:'最大HP',atk:'攻撃力',def:'防御力',spd:'素早さ',resist:'状態異常耐性',
+ chest:'宝箱発見率',coins:'コイン獲得量',guest:'ゲストの能力補正'};
 const DETAIL_STATUS_NAMES={poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り',confusion:'混乱'};
+const DETAIL_SIGNED_TYPES=new Set(['stat_up','stat_down','accuracy','damage_multiplier','damage_reduction','guest_auto_rate_up','crit','armor_pierce','armor_pierce_percent','heal_bonus','steal_bonus','dropRateBonus','chestRateBonus','trapDisarm','trapResist']);
+const DETAIL_PERCENT_TYPES=new Set(['accuracy','damage_multiplier','damage_reduction','guest_auto_rate_up','crit','armor_pierce_percent','heal_bonus','normal_drain','trap_damage_cut','steal_bonus','reflect_damage','hp_cost','random_luck','dropRateBonus','chestRateBonus','trapDisarm','trapResist']);
+const DETAIL_COUNT_UNITS={extra_turn:'回',restore_item_uses:'回',restore_skill_uses:'回',restore_guest_uses:'回',shorten_buff:'ターン',bonus_coins:'枚'};
+const DETAIL_NEUTRAL_AMOUNTS=new Set(['heal','regen_heal','damage','normal_drain','trap_damage_cut','reflect_damage','hp_cost','random_luck','lifesteal']);
+const DETAIL_STATS={hp:'HP',maxHp:'最大HP',atk:'攻撃力',def:'防御力',spd:'素早さ',accuracy:'命中率',crit:'会心率'};
+function effectName(type){return Object.hasOwn(DETAIL_EFFECT_NAMES,type)?DETAIL_EFFECT_NAMES[type]:'詳細未設定の効果'}
+function authoredEffectText(e){
+ for(const value of [e?.description,e?.name,e?.label]){
+  if(typeof value!=='string'||!value.trim())continue;
+  const text=value.trim();
+  if(Object.hasOwn(DETAIL_EFFECT_NAMES,text))return DETAIL_EFFECT_NAMES[text];
+  if(/^[a-z][a-z0-9_]*$/i.test(text))continue; // A bare internal token is not display copy.
+  return text;
+ }
+ return '';
+}
 function detailEffectText(e){
- if(typeof e==='string')return DETAIL_EFFECT_NAMES[e]||e;
+ if(typeof e==='string')return Object.hasOwn(DETAIL_EFFECT_NAMES,e)||/^[a-z][a-z0-9_]*$/i.test(e.trim())?effectName(e.trim()):e;
  if(!e||typeof e!=='object')return '';
- if(e.description||e.name||e.label)return e.description||e.name||e.label;
- const name=DETAIL_EFFECT_NAMES[e.type]||e.type||'効果';
- const amount=Number(e.amount),chance=Number(e.chance),duration=Number(e.duration);
- const amountTypes=new Set(['heal','regen_heal','damage','attack_multiplier','stat_up','stat_down','damage_multiplier','damage_reduction','guest_auto_rate_up','crit','extra_attack','accuracy','poison','paralysis','burn','blind','silence','curse','sleep','confusion','armor_pierce','armor_pierce_percent','lifesteal','bonus_coins','restore_item_uses']);
- let result=name;
- if(['stat_up','stat_down'].includes(e.type))result+=`（${{hp:'HP',atk:'攻撃',def:'防御',spd:'素早さ'}[e.stat]||e.stat||'能力'}）`;
- if(e.type==='cleanse'&&e.cleanseType)result+=`（${DETAIL_STATUS_NAMES[e.cleanseType]|| (e.cleanseType==='all'?'すべて':e.cleanseType)}）`;
- if(e.type==='extra_turn'&&Number.isFinite(amount)&&amount>0)result+=` +${Math.floor(amount)}回`;
- if(amountTypes.has(e.type)&&Number.isFinite(amount)&&amount!==0)result+=`${amount}${e.amountMode==='percent'||['damage_multiplier','damage_reduction','guest_auto_rate_up','crit','accuracy','armor_pierce_percent'].includes(e.type)?'％':''}`;
- if(Object.hasOwn(DETAIL_STATUS_NAMES,e.type)){
-  const inflict=Number(e.inflictChance??100);
-  if(Number.isFinite(inflict))result+=`（付与率${Math.max(0,Math.min(100,inflict))}％）`;
- }else if(Number.isFinite(chance)&&chance>=0&&chance<=100)result+=`（発動${chance}％）`;
- if(e.pierceScope==='attack'&&['armor_pierce','armor_pierce_percent'].includes(e.type))result+='・今回の攻撃のみ';
- else if(e.type!=='extra_turn'&&Number.isFinite(duration)&&duration>0)result+=`・${duration}ターン`;
- return result;
+ const type=e.type,amount=Number(e.amount),chance=Number(e.chance),duration=Number(e.duration);
+ const custom=authoredEffectText(e);
+ if(Object.hasOwn(DETAIL_STATUS_NAMES,type)){
+  let label=(e.target==='enemy'?'敵':'自分')+'に'+DETAIL_STATUS_NAMES[type];
+  const details=[];
+  if(custom&&custom!==DETAIL_STATUS_NAMES[type])details.push(custom);
+  if(Number.isFinite(chance)&&chance<100)details.push('発動率'+Math.max(0,chance)+'％');
+  details.push('付与率'+(Number.isFinite(Number(e.inflictChance??100))?Math.max(0,Math.min(100,Number(e.inflictChance??100))):100)+'％');
+  details.push((Number.isFinite(duration)&&duration>0?Math.floor(duration):3)+'ターン');
+  if((type==='burn'||type==='poison')&&amount>0)details.push('毎ターンHP'+amount+(e.amountMode==='percent'?'％':'')+'ダメージ');
+  return label+'（'+details.join('・')+'）';
+ }
+ if(custom)return custom;
+ let name=effectName(type),extra='',displayAmount=amount;
+ if(type==='stat_down'||type==='hp_cost')displayAmount=-Math.abs(amount);
+ if(type==='stat_up'||type==='stat_down')name+='（'+(Object.hasOwn(DETAIL_STATS,e.stat)?DETAIL_STATS[e.stat]:'能力')+'）';
+ if(type==='cleanse')name+='（'+(e.cleanseType==='all'?'すべて':Object.hasOwn(DETAIL_STATUS_NAMES,e.cleanseType)?DETAIL_STATUS_NAMES[e.cleanseType]:'対象の状態異常')+'）';
+ if(type==='attack_multiplier'||type==='revenge_attack'){
+  if(Number.isFinite(amount))name=type==='revenge_attack'?'残りHPに応じて威力上昇（基礎倍率×'+amount+'）':'攻撃力×'+amount+'のダメージ';
+  if(Number(e.armorPiercePercent)>0)extra+='・防御'+Number(e.armorPiercePercent)+'％貫通';
+ }else if(type==='extra_attack'){
+  name='追加攻撃：通常攻撃の'+(e.amount??100)+'％ × '+(e.attackCount||1)+'回';
+ }else if(type==='double_normal'){
+  name='通常攻撃が2回になる';
+ }else if(type==='action_immunity'){
+  name=({attack:'通常攻撃',skill:'スキル',both:'通常攻撃・スキル'})[e.immunityKind]||'通常攻撃・スキル';
+  name+='を無効化';
+  if(Number(e.charges??e.amount)>0)extra+='・'+Math.floor(Number(e.charges??e.amount))+'回まで';
+ }else if(Object.hasOwn(DETAIL_COUNT_UNITS,type)||DETAIL_SIGNED_TYPES.has(type)||DETAIL_NEUTRAL_AMOUNTS.has(type)){
+  const unit=DETAIL_COUNT_UNITS[type]||(DETAIL_PERCENT_TYPES.has(type)||e.amountMode==='percent'?'％':'');
+  if(Number.isFinite(displayAmount)&&displayAmount!==0){
+   const prefix=displayAmount>0&&(DETAIL_SIGNED_TYPES.has(type)||['extra_turn','bonus_coins','restore_item_uses','restore_skill_uses','restore_guest_uses'].includes(type))?'+':'';
+   extra+=' '+prefix+displayAmount+unit;
+  }
+ }
+ const context=[];
+ if(type==='armor_pierce'||type==='armor_pierce_percent'){
+  if(e.pierceScope==='attack')context.push('今回の攻撃のみ');
+  else if(e.trigger==='passive')context.push('常時');
+ }else if(e.trigger==='passive'&&!['bonus_coins','last_stand'].includes(type))context.push('常時');
+ if(e.trigger==='battle_start')context.push('戦闘開始時');
+ if(e.trigger==='turn_start')context.push('ターン開始時');
+ if(e.trigger==='after_player_action')context.push('自分の行動後');
+ if(Number.isFinite(chance)&&chance>=0&&chance<100)context.push('発動率'+chance+'％');
+ if(Number.isFinite(duration)&&duration>0&&!Object.hasOwn(DETAIL_COUNT_UNITS,type)&&!(e.pierceScope==='attack'&&['armor_pierce','armor_pierce_percent'].includes(type)))context.push(duration+'ターン');
+ return name+extra+(context.length?'（'+context.join('・')+'）':'');
 }
 // Color explicitly signed amounts; unsigned rates, durations and levels stay neutral.
 function appendSignedText(root,text){
@@ -1073,7 +1124,7 @@ function appendCompactDetails(root,kind,row){
  const modifiers=(fields,unit)=>fields.map(([key,label])=>[label,Number(row[key]),unit(key)]).filter(([,n])=>Number.isFinite(n)&&n!==0);
  appendDetailModifiers(root,modifiers(CQ_DETAIL_STATS.filter(([k])=>k!=='criticalRateBonus'||['equipment','guests'].includes(kind)),k=>['accuracyBonus','criticalRateBonus'].includes(k)?'%':''));
  appendDetailModifiers(root,modifiers(CQ_DETAIL_BONUSES,()=>'%'));
- appendDetailModifiers(root,Object.entries(row.statusResistances||{}).map(([key,n])=>[DETAIL_STATUS_NAMES[key]||key,Number(n),'%']).filter(([,n])=>Number.isFinite(n)&&n!==0),'耐性：');
+ appendDetailModifiers(root,Object.entries(row.statusResistances||{}).map(([key,n])=>[(Object.hasOwn(DETAIL_STATUS_NAMES,key)?DETAIL_STATUS_NAMES[key]:'その他の状態異常'),Number(n),'%']).filter(([,n])=>Number.isFinite(n)&&n!==0),'耐性：');
  appendSpecialSkills(root,kind,row);
  const addEffects=(label,list)=>{if(!list.length)return;const p=document.createElement('p');p.append(label);list.forEach((e,i)=>{if(i)p.append('、');appendPresentedEffect(p,e)});root.append(p)};
  addEffects(kind==='guests'?'特性：':'効果：',(Array.isArray(row.effects)?row.effects:[]).filter(detailEffectText));
@@ -1083,30 +1134,19 @@ function appendCompactDetails(root,kind,row){
  }
 }
 function appendPresentedEffect(root,e){
- let label=detailEffectText(e);
+ const label=detailEffectText(e);
  if(!label)return;
- if(e&&typeof e==='object'&&!e.description&&!e.name&&!e.label){
-  if(['attack_multiplier','revenge_attack'].includes(e.type)&&Number.isFinite(Number(e.amount))){
-   label=(e.type==='revenge_attack'?'残りHPが少ないほど強い攻撃（基礎倍率':'攻撃力×')+Number(e.amount)+(e.type==='revenge_attack'?'）':'');
-   if(Number(e.armorPiercePercent)>0)label+='・防御'+Number(e.armorPiercePercent)+'％貫通';
-   if(e.chance!=null&&Number(e.chance)<100)label+='（発動'+e.chance+'％）';
-  }
-  if(e.type==='extra_attack')label='通常攻撃の'+(e.amount??100)+'％ × '+(e.attackCount||1)+'回'+(e.chance!=null&&Number(e.chance)<100?'（発動'+e.chance+'％）':'');
-  if(e.type==='restore_item_uses')label='選んだアイテムの使用回数 +'+Math.max(0,Math.floor(Number(e.amount)||0))+'回'+(e.chance!=null&&Number(e.chance)<100?'（発動'+e.chance+'％）':'');
+ const span=document.createElement('span'),type=e?.type,amount=Number(e?.amount),enemy=e?.target==='enemy';
+ if(Object.hasOwn(DETAIL_STATUS_NAMES,type)){
+  // Enemy status effects are informational, not positive or negative player modifiers.
+  if(!enemy)span.className='cq-effect-negative';
+  span.textContent=label;
+ }else{
+  const polarity=type==='stat_down'||type==='hp_cost'?-1:DETAIL_SIGNED_TYPES.has(type)&&Number.isFinite(amount)?Math.sign(amount):0;
+  if(polarity&&amount!==0)span.className=polarity>0?'cq-effect-positive':'cq-effect-negative';
+  if(enemy&&['stat_up','stat_down','accuracy','heal','regen_heal','cleanse','dispel_buff','dispel_debuff','dispel_all'].includes(type))span.append('敵に：');
+  if(polarity)span.append(label);else appendSignedText(span,label);
  }
- const span=document.createElement('span'),amount=Number(e?.amount);
- const signedType=['stat_up','stat_down','accuracy','damage_multiplier','damage_reduction','guest_auto_rate_up','crit','armor_pierce','armor_pierce_percent'].includes(e?.type);
- const polarity=e?.type==='stat_down'||e?.type==='hp_cost'?-1:signedType&&Number.isFinite(amount)?Math.sign(amount):0;
- if(polarity&&amount!==0){
-  span.className=polarity>0?'cq-effect-positive':'cq-effect-negative';
-  if(signedType&&!e.description&&!e.name&&!e.label&&amount>0){
-   const name=DETAIL_EFFECT_NAMES[e.type]||e.type;
-   const valueStart=e.type==='stat_up'||e.type==='stat_down'?label.indexOf('）')+1:name.length;
-   label=label.slice(0,valueStart)+(polarity>0?'+':'−')+label.slice(valueStart);
-  }
- }
- if(e?.target==='enemy'&&['stat_up','stat_down','accuracy','heal','regen_heal','cleanse','dispel_buff','dispel_debuff','dispel_all'].includes(e.type))span.append('敵に：');
- if(polarity)span.append(label);else appendSignedText(span,label);
  root.append(span);
 }
 function guestSkillAtLevel(base,lv){
@@ -1679,7 +1719,7 @@ function battleEffectRows(side){
  }
  for(const x of battle.statuses.filter(x=>x.target===side)){
   const value= x.type==='poison'||x.type==='burn'?`HP ${x.amountMode==='percent'?x.rawAmount+'%':x.amount} ダメージ${x.type==='burn'?' / 与ダメージ−20%':''}`:x.type==='paralysis'?`行動不能 ${x.skipChance??50}%`:x.type==='blind'?'命中率−30pt':x.type==='curse'?'回復量半減':x.type==='silence'?'スキル使用不可':x.type==='sleep'?'行動不能':x.type==='confusion'?`混乱 ${x.amount}%`:'状態異常';
-  rows.push({name:STATUS_NAMES[x.type]||x.type,value,time:`${x.duration}T`,bad:true});
+  rows.push({name:STATUS_NAMES[x.type]||'状態異常',value,time:`${x.duration}T`,bad:side==='self',neutral:side==='enemy'});
  }
  for(const r of battle.regens.filter(x=>x.target===side))rows.push({name:'継続回復',value:`HP ${r.amount}${r.amountMode==='percent'?'%':''}`,time:`残り${r.remaining}回`});
  if(side==='self'){
@@ -1690,7 +1730,7 @@ function battleEffectRows(side){
 }
 let battleEffectSide=null;
 function showBattleEffects(side){if(!battle||battle.ended||screen!=='battle'||battleLocked||battle.logBusy||battle.logQueue.length)return;battleEffectSide=side;refreshBattleEffects();$('battle-effects-modal').classList.add('open');}
-function refreshBattleEffects(){if(!battle||!battleEffectSide)return;const side=battleEffectSide,root=$('battle-effects-list');$('battle-effects-title').textContent=(side==='self'?'前田ノカ':battle.enemy.name||'敵')+' の効果';root.replaceChildren();const rows=battleEffectRows(side);if(!rows.length)root.textContent='現在、表示対象の効果はありません。';for(const r of rows){const line=document.createElement('div');line.className='battle-effect-row '+(r.bad?'negative':'positive');for(const t of [r.name+(r.source?'（'+r.source+'）':''),r.value,r.time]){const span=document.createElement('span');span.textContent=t;line.append(span)}root.append(line)}}
+function refreshBattleEffects(){if(!battle||!battleEffectSide)return;const side=battleEffectSide,root=$('battle-effects-list');$('battle-effects-title').textContent=(side==='self'?'前田ノカ':battle.enemy.name||'敵')+' の効果';root.replaceChildren();const rows=battleEffectRows(side);if(!rows.length)root.textContent='現在、表示対象の効果はありません。';for(const r of rows){const line=document.createElement('div');line.className='battle-effect-row'+(r.neutral?'':r.bad?' negative':' positive');for(const t of [r.name+(r.source?'（'+r.source+'）':''),r.value,r.time]){const span=document.createElement('span');span.textContent=t;line.append(span)}root.append(line)}}
 function attachBattleEffectButton(id,side){const caption=$(id).querySelector('.hp-caption');let b=caption.querySelector('.battle-effect-button');if(!b){b=document.createElement('button');b.type='button';b.className='battle-effect-button';b.setAttribute('aria-label','強化・弱体効果の詳細');b.onclick=()=>showBattleEffects(side);caption.append(b)}const text='効果 '+battleEffectRows(side).length+'件';if(b.textContent!==text)b.textContent=text;b.disabled=!!battle.ended;}
 
 function renderHP(id,label,current,max){const pct=Math.max(0,Math.min(100,Math.round(current/Math.max(1,max)*100)));const root=$(id);if(!root.querySelector('.hp-fill'))root.innerHTML=`<div class="hp-caption">${id==='battle-player-hp'?'<strong>前田ノカ</strong>':''}<span></span></div><div class="hp-track"><div class="hp-fill"></div></div>`;const text=root.querySelector('.hp-caption > span'),value=`${current} / ${max}`,fill=root.querySelector('.hp-fill');if(text.textContent!==value)text.textContent=value;if(fill.style.width!==pct+'%')fill.style.width=pct+'%';}
@@ -1749,7 +1789,7 @@ function addTimedBuff(entry,message){
 }
 function buffOwner(side){return side==='enemy'?'敵':''}
 function buffSubject(side){return side==='enemy'?'敵の':''}
-function buffLabel(stat){return ({atk:'攻撃力',def:'防御力',spd:'素早さ',accuracy:'命中率',damage_multiplier:'与えるダメージ',damage_reduction:'受けるダメージ',crit:'会心率',armor_pierce:'防御貫通',armor_pierce_percent:'防御貫通（％）',action_immunity:'攻撃無効化',guest_auto_rate_up:'ゲスト自動スキル発動率',double_normal:'通常攻撃追加',normal_drain:'通常攻撃HP吸収',reflect_damage:'ダメージ反射'})[stat]||stat}
+function buffLabel(stat){return ({atk:'攻撃力',def:'防御力',spd:'素早さ',accuracy:'命中率',damage_multiplier:'与えるダメージ',damage_reduction:'受けるダメージ',crit:'会心率',armor_pierce:'防御貫通',armor_pierce_percent:'防御貫通（％）',action_immunity:'攻撃無効化',guest_auto_rate_up:'ゲスト自動スキル発動率',double_normal:'通常攻撃追加',normal_drain:'通常攻撃HP吸収',reflect_damage:'ダメージ反射',heal_bonus:'受けるHP回復量'})[stat]||'効果'}
 // 同一処理内の複数能力変化はSEを種類ごとにまとめる。
 const pendingBuffSE=new Set();
 function queueBuffSE(amount){if(!amount)return;const key=amount<0?'debuff':'buff';if(pendingBuffSE.has(key))return;pendingBuffSE.add(key);queueMicrotask(()=>{pendingBuffSE.delete(key);commonSE(key)})}
@@ -1840,7 +1880,7 @@ function applyEffect(e,source,report){if(!e||Math.random()*100>=Math.max(0,Math.
   hits.push(`${d}ダメージ`);
  }
  return `追加攻撃！ ${hits.join('、')}！`;
- }if(type==='stat_down'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力低下は未対応です。';battle.buffs.push({fresh:true,target,stat,amount:-Math.abs(amount),duration});return buffStartMessage(target,stat,-Math.abs(amount));}if(type==='stat_up'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力上昇はまだ未対応です。';return addTimedBuff({fresh:true,target,stat,amount,duration});}return `${source}の「${type}」は今後の拡張対象です。`}
+ }if(type==='stat_down'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力低下は未対応です。';battle.buffs.push({fresh:true,target,stat,amount:-Math.abs(amount),duration});return buffStartMessage(target,stat,-Math.abs(amount));}if(type==='stat_up'){const stat=e.stat||'atk',duration=Math.max(1,Math.floor(Number(e.duration)||1));if(!['atk','def','spd'].includes(stat))return 'この能力上昇はまだ未対応です。';return addTimedBuff({fresh:true,target,stat,amount,duration});}return `${source}の効果は現在使用できません。`}
 function randomSkillEffects(row,source,executor){const messages=[];for(const group of row?.randomEffectGroups||[]){let roll=Math.random()*100;for(const option of group.options||[]){roll-=Math.max(0,Number(option.probability)||0);if(roll<0){const e=option.effect;if(e&&(e.trigger||'on_use')==='on_use'&&!battle?.preemptiveEffects?.has(e)){const message=executor?executor(e):applyEffect(e,source,m=>messages.push(m));if(message)messages.push(message)}break}}}return messages}
 function guestAutoRateBonus(id){
  if(!battle)return 0;
