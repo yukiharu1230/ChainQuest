@@ -1710,7 +1710,7 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "assets/backgrounds/V115_event.jpg",
-    "bgm": "assets/audio/bgm/bgm_enemies_E085.mp3",
+    "bgm": "assets/audio/bgm/bgm_enemies_E087.mp3",
     "bgmVolume": 40,
     "drops": [
       {
@@ -1740,7 +1740,8 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "actionPatterns": [
       {
@@ -1985,8 +1986,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 100,
+    "bgm": "assets/audio/bgm/bgm_enemies_E084.mp3",
+    "bgmVolume": 50,
     "killCounterId": "",
     "killCounterAmount": 1,
     "drops": [
@@ -2057,8 +2058,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 100,
+    "bgm": "assets/audio/bgm/bgm_enemies_E084.mp3",
+    "bgmVolume": 50,
     "killCounterId": "",
     "killCounterAmount": 1,
     "drops": [
@@ -2117,8 +2118,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 100,
+    "bgm": "assets/audio/bgm/bgm_enemies_E084.mp3",
+    "bgmVolume": 50,
     "killCounterId": "",
     "killCounterAmount": 1,
     "drops": [
@@ -2169,8 +2170,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 100,
+    "bgm": "assets/audio/bgm/bgm_enemies_E084.mp3",
+    "bgmVolume": 50,
     "killCounterId": "",
     "killCounterAmount": 1,
     "drops": [
@@ -2226,8 +2227,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 100,
+    "bgm": "assets/audio/bgm/bgm_enemies_E084.mp3",
+    "bgmVolume": 50,
     "killCounterId": "",
     "killCounterAmount": 1,
     "drops": [
@@ -2283,8 +2284,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 100,
+    "bgm": "assets/audio/bgm/bgm_enemies_E084.mp3",
+    "bgmVolume": 50,
     "killCounterId": "",
     "killCounterAmount": 1,
     "drops": [
@@ -2340,8 +2341,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 100,
+    "bgm": "assets/audio/bgm/bgm_enemies_E084.mp3",
+    "bgmVolume": 50,
     "killCounterId": "",
     "killCounterAmount": 1,
     "drops": [
@@ -2397,8 +2398,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 100,
+    "bgm": "assets/audio/bgm/bgm_enemies_E084.mp3",
+    "bgmVolume": 50,
     "killCounterId": "",
     "killCounterAmount": 1,
     "drops": [
@@ -2449,8 +2450,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 100,
+    "bgm": "assets/audio/bgm/bgm_enemies_E084.mp3",
+    "bgmVolume": 50,
     "killCounterId": "",
     "killCounterAmount": 1,
     "drops": [
@@ -2476,7 +2477,8 @@
       "blind": 0,
       "silence": 0,
       "curse": 0,
-      "sleep": 0
+      "sleep": 0,
+      "confusion": 0
     },
     "actionPatterns": [],
     "actions": [
@@ -7733,8 +7735,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 40,
+    "bgm": "assets/audio/bgm/bgm_enemies_E124.mp3",
+    "bgmVolume": 50,
     "drops": [],
     "imageOffsetY": 45,
     "imageScale": 160,
@@ -7817,7 +7819,7 @@
     "accuracyBonus": 0,
     "battleBackground": "",
     "bgm": "assets/audio/bgm/bgm_enemies_E125.mp3",
-    "bgmVolume": 40,
+    "bgmVolume": 50,
     "drops": [],
     "imageOffsetY": 50,
     "imageScale": 155,

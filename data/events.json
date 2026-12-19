@@ -11468,9 +11468,9 @@
         "type": "NOVEL",
         "lines": [
           {
-            "speaker": "世界本棚の紙",
+            "speaker": "ファブラ",
             "expression": "",
-            "text": "数多の世界がヤバいから救世主になってちょ！",
+            "text": "君は今日から救世主ってことで。",
             "stands": [
               {
                 "image": "assets/characters/00book000_00.png",
@@ -11478,7 +11478,8 @@
                 "expression": 0,
                 "scale": 80
               }
-            ]
+            ],
+            "voice": "assets/voices/voice_0142.mp3"
           },
           {
             "speaker": "前田ノカ",
@@ -36585,7 +36586,7 @@
           {
             "speaker": "ファブラ",
             "expression": 2,
-            "text": "さあ、最後の試練を始めよう。",
+            "text": "さあ、最後の物語を始めよう。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36595,7 +36596,7 @@
           {
             "speaker": "ファブラ",
             "expression": 2,
-            "text": "君が乗り越えてきた強敵たちを、この書架に再現した。",
+            "text": "楽しんでくれると幸いだ。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36623,7 +36624,7 @@
           {
             "speaker": "ファブラ",
             "expression": 0,
-            "text": "物語の結末にふさわしい活躍を、期待しているよ。",
+            "text": "君の輝きをもう一度、私に見せてくれ。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36687,7 +36688,7 @@
           {
             "speaker": "ファブラ",
             "expression": 2,
-            "text": "世界に異変を起こしたのも、彼らに禁じられた知識を与えたのも、すべて私だ。",
+            "text": "君のことだ、既に気付いているとは思うが。世界にキッカケを与えたのは私だ。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36697,7 +36698,7 @@
           {
             "speaker": "ファブラ",
             "expression": 2,
-            "text": "悲劇がなければ、救世主の物語は始まらないからね。",
+            "text": "滅びが迫る数多の世界の針を進め滅亡を早めた、救世主である君を送り込むためにね。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36716,7 +36717,7 @@
           {
             "speaker": "ファブラ",
             "expression": 1,
-            "text": "君は、別の世界に実在するある人物を模して創り出した、物語の登場人物にすぎない。",
+            "text": "危機を待ち、その都度送っていては効率が悪いだろう？　だから、まとめて処理しようとしたんだ。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36726,7 +36727,7 @@
           {
             "speaker": "ファブラ",
             "expression": 3,
-            "text": "思い出せる過去など、初めから存在しないのだよ。",
+            "text": "いや、しかし君は別の世界に実在するある人物を模して創り出した仮初の存在にすぎないが、なかなかどうして優秀だったよ。嬉しい誤算だ。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36741,7 +36742,7 @@
           {
             "speaker": "ファブラ",
             "expression": 3,
-            "text": "さて、次はどんな世界を救ってもらおうかな？",
+            "text": "故に残念だよ。もうお別れなんだ。直近、数百年で崩壊する世界はあらかた延命出来たんでね、大量のリソースを喰う救世主のロールを維持する必要はなくなった。また、気が向いたら創ってあげるよ。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36759,8 +36760,8 @@
         "lines": [
           {
             "speaker": "ファブラ",
-            "expression": 0,
-            "text": "……おや？　その表情は何だい？",
+            "expression": 2,
+            "text": "……おや？　それはどういうつもりだい？",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36787,7 +36788,7 @@
         "lines": [
           {
             "speaker": "ファブラ",
-            "expression": 5,
+            "expression": 2,
             "text": "まさか、創造主である私に刃を向けるというのか？",
             "keepStands": true,
             "speakerPositions": [
@@ -36797,8 +36798,8 @@
           },
           {
             "speaker": "ファブラ",
-            "expression": 5,
-            "text": "……面白い。ならば、それも物語にしよう。",
+            "expression": 3,
+            "text": "……ハハハ、面白い。私がこの世界における異変と定義したか。なるほど、君の最期に相応しい物語だね。いいだろう、ならばこの先で君を待つとしようか。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36850,7 +36851,7 @@
           {
             "speaker": "ファブラ",
             "expression": 5,
-            "text": "……まさか、私の物語がこんな結末を迎えるとはね。",
+            "text": "……まさか、自らが創り出した救世主に……。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36868,7 +36869,7 @@
           {
             "speaker": "ファブラ",
             "expression": 0,
-            "text": "これで、あの世界たちの運命を綴る者はいなくなる。",
+            "text": "世界の運命を綴る私が、未知の結末にたどり着くとは……。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36878,7 +36879,7 @@
           {
             "speaker": "ファブラ",
             "expression": 3,
-            "text": "そして君も、救世主である必要はなくなるのだ。",
+            "text": "素晴らしい……、私の知らぬ物語があるとは……。存外、悪くない……。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36897,7 +36898,7 @@
           {
             "speaker": "ファブラ",
             "expression": 3,
-            "text": "ああ……自分の知らない結末というのも、悪くないものだね。",
+            "text": "おめでとう、君は最後に自らを救ってみせた……。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36907,7 +36908,7 @@
           {
             "speaker": "ファブラ",
             "expression": 3,
-            "text": "さようなら、私の救世主。",
+            "text": "そして、さようなら……。……私の救世主。",
             "keepStands": true,
             "speakerPositions": [
               "center"
