@@ -1014,3 +1014,19 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 #preset-list .preset-title-row{display:flex;align-items:center;gap:14px;min-height:36px;padding:4px 10px;background:#ffffff08;border-radius:8px;color:#eee;font-size:20px}
 #preset-list .preset-title-row .preset-label{margin:0;color:#d9c8f0;white-space:nowrap}
 #preset-list .preset-title-row button{font-size:20px;min-height:34px;padding:3px 12px;text-align:left}
+
+/* Signed details and dedicated-skill previews. The floating box lives outside
+   the scaled stage so scrollable detail panes cannot clip it. */
+.cq-effect-positive{color:#8de4d1}
+.cq-effect-negative{color:#ffacb3}
+.cq-modifier{display:inline-block;white-space:nowrap;overflow-wrap:normal}
+.cq-detail-modifiers{white-space:normal}
+.cq-skill-detail-trigger{appearance:none;display:inline;padding:0;border:0;border-radius:2px;background:none;color:#f6dc91;font:inherit;cursor:help;text-decoration:underline dotted;text-underline-offset:.18em;text-align:inherit}
+.cq-skill-detail-trigger:hover,.cq-skill-detail-trigger:focus-visible{color:#fff0bc}
+.cq-skill-detail-trigger:focus-visible{outline:2px solid #edd391;outline-offset:3px}
+#cq-skill-detail{position:fixed;z-index:100000;box-sizing:border-box;width:max-content;max-width:min(390px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:11px 14px;border:1px solid #c8aa6c;border-radius:7px;background:#111a29;color:#f5f2e9;box-shadow:0 5px 18px #0009;font:14px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+#cq-skill-detail[hidden]{display:none}
+#cq-skill-detail strong{color:#f6dc91}
+#cq-skill-detail p{margin:4px 0;white-space:pre-line}
+#cq-skill-detail .cq-skill-effect{padding-left:.7em;border-left:2px solid #cccccc50}
+#cq-skill-detail .cq-skill-note{color:#c4cfe2}

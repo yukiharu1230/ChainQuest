@@ -648,7 +648,7 @@ function favoriteRow(root,b,kind,id,refresh){
  star.onclick=ev=>{ev.stopPropagation();if(!saveSafe())return;state.favorites??={};const ids=state.favorites[kind]??=[];if(ids.includes(id))state.favorites[kind]=ids.filter(x=>x!==id);else ids.push(id);auto();refresh()};
  wrap.append(b,star);root.append(wrap);
 }
-function renderItemPage(){if(!state)return;const tabs=$('item-tabs'),list=$('item-owned-list'),detail=$('item-detail');if(!tabs)return;tabs.replaceChildren();list.replaceChildren();for(const [kind,label] of Object.entries(TYPES)){const b=document.createElement('button');b.className='small-btn'+(kind===itemCategory?' selected':'');b.textContent=label;b.onclick=()=>{itemCategory=kind;itemSelected=null;renderItemPage()};tabs.append(b)}const ids=favoriteOrder(itemCategory,state.inventory[itemCategory]||[]);if(!ids.length){list.textContent='所持アイテムがありません';detail.textContent='';return}if(!ids.includes(itemSelected))itemSelected=ids[0];for(const id of ids){const row=item(itemCategory,id);if(!row)continue;const b=document.createElement('button');b.className='pick-entry'+(id===itemSelected?' selected':'');b.textContent=(row.name||id)+(['equipment','guests','skills'].includes(itemCategory)?'  Lv.'+ownedLevel(itemCategory,id):'');b.onclick=()=>{itemSelected=id;renderItemPage()};favoriteRow(list,b,itemCategory,id,renderItemPage)}const row=item(itemCategory,itemSelected);if(!row){detail.textContent='';return}detail.replaceChildren();if(itemCategory!=='skills'){const art=document.createElement('div');art.className='item-detail-art';art.innerHTML=imgHTML(itemCategory,row);detail.append(art)}const title=document.createElement('h3');const canUpgrade=itemCategory!=='items';const lv=canUpgrade?ownedLevel(itemCategory,row.id):0;title.textContent=(itemCategory==='equipment'?'['+(row.rank||'C')+'] ':'')+(row.name||row.id)+(canUpgrade?'  Lv.'+lv:'');detail.append(title);if(itemCategory==='equipment'&&row.cvEnabled&&String(row.cvText||'').trim()){const cv=document.createElement('div');cv.className='equipment-cv';cv.textContent='CV:'+row.cvText;detail.append(cv)}const desc=document.createElement('p');desc.className='item-description';desc.textContent=itemCategory==='skills'?skillLevelDescription(row):row.description||'';detail.append(desc);for(const line of compactDetailLines(itemCategory,row)){const p=document.createElement('p');p.textContent=line;detail.append(p)}if(itemCategory==='guests'){const h=document.createElement('div');h.innerHTML=affectionHearts(row.id);detail.append(h)}const equip=document.createElement('button');equip.className='btn';equip.textContent='装備する';equip.onclick=()=>{if(itemCategory==='skills'){const root=$('picker-list');root.replaceChildren();$('picker-detail').replaceChildren();$('picker-detail').hidden=true;$('picker-confirm').hidden=true;$('picker-title').textContent='装備するスキル枠を選択';$('picker-close').onclick=()=>{$('picker').classList.remove('open')};for(let i=0;i<3;i++){const b=document.createElement('button');b.className='pick-entry';b.textContent=`スキル${i+1}：${item('skills',state.equipped.skills[i])?.name||'未設定'}`;b.onclick=()=>{if(state.equipped.skills.some((x,j)=>j!==i&&x===row.id)){notice('同じスキルは複数枠に設定できません');return}state.equipped.skills[i]=row.id;$('picker').classList.remove('open');auto();update();notice('装備しました',325)};root.append(b)}$('picker').classList.add('open');return}const slots=pickerSlotDefs(itemCategory);
+function renderItemPage(){if(!state)return;const tabs=$('item-tabs'),list=$('item-owned-list'),detail=$('item-detail');if(!tabs)return;tabs.replaceChildren();list.replaceChildren();for(const [kind,label] of Object.entries(TYPES)){const b=document.createElement('button');b.className='small-btn'+(kind===itemCategory?' selected':'');b.textContent=label;b.onclick=()=>{itemCategory=kind;itemSelected=null;renderItemPage()};tabs.append(b)}const ids=favoriteOrder(itemCategory,state.inventory[itemCategory]||[]);if(!ids.length){list.textContent='所持アイテムがありません';detail.textContent='';return}if(!ids.includes(itemSelected))itemSelected=ids[0];for(const id of ids){const row=item(itemCategory,id);if(!row)continue;const b=document.createElement('button');b.className='pick-entry'+(id===itemSelected?' selected':'');b.textContent=(row.name||id)+(['equipment','guests','skills'].includes(itemCategory)?'  Lv.'+ownedLevel(itemCategory,id):'');b.onclick=()=>{itemSelected=id;renderItemPage()};favoriteRow(list,b,itemCategory,id,renderItemPage)}const row=item(itemCategory,itemSelected);if(!row){detail.textContent='';return}detail.replaceChildren();if(itemCategory!=='skills'){const art=document.createElement('div');art.className='item-detail-art';art.innerHTML=imgHTML(itemCategory,row);detail.append(art)}const title=document.createElement('h3');const canUpgrade=itemCategory!=='items';const lv=canUpgrade?ownedLevel(itemCategory,row.id):0;title.textContent=(itemCategory==='equipment'?'['+(row.rank||'C')+'] ':'')+(row.name||row.id)+(canUpgrade?'  Lv.'+lv:'');detail.append(title);if(itemCategory==='equipment'&&row.cvEnabled&&String(row.cvText||'').trim()){const cv=document.createElement('div');cv.className='equipment-cv';cv.textContent='CV:'+row.cvText;detail.append(cv)}const desc=document.createElement('p');desc.className='item-description';appendSignedText(desc,itemCategory==='skills'?skillLevelDescription(row):row.description||'');detail.append(desc);appendCompactDetails(detail,itemCategory,row);if(itemCategory==='guests'){const h=document.createElement('div');h.innerHTML=affectionHearts(row.id);detail.append(h)}const equip=document.createElement('button');equip.className='btn';equip.textContent='装備する';equip.onclick=()=>{if(itemCategory==='skills'){const root=$('picker-list');root.replaceChildren();$('picker-detail').replaceChildren();$('picker-detail').hidden=true;$('picker-confirm').hidden=true;$('picker-title').textContent='装備するスキル枠を選択';$('picker-close').onclick=()=>{$('picker').classList.remove('open')};for(let i=0;i<3;i++){const b=document.createElement('button');b.className='pick-entry';b.textContent=`スキル${i+1}：${item('skills',state.equipped.skills[i])?.name||'未設定'}`;b.onclick=()=>{if(state.equipped.skills.some((x,j)=>j!==i&&x===row.id)){notice('同じスキルは複数枠に設定できません');return}state.equipped.skills[i]=row.id;$('picker').classList.remove('open');auto();update();notice('装備しました',325)};root.append(b)}$('picker').classList.add('open');return}const slots=pickerSlotDefs(itemCategory);
  const applyItemSlot=(index)=>{for(const slot of slots){if(slot.index!==index&&pickerSlotId(itemCategory,slot.index)===row.id)setPickerSlot(itemCategory,slot.index,null)}setPickerSlot(itemCategory,index,row.id);$('picker').classList.remove('open');auto();update();notice('装備しました',325)};
  if(slots.length===1){applyItemSlot(slots[0].index);return}
  const root=$('picker-list'),detailPanel=$('picker-detail');root.replaceChildren();detailPanel.replaceChildren();
@@ -951,9 +951,10 @@ function renderCollectionBook(){if(syncCollectionBook())write(AUTO);
  const info=document.createElement('div');info.className='collection-book-info';
  const title=document.createElement('h3');title.textContent=row.name||row.id;info.append(title);
  if(collectionBookKind==='characters'){const cv=document.createElement('p');cv.textContent='CV：'+(row.cv||'未設定');info.append(cv)}
- const description=document.createElement('p');description.className='collection-book-description';description.textContent=row.description||'説明なし';info.append(description);
+ const description=document.createElement('p');description.className='collection-book-description';appendSignedText(description,collectionBookKind==='skills'?skillLevelDescription(item('skills',row.id)||row):row.description||'説明なし');info.append(description);
  const fields=[['rank','ランク'],['hpBonus','HP'],['atkBonus','攻撃'],['defBonus','防御'],['spdBonus','素早さ'],['power','威力'],['cost','コスト'],['price','価格'],['successRate','成功率']];
- for(const [key,label] of fields){const value=row[key];if(value===undefined||value===null||value==='')continue;if(typeof value==='number'&&value===0)continue;if(typeof value==='string'&&value.trim()!==''&&Number(value)===0)continue;const line=document.createElement('p');line.className='collection-book-stat';line.textContent=`${label}：${value}`;info.append(line)}
+ for(const [key,label] of fields){if(['equipment','items'].includes(collectionBookKind)&&['hpBonus','atkBonus','defBonus','spdBonus'].includes(key))continue;const value=row[key];if(value===undefined||value===null||value==='')continue;if(typeof value==='number'&&value===0)continue;if(typeof value==='string'&&value.trim()!==''&&Number(value)===0)continue;const line=document.createElement('p');line.className='collection-book-stat';line.textContent=`${label}：${value}`;info.append(line)}
+ if(['equipment','items'].includes(collectionBookKind))appendCompactDetails(info,collectionBookKind,item(collectionBookKind,row.id)||row);
  appendAcquisitionHints(info,collectionBookKind,row);
  if(collectionBookKind==='skills'){layout.classList.add('collection-book-layout--no-art');layout.append(info)}
  else{const art=document.createElement('div');art.className='collection-book-art';if(collectionBookKind==='characters'){if(row.image){const pic=document.createElement('img');pic.src=row.image;pic.alt=row.name||'';art.append(pic)}}else art.innerHTML=imgHTML(collectionBookKind,row);layout.append(info,art)}
@@ -983,11 +984,11 @@ function applyPreset(p){
  state.equipped=oldEquipped;state.titles.equipped=oldTitle;return false;
 }
 let presetSelected=0,presetPreview=false;
-function openPresets(){if(screen!=='status'||!saveSafe())return;state.loadoutPresets??=Array(5).fill(null);const root=$('preset-list');root.replaceChildren();const make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls||'';if(text!==undefined)e.textContent=text;return e};const button=(label,fn,disabled=false)=>{const e=make('button','small-btn',label);e.type='button';e.disabled=disabled;e.onclick=fn;return e};const current=cleanPreset(state.equipped),same=p=>p&&JSON.stringify(cleanPreset(p.equipped))===JSON.stringify(current)&&(p.titleId===undefined||p.titleId===(activeTitle()?.id??null));const nav=make('nav','preset-nav');for(let i=0;i<5;i++){const p=state.loadoutPresets[i];const e=button(`${String(i+1).padStart(2,'0')}  ${p?.name||'未登録'}${same(p)?' ◆ 使用中':''}`,()=>{presetSelected=i;presetPreview=false;openPresets()});e.classList.toggle('selected',i===presetSelected);nav.append(e)}root.append(nav);const p=state.loadoutPresets[presetSelected],preview=presetPreview||!p,eq=preview?current:cleanPreset(p.equipped);const pane=make('div','preset-pane');const head=make('div','preset-head');const name=make('input','preset-name');name.maxLength=24;name.value=p?.name||`セット${presetSelected+1}`;name.setAttribute('aria-label','セット名');head.append(name,button('名前変更',()=>{if(!p||!saveSafe())return;p.name=name.value.trim()||`セット${presetSelected+1}`;auto();openPresets()},!p));pane.append(head);const hint=make('div','preset-hint',preview?'現在の装備（登録プレビュー）':'保存済みの装備');pane.append(hint);const grid=make('div','preset-grid');const detail=make('div','preset-detail','装備を選択すると詳細を表示します');for(const [kind,key,label,count] of [['equipment','equipment','武器',2],['items','item','アイテム',2],['guests','guest','ゲスト',2],['skills','skills','スキル',3]]){const group=make('div','preset-group');group.append(make('div','preset-label',label));const cards=make('div','preset-cards');for(let i=0;i<count;i++){const locked=kind!=='skills'&&i===1&&!state.slotUnlocks[key],id=kind==='skills'?eq.skills[i]:eq[key+(i?'2':'')],row=item(kind,id);const card=make('button','preset-card');card.type='button';card.disabled=!row;card.dataset.rank=row?.rank||'';const art=make('div','preset-art');if(row&&(kind!=='skills'||row.image||row.asset))art.innerHTML=imgHTML(kind,row);else art.textContent=locked?'🔒':row?'✦':'—';card.append(art,make('div','preset-card-name',locked?'未解放':row?.name||'空き枠'));if(row&&kind!=='items')card.append(make('div','preset-lv','Lv.'+ownedLevel(kind,id)));card.onclick=()=>{detail.textContent=[row.name,kind==='skills'?skillLevelDescription(row):row.description,...compactDetailLines(kind,row)].filter(Boolean).join(' / ')};cards.append(card)}group.append(cards);grid.append(group)}const titleId=preview?(activeTitle()?.id??null):p.titleId;
+function openPresets(){if(screen!=='status'||!saveSafe())return;state.loadoutPresets??=Array(5).fill(null);const root=$('preset-list');root.replaceChildren();const make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls||'';if(text!==undefined)e.textContent=text;return e};const button=(label,fn,disabled=false)=>{const e=make('button','small-btn',label);e.type='button';e.disabled=disabled;e.onclick=fn;return e};const current=cleanPreset(state.equipped),same=p=>p&&JSON.stringify(cleanPreset(p.equipped))===JSON.stringify(current)&&(p.titleId===undefined||p.titleId===(activeTitle()?.id??null));const nav=make('nav','preset-nav');for(let i=0;i<5;i++){const p=state.loadoutPresets[i];const e=button(`${String(i+1).padStart(2,'0')}  ${p?.name||'未登録'}${same(p)?' ◆ 使用中':''}`,()=>{presetSelected=i;presetPreview=false;openPresets()});e.classList.toggle('selected',i===presetSelected);nav.append(e)}root.append(nav);const p=state.loadoutPresets[presetSelected],preview=presetPreview||!p,eq=preview?current:cleanPreset(p.equipped);const pane=make('div','preset-pane');const head=make('div','preset-head');const name=make('input','preset-name');name.maxLength=24;name.value=p?.name||`セット${presetSelected+1}`;name.setAttribute('aria-label','セット名');head.append(name,button('名前変更',()=>{if(!p||!saveSafe())return;p.name=name.value.trim()||`セット${presetSelected+1}`;auto();openPresets()},!p));pane.append(head);const hint=make('div','preset-hint',preview?'現在の装備（登録プレビュー）':'保存済みの装備');pane.append(hint);const grid=make('div','preset-grid');const detail=make('div','preset-detail','装備を選択すると詳細を表示します');for(const [kind,key,label,count] of [['equipment','equipment','武器',2],['items','item','アイテム',2],['guests','guest','ゲスト',2],['skills','skills','スキル',3]]){const group=make('div','preset-group');group.append(make('div','preset-label',label));const cards=make('div','preset-cards');for(let i=0;i<count;i++){const locked=kind!=='skills'&&i===1&&!state.slotUnlocks[key],id=kind==='skills'?eq.skills[i]:eq[key+(i?'2':'')],row=item(kind,id);const card=make('button','preset-card');card.type='button';card.disabled=!row;card.dataset.rank=row?.rank||'';const art=make('div','preset-art');if(row&&(kind!=='skills'||row.image||row.asset))art.innerHTML=imgHTML(kind,row);else art.textContent=locked?'🔒':row?'✦':'—';card.append(art,make('div','preset-card-name',locked?'未解放':row?.name||'空き枠'));if(row&&kind!=='items')card.append(make('div','preset-lv','Lv.'+ownedLevel(kind,id)));card.onclick=()=>{detail.replaceChildren(make('strong','',row.name));const desc=make('p');appendSignedText(desc,kind==='skills'?skillLevelDescription(row):row.description||'');if(desc.textContent)detail.append(desc);appendCompactDetails(detail,kind,row)};cards.append(card)}group.append(cards);grid.append(group)}const titleId=preview?(activeTitle()?.id??null):p.titleId;
  const title=presetTitle(titleId),titleRow=make('div','preset-title-row');
  titleRow.append(make('span','preset-label','称号'));
  const titleText=title?`[${title.rank}] ${title.name}`:titleId===undefined?'未記録（今の称号を維持）':titleId===null?'なし':'使用できません（今の称号を維持）';
- if(title){const pick=button(titleText,()=>{detail.textContent=[title.name,title.effectText,title.description].filter(Boolean).join(' / ')});titleRow.append(pick)}
+ if(title){const pick=button(titleText,()=>{detail.replaceChildren();appendSignedText(detail,[title.name,title.effectText,title.description].filter(Boolean).join(' / '))});titleRow.append(pick)}
  else titleRow.append(make('span','',titleText));
  pane.append(grid,titleRow,detail);const actions=make('div','preset-actions');actions.append(button(preview?'保存済みを表示':'現在の装備を確認',()=>{presetPreview=!preview;openPresets()},!p),button(p?'上書き登録':'登録',()=>{if(!saveSafe())return;const fn=()=>{if(!saveSafe())return;state.loadoutPresets[presetSelected]={name:name.value.trim()||`セット${presetSelected+1}`,equipped:cleanPreset(state.equipped),titleId:activeTitle()?.id??null};presetPreview=false;auto();openPresets();notice('セットを保存しました')};if(p)modal('現在の装備で上書きしますか？',fn);else fn()}),button('適用',()=>{if(!p||!saveSafe())return;if(!applyPreset(p))return;update();$('preset-modal').classList.remove('open');notice('セットを適用しました')},!p),button('削除',()=>modal('セットを削除しますか？',()=>{if(!saveSafe())return;state.loadoutPresets[presetSelected]=null;presetPreview=false;auto();openPresets()}),!p));pane.append(actions);root.append(pane);$('preset-modal').classList.add('open')}
 
@@ -1007,7 +1008,7 @@ function renderTitles(){
  if(!visible.length)list.append(make('p','該当する称号はありません。'));list.scrollTop=scroll;
  const detail=$('titles-detail');detail.replaceChildren();const r=visible.find(r=>r.id===titleSelected);if(!r)return;
  const secret=(r.hidden||['A','S'].includes(r.rank))&&!owned.has(r.id),got=owned.has(r.id);detail.append(make('h3',secret?'？？？':r.name),make('p',`${r.rank}ランク ／ ${r.category}`));
- if(!secret){if(r.description)detail.append(make('p',r.description));detail.append(make('h4','獲得条件'),make('p',r.conditionText||''));const progress=titleProgress(r);let n=progress.current,g=progress.goal;if(r.condition.type==='guest'){n*=5;g*=5}const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);detail.append(make('p',`進捗：${fmt(n)} / ${fmt(g)}${r.condition.type==='collection'?' %':''}`));const bar=document.createElement('progress');bar.max=g||1;bar.value=Math.min(n,g||1);detail.append(bar,make('h4','装着効果'),make('p',r.effectText||'なし'));}
+ if(!secret){if(r.description)detail.append(make('p',r.description));detail.append(make('h4','獲得条件'),make('p',r.conditionText||''));const progress=titleProgress(r);let n=progress.current,g=progress.goal;if(r.condition.type==='guest'){n*=5;g*=5}const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);detail.append(make('p',`進捗：${fmt(n)} / ${fmt(g)}${r.condition.type==='collection'?' %':''}`));const bar=document.createElement('progress');bar.max=g||1;bar.value=Math.min(n,g||1);const effect=make('p','');appendSignedText(effect,r.effectText||'なし');detail.append(bar,make('h4','装着効果'),effect);}
  if(secret){detail.append(make('h4','獲得条件'),make('p','？？？'),make('h4','装着効果'),make('p','？？？'));}
  const b=make('button',got?(equipped===r.id?'称号を外す':'称号を装着'):'未獲得','btn');b.disabled=!got;b.onclick=()=>{if(screen!=='status'||!saveSafe()||!state.titles.unlocked.includes(r.id))return;const old=state.titles.equipped;state.titles.equipped=old===r.id?null:r.id;if(!write(AUTO)){state.titles.equipped=old;return}renderStatus();renderTitles();notice(state.titles.equipped?'称号を装着しました':'称号を外しました')};detail.append(b);
 }
@@ -1041,39 +1042,166 @@ function detailEffectText(e){
  else if(e.type!=='extra_turn'&&Number.isFinite(duration)&&duration>0)result+=`・${duration}ターン`;
  return result;
 }
-function compactDetailLines(kind,row){
- if(!row)return [];
- if(kind==='guests')row=guestStats(row);
- const lines=[],stats=[];
- for(const [key,label] of [['hpBonus','HP'],['atkBonus','攻撃'],['defBonus','防御'],['spdBonus','素早さ'],['accuracyBonus','命中率'],...(['equipment','guests'].includes(kind)?[['criticalRateBonus','クリティカル率']]:[])]){
-  const n=Number(row[key]);if(Number.isFinite(n)&&n!==0)stats.push(`${label}${n>0?'+':''}${n}${['accuracyBonus','criticalRateBonus'].includes(key)?'%':''}`);
+// Color explicitly signed amounts; unsigned rates, durations and levels stay neutral.
+function appendSignedText(root,text){
+ const value=String(text??'');
+ const signed=/(?<![0-9０-９.．+\-−＋－])([+\-−＋－][0-9０-９]+(?:[.．][0-9０-９]+)?(?:\s*[%％])?)/g;
+ let i=0;
+ for(const m of value.matchAll(signed)){
+  root.append(value.slice(i,m.index));
+  const span=document.createElement('span');
+  span.className='cq-modifier '+(/[+\uFF0B]/.test(m[0][0])?'cq-effect-positive':'cq-effect-negative');
+  span.textContent=m[0];root.append(span);i=m.index+m[0].length;
  }
- if(stats.length)lines.push(stats.join('、'));
- const bonuses=[];
- for(const [key,label] of [['trapDisarm','罠解除'],['trapResist','罠耐性'],['dropRateBonus','ドロップ率'],['chestRateBonus','宝箱率']]){
-  const n=Number(row[key]);if(Number.isFinite(n)&&n!==0)bonuses.push(`${label}${n>0?'+':''}${n}%`);
- }
- if(bonuses.length)lines.push(bonuses.join('、'));
- const resistances=[];
- for(const [key,value] of Object.entries(row.statusResistances||{})){
-  const n=Number(value);if(Number.isFinite(n)&&n!==0)resistances.push(`${DETAIL_STATUS_NAMES[key]||key}${n>0?'+':''}${n}%`);
- }
- for(let i=0;i<resistances.length;i+=4)lines.push((i===0?'耐性：':'　　　')+resistances.slice(i,i+4).join('、'));
- const skills=[];
- if(kind==='equipment')for(const spec of row.weaponSkills||[]){
-  const lv=ownedLevel('equipment',row.id),skill=item('skills',spec.skillId);
-  const skillLv=weaponSkillLevel(spec,lv);skills.push(skillLv?`${skill?.name||spec.skillId||'スキル'} Lv.${skillLv}`:`🔒 ${skill?.name||spec.skillId||'スキル'}（未解放）`);
- }
- if(kind==='guests')for(const skill of [row.activeSkill,row.manualSkill,row.passiveSkill]){
-  if(skill?.name&&!skills.includes(skill.name))skills.push(skill.name);
- }
- if(skills.length)lines.push('スキル：'+skills.join('、'));
- const effects=(Array.isArray(row.effects)?row.effects:[]).map(detailEffectText).filter(Boolean);
- if(effects.length)lines.push((kind==='guests'?'特性：':'効果：')+effects.join('、'));
- if(kind==='guests'&&guestBondActive(row.id)){const bondEffects=(row.affectionBonus?.effects||[]).map(detailEffectText).filter(Boolean);if(bondEffects.length)lines.push('絆の効果：'+bondEffects.join('、'));}
- if(kind==='skills')lines.push(`成功率：${row.successRate??100}%、冒険中：${row.usesPerAdventure??1}回`);
- return lines;
+ root.append(value.slice(i));
 }
+const CQ_DETAIL_STATS=[['hpBonus','HP'],['atkBonus','攻撃'],['defBonus','防御'],['spdBonus','素早さ'],['accuracyBonus','命中率'],['criticalRateBonus','クリティカル率']];
+const CQ_DETAIL_BONUSES=[['trapDisarm','罠解除'],['trapResist','罠耐性'],['dropRateBonus','ドロップ率'],['chestRateBonus','宝箱率']];
+function appendDetailModifiers(root,entries,prefix=''){
+ if(!entries.length)return;
+ const p=document.createElement('p');p.className='cq-detail-modifiers';p.append(prefix);
+ entries.forEach(([label,n,unit],i)=>{
+  const part=document.createElement('span');part.className='cq-modifier '+(n>0?'cq-effect-positive':'cq-effect-negative');
+  part.textContent=label+(n>0?'+':'')+n+unit+(i<entries.length-1?'、':'');
+  p.append(part);
+ });
+ root.append(p);
+}
+function appendCompactDetails(root,kind,row){
+ if(!row)return;
+ if(kind==='guests')row=guestStats(row);
+ const modifiers=(fields,unit)=>fields.map(([key,label])=>[label,Number(row[key]),unit(key)]).filter(([,n])=>Number.isFinite(n)&&n!==0);
+ appendDetailModifiers(root,modifiers(CQ_DETAIL_STATS.filter(([k])=>k!=='criticalRateBonus'||['equipment','guests'].includes(kind)),k=>['accuracyBonus','criticalRateBonus'].includes(k)?'%':''));
+ appendDetailModifiers(root,modifiers(CQ_DETAIL_BONUSES,()=>'%'));
+ appendDetailModifiers(root,Object.entries(row.statusResistances||{}).map(([key,n])=>[DETAIL_STATUS_NAMES[key]||key,Number(n),'%']).filter(([,n])=>Number.isFinite(n)&&n!==0),'耐性：');
+ appendSpecialSkills(root,kind,row);
+ const addEffects=(label,list)=>{if(!list.length)return;const p=document.createElement('p');p.append(label);list.forEach((e,i)=>{if(i)p.append('、');appendPresentedEffect(p,e)});root.append(p)};
+ addEffects(kind==='guests'?'特性：':'効果：',(Array.isArray(row.effects)?row.effects:[]).filter(detailEffectText));
+ if(kind==='guests'&&guestBondActive(row.id))addEffects('絆の効果：',(row.affectionBonus?.effects||[]).filter(detailEffectText));
+ if(kind==='skills'){
+  const p=document.createElement('p');p.textContent='成功率：'+(row.successRate??100)+'%、冒険中：'+(row.usesPerAdventure??1)+'回';root.append(p);
+ }
+}
+function appendPresentedEffect(root,e){
+ let label=detailEffectText(e);
+ if(!label)return;
+ if(e&&typeof e==='object'&&!e.description&&!e.name&&!e.label){
+  if(['attack_multiplier','revenge_attack'].includes(e.type)&&Number.isFinite(Number(e.amount))){
+   label=(e.type==='revenge_attack'?'残りHPが少ないほど強い攻撃（基礎倍率':'攻撃力×')+Number(e.amount)+(e.type==='revenge_attack'?'）':'');
+   if(Number(e.armorPiercePercent)>0)label+='・防御'+Number(e.armorPiercePercent)+'％貫通';
+   if(e.chance!=null&&Number(e.chance)<100)label+='（発動'+e.chance+'％）';
+  }
+  if(e.type==='extra_attack')label='通常攻撃の'+(e.amount??100)+'％ × '+(e.attackCount||1)+'回'+(e.chance!=null&&Number(e.chance)<100?'（発動'+e.chance+'％）':'');
+  if(e.type==='restore_item_uses')label='選んだアイテムの使用回数 +'+Math.max(0,Math.floor(Number(e.amount)||0))+'回'+(e.chance!=null&&Number(e.chance)<100?'（発動'+e.chance+'％）':'');
+ }
+ const span=document.createElement('span'),amount=Number(e?.amount);
+ const signedType=['stat_up','stat_down','accuracy','damage_multiplier','damage_reduction','guest_auto_rate_up','crit','armor_pierce','armor_pierce_percent'].includes(e?.type);
+ const polarity=e?.type==='stat_down'||e?.type==='hp_cost'?-1:signedType&&Number.isFinite(amount)?Math.sign(amount):0;
+ if(polarity&&amount!==0){
+  span.className=polarity>0?'cq-effect-positive':'cq-effect-negative';
+  if(signedType&&!e.description&&!e.name&&!e.label&&amount>0){
+   const name=DETAIL_EFFECT_NAMES[e.type]||e.type;
+   const valueStart=e.type==='stat_up'||e.type==='stat_down'?label.indexOf('）')+1:name.length;
+   label=label.slice(0,valueStart)+(polarity>0?'+':'−')+label.slice(valueStart);
+  }
+ }
+ if(e?.target==='enemy'&&['stat_up','stat_down','accuracy','heal','regen_heal','cleanse','dispel_buff','dispel_debuff','dispel_all'].includes(e.type))span.append('敵に：');
+ if(polarity)span.append(label);else appendSignedText(span,label);
+ root.append(span);
+}
+function guestSkillAtLevel(base,lv){
+ let skill={...base};
+ for(let n=2;n<=Math.min(3,lv);n++){
+  const override=base.levels?.[n]||{};
+  skill={...skill,...override,effects:Array.isArray(override.effects)?override.effects:skill.effects};
+ }
+ return skill;
+}
+function appendSpecialSkills(root,kind,row){
+ const skills=[];
+ if(kind==='equipment'){
+  const lv=ownedLevel(kind,row.id);
+  for(const spec of row.weaponSkills||[]){
+   const base=(catalog.skills||[]).find(s=>s.id===spec.skillId);
+   if(!base)continue;
+   const current=weaponSkillLevel(spec,lv);
+   const first=[1,2,3].find(n=>weaponSkillLevel(spec,n)>0);
+   const level=current||(first?weaponSkillLevel(spec,first):1),patch=base.levels?.[level]||{};
+   skills.push({data:{...base,...patch,effects:Array.isArray(patch.effects)?patch.effects:base.effects},name:base.name||spec.skillId,level:current||level,locked:!current,unlock:first,passive:base.skillType==='passive'});
+  }
+ }
+ if(kind==='guests'){
+  const lv=ownedLevel(kind,row.id),seen=new Set();
+  for(const [base,passive] of [[row.activeSkill||row.manualSkill,false],[row.passiveSkill,true]]){
+   if(!base||!base.name||seen.has(base.name))continue;
+   seen.add(base.name);
+   const unlock=Number(base.unlockLevel??1),locked=lv<unlock;
+   skills.push({data:guestSkillAtLevel(base,locked?unlock:lv),name:base.name,locked,unlock,passive});
+  }
+ }
+ if(!skills.length)return;
+ const p=document.createElement('p');p.className='picker-special-skill';p.append('スキル：');
+ skills.forEach((skill,i)=>{
+  if(i)p.append('、');
+  const button=document.createElement('button');button.type='button';button.className='cq-skill-detail-trigger';
+  button.textContent=skill.name;
+  button.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showSkillDetail(button,skill)});
+  button.addEventListener('pointerleave',()=>scheduleSkillDetailHide(button));
+  button.addEventListener('focus',()=>showSkillDetail(button,skill));
+  button.addEventListener('blur',()=>scheduleSkillDetailHide(button));
+  button.addEventListener('click',()=>showSkillDetail(button,skill));
+  p.append(button);
+  if(skill.locked)p.append('（未解放）');else if(skill.level)p.append(' Lv.'+skill.level);
+ });
+ root.append(p);
+}
+let skillDetailBox=null,skillDetailAnchor=null,skillDetailTimer=0;
+function hideSkillDetail(){
+ clearTimeout(skillDetailTimer);
+ if(skillDetailAnchor)skillDetailAnchor.removeAttribute('aria-describedby');
+ skillDetailAnchor=null;
+ if(skillDetailBox)skillDetailBox.hidden=true;
+}
+function scheduleSkillDetailHide(anchor){
+ clearTimeout(skillDetailTimer);
+ skillDetailTimer=setTimeout(()=>{if(anchor===skillDetailAnchor&&!skillDetailBox?.matches(':hover'))hideSkillDetail()},170);
+}
+function showSkillDetail(anchor,spec){
+ clearTimeout(skillDetailTimer);
+ if(skillDetailAnchor===anchor&&skillDetailBox&&!skillDetailBox.hidden)return;
+ hideSkillDetail();
+ if(!skillDetailBox){
+  skillDetailBox=document.createElement('div');skillDetailBox.id='cq-skill-detail';skillDetailBox.hidden=true;skillDetailBox.setAttribute('role','tooltip');
+  skillDetailBox.addEventListener('pointerenter',()=>clearTimeout(skillDetailTimer));
+  skillDetailBox.addEventListener('pointerleave',()=>scheduleSkillDetailHide(skillDetailAnchor));
+  document.body.append(skillDetailBox);
+ }
+ const box=skillDetailBox,skill=spec.data;
+ box.replaceChildren();
+ const add=(tag,value,cls='')=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value)appendSignedText(el,value);box.append(el);return el};
+ add('strong',spec.name+(spec.level?' Lv.'+spec.level:''));
+ if(spec.locked)add('p',spec.unlock?'未解放：本体Lv.'+spec.unlock+'で解放':'未解放（解放レベル未設定）','cq-skill-note');
+ const desc=skillLevelDescription(skill);
+ if(desc)add('p',desc);
+ for(const e of skill.effects||[])appendPresentedEffect(add('p',null,'cq-skill-effect'),e);
+ for(const group of skill.randomEffectGroups||[])for(const option of group.options||[]){
+  if(!(Number(option.probability)>0)||!option.effect)continue;
+  const line=add('p','抽選 '+option.probability+'％：','cq-skill-effect');appendPresentedEffect(line,option.effect);
+ }
+ if(!spec.passive)add('p','成功率：'+(skill.successRate??100)+'% ／ 冒険中 '+(skill.usesPerAdventure??1)+'回','cq-skill-note');
+ const rect=anchor.getBoundingClientRect();
+ box.hidden=false;skillDetailAnchor=anchor;anchor.setAttribute('aria-describedby',box.id);
+ const bounds=box.getBoundingClientRect(),offset=8;
+ box.style.left=Math.max(offset,Math.min(rect.left,innerWidth-bounds.width-offset))+'px';
+ box.style.top=Math.max(offset,rect.bottom+offset+bounds.height<=innerHeight?rect.bottom+offset:rect.top-offset-bounds.height)+'px';
+}
+document.addEventListener('pointerdown',e=>{if(skillDetailAnchor&&!skillDetailAnchor.contains(e.target)&&!skillDetailBox.contains(e.target))hideSkillDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideSkillDetail()});
+document.addEventListener('scroll',e=>{if(skillDetailAnchor&&e.target!==skillDetailBox)hideSkillDetail()},true);
+window.addEventListener('resize',hideSkillDetail);
+new MutationObserver(()=>{
+ if(skillDetailAnchor&&(!skillDetailAnchor.isConnected||!skillDetailAnchor.getClientRects().length||getComputedStyle(skillDetailAnchor).visibility==='hidden'))hideSkillDetail();
+}).observe($('stage'),{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
 // Skill description tokens refer to the EFFECT ORDER at the currently equipped skill level.
 // Missing effects remain visible as tokens to make authoring mistakes discoverable.
 function expandSkillDescriptionTokens(description,row){
@@ -1101,10 +1229,6 @@ function skillLevelDescription(row){
  if(!Number.isFinite(before)||!Number.isFinite(after)||before===after)return description;
  // Only replace the healing amount in a recognized HP recovery phrase, not unrelated numbers.
  return description.replace(new RegExp('(HP(?:を|が|\\s*)\\s*)'+before+'(\\s*(?:回復|ポイント回復))'),(_,prefix,suffix)=>prefix+after+suffix);
-}
-function detailLines(kind,row){
- if(!row)return ['装備を外します。'];
- return [kind==='skills'?skillLevelDescription(row):row.description||'',...compactDetailLines(kind,row)].filter(Boolean);
 }
 function pickerSlotDefs(kind){
  if(kind==='skills')return [0,1,2].map(i=>({index:i,label:`スキル${'①②③'[i]}`,key:null}));
@@ -1146,11 +1270,9 @@ function openPicker(kind,index){
   if(row&&kind!=='skills'){const art=document.createElement('div');art.className='picker-art';art.innerHTML=imgHTML(kind,row);detail.append(art)}
   const title=document.createElement('h3');title.textContent=row?row.name+(['equipment','guests','skills'].includes(kind)?'  Lv.'+ownedLevel(kind,id):''):'外す／未設定';detail.append(title);
   const copy=document.createElement('div');copy.className='picker-description';
-  for(const line of detailLines(kind,row)){
-   const p=document.createElement('p');p.textContent=line;
-   if(['equipment','guests'].includes(kind)&&line.startsWith('スキル：'))p.className='picker-special-skill';
-   copy.append(p);
-  }
+  const desc=row?(kind==='skills'?skillLevelDescription(row):row.description||''):'装備を外します。';
+  if(desc){const p=document.createElement('p');appendSignedText(p,desc);copy.append(p)}
+  appendCompactDetails(copy,kind,row);
   detail.append(copy);
  };
  for(const id of choices){const row=item(kind,id);if(id&&!row)continue;
@@ -1748,7 +1870,7 @@ function processGuestAutoEffectsScoped(row,trigger,source,id){
 }
 function orderedPierceEffects(effects){return [...effects.filter(e=>e.pierceScope==='attack'&&['armor_pierce','armor_pierce_percent'].includes(e.type)),...effects.filter(e=>!(e.pierceScope==='attack'&&['armor_pierce','armor_pierce_percent'].includes(e.type)))]}
 function processEffects(row,trigger,source,isEquipment=false){let messages=[];for(const e of orderedPierceEffects(row?.effects||[])){if((e.trigger||'on_use')!==trigger||battle?.preemptiveEffects?.has(e))continue;const previous=battle?.currentEffectSourceId;if(battle)battle.currentEffectSourceId=row?.id||source;try{const result=applyEffect(e,source,trigger==="on_use"?m=>messages.push(m):undefined);if(result){if(isEquipment){messages.push(`${row.name||row.id||'装備'}の効果が発動！`);if(typeof e.voice==='string'&&/^assets\/voices\/[\w./-]+\.mp3$/i.test(e.voice)){try{cqPlayVoice(new Audio(e.voice),Math.max(0,Math.min(100,Number(e.voiceVolume??100)))/100)}catch(err){console.warn('Equipment effect voice failed',err)}}}messages.push(result)}}finally{if(battle)battle.currentEffectSourceId=previous}}return messages}
-function guestManualChoices(){return equippedGuestIds().flatMap(id=>{const guest=item('guests',id);if(!guest)return[];const base=guest.activeSkill||guest.manualSkill;const lv=ownedLevel('guests',id);if(!base||lv<Number(base.unlockLevel??1))return[];let active={...base};for(let n=2;n<=Math.min(3,lv);n++){const override=base.levels?.[n]||base.levels?.[String(n)]||{};active={...active,...override,effects:Array.isArray(override.effects)?override.effects:active.effects}}if(!Array.isArray(active.effects)||!active.effects.some(e=>(e.trigger||'on_use')==='on_use'))return[];return [{...active,guestId:id,id:'guest-'+id,name:active.name||'ゲストスキル',guestName:guest.name||id,usesPerAdventure:active.usesPerAdventure??1,guestManual:true}]})}
+function guestManualChoices(){return equippedGuestIds().flatMap(id=>{const guest=item('guests',id);if(!guest)return[];const base=guest.activeSkill||guest.manualSkill;const lv=ownedLevel('guests',id);if(!base||lv<Number(base.unlockLevel??1))return[];const active=guestSkillAtLevel(base,lv);if(!Array.isArray(active.effects)||!active.effects.some(e=>(e.trigger||'on_use')==='on_use'))return[];return [{...active,guestId:id,id:'guest-'+id,name:active.name||'ゲストスキル',guestName:guest.name||id,usesPerAdventure:active.usesPerAdventure??1,guestManual:true}]})}
 function weaponSkillLevel(spec,weaponLv){
  if(spec?.skillLevels){const value=Number(spec.skillLevels[weaponLv]??spec.skillLevels[String(weaponLv)]??0);return Number.isInteger(value)?Math.max(0,Math.min(3,value)):0;}
  return weaponLv>=Number(spec?.unlockLevel||1)?1:0; // 旧データとの互換性
