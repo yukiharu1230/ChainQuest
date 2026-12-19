@@ -182,8 +182,8 @@
   {
     "id": "P021",
     "name": "妖華",
-    "description": "妖艶な笑みを浮かべる底知れぬ妖怪。何を考えているのかは、本人のみぞ知る。",
-    "cv": "くうねる あそぶ",
+    "description": "妖艶な笑みを浮かべる底知れぬ妖怪。はんなり九尾のお姉さん。",
+    "cv": "ニーニャ",
     "image": "assets/characters/05ayaka01_00.png",
     "unlockMode": "event",
     "eventId": "V109"
