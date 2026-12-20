@@ -658,7 +658,8 @@
         "weight": 30,
         "condition": {
           "maxUses": 2
-        }
+        },
+        "voice": "assets/voices/voice_0143.mp3"
       }
     ],
     "specialEnd": {},

@@ -528,6 +528,12 @@ function saveSafe(){return !recallOriginal&&!!state&&!state.adventure&&!state.ev
 function recordTitleDamage(n){if(!state||(!battle?.inAdventure&&!(TEST_MODE&&battle))||recallOriginal||state.eventProgress?.recall)return;state.achievements??={};state.achievements.maxDamage=Math.max(state.achievements.maxDamage||0,Math.max(0,Number(n)||0));}
 function titleCollectionCounts(){const rows=catalog.titles||[],owned=new Set(state?.titles?.unlocked||[]);return [rows.filter(r=>owned.has(r.id)).length,rows.length];}
 function titleProgress(row,cache={}){
+ if(row.condition.type==='allTitles'){
+  const prereq=Array.isArray(row.condition.requiredIds)?[...new Set(row.condition.requiredIds.filter(id=>id!==row.id))]:[];
+  const acquired=cache.titleIds??=new Set(state.titles?.unlocked||[]);
+  const current=prereq.filter(id=>acquired.has(id)).length;
+  return {current,goal:prereq.length,complete:prereq.length>0&&current===prereq.length};
+ }
  if(row.condition.type==='playerLevel'){
   const current=Number(state.player.level)||0,goal=row.condition.value;
   return {current,goal,complete:current>=goal};
@@ -558,7 +564,7 @@ function titleProgress(row,cache={}){
  return {current:n,goal,complete:goal>0&&n>=goal};
 }
 function queueTitleNotice(id){(state.titles.pending??=[]).push(id);(state.titles.unread??=[]).push(id);}
-function unlockTitles(){if(!state||recallOriginal||!saveSafe())return [];state.titles??={unlocked:[],equipped:null};const added=[],cache={};for(const row of catalog.titles||[]){if(!state.titles.unlocked.includes(row.id)&&titleProgress(row,cache).complete){state.titles.unlocked.push(row.id);queueTitleNotice(row.id);added.push(row.id);}}return added;}
+function unlockTitles(){if(!state||recallOriginal||!saveSafe())return [];state.titles??={unlocked:[],equipped:null};const added=[],cache={};const rows=catalog.titles||[];for(const batch of [rows.filter(r=>r.condition?.type!=='allTitles'),rows.filter(r=>r.condition?.type==='allTitles')]){for(const row of batch){if(!state.titles.unlocked.includes(row.id)&&titleProgress(row,cache).complete){state.titles.unlocked.push(row.id);queueTitleNotice(row.id);added.push(row.id);}}}return added;}
 
 function auto(){if(saveSafe())write(AUTO)}
 // Pending notifications belong to the save, not to a transient screen or battle.
