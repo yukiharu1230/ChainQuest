@@ -558,7 +558,7 @@
       ],
       "hideItemName": true,
       "rewardCoins": 20,
-      "unlockScenario": "C007",
+      "unlockScenario": "C006",
       "order": 38,
       "enabled": true
     },
@@ -572,7 +572,7 @@
       ],
       "hideItemName": true,
       "rewardCoins": 25,
-      "unlockScenario": "C007",
+      "unlockScenario": "C006",
       "order": 39,
       "enabled": true
     }
