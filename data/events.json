@@ -36698,7 +36698,7 @@
           {
             "speaker": "ファブラ",
             "expression": 2,
-            "text": "滅びが迫る数多の世界の針を進め滅亡を早めた、救世主である君を送り込むためにね。",
+            "text": "滅びが迫る数多の世界の針を進め滅亡を早めた\n救世主である君を送り込むためにね。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36717,7 +36717,7 @@
           {
             "speaker": "ファブラ",
             "expression": 1,
-            "text": "危機を待ち、その都度送っていては効率が悪いだろう？　だから、まとめて処理しようとしたんだ。",
+            "text": "危機を待ち、その都度送っていては効率が悪いだろう？\nだから、まとめて処理しようとしたんだ。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36727,7 +36727,7 @@
           {
             "speaker": "ファブラ",
             "expression": 3,
-            "text": "いや、しかし君は別の世界に実在するある人物を模して創り出した仮初の存在にすぎないが、なかなかどうして優秀だったよ。嬉しい誤算だ。",
+            "text": "いや、しかし君は別の世界に実在するある人物を模して創り出した\n仮初の存在にすぎないが、なかなかどうして優秀だったよ。嬉しい誤算だ。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36742,7 +36742,7 @@
           {
             "speaker": "ファブラ",
             "expression": 3,
-            "text": "故に残念だよ。もうお別れなんだ。直近、数百年で崩壊する世界はあらかた延命出来たんでね、大量のリソースを喰う救世主のロールを維持する必要はなくなった。また、気が向いたら創ってあげるよ。",
+            "text": "故に残念だよ。もうお別れなんだ。直近、数百年で崩壊する世界はあらかた延命\n出来たんでね、大量のリソースを喰う救世主のロールを維持する必要はなくなった。\nまた、気が向いたら創ってあげるよ。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36750,6 +36750,23 @@
             "voice": "assets/voices/V149_006.mp3"
           }
         ]
+      },
+      {
+        "type": "WAIT",
+        "seconds": 1
+      },
+      {
+        "type": "PLAY_SE",
+        "path": "assets/audio/se/se_0025.mp3",
+        "volume": 50
+      },
+      {
+        "type": "COLOR_FLASH",
+        "color": "#ffffff",
+        "opacity": 80,
+        "onSeconds": 0.1,
+        "offSeconds": 0.3,
+        "count": 1
       },
       {
         "type": "WAIT",
@@ -36799,7 +36816,7 @@
           {
             "speaker": "ファブラ",
             "expression": 3,
-            "text": "……ハハハ、面白い。私がこの世界における異変と定義したか。なるほど、君の最期に相応しい物語だね。いいだろう、ならばこの先で君を待つとしようか。",
+            "text": "……ハハハ、面白い。私がこの世界における異変と定義したか。\nなるほど、君の最期に相応しい物語だね。\nいいだろう、ならばこの先で君を待つとしようか。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -36954,7 +36971,6 @@
           {
             "speaker": "",
             "text": "",
-            "hidePortrait": true,
             "keepStands": false,
             "choices": [
               {
