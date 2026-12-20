@@ -1011,6 +1011,28 @@ function viewTitle(id){
  }
  renderTitles();
 }
+function titleClue(row,owned,cache){
+ const c=row.condition, fallback=row.conditionText||'';
+ if(owned)return fallback;
+ if(c.type==='guest'){
+  const known=state.inventory?.guests?.includes(c.target)||state.collectionBook?.guests?.includes(c.target)||state.flags?.['obtained:'+c.target];
+  if(!known)return '対象ゲストを仲間にして、好感度を'+Math.min(100,Number(c.value)*5)+'まで上げる（加入後に対象名を表示）';
+ }
+ if(row.id==='T064'&&c.type==='counter'&&c.target==='counter_2')return '月影の森 HARD・エリア9。助けを求められたら、助ける以外の選択肢を選ぶ。';
+ if((c.type==='scenario'&&c.target==='C007')||c.type==='finalWithoutMeteor'){
+  const finalWorld=item('scenarios','C007');
+  cache.finalWorldOpen??=!!finalWorld&&scenarioUnlocked(finalWorld);
+  if(!cache.finalWorldOpen){
+   const opening='既存6世界を全難易度でクリアして、最後の冒険の書を解放する。';
+   return opening+(c.type==='finalWithoutMeteor'?' 解放後、指定のゲストを連れずに全10戦に勝利してクリア。':(Number(c.value)>1?` 解放後、その冒険を${c.value}回クリア。`:' 解放後、その冒険をクリア。'));
+  }
+  if(c.type==='finalWithoutMeteor'){
+   const meteorKnown=state.inventory?.guests?.includes('G015')||state.collectionBook?.guests?.includes('G015')||state.flags?.['obtained:G015'];
+   if(!meteorKnown)return '神の書架で、指定のゲストを両枠とも外して全10戦に勝利しクリア（対象名は加入後に表示。再挑戦可）。';
+  }
+ }
+ return fallback;
+}
 function renderTitles(){
  if(screen!=='status'||!saveSafe())return;
  syncCollectionBook();if(unlockTitles().length)auto();
@@ -1031,8 +1053,18 @@ function renderTitles(){
  if(!visible.length)list.append(make('p','該当する称号はありません。'));list.scrollTop=scroll;
  const detail=$('titles-detail');detail.replaceChildren();const r=viewed||visible.find(r=>r.id===titleSelected);if(!r)return;
  const secret=(r.hidden||['A','S'].includes(r.rank))&&!owned.has(r.id),got=owned.has(r.id);detail.append(make('h3',secret?'？？？':r.name),make('p',`${r.rank}ランク ／ ${r.category}`));
- if(!secret){if(r.description)detail.append(make('p',r.description));detail.append(make('h4','獲得条件'),make('p',r.conditionText||''));const progress=titleProgress(r);let n=progress.current,g=progress.goal;if(r.condition.type==='guest'){n*=5;g*=5}const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);detail.append(make('p',`進捗：${fmt(n)} / ${fmt(g)}${r.condition.type==='collection'?' %':''}`));const bar=document.createElement('progress');bar.max=g||1;bar.value=Math.min(n,g||1);const effect=make('p','');appendSignedText(effect,r.effectText||'なし');detail.append(bar,make('h4','装着効果'),effect);}
- if(secret){detail.append(make('h4','獲得条件'),make('p','？？？'),make('h4','装着効果'),make('p','？？？'));}
+ if(!secret&&r.description)detail.append(make('p',r.description));
+ detail.append(make('h4','獲得条件'),make('p',titleClue(r,got,{})));
+ const progress=titleProgress(r);let n=progress.current,g=progress.goal;
+ if(r.condition.type==='guest'){n*=5;g*=5}
+ if(r.id==='T064'&&r.condition.type==='counter'&&r.condition.target==='counter_2'){n=progress.complete?1:0;g=1}
+ const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);
+ const elapsed=v=>{const minutes=Math.floor(v/60),hours=Math.floor(minutes/60);return(hours?`${hours}時間`:'')+(minutes%60||!hours?`${minutes%60}分`:'');};
+ const label=r.condition.type==='seconds'?`${elapsed(n)} / ${elapsed(g)}`:`${fmt(n)} / ${fmt(g)}${r.condition.type==='collection'?' %':''}`;
+ detail.append(make('p',`進捗：${label}`));
+ const bar=document.createElement('progress');bar.setAttribute('aria-label','称号の達成進捗');bar.max=g||1;bar.value=Math.min(n,g||1);
+ const effect=make('p','');appendSignedText(effect,secret?'？？？':r.effectText||'なし');
+ detail.append(bar,make('h4','装着効果'),effect);
  const b=make('button',got?(equipped===r.id?'称号を外す':'称号を装着'):'未獲得','btn');b.disabled=!got;b.onclick=()=>{if(screen!=='status'||!saveSafe()||!state.titles.unlocked.includes(r.id))return;const old=state.titles.equipped;state.titles.equipped=old===r.id?null:r.id;if(!write(AUTO)){state.titles.equipped=old;return}renderStatus();renderTitles();notice(state.titles.equipped?'称号を装着しました':'称号を外しました')};detail.append(b);
 }
 $('titles-open').onclick=()=>{if(screen!=='status'||!saveSafe())return;titleSelected=$('titles-filter').value==='new'?null:(state.titles?.equipped||null);renderTitles();$('titles-modal').classList.add('open')};
