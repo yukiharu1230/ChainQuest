@@ -468,9 +468,10 @@ function normalize(s){
  if(s.adventure){s.adventure.uses=safeRecord(s.adventure.uses)?s.adventure.uses:{};s.adventure.coins=safeCount(s.adventure.coins);s.adventure.area=safeCount(s.adventure.area);s.adventure.pendingTrapDamage=safeCount(s.adventure.pendingTrapDamage);}
  if(!safeRecord(s.eventProgress))s.eventProgress=null;
  s.achievements=safeRecord(s.achievements)?s.achievements:{};for(const k of ['seconds','battles','wins','losses','coins','medicine','gacha','chests','adventures','maxDamage','hpOneWin'])s.achievements[k]=safeCount(s.achievements[k]);
- const pendingTitles=s.titles?.pending;
+ const pendingTitles=s.titles?.pending, unreadTitles=s.titles?.unread ?? pendingTitles;
  s.titles={unlocked:[...new Set(Array.isArray(s.titles?.unlocked)?s.titles.unlocked.filter(x=>typeof x==='string'):[])],equipped:typeof s.titles?.equipped==='string'?s.titles.equipped:null};if(!s.titles.unlocked.includes(s.titles.equipped))s.titles.equipped=null;
  s.titles.pending=[...new Set(Array.isArray(pendingTitles)?pendingTitles.filter(id=>s.titles.unlocked.includes(id)):[])];
+ s.titles.unread=[...new Set(Array.isArray(unreadTitles)?unreadTitles.filter(id=>s.titles.unlocked.includes(id)):[])];
  s.loadoutPresets=Array.from({length:5},(_,i)=>{const p=s.loadoutPresets?.[i];return safeRecord(p)&&safeRecord(p.equipped)?{name:String(p.name||`セット${i+1}`).slice(0,24),equipped:p.equipped,...(p.titleId===null||typeof p.titleId==='string'?{titleId:p.titleId}:{})}:null});
  s.eventBattlePending=!!s.eventBattlePending;
  return s;
@@ -556,7 +557,8 @@ function titleProgress(row,cache={}){
  else n=Number(a[type]||0);
  return {current:n,goal,complete:goal>0&&n>=goal};
 }
-function unlockTitles(){if(!state||recallOriginal||!saveSafe())return [];state.titles??={unlocked:[],equipped:null};const added=[],cache={};for(const row of catalog.titles||[]){if(!state.titles.unlocked.includes(row.id)&&titleProgress(row,cache).complete){state.titles.unlocked.push(row.id);(state.titles.pending??=[]).push(row.id);added.push(row.id);}}return added;}
+function queueTitleNotice(id){(state.titles.pending??=[]).push(id);(state.titles.unread??=[]).push(id);}
+function unlockTitles(){if(!state||recallOriginal||!saveSafe())return [];state.titles??={unlocked:[],equipped:null};const added=[],cache={};for(const row of catalog.titles||[]){if(!state.titles.unlocked.includes(row.id)&&titleProgress(row,cache).complete){state.titles.unlocked.push(row.id);queueTitleNotice(row.id);added.push(row.id);}}return added;}
 
 function auto(){if(saveSafe())write(AUTO)}
 // Pending notifications belong to the save, not to a transient screen or battle.
@@ -993,6 +995,22 @@ function openPresets(){if(screen!=='status'||!saveSafe())return;state.loadoutPre
  pane.append(grid,titleRow,detail);const actions=make('div','preset-actions');actions.append(button(preview?'保存済みを表示':'現在の装備を確認',()=>{presetPreview=!preview;openPresets()},!p),button(p?'上書き登録':'登録',()=>{if(!saveSafe())return;const fn=()=>{if(!saveSafe())return;state.loadoutPresets[presetSelected]={name:name.value.trim()||`セット${presetSelected+1}`,equipped:cleanPreset(state.equipped),titleId:activeTitle()?.id??null};presetPreview=false;auto();openPresets();notice('セットを保存しました')};if(p)modal('現在の装備で上書きしますか？',fn);else fn()}),button('適用',()=>{if(!p||!saveSafe())return;if(!applyPreset(p))return;update();$('preset-modal').classList.remove('open');notice('セットを適用しました')},!p),button('削除',()=>modal('セットを削除しますか？',()=>{if(!saveSafe())return;state.loadoutPresets[presetSelected]=null;presetPreview=false;auto();openPresets()}),!p));pane.append(actions);root.append(pane);$('preset-modal').classList.add('open')}
 
 let titleSelected=null;
+function renderTitleUnreadCount(){
+ const badge=$('titles-new-count'),button=$('titles-open');
+ const unread=new Set(state?.titles?.unread||[]);
+ const n=(catalog.titles||[]).filter(r=>unread.has(r.id)).length;
+ badge.textContent=n?String(n):'';badge.hidden=!n;
+ button.setAttribute('aria-label',n?`称号（新着 ${n}件）`:'称号');
+}
+function viewTitle(id){
+ titleSelected=id;
+ const old=state.titles.unread||[];
+ if(old.includes(id)){
+  state.titles.unread=old.filter(x=>x!==id);
+  if(!write(AUTO))state.titles.unread=old;
+ }
+ renderTitles();
+}
 function renderTitles(){
  if(screen!=='status'||!saveSafe())return;
  syncCollectionBook();if(unlockTitles().length)auto();
@@ -1001,23 +1019,28 @@ function renderTitles(){
  const make=(tag,t,cls='')=>{const e=document.createElement(tag);e.textContent=t;e.className=cls;return e};
  cat.replaceChildren(...categories.map(v=>{const o=make('option',v);o.value=v;return o}));cat.value=categories.includes(prev)?prev:'すべて';
  $('titles-current').textContent=`装着中：${rows.find(r=>r.id===equipped)?.name||'なし'}　　獲得 ${rows.filter(r=>owned.has(r.id)).length} / ${rows.length}`;
- const visible=rows.filter(r=>(cat.value==='すべて'||r.category===cat.value)&&(filter.value==='all'||owned.has(r.id)===(filter.value==='owned')));
- if(!visible.some(r=>r.id===titleSelected))titleSelected=visible[0]?.id||null;
+ const unread=new Set(state.titles?.unread||[]);
+ renderTitleUnreadCount();
+ const inCategory=r=>cat.value==='すべて'||r.category===cat.value;
+ const visible=rows.filter(r=>inCategory(r)&&(filter.value==='all'||(filter.value==='new'?unread.has(r.id):owned.has(r.id)===(filter.value==='owned'))));
+ // Keep the detail open while reading a row removes it from the New filter.
+ const viewed=filter.value==='new'?rows.find(r=>r.id===titleSelected&&owned.has(r.id)&&inCategory(r)):null;
+ if(!viewed&&!visible.some(r=>r.id===titleSelected))titleSelected=visible[0]?.id||null;
  const list=$('titles-list'),scroll=list.scrollTop;list.replaceChildren();
- for(const r of visible){const secret=(r.hidden||['A','S'].includes(r.rank))&&!owned.has(r.id),b=make('button',`${r.rank}　${secret?'？？？':r.name}${r.id===equipped?'　◆ 装着中':owned.has(r.id)?'　✓':''}`,'title-row');b.dataset.rank=r.rank;b.classList.toggle('selected',r.id===titleSelected);b.classList.toggle('locked',!owned.has(r.id));b.onclick=()=>{titleSelected=r.id;renderTitles()};list.append(b)}
+ for(const r of visible){const secret=(r.hidden||['A','S'].includes(r.rank))&&!owned.has(r.id),b=make('button',`${r.rank}　${secret?'？？？':r.name}${r.id===equipped?'　◆ 装着中':owned.has(r.id)?'　✓':''}`,'title-row');b.dataset.rank=r.rank;b.classList.toggle('selected',r.id===titleSelected);b.classList.toggle('locked',!owned.has(r.id));if(unread.has(r.id)){b.append(make('span','NEW','title-new-badge'));}b.onclick=()=>viewTitle(r.id);list.append(b)}
  if(!visible.length)list.append(make('p','該当する称号はありません。'));list.scrollTop=scroll;
- const detail=$('titles-detail');detail.replaceChildren();const r=visible.find(r=>r.id===titleSelected);if(!r)return;
+ const detail=$('titles-detail');detail.replaceChildren();const r=viewed||visible.find(r=>r.id===titleSelected);if(!r)return;
  const secret=(r.hidden||['A','S'].includes(r.rank))&&!owned.has(r.id),got=owned.has(r.id);detail.append(make('h3',secret?'？？？':r.name),make('p',`${r.rank}ランク ／ ${r.category}`));
  if(!secret){if(r.description)detail.append(make('p',r.description));detail.append(make('h4','獲得条件'),make('p',r.conditionText||''));const progress=titleProgress(r);let n=progress.current,g=progress.goal;if(r.condition.type==='guest'){n*=5;g*=5}const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);detail.append(make('p',`進捗：${fmt(n)} / ${fmt(g)}${r.condition.type==='collection'?' %':''}`));const bar=document.createElement('progress');bar.max=g||1;bar.value=Math.min(n,g||1);const effect=make('p','');appendSignedText(effect,r.effectText||'なし');detail.append(bar,make('h4','装着効果'),effect);}
  if(secret){detail.append(make('h4','獲得条件'),make('p','？？？'),make('h4','装着効果'),make('p','？？？'));}
  const b=make('button',got?(equipped===r.id?'称号を外す':'称号を装着'):'未獲得','btn');b.disabled=!got;b.onclick=()=>{if(screen!=='status'||!saveSafe()||!state.titles.unlocked.includes(r.id))return;const old=state.titles.equipped;state.titles.equipped=old===r.id?null:r.id;if(!write(AUTO)){state.titles.equipped=old;return}renderStatus();renderTitles();notice(state.titles.equipped?'称号を装着しました':'称号を外しました')};detail.append(b);
 }
-$('titles-open').onclick=()=>{if(screen!=='status'||!saveSafe())return;titleSelected=state.titles?.equipped||null;renderTitles();$('titles-modal').classList.add('open')};
+$('titles-open').onclick=()=>{if(screen!=='status'||!saveSafe())return;titleSelected=$('titles-filter').value==='new'?null:(state.titles?.equipped||null);renderTitles();$('titles-modal').classList.add('open')};
 $('titles-close').onclick=()=>$('titles-modal').classList.remove('open');
 $('titles-category').onchange=$('titles-filter').onchange=()=>{titleSelected=null;renderTitles()};
 $('preset-open').onclick=()=>{presetPreview=false;openPresets()};$('preset-close').onclick=()=>$('preset-modal').classList.remove('open');
 
-function renderStatus(){if(!state)return;const p=state.player;$('status-level').innerHTML=`<span>Lv.${p.level}</span><span class="status-coin-balance">${coinIconHTML(String(p.coins).padStart(3,'0'))}</span>`;const title=activeTitle();if(title){const badge=document.createElement("button");badge.type="button";badge.className="status-title-badge";badge.dataset.rank=title.rank;badge.textContent=title.name;badge.title=title.name;badge.setAttribute("aria-label",`装着称号：${title.name}。称号変更を開く`);badge.onclick=()=>{$("titles-category").value="すべて";$("titles-filter").value="all";$("titles-open").click()};$("status-level").insertBefore(badge,$("status-level").lastElementChild)}const stats=$('stats');stats.replaceChildren();for(const [k,label] of [['hp','最大HP'],['atk','攻撃'],['def','防御'],['spd','素早さ']]){const cost=upgradeCost(k),row=document.createElement('div');row.className='stat-row';const val=k==='hp'?`${effective('maxHp')} / ${effective('maxHp')}`:`${effective(k)}${bonus(k)?`（装備補正 ${bonus(k)>0?'+':''}${bonus(k)}）`:''}`;row.innerHTML=`<span>${label}</span><strong>${val}</strong><span class="cost">${coinIconHTML(cost)}</span>`;const b=document.createElement('button');b.className='small-btn';b.textContent='＋';b.disabled=p.coins<cost;b.classList.toggle('unaffordable',p.coins<cost);b.onclick=()=>{if(p.coins<cost)return;spendHomeCoins(cost);p.level++;if(k==='hp'){p.maxHp+=3;p.hp+=3;state.upgrades.hp++}else{p[k]++ ;state.upgrades[k]++}auto();update()};row.append(b);stats.append(row)}
+function renderStatus(){if(!state)return;renderTitleUnreadCount();const p=state.player;$('status-level').innerHTML=`<span>Lv.${p.level}</span><span class="status-coin-balance">${coinIconHTML(String(p.coins).padStart(3,'0'))}</span>`;const title=activeTitle();if(title){const badge=document.createElement("button");badge.type="button";badge.className="status-title-badge";badge.dataset.rank=title.rank;badge.textContent=title.name;badge.title=title.name;badge.setAttribute("aria-label",`装着称号：${title.name}。称号変更を開く`);badge.onclick=()=>{$("titles-category").value="すべて";$("titles-filter").value="all";$("titles-open").click()};$("status-level").insertBefore(badge,$("status-level").lastElementChild)}const stats=$('stats');stats.replaceChildren();for(const [k,label] of [['hp','最大HP'],['atk','攻撃'],['def','防御'],['spd','素早さ']]){const cost=upgradeCost(k),row=document.createElement('div');row.className='stat-row';const val=k==='hp'?`${effective('maxHp')} / ${effective('maxHp')}`:`${effective(k)}${bonus(k)?`（装備補正 ${bonus(k)>0?'+':''}${bonus(k)}）`:''}`;row.innerHTML=`<span>${label}</span><strong>${val}</strong><span class="cost">${coinIconHTML(cost)}</span>`;const b=document.createElement('button');b.className='small-btn';b.textContent='＋';b.disabled=p.coins<cost;b.classList.toggle('unaffordable',p.coins<cost);b.onclick=()=>{if(p.coins<cost)return;spendHomeCoins(cost);p.level++;if(k==='hp'){p.maxHp+=3;p.hp+=3;state.upgrades.hp++}else{p[k]++ ;state.upgrades[k]++}auto();update()};row.append(b);stats.append(row)}
 const slots=$('slots');slots.replaceChildren();for(const [kind,label,index] of [['equipment','装備①',-1],['equipment','装備②',-2],['items','アイテム①',-1],['items','アイテム②',-2],['guests','ゲスト①',-1],['guests','ゲスト②',-2],['skills','スキル①',0],['skills','スキル②',1],['skills','スキル③',2]]){const key=kind==='items'?'item':kind==='guests'?'guest':kind;const second=index===-2,unlocked=!second||state.slotUnlocks[key],id=index>=0?state.equipped.skills[index]:(unlocked?state.equipped[key+(second?'2':'')]:null),record=item(kind,id);const b=document.createElement('button');b.className='slot';b.innerHTML=second&&!unlocked?`<span>${label}</span>${commonAssets.images?.slotLocked?`<img class="locked-slot-art" alt="" src="${escape(commonAssets.images.slotLocked)}">`:''}<strong>解放 ${slotCost(key)}コイン</strong>`:index<0?(record?`<div class="slot-image">${imgHTML(kind,record)}</div>`:`<span>${label}</span><strong>未設定</strong>`):`<span>${label}</span><strong>${escape(record?.name||'未設定')}${record&&kind==='skills'?'  Lv.'+ownedLevel(kind,id):''}</strong>`;b.onclick=()=>{if(second&&!unlocked){const cost=slotCost(key);if(state.player.coins<cost){notice('コインが不足しています');return}modal(`${label}を${cost}コインで解放しますか？`,()=>{if(state.player.coins<cost)return;spendHomeCoins(cost);state.slotUnlocks[key]=true;auto();update()});return}openPicker(kind,index)};slots.append(b)}}
 // Player-facing labels. Internal IDs remain unchanged in the catalog and editor.
 const DETAIL_EFFECT_NAMES={heal:'HP回復',regen_heal:'継続HP回復',damage:'ダメージ',attack_multiplier:'攻撃力倍率ダメージ',stat_up:'能力値上昇',stat_down:'能力値低下',damage_multiplier:'与ダメージ増加率',damage_reduction:'被ダメージ軽減率',guest_auto_rate_up:'ゲスト自動スキル発動率アップ',crit:'クリティカル',extra_attack:'追加攻撃',extra_turn:'追加行動',accuracy:'命中率補正',poison:'毒',paralysis:'麻痺',burn:'火傷',blind:'暗闇',silence:'沈黙',curse:'呪い',sleep:'眠り',confusion:'混乱',cleanse:'状態異常解除',dispel_buff:'強化効果解除',dispel_debuff:'弱体効果解除',dispel_all:'能力変化解除',armor_pierce:'防御貫通',armor_pierce_percent:'防御貫通（％）',lifesteal:'吸収',action_immunity:'攻撃・スキル無効化',bonus_coins:'勝利時追加コイン',restore_item_uses:'アイテム使用回数回復',reflect_damage:'ダメージ反射',hp_cost:'HP消費（最大HP％）',revenge_attack:'残HP依存攻撃',restore_skill_uses:'スキル回数回復',last_stand:'HP1で耐える（冒険中1回）',dropRateBonus:'ドロップ率補正',chestRateBonus:'宝箱発見率補正',trapDisarm:'罠解除率補正',steal_coins:'コイン強奪',steal_item:'敵のドロップアイテムを盗む',
@@ -3159,7 +3182,7 @@ if(TEST_MODE){
   $('test-banner').hidden=false;
   $('test-coins').onclick=()=>{if(!state)return;state.player.coins+=20;auto();update();$('test-feedback').textContent='テスト用に20コインを付与しました。';};
   $('test-guest').onclick=()=>{if(!state)return;const candidates=catalog.guests.filter(g=>!state.inventory.guests.includes(g.id));if(!candidates.length){$('test-feedback').textContent='未所持のゲストがありません。Editorでゲストを登録してください。';return;}const g=candidates[0];state.inventory.guests.push(g.id);state.equipped.guest=g.id;auto();update();$('test-feedback').textContent=`${g.name||g.id} を取得し、装備しました。`;};
-  $('test-titles').onclick=()=>{if(!saveSafe())return;state.titles??={unlocked:[],equipped:null};for(const row of catalog.titles||[]){if(!state.titles.unlocked.includes(row.id)){state.titles.unlocked.push(row.id);(state.titles.pending??=[]).push(row.id);}}auto();go('home');};
+  $('test-titles').onclick=()=>{if(!saveSafe())return;state.titles??={unlocked:[],equipped:null};for(const row of catalog.titles||[]){if(!state.titles.unlocked.includes(row.id)){state.titles.unlocked.push(row.id);queueTitleNotice(row.id);}}auto();go('home');};
   $('test-novel').onclick=()=>novelPlay([{speaker:'前田ノカ',expression:0,text:'ここから冒険が始まるんだね。'},{speaker:'前田ノカ',expression:3,text:'えっ、何か聞こえた……？'},{speaker:'案内人',expression:1,text:'前田ノカ、準備はいい？'}],{returnTo:'adventure'});
     const testParams=new URLSearchParams(location.search);
     const encodedConfig=testParams.get('battleConfig');

@@ -1030,3 +1030,9 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 #cq-skill-detail p{margin:4px 0;white-space:pre-line}
 #cq-skill-detail .cq-skill-effect{padding-left:.7em;border-left:2px solid #cccccc50}
 #cq-skill-detail .cq-skill-note{color:#c4cfe2}
+
+/* New title receipts stay visible until the corresponding detail is opened. */
+.title-new-count,.title-new-badge{display:inline-block;margin-inline-start:.55em;padding:.12em .48em;border-radius:999px;background:#ffda82;color:#2c1a12;font-weight:800;line-height:1.2;vertical-align:middle;text-shadow:none}
+.title-new-count{min-width:1.45em;font-size:.7em;text-align:center}
+.title-new-count[hidden]{display:none}
+.title-new-badge{font-size:.66em;letter-spacing:.03em}

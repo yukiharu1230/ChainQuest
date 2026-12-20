@@ -1541,5 +1541,197 @@
         "amount": 4
       }
     ]
+  },
+  {
+    "id": "T074",
+    "name": "獲物は山分け",
+    "rank": "A",
+    "category": "ゲスト・好感度系",
+    "conditionText": "根占幸治の好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G002"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 15,
+        "target": "G002"
+      }
+    ]
+  },
+  {
+    "id": "T075",
+    "name": "ぬくもりの子守唄",
+    "rank": "A",
+    "category": "ゲスト・好感度系",
+    "conditionText": "ユウママの好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G005"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 15,
+        "target": "G005"
+      }
+    ]
+  },
+  {
+    "id": "T076",
+    "name": "毒団子、もう一本",
+    "rank": "A",
+    "category": "ゲスト・好感度系",
+    "conditionText": "星飴あゆき（団子）の好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G007"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 15,
+        "target": "G007"
+      }
+    ]
+  },
+  {
+    "id": "T077",
+    "name": "黒飴の共犯者",
+    "rank": "A",
+    "category": "ゲスト・好感度系",
+    "conditionText": "星飴あゆき（黒）の好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G008"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 15,
+        "target": "G008"
+      }
+    ]
+  },
+  {
+    "id": "T078",
+    "name": "白飴の救済者",
+    "rank": "A",
+    "category": "ゲスト・好感度系",
+    "conditionText": "星飴あゆき（白）の好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G009"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 15,
+        "target": "G009"
+      }
+    ]
+  },
+  {
+    "id": "T079",
+    "name": "ウチらマジ無敵じゃん？",
+    "rank": "A",
+    "category": "ゲスト・好感度系",
+    "conditionText": "紫雲しあ（ギャゥ）の好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G011"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 15,
+        "target": "G011"
+      }
+    ]
+  },
+  {
+    "id": "T080",
+    "name": "桜色のアンコール",
+    "rank": "A",
+    "category": "ゲスト・好感度系",
+    "conditionText": "雛森さくら（CS）の好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G013"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 15,
+        "target": "G013"
+      }
+    ]
+  },
+  {
+    "id": "T081",
+    "name": "流星が帰る場所",
+    "rank": "A",
+    "category": "ゲスト・好感度系",
+    "conditionText": "流星リュシーの好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G015"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 15,
+        "target": "G015"
+      }
+    ]
+  },
+  {
+    "id": "T082",
+    "name": "万界の仲間たち",
+    "rank": "S",
+    "category": "ゲスト・好感度系",
+    "conditionText": "全ゲストを仲間にする",
+    "effectText": "最大HP+10、ゲスト全員の自動スキル発動率+5pt",
+    "condition": {
+      "type": "all",
+      "value": 1,
+      "target": "guests"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "maxHp",
+        "amount": 10
+      },
+      {
+        "type": "guest",
+        "amount": 5
+      }
+    ]
   }
 ]
