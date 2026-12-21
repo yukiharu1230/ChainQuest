@@ -745,8 +745,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 40,
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
     "drops": [
       {
         "kind": "coins",
@@ -820,8 +820,8 @@
     "accuracy": 100,
     "accuracyBonus": 0,
     "battleBackground": "",
-    "bgm": "",
-    "bgmVolume": 40,
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
     "drops": [
       {
         "kind": "coins",
