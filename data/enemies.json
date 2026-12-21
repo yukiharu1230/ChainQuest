@@ -7886,5 +7886,70 @@
     "killCounterAmount": 1,
     "image": "assets/enemies/E125.png",
     "coinDropChance": 100
+  },
+  {
+    "id": "E126",
+    "name": "暴食の蟲女王グラトニークイーン",
+    "description": "神の書架・森の章（マゴポクル生存ルート）。",
+    "hp": 320,
+    "atk": 38,
+    "def": 20,
+    "spd": 23,
+    "coinReward": 4,
+    "medicineDropChance": 50,
+    "sample": true,
+    "estimatedNokaLevel": 6,
+    "accuracy": 100,
+    "accuracyBonus": 0,
+    "battleBackground": "",
+    "bgm": "assets/audio/bgm/bgm_enemies_E012.mp3",
+    "bgmVolume": 25,
+    "drops": [],
+    "imageOffsetY": 0,
+    "imageScale": 140,
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0
+    },
+    "actionPatterns": [
+      {
+        "type": "skill",
+        "skillId": "K214",
+        "schedule": "periodic",
+        "turn": 5,
+        "interval": 5,
+        "prepareTurns": 1,
+        "warning": "暴食の蟲女王グラトニークイーンが力をためている……！"
+      }
+    ],
+    "actions": [
+      {
+        "type": "attack",
+        "weight": 75
+      },
+      {
+        "type": "skill",
+        "skillId": "K213",
+        "weight": 40
+      },
+      {
+        "type": "skill",
+        "skillId": "K213",
+        "weight": 35,
+        "condition": {
+          "hpMax": 35
+        }
+      }
+    ],
+    "specialEnd": {},
+    "image": "assets/enemies/E014.png",
+    "killCounterId": "",
+    "killCounterAmount": 1,
+    "coinDropChance": 100
   }
 ]

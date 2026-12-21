@@ -540,7 +540,7 @@ function titleProgress(row,cache={}){
  }
  if(row.condition.type==='finalWithoutMeteor'){
   const complete=!!state.flags?.['C007:withoutMeteor:clear'];
-  const current=complete?10:FINAL_LEGACY_BOSSES.filter(id=>state.flags?.['C007:withoutMeteor:'+id]).length;
+  const current=complete?10:FINAL_LEGACY_BOSSES.filter(id=>finalBookCleared('withoutMeteor',id)).length;
   return {current,goal:10,complete};
  }
  const {type,value,target}=row.condition;const a=state.achievements||{}, f=state.flags||{};
@@ -1526,7 +1526,7 @@ function finishAdventure(clear){const run=state.adventure;if(!run)return;
   // Only prior verified victories may substitute for a skipped book.
   if(run.scenarioId==='C007'&&!recallOriginal&&!state.eventProgress?.recall&&!equippedGuestIds().includes('G015')
     &&run.withoutMeteorFirst&&run.withoutMeteorSecond
-    &&FINAL_LEGACY_BOSSES.every(id=>state.flags?.['C007:withoutMeteor:'+id])){
+    &&FINAL_LEGACY_BOSSES.every(id=>finalBookCleared('withoutMeteor',id))){
    state.flags['C007:withoutMeteor:clear']=true;
   }
   const conditionWorldsBefore=new Set(catalog.scenarios.filter(c=>c.unlock?.type==='all_clear'&&scenarioUnlocked(c)).map(c=>c.id));
@@ -1751,9 +1751,21 @@ function showBattleContinue(b){
 }
 function battleDamage(atk,def){return def>=atk*3?0:Math.max(1,Math.floor(atk-def))}
 const FINAL_LEGACY_BOSSES=['E122','E116','E117','E118','E119','E120','E121','E123'];
-function finalBossDefeated(id){return !!state.flags?.['C007:defeated:'+id];}
+// The forest variants occupy one book chapter. Keep pre-update E116 records valid.
+const FINAL_FOREST_EMPRESS='E116',FINAL_FOREST_QUEEN='E126';
+const finalBookSlot=id=>id===FINAL_FOREST_QUEEN?FINAL_FOREST_EMPRESS:id;
+function finalBookCleared(kind,id){
+ const slot=finalBookSlot(id),has=enemyId=>!!state.flags?.[`C007:${kind}:${enemyId}`];
+ return has(slot)||(slot===FINAL_FOREST_EMPRESS&&has(FINAL_FOREST_QUEEN));
+}
+function finalForestEncounter(e,run){
+ if(run?.scenarioId!=='C007'||e.id!==FINAL_FOREST_EMPRESS||counterValue('counter_2','save')===100)return e;
+ return item('enemies',FINAL_FOREST_QUEEN)||e;
+}
+function finalBossDefeated(id){return finalBookCleared('defeated',id);}
 function startBattle(e,inAdventure=false,confirmed=false){if(!state)return;
- if(inAdventure&&state.adventure?.scenarioId==='C007'&&FINAL_LEGACY_BOSSES.includes(e.id)&&finalBossDefeated(e.id)&&!confirmed){
+ if(inAdventure)e=finalForestEncounter(e,state.adventure);
+ if(inAdventure&&state.adventure?.scenarioId==='C007'&&FINAL_LEGACY_BOSSES.includes(finalBookSlot(e.id))&&finalBossDefeated(e.id)&&!confirmed){
   const run=state.adventure, progress=state.eventProgress;
   if($('modal').classList.contains('open'))return;
   const yes=$('confirm'),no=$('cancel'),oldYes=yes.textContent,oldNo=no.textContent;
@@ -2277,7 +2289,7 @@ function endBattle(win){
   if(win&&battle.enemyHP<=0&&run.scenarioId==='C007'&&!recallOriginal&&!state.eventProgress?.recall){state.flags??={};state.flags['C007:defeated:'+battle.enemy.id]=true;
   if(!equippedGuestIds().includes('G015')){
    const id=battle.enemy.id;
-   if(FINAL_LEGACY_BOSSES.includes(id))state.flags['C007:withoutMeteor:'+id]=true;
+   if(FINAL_LEGACY_BOSSES.includes(finalBookSlot(id)))state.flags['C007:withoutMeteor:'+id]=true;
    if(id==='E124')run.withoutMeteorFirst=true;
    if(id==='E125')run.withoutMeteorSecond=true;
   }

@@ -13,5 +13,18 @@
       ],
       "skills": []
     }
+  },
+  {
+    "id": "bonus_1",
+    "keyword": "たすけてぇぇっ",
+    "enabled": true,
+    "rewards": {
+      "coins": 150,
+      "medicine": 0,
+      "items": [],
+      "equipment": [],
+      "guests": [],
+      "skills": []
+    }
   }
 ]

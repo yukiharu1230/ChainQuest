@@ -1523,7 +1523,7 @@
     "name": "流星に願わず",
     "rank": "S",
     "category": "冒険・シナリオ系",
-    "conditionText": "流星リュシーを両枠とも外して神の書架の全10戦に勝利しクリア（更新後の撃破を記録、再挑戦可）",
+    "conditionText": "流星リュシーを両枠とも外して神の書架の全10戦に勝利しクリア（森はどちらの分岐でも可。再挑戦可）",
     "effectText": "攻撃+6、素早さ+4",
     "condition": {
       "type": "finalWithoutMeteor",

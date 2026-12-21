@@ -4416,7 +4416,7 @@
       },
       {
         "type": "JUMP_EVENT",
-        "next": 5
+        "next": 6
       },
       {
         "type": "NOVEL",

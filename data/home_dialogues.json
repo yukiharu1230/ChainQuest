@@ -1,6 +1,22 @@
 {
   "dialogues": [
     {
+      "id": "H010",
+      "text": "もう、どうしても勝てない時はショップで助けを求めよう！",
+      "voice": null,
+      "type": "normal",
+      "weight": 10,
+      "targetId": ""
+    },
+    {
+      "id": "H009",
+      "text": "キーワードはお別れの挨拶💤",
+      "voice": null,
+      "type": "normal",
+      "weight": 10,
+      "targetId": ""
+    },
+    {
       "id": "H008",
       "text": "速さが二倍以上、差があると二回行動するよ！",
       "voice": null,
