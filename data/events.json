@@ -31619,7 +31619,7 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -31657,7 +31657,7 @@
               {
                 "image": "assets/characters/06rioneru_00.png",
                 "position": "center",
-                "expression": 0,
+                "expression": 1,
                 "scale": 70,
                 "offsetX": 0
               }
@@ -31769,7 +31769,7 @@
           {
             "speaker": "リオネル",
             "expression": 0,
-            "text": "……ふっ、見知らぬ誰かのことまで心配できるなんてさ。本当に君らしいね。\n……けれど、僕にその正しさを説いても無駄だ。もう、引き返せないところまで来てしまったからね。",
+            "text": "……ふっ、見知らぬ誰かのことまで心配できるなんてさ。本当に君らしいね。\n……けれど、僕にその正しさを説いても無駄だ。\nもう、引き返せないところまで来てしまったからね。",
             "keepStands": true,
             "voice": "assets/voices/V127_020.mp3",
             "speakerPositions": [
