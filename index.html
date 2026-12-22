@@ -4,7 +4,7 @@
  try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!/^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/.test(data.version))throw Error('Invalid version');version=data.version}catch(e){console.warn('Version load failed',e)}
  window.CQ_RELEASE_VERSION=version;
  document.getElementById('cq-version').textContent=version?'Ver.'+version:'Ver.不明';
- const token=encodeURIComponent(version?version+'-forest-book-branch-gambic-common-theo-skills-home-dialogue-cycle-title-filter':Date.now());
+ const token=encodeURIComponent(version?version+'-forest-book-branch-gambic-common-theo-skills-home-dialogue-cycle-title-filter-theo3':Date.now());
  document.getElementById('cq-main-css').href='css/common.css?v='+token;
  const script=document.createElement('script');script.src='js/core/game.js?v='+token;document.body.append(script);
 })();

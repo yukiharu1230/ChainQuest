@@ -6,7 +6,7 @@
     "supportMessage": "{guest}がとっておきの悪戯を仕掛けた！ {effects}",
     "activeSkill": {
       "name": "ゴーストハウス",
-      "description": "幻のお化け屋敷に敵を閉じ込め、恐怖で身動きを封じる。",
+      "description": "素敵なおともだちとずっとここで一緒だよ。",
       "usesPerAdventure": 1,
       "successRate": 100,
       "unlockLevel": 1,
@@ -78,7 +78,7 @@
           ]
         }
       },
-      "successMessage": "{guest}が敵をお化け屋敷へご招待！ {effects}",
+      "successMessage": "{guest}がお化け屋敷へご招待！ {effects}",
       "failureMessage": "{skill}は失敗した！"
     },
     "trapDisarm": 0,
@@ -191,17 +191,29 @@
       }
     },
     "affectionVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0148.mp3",
+        "assets/voices/voice_0149.mp3",
+        "assets/voices/voice_0151.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
     "autoSkillVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0152.mp3",
+        "assets/voices/voice_0153.mp3",
+        "assets/voices/voice_0154.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },
     "manualSkillVoice": {
-      "paths": [],
+      "paths": [
+        "assets/voices/voice_0155.mp3",
+        "assets/voices/voice_0156.mp3",
+        "assets/voices/voice_0157.mp3"
+      ],
       "chance": 100,
       "volume": 100
     },

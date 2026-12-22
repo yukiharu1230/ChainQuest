@@ -1575,7 +1575,7 @@ function showFinalPage(done){
  }
 }
 
-const THEO_RECRUITMENT={mediId:'G001',guestId:'G016',required:5,counter:'theo.mediClears'};
+const THEO_RECRUITMENT={mediId:'G001',guestId:'G016',required:3,counter:'theo.mediClears'};
 function recordTheoRecruitment(run,presentation){
  const {guestId,required,counter}=THEO_RECRUITMENT;
  if(run.mediAccompanied!==true||recallOriginal||state.eventProgress?.recall||
