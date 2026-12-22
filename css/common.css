@@ -551,16 +551,36 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 #shop .keyword-reward{left:763px;top:50px;}
 
 
-/* Stage 112: high-and-low game table and multiline reward message */
 #reward-name{white-space:pre-line}
-.highlow-overlay{position:fixed;inset:0;z-index:9999;background:rgba(10,8,22,.88);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
-.highlow-panel{width:min(690px,100%);max-height:95vh;overflow:auto;background:#221b36;color:#fff;border:2px solid #bd95e5;border-radius:18px;padding:24px;box-sizing:border-box;text-align:center;box-shadow:0 18px 55px #0009}
-.highlow-panel h2{margin:0 0 10px;font-size:32px}.highlow-table{display:flex;justify-content:center;gap:22px;margin:20px 0}.highlow-card{width:min(31vw,150px);aspect-ratio:2/3;border-radius:12px;border:3px solid #d9b9ff;background:#fff;color:#252033;font-size:70px;font-weight:bold;display:flex;align-items:center;justify-content:center;overflow:hidden}.highlow-card img{width:100%;height:100%;object-fit:contain}.highlow-message{min-height:2.5em;font-size:19px}.highlow-controls{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.highlow-controls button{min-height:44px;padding:10px 16px;cursor:pointer}.highlow-controls button:disabled{opacity:.45;cursor:default}.highlow-controls input{width:100px;font-size:18px;padding:8px}
-
-/* Stage 113: square card artwork, no white frames, precisely 20px between cards. */
-.highlow-table{gap:20px;align-items:center}
-.highlow-card{width:200px;height:200px;max-width:calc((100% - 20px)/2);aspect-ratio:1/1;box-sizing:border-box;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
-.highlow-card img{display:block;width:100%;height:100%;object-fit:contain}
+/* High & Low: full-screen table, shared by unplaced V900 and the sandbox preview. */
+.highlow-overlay{position:fixed;inset:0;z-index:9999;box-sizing:border-box;background:#151024 radial-gradient(ellipse at 52% 40%,#51335f,#191128 62%,#0f0b1a);background-position:center;background-size:cover;overflow:auto;color:#fff8ec;font-family:system-ui,sans-serif;isolation:isolate}
+.highlow-overlay *, .highlow-overlay *::before{box-sizing:border-box}
+.highlow-overlay [hidden]{display:none!important}
+.highlow-panel{width:min(1180px,100%);min-height:100%;margin:auto;padding:clamp(14px,3vh,32px) clamp(12px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(12px,3vh,32px)}
+.highlow-header{text-align:center;text-shadow:0 2px 10px #170e2d}
+.highlow-header h2{font-size:clamp(26px,5vh,52px);letter-spacing:.14em;margin:0 0 5px}
+.highlow-balance{margin:0;font-size:clamp(14px,2.3vh,20px);color:#f9e4ae}
+.highlow-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(10px,5vw,64px);margin:auto 0}
+.highlow-slot{width:min(100%, min(34vw,38vh,340px));display:grid;justify-items:center;gap:8px;min-width:0}
+.highlow-card{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;isolation:isolate}
+.highlow-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 20px #0009)}
+.highlow-rank{height:96%;width:68%;display:grid;place-items:center;border:3px solid #f1d3a0;border-radius:10px;background:#fff2dc;color:#48213d;font:700 clamp(28px,10vw,104px)/1 Georgia,serif;box-shadow:0 9px 22px #0009}
+.highlow-card.has-art .highlow-rank{visibility:hidden}
+.highlow-back .highlow-rank{background:repeating-linear-gradient(45deg,#401b51,#401b51 10px,#472058 10px,#472058 20px);color:#f4d9a6}
+.highlow-caption{font-size:clamp(12px,1.6vw,18px);padding:.28em .75em;border-radius:99px;background:#1a132de8;border:1px solid #dfb87988;white-space:nowrap}
+.highlow-footer{text-align:center;margin:0 auto;width:min(640px,100%);background:#161024e8;border:1px solid #d2ad7a86;border-radius:16px;padding:clamp(10px,2vh,20px)}
+.highlow-message{margin:0 0 10px;font-size:clamp(14px,2.4vh,21px);color:#f6e2bd}
+.highlow-panel[data-result=win] .highlow-message{color:#ffe191}.highlow-panel[data-result=lose] .highlow-message{color:#ffb7b9}
+.highlow-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.highlow-controls button,.highlow-controls input{font:inherit;border-radius:8px;border:1px solid #cb9c72;min-height:42px}
+.highlow-controls button{padding:8px 18px;color:#fff4dd;background:#3f2856;cursor:pointer}
+.highlow-controls button.highlow-main{background:#e0b77b;color:#23132c;font-weight:750}
+.highlow-controls button:disabled{opacity:.46;cursor:default}
+.highlow-controls input{margin-left:8px;width:72px;padding:5px;background:#20182e;color:#fff4dd}
+.highlow-controls :focus-visible{outline:3px solid #86e7f4;outline-offset:3px}
+.highlow-reveal .highlow-slot:last-child .highlow-card{animation:highlow-reveal 290ms ease-out both}
+@keyframes highlow-reveal{from{transform:rotateY(82deg);opacity:.42}to{transform:rotateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.highlow-reveal .highlow-slot:last-child .highlow-card{animation:none}}
 
 /* Stage 115: keep the persistent adventure-start art anchored to the full book,
    rather than constrained by the narrow difficulty column. */

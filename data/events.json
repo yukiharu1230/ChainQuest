@@ -11501,84 +11501,69 @@
   },
   {
     "id": "V900",
-    "name": "【サンプル】路地裏のハイ＆ロー",
-    "description": "2〜Qから始まる引き分けなしの一発勝負。累計勝利数はセーブデータに保存。10勝目で一度だけ記念報酬。繰り返し遭遇可能。",
+    "name": "ギャンビックのハイ＆ロー",
+    "description": "HARDの寄り道。賭け金は最大100コイン。一発勝負で、見送りもできます。",
     "repeatMode": "always",
-    "sample": true,
     "steps": [
+      {
+        "type": "CHANGE_BGM",
+        "action": "play",
+        "path": "assets/audio/bgm/bgm_0016.mp3",
+        "volume": 30,
+        "fadeMs": 500,
+        "keepAfterEvent": false
+      },
       {
         "type": "NOVEL",
         "lines": [
           {
-            "speaker": "カード屋",
-            "text": "ようこそ。コインを賭けて、ハイ＆ローを一勝負いかがですか？",
+            "speaker": "ギャンビック",
+            "text": "ヒヒッ、賭けていくかい？",
+            "keepStands": true,
             "stands": [
               {
-                "image": "assets/characters/lucie_00.png",
+                "image": "assets/characters/gamble.png",
                 "position": "left",
                 "expression": 0,
-                "scale": 145
+                "scale": 85
               }
-            ]
-          },
-          {
-            "speaker": "前田ノカ",
-            "text": "勝負は一回きり。結果はどうなるかな。"
+            ],
+            "speakerPositions": [
+              "left"
+            ],
+            "expression": 1,
+            "voice": "assets/voices/voice_0144.mp3"
           }
         ]
       },
       {
         "type": "HIGH_LOW",
         "multiplier": 2,
-        "winCounterId": "demo_highlow_wins",
-        "winCounterScope": "save",
-        "loseCounterId": "demo_highlow_losses",
-        "loseCounterScope": "save",
-        "onWin": 2,
-        "onLose": 9
-      },
-      {
-        "type": "COUNTER_CHECK",
-        "counterId": "demo_highlow_wins",
-        "scope": "save",
-        "operator": "gte",
-        "value": 10,
-        "onTrue": 3,
-        "onFalse": 7
-      },
-      {
-        "type": "CHECK_CONDITION",
-        "flag": "demo_highlow_tenth_reward",
-        "operator": "eq",
-        "equals": true,
-        "onTrue": 7,
-        "onFalse": 4
+        "maxWager": 100,
+        "onWin": 3,
+        "onLose": 5,
+        "onSkip": 7
       },
       {
         "type": "NOVEL",
         "lines": [
           {
-            "speaker": "カード屋",
-            "text": "お見事！ 通算10勝以上とは、なかなかの腕前です。記念の100コインをどうぞ！"
-          }
-        ]
-      },
-      {
-        "type": "GIVE_COIN",
-        "amount": 100,
-        "showReward": true
-      },
-      {
-        "type": "SET_FLAG",
-        "key": "demo_highlow_tenth_reward",
-        "value": true
-      },
-      {
-        "type": "NOVEL",
-        "lines": [
-          {
-            "speaker": "カード屋",
-            "text": "また挑戦してください。勝利の記録は次回も残ります。"
+            "speaker": "ギャンビック",
+            "text": "ヒヒッ、お見事♪",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/characters/gamble.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 85
+              }
+            ],
+            "speakerPositions": [
+              "left"
+            ],
+            "expression": 3,
+            "voice": "assets/voices/voice_0145.mp3"
           }
         ]
       },
@@ -11589,8 +11574,47 @@
         "type": "NOVEL",
         "lines": [
           {
-            "speaker": "カード屋",
-            "text": "今回は私の勝ちですね。次の勝負をお待ちしています。"
+            "speaker": "ギャンビック",
+            "text": "ヒヒッ、醍醐味ですねぇ♪",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/characters/gamble.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 85
+              }
+            ],
+            "speakerPositions": [
+              "left"
+            ],
+            "expression": 5,
+            "voice": "assets/voices/voice_0146.mp3"
+          }
+        ]
+      },
+      {
+        "type": "EVENT_END"
+      },
+      {
+        "type": "NOVEL",
+        "lines": [
+          {
+            "speaker": "ギャンビック",
+            "text": "おや、お帰りかい？",
+            "keepStands": true,
+            "stands": [
+              {
+                "image": "assets/characters/gamble.png",
+                "position": "left",
+                "expression": 0,
+                "scale": 85
+              }
+            ],
+            "speakerPositions": [
+              "left"
+            ],
+            "voice": "assets/voices/voice_0147.mp3"
           }
         ]
       },

@@ -1,5 +1,214 @@
 [
   {
+    "id": "G016",
+    "name": "テオ",
+    "description": "行動前、時々敵の攻撃力か防御力を低下。",
+    "supportMessage": "{guest}がとっておきの悪戯を仕掛けた！ {effects}",
+    "activeSkill": {
+      "name": "ゴーストハウス",
+      "description": "幻のお化け屋敷に敵を閉じ込め、恐怖で身動きを封じる。",
+      "usesPerAdventure": 1,
+      "successRate": 100,
+      "unlockLevel": 1,
+      "effects": [
+        {
+          "amountMode": "fixed",
+          "attackCount": 1,
+          "inflictChance": 100,
+          "immunityKind": "both",
+          "charges": 0,
+          "stealMode": "temporary",
+          "percent": 10,
+          "cleanseType": "poison",
+          "pierceScope": "turn",
+          "type": "enemy_action_seal",
+          "target": "enemy",
+          "stat": "atk",
+          "amount": 1,
+          "chance": 100,
+          "duration": 1,
+          "trigger": "on_use"
+        }
+      ],
+      "levels": {
+        "2": {
+          "usesPerAdventure": 1,
+          "effects": [
+            {
+              "amountMode": "fixed",
+              "attackCount": 1,
+              "inflictChance": 100,
+              "immunityKind": "both",
+              "charges": 0,
+              "stealMode": "temporary",
+              "percent": 10,
+              "cleanseType": "poison",
+              "pierceScope": "turn",
+              "type": "enemy_action_seal",
+              "target": "enemy",
+              "stat": "atk",
+              "amount": 1,
+              "chance": 100,
+              "duration": 1,
+              "trigger": "on_use"
+            }
+          ]
+        },
+        "3": {
+          "usesPerAdventure": 2,
+          "effects": [
+            {
+              "amountMode": "fixed",
+              "attackCount": 1,
+              "inflictChance": 100,
+              "immunityKind": "both",
+              "charges": 0,
+              "stealMode": "temporary",
+              "percent": 10,
+              "cleanseType": "poison",
+              "pierceScope": "turn",
+              "type": "enemy_action_seal",
+              "target": "enemy",
+              "stat": "atk",
+              "amount": 1,
+              "chance": 100,
+              "duration": 1,
+              "trigger": "on_use"
+            }
+          ]
+        }
+      },
+      "successMessage": "{guest}が敵をお化け屋敷へご招待！ {effects}",
+      "failureMessage": "{skill}は失敗した！"
+    },
+    "trapDisarm": 0,
+    "trapResist": 0,
+    "rank": "A",
+    "dropRateBonus": 0,
+    "chestRateBonus": 0,
+    "hpBonus": 1,
+    "atkBonus": 0,
+    "defBonus": 1,
+    "spdBonus": 0,
+    "accuracyBonus": 0,
+    "affectionEventId": "",
+    "affectionBonus": {
+      "statusResistances": {
+        "confusion": 20
+      },
+      "hpBonus": 5,
+      "defBonus": 2
+    },
+    "availability": {
+      "gacha": {
+        "type": "",
+        "eventId": "",
+        "scenarioId": "",
+        "difficulty": "",
+        "itemId": ""
+      }
+    },
+    "statusResistances": {
+      "poison": 0,
+      "paralysis": 0,
+      "burn": 0,
+      "blind": 0,
+      "silence": 0,
+      "curse": 0,
+      "sleep": 0,
+      "confusion": 30
+    },
+    "effects": [
+      {
+        "amountMode": "percent",
+        "attackCount": 1,
+        "inflictChance": 100,
+        "immunityKind": "both",
+        "charges": 0,
+        "stealMode": "temporary",
+        "percent": 10,
+        "cleanseType": "poison",
+        "pierceScope": "turn",
+        "type": "random_stat_down",
+        "trigger": "turn_start",
+        "target": "enemy",
+        "stat": "atk",
+        "amount": 25,
+        "chance": 40,
+        "duration": 2
+      }
+    ],
+    "levels": {
+      "2": {
+        "hpBonus": 2,
+        "defBonus": 1,
+        "spdBonus": 1,
+        "effects": [
+          {
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "pierceScope": "turn",
+            "type": "random_stat_down",
+            "target": "enemy",
+            "stat": "atk",
+            "amount": 30,
+            "chance": 45,
+            "duration": 2,
+            "trigger": "turn_start"
+          }
+        ]
+      },
+      "3": {
+        "hpBonus": 3,
+        "defBonus": 2,
+        "spdBonus": 1,
+        "effects": [
+          {
+            "amountMode": "percent",
+            "attackCount": 1,
+            "inflictChance": 100,
+            "immunityKind": "both",
+            "charges": 0,
+            "stealMode": "temporary",
+            "percent": 10,
+            "cleanseType": "poison",
+            "pierceScope": "turn",
+            "type": "random_stat_down",
+            "target": "enemy",
+            "stat": "atk",
+            "amount": 35,
+            "chance": 50,
+            "duration": 2,
+            "trigger": "turn_start"
+          }
+        ]
+      }
+    },
+    "affectionVoice": {
+      "paths": [],
+      "chance": 100,
+      "volume": 100
+    },
+    "autoSkillVoice": {
+      "paths": [],
+      "chance": 100,
+      "volume": 100
+    },
+    "manualSkillVoice": {
+      "paths": [],
+      "chance": 100,
+      "volume": 100
+    },
+    "image": "assets/guests/G016.png",
+    "excludeFromCompletion": true
+  },
+  {
     "id": "G015",
     "name": "流星リュシー",
     "description": "行動後、時々HPを回復。",
@@ -472,6 +681,7 @@
               "amount": 1,
               "chance": 100,
               "duration": 3,
+              "pierceScope": "turn",
               "trigger": "on_use"
             }
           ]
@@ -494,6 +704,7 @@
               "amount": 1,
               "chance": 100,
               "duration": 3,
+              "pierceScope": "turn",
               "trigger": "on_use"
             }
           ]
@@ -517,9 +728,11 @@
           "amount": 1,
           "chance": 100,
           "duration": 3,
+          "pierceScope": "turn",
           "trigger": "on_use"
         }
-      ]
+      ],
+      "description": "霊力を注ぎ、道具の失われた力を取り戻す。"
     },
     "trapDisarm": 0,
     "trapResist": 0,
@@ -553,7 +766,8 @@
       "blind": 20,
       "silence": 20,
       "curse": 20,
-      "sleep": 20
+      "sleep": 20,
+      "confusion": 0
     },
     "effects": [
       {
@@ -571,7 +785,8 @@
         "stat": "atk",
         "amount": 20,
         "chance": 20,
-        "duration": 2
+        "duration": 2,
+        "pierceScope": "turn"
       },
       {
         "attackCount": 1,
@@ -588,7 +803,8 @@
         "stat": "def",
         "amount": 20,
         "chance": 20,
-        "duration": 2
+        "duration": 2,
+        "pierceScope": "turn"
       }
     ],
     "levels": {
@@ -609,7 +825,8 @@
             "amount": 25,
             "chance": 25,
             "duration": 2,
-            "trigger": "after_player_action"
+            "trigger": "after_player_action",
+            "pierceScope": "turn"
           },
           {
             "attackCount": 1,
@@ -626,7 +843,8 @@
             "amount": 25,
             "chance": 25,
             "duration": 2,
-            "trigger": "after_player_action"
+            "trigger": "after_player_action",
+            "pierceScope": "turn"
           }
         ]
       },
@@ -647,7 +865,8 @@
             "amount": 30,
             "chance": 30,
             "duration": 2,
-            "trigger": "after_player_action"
+            "trigger": "after_player_action",
+            "pierceScope": "turn"
           },
           {
             "attackCount": 1,
@@ -664,7 +883,8 @@
             "amount": 30,
             "chance": 30,
             "duration": 2,
-            "trigger": "after_player_action"
+            "trigger": "after_player_action",
+            "pierceScope": "turn"
           }
         ]
       }
@@ -695,7 +915,8 @@
       "chance": 100,
       "volume": 100
     },
-    "image": "assets/guests/G013.png"
+    "image": "assets/guests/G013.png",
+    "excludeFromCompletion": false
   },
   {
     "id": "G012",
@@ -720,13 +941,13 @@
               "stealMode": "temporary",
               "percent": 10,
               "cleanseType": "poison",
+              "pierceScope": "turn",
               "type": "heal",
               "target": "self",
               "stat": "atk",
               "amount": 75,
               "chance": 100,
               "duration": 0,
-              "pierceScope": "turn",
               "trigger": "on_use"
             }
           ]
@@ -743,13 +964,13 @@
               "stealMode": "temporary",
               "percent": 10,
               "cleanseType": "poison",
+              "pierceScope": "turn",
               "type": "heal",
               "target": "self",
               "stat": "atk",
               "amount": 100,
               "chance": 100,
               "duration": 0,
-              "pierceScope": "turn",
               "trigger": "on_use"
             }
           ]
@@ -767,16 +988,17 @@
           "stealMode": "temporary",
           "percent": 10,
           "cleanseType": "poison",
+          "pierceScope": "turn",
           "type": "heal",
           "target": "self",
           "stat": "atk",
           "amount": 50,
           "chance": 100,
           "duration": 0,
-          "pierceScope": "turn",
           "trigger": "on_use"
         }
-      ]
+      ],
+      "description": "優しい歌声に霊力を乗せ、傷を癒す。"
     },
     "trapDisarm": 0,
     "trapResist": 0,
@@ -823,14 +1045,14 @@
         "stealMode": "temporary",
         "percent": 10,
         "cleanseType": "poison",
+        "pierceScope": "turn",
         "type": "heal",
         "trigger": "on_hit",
         "target": "self",
         "stat": "atk",
         "amount": 10,
         "chance": 20,
-        "duration": 0,
-        "pierceScope": "turn"
+        "duration": 0
       }
     ],
     "levels": {
@@ -845,14 +1067,14 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "pierceScope": "turn",
             "type": "heal",
             "target": "self",
             "stat": "atk",
             "amount": 15,
             "chance": 25,
             "duration": 0,
-            "trigger": "on_hit",
-            "pierceScope": "turn"
+            "trigger": "on_hit"
           }
         ]
       },
@@ -867,14 +1089,14 @@
             "stealMode": "temporary",
             "percent": 10,
             "cleanseType": "poison",
+            "pierceScope": "turn",
             "type": "heal",
             "target": "self",
             "stat": "atk",
             "amount": 20,
             "chance": 30,
             "duration": 0,
-            "trigger": "on_hit",
-            "pierceScope": "turn"
+            "trigger": "on_hit"
           }
         ]
       }
@@ -904,7 +1126,8 @@
       "chance": 100,
       "volume": 100
     },
-    "image": "assets/guests/G012.png"
+    "image": "assets/guests/G012.png",
+    "excludeFromCompletion": false
   },
   {
     "id": "G011",
@@ -2058,13 +2281,13 @@
               "percent": 10,
               "cleanseType": "poison",
               "attackCount": 1,
+              "pierceScope": "turn",
               "type": "extra_turn",
               "target": "self",
               "stat": "atk",
               "amount": 2,
               "chance": 100,
               "duration": 0,
-              "pierceScope": "turn",
               "trigger": "on_use"
             }
           ]
@@ -2080,19 +2303,19 @@
               "percent": 10,
               "cleanseType": "poison",
               "attackCount": 1,
+              "pierceScope": "turn",
               "type": "extra_turn",
               "target": "self",
               "stat": "atk",
               "amount": 3,
               "chance": 100,
               "duration": 0,
-              "pierceScope": "turn",
               "trigger": "on_use"
             }
           ]
         }
       },
-      "successMessage": "{guest}が{skill}で駆け抜ける！ {effects}",
+      "successMessage": "幸治が{skill}で駆け抜ける！ {effects}",
       "failureMessage": "{skill}は失敗した！",
       "effects": [
         {
@@ -2104,16 +2327,17 @@
           "percent": 10,
           "cleanseType": "poison",
           "attackCount": 1,
+          "pierceScope": "turn",
           "type": "extra_turn",
           "target": "self",
           "stat": "atk",
           "amount": 2,
           "chance": 100,
           "duration": 0,
-          "pierceScope": "turn",
           "trigger": "on_use"
         }
-      ]
+      ],
+      "description": "目にも留まらぬ速さで敵をかく乱し、ノカに行動の隙を与える。"
     },
     "trapDisarm": 30,
     "trapResist": 30,
@@ -2161,14 +2385,14 @@
         "percent": 10,
         "cleanseType": "poison",
         "attackCount": 1,
+        "pierceScope": "turn",
         "type": "steal_item",
         "trigger": "after_player_action",
         "target": "self",
         "stat": "atk",
         "amount": 1,
         "chance": 30,
-        "duration": 0,
-        "pierceScope": "turn"
+        "duration": 0
       }
     ],
     "levels": {
@@ -2183,14 +2407,14 @@
             "percent": 10,
             "cleanseType": "poison",
             "attackCount": 1,
+            "pierceScope": "turn",
             "type": "steal_item",
             "target": "self",
             "stat": "atk",
             "amount": 1,
             "chance": 35,
             "duration": 0,
-            "trigger": "after_player_action",
-            "pierceScope": "turn"
+            "trigger": "after_player_action"
           }
         ],
         "hpBonus": 0,
@@ -2209,14 +2433,14 @@
             "percent": 10,
             "cleanseType": "poison",
             "attackCount": 1,
+            "pierceScope": "turn",
             "type": "steal_item",
             "target": "self",
             "stat": "atk",
             "amount": 1,
             "chance": 40,
             "duration": 0,
-            "trigger": "after_player_action",
-            "pierceScope": "turn"
+            "trigger": "after_player_action"
           }
         ],
         "hpBonus": 0,
@@ -2250,7 +2474,8 @@
       "chance": 100,
       "volume": 100
     },
-    "image": "assets/guests/G003.png"
+    "image": "assets/guests/G003.png",
+    "excludeFromCompletion": false
   },
   {
     "id": "G002",

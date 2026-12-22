@@ -1,12 +1,36 @@
 {
   "dialogues": [
     {
-      "id": "H010",
-      "text": "もう、どうしても勝てない時はショップで助けを求めよう！",
+      "id": "H013",
+      "text": "勝てないHARDは後回し！",
+      "voice": null,
+      "type": "scenario",
+      "weight": 10,
+      "targetId": "C001"
+    },
+    {
+      "id": "H012",
+      "text": "スキルガチャも忘れずに！",
       "voice": null,
       "type": "normal",
       "weight": 10,
       "targetId": ""
+    },
+    {
+      "id": "H011",
+      "text": "おくすりで強化しよう！",
+      "voice": null,
+      "type": "normal",
+      "weight": 10,
+      "targetId": ""
+    },
+    {
+      "id": "H010",
+      "text": "もう、どうしても勝てない時はショップで助けを求めよう！",
+      "voice": null,
+      "type": "scenario",
+      "weight": 10,
+      "targetId": "C003"
     },
     {
       "id": "H009",
@@ -18,7 +42,7 @@
     },
     {
       "id": "H008",
-      "text": "速さが二倍以上、差があると二回行動するよ！",
+      "text": "速さが二倍以上の差があると二回行動！",
       "voice": null,
       "type": "normal",
       "weight": 10,
@@ -42,7 +66,7 @@
     },
     {
       "id": "H005",
-      "text": "沈黙はスキル使用不可になる！",
+      "text": "沈黙中はスキルが使えない！",
       "voice": null,
       "type": "normal",
       "weight": 10,
@@ -50,7 +74,7 @@
     },
     {
       "id": "H004",
-      "text": "暗闇は命中率30％低下する！",
+      "text": "暗闇は命中率30％低下！",
       "voice": null,
       "type": "normal",
       "weight": 10,
@@ -66,7 +90,7 @@
     },
     {
       "id": "H002",
-      "text": "火傷は毎ターン、ダメージ＋攻撃ダメージ20％低下しちゃう！",
+      "text": "火傷は毎ターン、ダメージ＋攻撃ダメージ20％低下！",
       "voice": null,
       "type": "normal",
       "weight": 10,

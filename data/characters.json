@@ -237,7 +237,7 @@
     "id": "P027",
     "name": "アジリア",
     "description": "揚神への信仰心が厚い聖職者。魂までサクサクであればそれでよいのです！",
-    "cv": "",
+    "cv": "森元唯衣",
     "image": "assets/enemies/E106.png",
     "unlockMode": "event",
     "eventId": "V130"
@@ -313,5 +313,14 @@
     "image": "assets/characters/s06_29.webp",
     "unlockMode": "event",
     "eventId": "V156"
+  },
+  {
+    "id": "P036",
+    "name": "ギャンビック",
+    "description": "見た目では想像も付かないが……\nもしかしたら、ギャンブルが好きなのかもしれない……！",
+    "cv": "根占幸治",
+    "image": "assets/characters/gamble.png",
+    "unlockMode": "event",
+    "eventId": "V900"
   }
 ]

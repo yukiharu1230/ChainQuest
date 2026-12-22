@@ -644,7 +644,7 @@
     "name": "万象の蒐集者",
     "rank": "S",
     "category": "収集・依頼系",
-    "conditionText": "図鑑100%",
+    "conditionText": "収集率100％（人物も対象。HARDの共通イベントで出会う人物も含む）",
     "effectText": "全基本能力+5",
     "condition": {
       "type": "collection",
@@ -1739,11 +1739,11 @@
     "name": "終章∴チェインクエスト",
     "rank": "S",
     "category": "冒険・シナリオ系",
-    "conditionText": "この称号を除く対象82種の称号をすべて獲得",
+    "conditionText": "この称号を除く対象83種の称号をすべて獲得",
     "effectText": "記念称号（能力補正なし）",
     "condition": {
       "type": "allTitles",
-      "value": 82,
+      "value": 83,
       "target": null,
       "requiredIds": [
         "T001",
@@ -1827,10 +1827,32 @@
         "T079",
         "T080",
         "T081",
-        "T082"
+        "T082",
+        "T084"
       ]
     },
     "hidden": false,
     "effects": []
+  },
+  {
+    "id": "T084",
+    "name": "秘密の友だち",
+    "rank": "A",
+    "category": "ゲスト・好感度系",
+    "conditionText": "テオの好感度MAX",
+    "effectText": "対象ゲスト自動スキル発動率+15pt",
+    "condition": {
+      "type": "guest",
+      "value": 20,
+      "target": "G016"
+    },
+    "hidden": false,
+    "effects": [
+      {
+        "type": "guest",
+        "amount": 15,
+        "target": "G016"
+      }
+    ]
   }
 ]
