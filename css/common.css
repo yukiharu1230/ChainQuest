@@ -1196,3 +1196,42 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
   #battle :is(.battle-actions .btn,.battle-return,.battle-effect-button),
   #combat-choice :is(.pick-entry,.btn),#battle-effects-modal .btn{transition:none}
 }
+
+/* ChainQuest: Battle command bevel (Asti). Only the four main commands. */
+#battle .battle-actions .btn{
+  position:relative;
+  isolation:isolate;
+  --cq-command-cut:18px;
+  clip-path:polygon(var(--cq-command-cut) 0,calc(100% - var(--cq-command-cut)) 0,100% 50%,calc(100% - var(--cq-command-cut)) 100%,var(--cq-command-cut) 100%,0 50%);
+  border-color:transparent;
+  border-radius:0;
+  background:linear-gradient(180deg,#e5eef9,var(--cq-battle-button-edge,#809bb9) 35%,#53667c 75%,#b6c7db);
+  box-shadow:none;
+  text-shadow:0 2px 3px #000b;
+}
+#battle .battle-actions .btn::before{
+  content:"";
+  position:absolute;
+  display:block;
+  inset:1px;
+  width:auto;height:auto;margin:0;
+  border:0;
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);
+  transform:none;
+  opacity:1;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(165deg,#ffffff24,transparent 48%),linear-gradient(180deg,var(--cq-battle-button-lit,#29405d),#142137 63%,#0b1223);
+}
+#battle .battle-actions .btn:enabled:hover,
+#battle .battle-actions .btn:focus-visible{
+  background:linear-gradient(180deg,#fff3ce,#dfc393 48%,#a78552 80%,#f4deb6);
+  filter:brightness(1.13);
+}
+#battle .battle-actions .btn:enabled:active::before{
+  background:linear-gradient(180deg,#10192b,var(--cq-battle-button-lit,#29405d));
+}
+#battle .battle-actions .btn:disabled{
+  opacity:.45;
+  filter:saturate(.42);
+}
