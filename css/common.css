@@ -1056,3 +1056,143 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 .title-new-count{min-width:1.45em;font-size:.7em;text-align:center}
 .title-new-count[hidden]{display:none}
 .title-new-badge{font-size:.66em;letter-spacing:.03em}
+
+/* Chain Bell / creator credit. Keep the title artwork, button layout and version intact. */
+#title::after{
+  content:"Chain Bell";
+  position:absolute;left:42px;bottom:24px;z-index:10;
+  color:#fff5f9;font:500 26px/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:.22em;text-shadow:0 2px 5px #13070e;
+  pointer-events:none;
+}
+
+/* ChainQuest battle command interface. Portrait geometry, stage layout and
+   combat effects/animation are deliberately left to the existing rules. */
+#battle,#combat-choice,#battle-effects-modal{
+  --cq-battle-ink:#edf2ff;
+  --cq-battle-muted:#bfd0e8;
+  --cq-battle-silver:#8298b4;
+  --cq-battle-gold:#e3c488;
+  --cq-battle-frame:linear-gradient(155deg,#19283cf7 0%,#111c31fc 42%,#080f20fc 100%);
+  --cq-battle-trim:linear-gradient(90deg,transparent 0%,#b99554 31%,#f2d9a6 50%,#b99554 69%,transparent 100%);
+}
+#battle .battle-bottom,#combat-choice>.dialog,#battle-effects-modal>.dialog{
+  background:var(--cq-battle-trim) top center/74% 1px no-repeat,var(--cq-battle-frame);
+  color:var(--cq-battle-ink);
+  border-color:var(--cq-battle-silver);
+  border-radius:7px;
+  box-shadow:0 18px 40px #03091785,inset 0 0 0 4px #99b7e218,inset 0 0 0 5px #091423;
+}
+#battle .battle-bottom{
+  background:linear-gradient(135deg,#c7d7e6 0 33%,#66819d 34% 50%,transparent 52%) left top/12px 12px no-repeat,
+             linear-gradient(225deg,#c7d7e6 0 33%,#66819d 34% 50%,transparent 52%) right top/12px 12px no-repeat,
+             linear-gradient(45deg,#c7d7e6 0 33%,#66819d 34% 50%,transparent 52%) left bottom/12px 12px no-repeat,
+             linear-gradient(315deg,#c7d7e6 0 33%,#66819d 34% 50%,transparent 52%) right bottom/12px 12px no-repeat,
+             var(--cq-battle-trim) top center/77% 1px no-repeat,
+             linear-gradient(90deg,#b1c7e03d,#637c961a) 26px 88px/calc(100% - 52px) 1px no-repeat,
+             var(--cq-battle-frame);
+}
+#battle .battle-enemy h2{
+  background:linear-gradient(90deg,transparent,#0b1424f2 13% 87%,transparent);
+  color:#faf3e2;
+  -webkit-text-stroke:0;
+  text-shadow:none;
+}
+#battle .hp-track{
+  border-color:#8c9eb6;
+  background:#060e1f;
+  border-radius:4px;
+  box-shadow:inset 0 1px 5px #01040c,0 2px 6px #0007;
+}
+#battle #battle-player-hp .hp-track{border-radius:4px}
+#battle #battle-player-hp .hp-caption{
+  color:var(--cq-battle-ink);
+  font-variant-numeric:tabular-nums;
+  text-shadow:none;
+}
+#battle #battle-player-hp .hp-caption strong{color:#e8d4a4}
+#battle #battle-enemy-hp .hp-fill{
+  background:linear-gradient(180deg,#ffd8bb50,transparent 50%,#0004),linear-gradient(90deg,#a9335b,#f68463);
+  box-shadow:inset 0 1px #fff5;
+}
+#battle #battle-player-hp .hp-fill{
+  background:linear-gradient(180deg,#b5ffe957,transparent 56%,#0003),linear-gradient(90deg,#128174,#61d5b4);
+  box-shadow:inset 0 1px #d9ffe087;
+}
+#battle .battle-log{
+  color:var(--cq-battle-ink);
+  border-inline-start:3px solid var(--cq-battle-gold);
+  padding-inline:16px 10px;
+  background:linear-gradient(90deg,#a5c6ee15,transparent 85%);
+  text-shadow:none;
+  scrollbar-color:#8197b3 #101a2d;
+}
+#battle .battle-actions .btn,
+#battle .battle-return,
+#battle .battle-effect-button,
+#combat-choice :is(.pick-entry,.btn),
+#battle-effects-modal .btn{
+  --cq-battle-button-edge:#8ba7c9;
+  --cq-battle-button-lit:#29405d;
+  color:var(--cq-battle-ink);
+  border-color:var(--cq-battle-button-edge);
+  border-radius:5px;
+  background:linear-gradient(180deg,var(--cq-battle-button-lit),#142137 65%,#111b30);
+  box-shadow:inset 0 1px #e4edff24,0 4px 10px #0309166b;
+  text-shadow:none;
+  transition:background .14s ease,border-color .14s ease,filter .14s ease;
+}
+#battle #battle-attack{--cq-battle-button-edge:#d8b283;--cq-battle-button-lit:#6c3e4a}
+#battle #battle-defend{--cq-battle-button-edge:#acc1d7;--cq-battle-button-lit:#355773}
+#battle #battle-skill{--cq-battle-button-edge:#abade1;--cq-battle-button-lit:#4f4276}
+#battle #battle-item{--cq-battle-button-edge:#93bbad;--cq-battle-button-lit:#2e5a57}
+#battle .battle-actions .btn::before{
+  content:"";
+  display:inline-block;
+  vertical-align:.06em;
+  width:.31em;height:.31em;
+  margin-right:.52em;
+  border:1px solid currentColor;
+  transform:rotate(45deg);
+  opacity:.8;
+  pointer-events:none;
+}
+#battle .battle-effect-button{
+  --cq-battle-button-edge:#b79ad1;
+  --cq-battle-button-lit:#3b345b;
+  color:#ecdbff;
+  margin-left:8px;
+}
+#battle :is(.battle-actions .btn,.battle-return,.battle-effect-button):enabled:hover,
+#combat-choice :is(.pick-entry,.btn):enabled:hover,
+#battle-effects-modal .btn:enabled:hover{
+  border-color:#f5d99e;
+  filter:brightness(1.21);
+}
+#battle :is(.battle-actions .btn,.battle-return,.battle-effect-button):focus-visible,
+#combat-choice :is(.pick-entry,.btn):focus-visible,
+#battle-effects-modal .btn:focus-visible{
+  outline:2px solid #ffe3a5;
+  outline-offset:3px;
+}
+#combat-choice.open,#battle-effects-modal.open{background:#030814bb}
+#combat-choice>.dialog h2,#battle-effects-modal>.dialog h2{
+  color:var(--cq-battle-gold);
+  text-shadow:none;
+  padding-bottom:.45em;
+  border-bottom:1px solid #9faec46b;
+}
+#combat-choice-list,#battle-effects-list{scrollbar-color:#8197b3 #101a2d}
+#combat-choice :is(.pick-entry,.btn){white-space:normal;overflow-wrap:break-word}
+#combat-choice .pick-entry:disabled{opacity:.57;filter:saturate(.52)}
+#battle-effects-list .battle-effect-row{
+  background:#6787b512;
+  border-bottom-color:#8b9fb43b;
+}
+#battle-effects-list .positive{color:#b5f1d9}
+#battle-effects-list .negative{color:#ffc0c3}
+#battle-effects-modal .battle-effects-note{color:var(--cq-battle-muted)}
+@media(prefers-reduced-motion:reduce){
+  #battle :is(.battle-actions .btn,.battle-return,.battle-effect-button),
+  #combat-choice :is(.pick-entry,.btn),#battle-effects-modal .btn{transition:none}
+}
