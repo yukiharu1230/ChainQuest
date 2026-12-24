@@ -1092,12 +1092,6 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
              linear-gradient(90deg,#b1c7e03d,#637c961a) 26px 88px/calc(100% - 52px) 1px no-repeat,
              var(--cq-battle-frame);
 }
-#battle .battle-enemy h2{
-  background:linear-gradient(90deg,transparent,#0b1424f2 13% 87%,transparent);
-  color:#faf3e2;
-  -webkit-text-stroke:0;
-  text-shadow:none;
-}
 #battle .hp-track{
   border-color:#8c9eb6;
   background:#060e1f;
