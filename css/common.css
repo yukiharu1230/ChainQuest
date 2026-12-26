@@ -1229,3 +1229,42 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
   opacity:.45;
   filter:saturate(.42);
 }
+
+/* Tower-inspired battle-only FX */
+/* Battle stage-only effects. Pointer events stay with the existing commands. */
+#battle #cq-battle-fx{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden;isolation:isolate}
+.cqfx-word,.cqfx-skill-name,.cqfx-mark{position:absolute;translate:-50% -50%;pointer-events:none}
+.cqfx-word{font-family:Georgia,"Yu Gothic UI",Meiryo,sans-serif;font-weight:800;font-size:59.52px;line-height:1.04;white-space:nowrap;text-align:center;color:#fff4da;letter-spacing:.015em;text-shadow:0 2px 6px #000e,0 0 12px #000;animation:cq-fx-rise calc(.58s * 1) ease-out both}
+.cqfx-word.cqfx-hurt{color:#ff9ea0}.cqfx-word.cqfx-critical{color:#ffd769;font-size:77.76px;filter:drop-shadow(0 0 12.48px #f49a20)}.cqfx-word.cqfx-heal{color:#a9ffbd}.cqfx-word.cqfx-buff,.cqfx-word.cqfx-guard{color:#a5e9ff;font-size:42.24px}.cqfx-word.cqfx-status{color:#e9afff;font-size:42.24px}.cqfx-word.cqfx-charge{color:#ffc477;font-size:46.08px}.cqfx-word.cqfx-neutral{color:#e7edf6;font-size:37.44px}
+.cqfx-extra{display:block;font:700 20.16px/1.15 "Yu Gothic UI",sans-serif;letter-spacing:.12em;color:inherit;text-shadow:0 1px 4px #000}
+.cqfx-skill-name{min-width:249.60px;max-width:1056.00px;box-sizing:border-box;color:#f1f7ff;background:linear-gradient(90deg,#0a1425c9,#192b44f2,#0a1425c9);border-top:1px solid #99c8eb;border-bottom:1px solid #99c8eb;font-weight:700;letter-spacing:.08em;padding:8.06px 28.80px;text-align:center;font-size:29.76px;text-shadow:0 1px 4px #000;animation:cq-skill-title calc(.60s * 1) ease-out both}
+.cqfx-mark{width:211.20px;height:211.20px;z-index:-1;animation:cq-fx-spark calc(.44s * 1) ease-out both;--fx-color:#c7f6ff}
+.cqfx-mark::before,.cqfx-mark::after{content:"";position:absolute;inset:0}
+.cqfx-mark.cqfx-slash,.cqfx-mark.cqfx-enemy-strike,.cqfx-mark.cqfx-critical{mix-blend-mode:screen}
+.cqfx-mark.cqfx-slash:before,.cqfx-mark.cqfx-enemy-strike:before,.cqfx-mark.cqfx-critical:before{inset:44% -9%;background:linear-gradient(90deg,transparent,#fff 45%,var(--fx-color) 58%,transparent);filter:drop-shadow(0 0 9.60px var(--fx-color));transform:rotate(-34deg);clip-path:polygon(0 44%,84% 0,100% 48%,14% 100%)}
+.cqfx-mark.cqfx-slash:after,.cqfx-mark.cqfx-enemy-strike:after,.cqfx-mark.cqfx-critical:after{inset:45% 0;background:linear-gradient(90deg,transparent,var(--fx-color) 45%,#fff 52%,transparent);transform:rotate(35deg);filter:blur(1.92px);opacity:.68}
+.cqfx-mark.cqfx-enemy-strike{--fx-color:#ff6068}.cqfx-mark.cqfx-critical{--fx-color:#ffcc55;width:307.20px;height:307.20px}
+.cqfx-mark.cqfx-guard,.cqfx-mark.cqfx-heal,.cqfx-mark.cqfx-pulse,.cqfx-mark.cqfx-charge{width:163.20px;height:163.20px;--fx-color:#9fdcff}
+.cqfx-mark.cqfx-guard:before,.cqfx-mark.cqfx-heal:before,.cqfx-mark.cqfx-pulse:before,.cqfx-mark.cqfx-charge:before{border:2px solid var(--fx-color);border-radius:50%;box-shadow:0 0 17.28px var(--fx-color),inset 0 0 13.44px var(--fx-color);background:radial-gradient(ellipse,transparent 20%,#d6ffff2e)}
+.cqfx-mark.cqfx-heal{--fx-color:#81ffc5}.cqfx-mark.cqfx-heal:after{background:radial-gradient(circle at 28% 30%,#fff 0 2%,transparent 3%),radial-gradient(circle at 70% 65%,#e1fff1 0 3%,transparent 4%),radial-gradient(circle at 75% 22%,#fff 0 2%,transparent 3%)}
+.cqfx-mark.cqfx-pulse{--fx-color:#c17bff}.cqfx-mark.cqfx-charge{--fx-color:#ffc269;width:268.80px;height:268.80px}
+@keyframes cq-fx-rise{0%{opacity:0;translate:-50% -28%;scale:.78}18%{opacity:1;scale:1.18}42%{opacity:1;scale:1}78%{opacity:1}100%{opacity:0;translate:-50% -130%}}
+@keyframes cq-skill-title{0%{opacity:0;scale:.87}20%,75%{opacity:1;scale:1}100%{opacity:0}}
+@keyframes cq-fx-spark{0%{opacity:.1;scale:.35}24%{opacity:.9;scale:1.04}100%{opacity:0;scale:1.32}}
+
+@media(prefers-reduced-motion:reduce){#battle .cqfx-word,#battle .cqfx-skill-name{animation:none;opacity:1;translate:-50% -50%}#battle .cqfx-mark{display:none}}
+/* Keep the editor-specified image transform. Smooth impact instead of the old rapid blink. */
+#battle .battle-enemy-art.enemy-hit-flash img{animation:cq-impact-smooth .32s ease-out 1!important}
+#battle .battle-enemy-art.enemy-hit-flash.enemy-hit-alternate img{animation-name:cq-impact-smooth-alt!important}
+@keyframes cq-impact-smooth{0%,100%{translate:0 0;filter:none}20%{translate:10px 0;filter:brightness(1.45)}48%{translate:-6px 0;filter:brightness(1.13)}}
+@keyframes cq-impact-smooth-alt{0%,100%{translate:0 0;filter:none}20%{translate:-10px 0;filter:brightness(1.45)}48%{translate:6px 0;filter:brightness(1.13)}}
+#battle .battle-enemy-art.enemy-defeated img{animation:none!important;opacity:0!important;visibility:hidden!important}
+@media(prefers-reduced-motion:reduce){#battle .battle-enemy-art.enemy-hit-flash img{animation:none!important}}
+#battle .cqfx-word{max-width:900px;font-family:Georgia,"Yu Gothic UI",Meiryo,sans-serif}
+#battle .cqfx-word:is(.cqfx-status,.cqfx-buff,.cqfx-debuff,.cqfx-cleanse,.cqfx-guard,.cqfx-charge){font-size:40px}
+#battle .cqfx-word.cqfx-debuff{color:#e9afff}
+#battle .cqfx-word.cqfx-cleanse{color:#a5e9ff}
+
+#battle .cqfx-hurt-edge{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 95px 12px #f421435c;animation:cqfx-hurt-edge .35s ease-out both;z-index:-1}
+@keyframes cqfx-hurt-edge{0%{opacity:0}23%{opacity:.8}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#battle .cqfx-hurt-edge{display:none}}
