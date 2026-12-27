@@ -17871,7 +17871,7 @@
           {
             "speaker": "校長",
             "expression": 0,
-            "text": "屋上では私が案内いたします！　どうか、よろしくお願いします！",
+            "text": "屋上までは私が案内いたします！　どうか、よろしくお願いします！",
             "keepStands": true,
             "speakerPositions": [
               "left"
@@ -18516,7 +18516,7 @@
           {
             "speaker": "死神",
             "expression": 2,
-            "text": "今さら救うものなど、ここにはないでしょうに、何の御用か知りませんが\n我々の業務妨害だけはご遠慮願いたい。",
+            "text": "今さら救うものなど、ここにはないでしょうに、何の御用か知りませんが\n我々の業務の妨害だけはご遠慮願いたい。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -18987,7 +18987,7 @@
           {
             "speaker": "冥界の番人",
             "expression": 0,
-            "text": "致し方ない、納得出来ぬのであらば――問答はもはや無用。\n番人としての務めを果たし、力ずくでお引き取り願うとしよう。",
+            "text": "致し方ない、納得出来ぬのであらば――問答はやはり無用。\n番人としての務めを果たし、力ずくでお引き取り願うとしよう。",
             "keepStands": true,
             "speakerPositions": [
               "center"
@@ -22181,7 +22181,7 @@
           {
             "speaker": "神結",
             "expression": 2,
-            "text": "くふふ、抜かりないのう！　良いことじゃ！　神社に無事着いた暁には\nたんまりと褒美を授けてやるゆえ、存分に働くがよい！",
+            "text": "くふふ、抜かりないのう！　良いことじゃ！　神社に無事着いた暁には\nたんまりと褒美を授けてやるゆえ、充分に働くがよい！",
             "keepStands": true,
             "voice": "assets/voices/V099_008.mp3",
             "speakerPositions": [
@@ -23676,7 +23676,7 @@
           {
             "speaker": "神結",
             "expression": 0,
-            "text": "神楽殿に妾の偽物がおるのじゃ！",
+            "text": "神楽殿の中に妾の偽物がおるのじゃ！",
             "keepStands": true,
             "voice": "assets/voices/V105_003.mp3",
             "speakerPositions": [
