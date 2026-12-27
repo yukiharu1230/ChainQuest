@@ -741,7 +741,7 @@ function upgradeCost(stat){const n=stat==='hp'?state.upgrades.hp:state.player.le
 function update(){
  if(screen==='title'||!state){$('continue').disabled=!load(AUTO)&&!load(MANUAL);return}
  syncCollectionBook();
- if(screen==='home'){$('coin').innerHTML=currencyHTML();const button=$('collection-home-button');if(button)button.hidden=!collectionUnlocked();}
+ if(screen==='home'){$('coin').innerHTML=currencyHTML();const button=$('collection-home-button');if(button)button.hidden=!collectionUnlocked();renderBookmarkHomeGuide();}
  else if(screen==='status')renderStatus();
  else if(screen==='shop'){renderShop();renderGacha()}
  else if(screen==='items-page')renderItemPage();
@@ -1021,7 +1021,7 @@ document.querySelectorAll('[data-collection-mode]').forEach(b=>b.onclick=()=>{co
 document.querySelectorAll('[data-collection-tab]').forEach(b=>b.onclick=()=>{collectionTab=b.dataset.collectionTab;collectionSelected=null;renderCollection()});
 $('collection-report').onclick=()=>{if(!state||!collectionUnlocked())return;const rows=collectionRows().filter(r=>!state.collectionReports?.[r.id]&&collectionOwned(r));if(!rows.length)return;let coins=0;for(const r of rows){state.collectionReports[r.id]=true;coins+=Math.max(0,Math.floor(Number(r.rewardCoins)||0))}coins=titleCoins(coins);state.player.coins+=coins;achievementAdd("coins",coins);collectionExpressionVoice('report');auto();update();acquisitionQueue(coins?[{type:'GIVE_COIN',amount:coins}]:[],()=>notice(`${rows.length}件を報告！ ${coins}コイン獲得`))};
 function rewardUnlocked(row,channel){for(const ids of Object.values(state.inventory||{}))if(Array.isArray(ids))for(const id of ids)state.flags['obtained:'+id]=true;const rule=row.availability?.[channel];if(!rule||rule.type==='always')return true;if(rule.type==='none')return false;const key=row.id+':'+channel;state.shopUnlocks??={};if(state.shopUnlocks[key])return true;let yes=false;if(rule.type==='event')yes=!!state.flags?.[rule.eventId]||!!state.flags?.['event:'+rule.eventId];if(rule.type==='scenario_clear')yes=Number(state.scenarios?.[rule.scenarioId]?.difficulties?.[rule.difficulty||'EASY']?.clears||0)>0;if(rule.type==='item')yes=!!state.flags?.['obtained:'+rule.itemId]||Object.values(state.inventory).some(a=>Array.isArray(a)&&a.includes(rule.itemId));if(yes)state.shopUnlocks[key]=true;return yes}
-function renderShop(){if(!state)return;$('shop-coin').innerHTML=currencyHTML();const root=$('shop-list');root.replaceChildren();const rows=[...catalog.items].filter(row=>!state.inventory.items.includes(row.id)&&rewardUnlocked(row,'shop'));if(!rows.length){root.innerHTML='<p class="empty">売り切れ</p>';return}for(const row of rows){const owned=state.inventory.items.includes(row.id),price=Math.max(0,Number(row.price)||0);const wrap=document.createElement('article');wrap.className='shop-row';const detail=document.createElement('div');detail.className='product-detail';detail.innerHTML=`<div class="product-heading"><strong>${escape(row.name||'名称未設定')}</strong><span class="product-price">${coinIconHTML(price)}</span></div><p class="product-description">${escape(row.description||'')}</p>`;const art=document.createElement('div');art.className='product-art';art.innerHTML=imgHTML('items',row);wrap.append(art,detail);const b=document.createElement('button');b.className='small-btn';b.textContent=owned?'所持済み':price>state.player.coins?'コイン不足':'購入';b.disabled=owned||price>state.player.coins;b.onclick=()=>{if(state.inventory.items.includes(row.id))return;if(state.player.coins<price){notice('コインが不足しています');return}spendHomeCoins(price);shopExpressionVoice('purchase');if(row.bookmark||catalog.scenarios.some(c=>c.unlock?.type==='bookmark'&&c.unlock.itemId===row.id)){grantBookmark(row,true)}else{state.inventory.items.push(row.id);auto();acquisitionQueue([{type:'GIVE_ITEM',id:row.id}])}update()};wrap.append(b);root.append(wrap)}}
+function renderShop(){if(!state)return;$('shop-coin').innerHTML=currencyHTML();const root=$('shop-list');root.replaceChildren();const rows=[...catalog.items].filter(row=>!state.inventory.items.includes(row.id)&&rewardUnlocked(row,'shop')).sort((a,b)=>Number(isWorldBookmark(b))-Number(isWorldBookmark(a)));if(!rows.length){root.innerHTML='<p class="empty">売り切れ</p>';return}for(const row of rows){const owned=state.inventory.items.includes(row.id),price=Math.max(0,Number(row.price)||0);const wrap=document.createElement('article');wrap.className='shop-row';wrap.classList.toggle('shop-row-bookmark',isWorldBookmark(row));const detail=document.createElement('div');detail.className='product-detail';detail.innerHTML=`<div class="product-heading"><strong>${escape(row.name||'名称未設定')}</strong><span class="product-price">${coinIconHTML(price)}</span></div><p class="product-description">${escape(row.description||'')}</p>`;const art=document.createElement('div');art.className='product-art';art.innerHTML=imgHTML('items',row);wrap.append(art,detail);const b=document.createElement('button');b.className='small-btn';b.textContent=owned?'所持済み':price>state.player.coins?'コイン不足':'購入';b.disabled=owned||price>state.player.coins;b.onclick=()=>{if(state.inventory.items.includes(row.id))return;if(state.player.coins<price){notice('コインが不足しています');return}spendHomeCoins(price);shopExpressionVoice('purchase');if(row.bookmark||catalog.scenarios.some(c=>c.unlock?.type==='bookmark'&&c.unlock.itemId===row.id)){grantBookmark(row,true)}else{state.inventory.items.push(row.id);auto();acquisitionQueue([{type:'GIVE_ITEM',id:row.id}])}update()};wrap.append(b);root.append(wrap)}}
 function gachaCandidates(kind){return catalog[kind].filter(row=>!state.inventory[kind].includes(row.id)&&Number(row.gachaWeight??10)>0&&rewardUnlocked(row,'gacha')&&(kind!=='skills'||row.excludeFromGacha!==true))}
 const RANK_BASE={C:35,B:15,A:8,S:2},MEDICINE_BASE=40;
 function equipGachaPool(){const groups={C:[],B:[],A:[],S:[]};for(const row of gachaCandidates('equipment')){const rank=String(row.rank||'C').toUpperCase();groups[groups[rank]?rank:'C'].push(row)}const missing=Object.keys(groups).filter(r=>!groups[r].length).reduce((sum,r)=>sum+RANK_BASE[r],0);const present=Object.keys(groups).filter(r=>groups[r].length);const extra=missing*.3;const denominator=present.reduce((sum,r)=>sum+RANK_BASE[r],0);const chances={medicine:MEDICINE_BASE+missing*.7};for(const r of Object.keys(groups))chances[r]=groups[r].length?RANK_BASE[r]+(denominator?extra*RANK_BASE[r]/denominator:0):0;if(!present.length)chances.medicine=100;return {groups,chances}}
@@ -1454,6 +1454,32 @@ function scenarioDifficulties(c){return Array.isArray(c.enabledDifficulties)?DIF
 function scenarioUnlocked(c){const u=c.unlock||{};if(u.type==='always'||!u.type)return true;if(u.type==='all_clear')return (u.scenarioIds||[]).length>0&&u.scenarioIds.every(id=>DIFFICULTIES.every(d=>Number(state.scenarios?.[id]?.difficulties?.[d]?.clears||0)>0));if(u.type==='bookmark')return !!state.bookmarksUnlocked[c.id]||state.inventory.items.includes(u.itemId);return false}
 function bookmarkWorlds(row){return catalog.scenarios.filter(c=>c.unlock?.type==='bookmark'&&c.unlock.itemId===row?.id)}
 function bookmarkShopItems(){return catalog.items.filter(row=>row.bookmark||bookmarkWorlds(row).length)}
+// Only bookmarks that actually unlock a world are highlighted;
+ // some legacy consumables also carry the generic bookmark flag.
+function isWorldBookmark(row){return bookmarkWorlds(row).length>0}
+function pendingWorldBookmarks(){
+ if(!state)return [];
+ return catalog.items.filter(row=>!state.inventory.items.includes(row.id)&&
+   bookmarkWorlds(row).some(c=>!scenarioUnlocked(c))&&rewardUnlocked(row,'shop'));
+}
+function renderBookmarkHomeGuide(){
+ const home=$('home');if(!home)return;
+ let box=$('world-bookmark-guide');
+ const pending=pendingWorldBookmarks();
+ if(!pending.length){if(box)box.hidden=true;return}
+ if(!box){
+  box=document.createElement('button');box.id='world-bookmark-guide';box.type='button';
+  const icon=document.createElement('span');icon.className='world-bookmark-icon';icon.setAttribute('aria-hidden','true');
+  const copy=document.createElement('span');copy.className='world-bookmark-copy';
+  const heading=document.createElement('strong');heading.textContent='ショップに新しい栞が入荷！';
+  const hint=document.createElement('span');hint.textContent='栞を手に入れて、次の世界へ行こう！';
+  copy.append(heading,hint);
+  const action=document.createElement('span');action.className='world-bookmark-action';action.textContent='ショップへ ›';
+  box.append(icon,copy,action);box.onclick=()=>{if(screen==='home'&&pendingWorldBookmarks().length)go('shop')};
+  home.append(box);
+ }
+ box.hidden=false;
+}
 function grantBookmark(row,purchased=false){if(!row||state.inventory.items.includes(row.id))return false;const worlds=bookmarkWorlds(row).filter(c=>!scenarioUnlocked(c));state.inventory.items.push(row.id);for(const c of bookmarkWorlds(row))state.bookmarksUnlocked[c.id]=true;auto();const announce=()=>{if(worlds.length)notifyDialog('新しい冒険の書が解放！',worlds.map(c=>`「${c.name||c.id}」`).join('、')+'が冒険の書に追加されました。',row.image||'assets/ui/bookmark_icon.png')};if(purchased)acquisitionQueue([{type:'GIVE_ITEM',id:row.id}],announce);return true}
 function bookProgress(c){const r=state.scenarios[c.id]||{};return r.difficulties||{EASY:{clears:r.clears||0}}}
 function scenarioAreas(c,d){let areas=(c.areas||[]).map(a=>({...a}));for(const difficulty of DIFFICULTIES){const direct=c.difficultyAreas?.[difficulty];if(Array.isArray(direct)&&direct.length)areas=direct.map(a=>({...a}));const patch=c.difficultyAreaOverrides?.[difficulty]||{};for(const [idx,override] of Object.entries(patch)){const n=Number(idx)-1;if(Number.isInteger(n)&&n>=0&&n<areas.length)areas[n]={...areas[n],...override}}if(difficulty===d)break}return areas}

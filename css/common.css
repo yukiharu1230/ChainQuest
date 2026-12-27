@@ -1349,3 +1349,24 @@ button.book-start.cq-shared-button .cq-shared-button-image{max-height:100%}
 @media (prefers-reduced-motion: reduce) {
   #title .stack > .btn {transition:none}
 }
+
+/* World bookmark guidance: nonmodal, visible until the next world is unlocked. */
+#home #world-bookmark-guide {
+  position:absolute;left:48px;top:205px;z-index:4;
+  display:flex;align-items:center;gap:17px;
+  width:650px;max-width:calc(100% - 96px);padding:17px 20px;
+  border:1px solid #e7be81;border-left:4px solid #f4ce83;
+  border-radius:8px;background:linear-gradient(120deg,#251b32f5,#121a2bef);
+  color:#fff6e5;text-align:left;box-shadow:0 5px 20px #0008;
+  transition:border-color .15s,filter .15s;
+}
+#home #world-bookmark-guide[hidden]{display:none!important}
+#home #world-bookmark-guide:hover,#home #world-bookmark-guide:focus-visible{border-color:#fff0b8;filter:brightness(1.12)}
+#home #world-bookmark-guide:focus-visible{outline:2px solid #fff0b8;outline-offset:3px}
+#home .world-bookmark-icon{width:25px;height:38px;flex:none;background:linear-gradient(120deg,#fff4cd,#c58c50);clip-path:polygon(0 0,100% 0,100% 100%,50% 73%,0 100%);filter:drop-shadow(0 0 4px #ffda8a)}
+#home .world-bookmark-copy{display:flex;flex:1;flex-direction:column;min-width:0;gap:5px}
+#home .world-bookmark-copy strong{font-size:26px;line-height:1.2;color:#ffe0a5}
+#home .world-bookmark-copy>span{font-size:21px;line-height:1.35;white-space:nowrap}
+#home .world-bookmark-action{font-size:19px;color:#e8ce97;white-space:nowrap;flex:none}
+#shop .shop-row.shop-row-bookmark{background:linear-gradient(110deg,#49321e88,#272036aa);border-left:4px solid #e7c279}
+#shop .shop-row.shop-row-bookmark .product-heading strong{color:#ffe4a9}
