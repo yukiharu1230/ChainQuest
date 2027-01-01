@@ -2448,31 +2448,10 @@
   {
     "id": "I043",
     "name": "金木犀のティーセット",
-    "description": "香りにつられて仲間も集まる。\nHP10％回復/ゲスト自動スキル発動率30ポイント上昇(5T)/冒険中に2回使用可能。",
+    "description": "香りにつられて仲間も集まる。",
     "price": 7,
-    "usesPerAdventure": 2,
-    "effects": [
-      {
-        "type": "heal",
-        "amount": 10,
-        "duration": 0,
-        "amountMode": "percent",
-        "target": "self",
-        "stat": "atk",
-        "trigger": "on_use",
-        "chance": 100
-      },
-      {
-        "type": "guest_auto_rate_up",
-        "amount": 30,
-        "duration": 5,
-        "amountMode": "fixed",
-        "target": "self",
-        "stat": "atk",
-        "trigger": "on_use",
-        "chance": 100
-      }
-    ],
+    "usesPerAdventure": 0,
+    "effects": [],
     "trapDisarm": 0,
     "trapResist": 0,
     "accuracyBonus": 0,
@@ -2484,7 +2463,7 @@
       "shop": {
         "type": "scenario_clear",
         "eventId": "",
-        "scenarioId": "C004",
+        "scenarioId": "C003",
         "difficulty": "NORMAL",
         "itemId": ""
       }
@@ -2501,7 +2480,8 @@
     },
     "image": "",
     "autoRescue": "",
-    "rescueHp": 0
+    "rescueHp": 0,
+    "affectionGainMultiplier": 2
   },
   {
     "id": "I044",
@@ -3252,28 +3232,10 @@
   {
     "id": "I056",
     "name": "星奏の蓄音機",
-    "description": "懐かしい旋律が仲間を奮い立たせる。\nゲスト自動スキル発動率50ポイント上昇(5T)/冒険中に1回使用可能。",
+    "description": "懐かしい旋律で仲間と素敵なひと時を。",
     "price": 9,
-    "usesPerAdventure": 1,
-    "effects": [
-      {
-        "amountMode": "fixed",
-        "type": "guest_auto_rate_up",
-        "trigger": "on_use",
-        "target": "self",
-        "stat": "atk",
-        "amount": 50,
-        "attackCount": 1,
-        "chance": 100,
-        "inflictChance": 100,
-        "duration": 5,
-        "immunityKind": "both",
-        "charges": 0,
-        "stealMode": "temporary",
-        "percent": 10,
-        "cleanseType": "poison"
-      }
-    ],
+    "usesPerAdventure": 0,
+    "effects": [],
     "trapDisarm": 0,
     "trapResist": 0,
     "accuracyBonus": 0,
@@ -3303,7 +3265,8 @@
     "image": "",
     "autoRescue": "",
     "rescueHp": 0,
-    "rescueHpMode": "fixed"
+    "rescueHpMode": "fixed",
+    "affectionGainMultiplier": 4
   },
   {
     "id": "I057",

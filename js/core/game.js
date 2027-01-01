@@ -713,7 +713,11 @@ function playGuestSkillVoice(guestId,kind){
  audio.onended=release;audio.onerror=release;
  }catch(err){console.warn('ゲストスキルボイス再生失敗',guestId,kind,err)}
 }
-function grantAffection(){const gains=[];state.pendingGuestEvents??=[];for(const id of equippedGuestIds()){const old=state.guestAffection[id]||0;if(old>=20)continue;const next=Math.min(20,old+1);state.guestAffection[id]=next;const guest=item('guests',id);if(next===20&&!state.guestEventsDone[id]){state.guestEventsDone[id]=true;state.pendingGuestEvents.push({guestId:id,eventId:guest?.affectionEventId||null,name:guest?.name||'ゲスト'})}gains.push({id,name:guest?.name||'ゲスト',level:next,bonus:old<10&&next>=10,hearts:affectionHearts(id)})}return gains}
+// アイテム装備中の冒険クリア好感度補正。他の好感度操作には影響しない。
+function itemAffectionMultiplier(row){const n=Number(row?.affectionGainMultiplier??1);return Number.isInteger(n)&&n>=1&&n<=20?n:1;}
+function equippedAffectionMultiplier(){return Math.max(1,...equippedItemIds().map(id=>itemAffectionMultiplier(item('items',id))))}
+function itemAffectionDescription(row){const n=itemAffectionMultiplier(row);return n>1?`装備中：冒険クリア時のゲスト好感度獲得量×${n}（最大倍率のみ適用）`:'';}
+function grantAffection(){const gains=[];state.pendingGuestEvents??=[];const multiplier=equippedAffectionMultiplier();for(const id of new Set(equippedGuestIds())){const old=state.guestAffection[id]||0;if(old>=20)continue;const next=Math.min(20,old+multiplier);state.guestAffection[id]=next;const guest=item('guests',id);if(next===20&&!state.guestEventsDone[id]){state.guestEventsDone[id]=true;state.pendingGuestEvents.push({guestId:id,eventId:guest?.affectionEventId||null,name:guest?.name||'ゲスト'})}gains.push({id,name:guest?.name||'ゲスト',level:next,bonus:old<10&&next>=10,hearts:affectionHearts(id)})}return gains}
 function nextGuestAffectionEvent(){const pending=state?.pendingGuestEvents?.shift();if(!pending)return false;auto();if(pending.eventId&&runEvent(pending.eventId,{returnTo:'adventure',guestChain:true}))return true;notifyDialog('ゲスト専用イベント解放',`${pending.name}の専用イベントが解放されました。`,null,()=>nextGuestAffectionEvent());return true}
 function equippedIds(key){return [state?.equipped?.[key],state?.slotUnlocks?.[key]?state?.equipped?.[key+'2']:null].filter(Boolean)}
 function equippedGuestIds(){return equippedIds('guest')}
@@ -1021,7 +1025,7 @@ document.querySelectorAll('[data-collection-mode]').forEach(b=>b.onclick=()=>{co
 document.querySelectorAll('[data-collection-tab]').forEach(b=>b.onclick=()=>{collectionTab=b.dataset.collectionTab;collectionSelected=null;renderCollection()});
 $('collection-report').onclick=()=>{if(!state||!collectionUnlocked())return;const rows=collectionRows().filter(r=>!state.collectionReports?.[r.id]&&collectionOwned(r));if(!rows.length)return;let coins=0;for(const r of rows){state.collectionReports[r.id]=true;coins+=Math.max(0,Math.floor(Number(r.rewardCoins)||0))}coins=titleCoins(coins);state.player.coins+=coins;achievementAdd("coins",coins);collectionExpressionVoice('report');auto();update();acquisitionQueue(coins?[{type:'GIVE_COIN',amount:coins}]:[],()=>notice(`${rows.length}件を報告！ ${coins}コイン獲得`))};
 function rewardUnlocked(row,channel){for(const ids of Object.values(state.inventory||{}))if(Array.isArray(ids))for(const id of ids)state.flags['obtained:'+id]=true;const rule=row.availability?.[channel];if(!rule||rule.type==='always')return true;if(rule.type==='none')return false;const key=row.id+':'+channel;state.shopUnlocks??={};if(state.shopUnlocks[key])return true;let yes=false;if(rule.type==='event')yes=!!state.flags?.[rule.eventId]||!!state.flags?.['event:'+rule.eventId];if(rule.type==='scenario_clear')yes=Number(state.scenarios?.[rule.scenarioId]?.difficulties?.[rule.difficulty||'EASY']?.clears||0)>0;if(rule.type==='item')yes=!!state.flags?.['obtained:'+rule.itemId]||Object.values(state.inventory).some(a=>Array.isArray(a)&&a.includes(rule.itemId));if(yes)state.shopUnlocks[key]=true;return yes}
-function renderShop(){if(!state)return;$('shop-coin').innerHTML=currencyHTML();const root=$('shop-list');root.replaceChildren();const rows=[...catalog.items].filter(row=>!state.inventory.items.includes(row.id)&&rewardUnlocked(row,'shop')).sort((a,b)=>Number(isWorldBookmark(b))-Number(isWorldBookmark(a)));if(!rows.length){root.innerHTML='<p class="empty">売り切れ</p>';return}for(const row of rows){const owned=state.inventory.items.includes(row.id),price=Math.max(0,Number(row.price)||0);const wrap=document.createElement('article');wrap.className='shop-row';wrap.classList.toggle('shop-row-bookmark',isWorldBookmark(row));const detail=document.createElement('div');detail.className='product-detail';detail.innerHTML=`<div class="product-heading"><strong>${escape(row.name||'名称未設定')}</strong><span class="product-price">${coinIconHTML(price)}</span></div><p class="product-description">${escape(row.description||'')}</p>`;const art=document.createElement('div');art.className='product-art';art.innerHTML=imgHTML('items',row);wrap.append(art,detail);const b=document.createElement('button');b.className='small-btn';b.textContent=owned?'所持済み':price>state.player.coins?'コイン不足':'購入';b.disabled=owned||price>state.player.coins;b.onclick=()=>{if(state.inventory.items.includes(row.id))return;if(state.player.coins<price){notice('コインが不足しています');return}spendHomeCoins(price);shopExpressionVoice('purchase');if(row.bookmark||catalog.scenarios.some(c=>c.unlock?.type==='bookmark'&&c.unlock.itemId===row.id)){grantBookmark(row,true)}else{state.inventory.items.push(row.id);auto();acquisitionQueue([{type:'GIVE_ITEM',id:row.id}])}update()};wrap.append(b);root.append(wrap)}}
+function renderShop(){if(!state)return;$('shop-coin').innerHTML=currencyHTML();const root=$('shop-list');root.replaceChildren();const rows=[...catalog.items].filter(row=>!state.inventory.items.includes(row.id)&&rewardUnlocked(row,'shop')).sort((a,b)=>Number(isWorldBookmark(b))-Number(isWorldBookmark(a)));if(!rows.length){root.innerHTML='<p class="empty">売り切れ</p>';return}for(const row of rows){const owned=state.inventory.items.includes(row.id),price=Math.max(0,Number(row.price)||0);const wrap=document.createElement('article');wrap.className='shop-row';wrap.classList.toggle('shop-row-bookmark',isWorldBookmark(row));const detail=document.createElement('div');detail.className='product-detail';detail.innerHTML=`<div class="product-heading"><strong>${escape(row.name||'名称未設定')}</strong><span class="product-price">${coinIconHTML(price)}</span></div><p class="product-description">${escape([row.description||'',itemAffectionDescription(row)].filter(Boolean).join('\n'))}</p>`;const art=document.createElement('div');art.className='product-art';art.innerHTML=imgHTML('items',row);wrap.append(art,detail);const b=document.createElement('button');b.className='small-btn';b.textContent=owned?'所持済み':price>state.player.coins?'コイン不足':'購入';b.disabled=owned||price>state.player.coins;b.onclick=()=>{if(state.inventory.items.includes(row.id))return;if(state.player.coins<price){notice('コインが不足しています');return}spendHomeCoins(price);shopExpressionVoice('purchase');if(row.bookmark||catalog.scenarios.some(c=>c.unlock?.type==='bookmark'&&c.unlock.itemId===row.id)){grantBookmark(row,true)}else{state.inventory.items.push(row.id);auto();acquisitionQueue([{type:'GIVE_ITEM',id:row.id}])}update()};wrap.append(b);root.append(wrap)}}
 function gachaCandidates(kind){return catalog[kind].filter(row=>!state.inventory[kind].includes(row.id)&&Number(row.gachaWeight??10)>0&&rewardUnlocked(row,'gacha')&&(kind!=='skills'||row.excludeFromGacha!==true))}
 const RANK_BASE={C:35,B:15,A:8,S:2},MEDICINE_BASE=40;
 function equipGachaPool(){const groups={C:[],B:[],A:[],S:[]};for(const row of gachaCandidates('equipment')){const rank=String(row.rank||'C').toUpperCase();groups[groups[rank]?rank:'C'].push(row)}const missing=Object.keys(groups).filter(r=>!groups[r].length).reduce((sum,r)=>sum+RANK_BASE[r],0);const present=Object.keys(groups).filter(r=>groups[r].length);const extra=missing*.3;const denominator=present.reduce((sum,r)=>sum+RANK_BASE[r],0);const chances={medicine:MEDICINE_BASE+missing*.7};for(const r of Object.keys(groups))chances[r]=groups[r].length?RANK_BASE[r]+(denominator?extra*RANK_BASE[r]/denominator:0):0;if(!present.length)chances.medicine=100;return {groups,chances}}
@@ -1236,6 +1240,7 @@ function appendDetailModifiers(root,entries,prefix=''){
 function appendCompactDetails(root,kind,row){
  if(!row)return;
  if(kind==='guests')row=guestStats(row);
+ if(kind==='items'){const text=itemAffectionDescription(row);if(text){const p=document.createElement('p');p.textContent=text;root.append(p)}}
  const modifiers=(fields,unit)=>fields.map(([key,label])=>[label,Number(row[key]),unit(key)]).filter(([,n])=>Number.isFinite(n)&&n!==0);
  appendDetailModifiers(root,modifiers(CQ_DETAIL_STATS.filter(([k])=>k!=='criticalRateBonus'||['equipment','guests'].includes(kind)),k=>['accuracyBonus','criticalRateBonus'].includes(k)?'%':''));
  appendDetailModifiers(root,modifiers(CQ_DETAIL_BONUSES,()=>'%'));
@@ -2050,11 +2055,44 @@ function buffStartMessage(side,stat,amount){
  if(stat==='action_immunity')return `${owner?owner+'は':''}無効化バリアを展開した！`;
  return `${subject}${buffLabel(stat)}が${Math.abs(n)}${n<0?'低下':'上昇'}した！`;
 }
-function buffEndMessage(side,stat){
- const subject=buffSubject(side);
- if(stat==='guest_auto_rate_up')return 'ゲスト自動スキル発動率アップの効果が切れた！';
- if(stat==='action_immunity')return `${subject}無効化バリアが消えた！`;
- return `${subject}${buffLabel(stat)}が元に戻った！`;
+// ログ専用：重複・最強効果の優先を考慮し、強化と弱体を個別に集計する。
+// 実際の能力補正・効果時間・付与処理は変更しない。
+function timedBuffLogStrength(side,stat){
+ let up=0,down=0,strongest=0,randomDown=0;
+ for(const b of battle.buffs){
+  if(b.target!==side||b.stat!==stat)continue;
+  const amount=Number(b.amount)||0;
+  if(stat==='action_immunity')up++;
+  else if(b.randomStatDown)randomDown=Math.max(randomDown,-amount);
+  else if(b.strongestOnly)strongest=Math.max(strongest,amount);
+  else if(amount>0)up+=amount;
+  else down-=amount;
+ }
+ return {up:up+strongest,down:Math.max(down,randomDown)};
+}
+function timedBuffEndLabel(stat,kind){
+ if(stat==='action_immunity')return '無効化バリア';
+ if(stat==='damage_reduction')return kind==='up'?'被ダメージ軽減':'被ダメージ増加';
+ return buffLabel(stat);
+}
+function timedBuffEndMessages(side,prior){
+ const groups={up:{full:[],partial:[]},down:{full:[],partial:[]}};
+ for(const [stat,before] of prior){
+  const after=timedBuffLogStrength(side,stat);
+  for(const kind of ['up','down']){
+   // 実効値が変化しない重複効果の終了は通知しない。
+   if(after[kind]>=before[kind])continue;
+   groups[kind][after[kind]>0?'partial':'full'].push(timedBuffEndLabel(stat,kind));
+  }
+ }
+ const messages=[],subject=buffSubject(side);
+ for(const [kind,label] of [['up','強化'],['down','弱体']]){
+  const {full,partial}=groups[kind],parts=[];
+  if(full.length)parts.push(`${subject}${[...new Set(full)].join('・')}の${label}効果が切れた！`);
+  if(partial.length)parts.push(`${subject}${[...new Set(partial)].join('・')}の${label}効果が一部終了した。`);
+  if(parts.length)messages.push(parts.join(' '));
+ }
+ return messages;
 }
 // 攻撃限定の貫通は効果処理の間だけ保持し、既存バフには触れない。
 function withPierceScope(fn){const b=battle,previous=b.actionPierce;b.actionPierce=[];try{return fn()}finally{b.actionPierce=previous}}
@@ -2278,23 +2316,17 @@ function tickRegens(target){
  }
  return messages;
 }
-function tickStatuses(target){const msg=[];for(const x of [...battle.statuses]){if(x.target!==target)continue;if(x.type==='poison'||x.type==='burn'){const tickAmount=x.amountMode==='percent'?Math.max(1,Math.floor((target==='enemy'?battle.enemyMaxHP:battle.playerMaxHP)*Math.max(0,Number(x.rawAmount)||0)/100)):x.amount;if(target==='enemy')battle.enemyHP=Math.max(0,battle.enemyHP-tickAmount);else battle.playerHP=Math.max(0,battle.playerHP-tickAmount);typeof cqFxHit==='function'&&cqFxHit(target,tickAmount,false,true);commonSE(x.type==='poison'?'poisonTick':'burnTick');msg.push(`${target==='enemy'?'敵は':''}${STATUS_NAMES[x.type]}で${tickAmount}ダメージ。`)}if(x.fresh){x.fresh=false;continue}x.duration--;if(x.duration<=0){battle.statuses.splice(battle.statuses.indexOf(x),1);msg.push(`${target==='enemy'?'敵の':''}${STATUS_NAMES[x.type]}が切れた。`)}}const prior=new Map();
- for(const b of battle.buffs)if(b.target===target&&b.strongestOnly)prior.set(b.stat,Math.max(prior.get(b.stat)||0,b.amount));
- const expired=[];
+function tickStatuses(target){const msg=[];for(const x of [...battle.statuses]){if(x.target!==target)continue;if(x.type==='poison'||x.type==='burn'){const tickAmount=x.amountMode==='percent'?Math.max(1,Math.floor((target==='enemy'?battle.enemyMaxHP:battle.playerMaxHP)*Math.max(0,Number(x.rawAmount)||0)/100)):x.amount;if(target==='enemy')battle.enemyHP=Math.max(0,battle.enemyHP-tickAmount);else battle.playerHP=Math.max(0,battle.playerHP-tickAmount);typeof cqFxHit==='function'&&cqFxHit(target,tickAmount,false,true);commonSE(x.type==='poison'?'poisonTick':'burnTick');msg.push(`${target==='enemy'?'敵は':''}${STATUS_NAMES[x.type]}で${tickAmount}ダメージ。`)}if(x.fresh){x.fresh=false;continue}x.duration--;if(x.duration<=0){battle.statuses.splice(battle.statuses.indexOf(x),1);msg.push(`${target==='enemy'?'敵の':''}${STATUS_NAMES[x.type]}が切れた。`)}}const expired=[];
  for(const b of battle.buffs){
   if(b.target!==target)continue;
   if(b.fresh){b.fresh=false;continue}
   if(--b.duration<=0)expired.push(b);
  }
  if(expired.length){
+  const prior=new Map([...new Set(expired.map(b=>b.stat))].map(stat=>[stat,timedBuffLogStrength(target,stat)]));
   const removed=new Set(expired);
   battle.buffs=battle.buffs.filter(b=>!removed.has(b));
-  for(const b of expired)if(!b.strongestOnly)msg.push(buffEndMessage(target,b.stat));
-  for(const [stat,previous] of prior){
-   const next=strongestTimedBuff(target,stat);
-   if(!next)msg.push(buffEndMessage(target,stat));
-   else if(next.amount<previous)msg.push(`${buffLabel(stat)}の強い効果が切れ、残りの強化に切り替わった！`);
-  }
+  msg.push(...timedBuffEndMessages(target,prior));
  }
  return msg;
 }
