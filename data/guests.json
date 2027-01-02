@@ -218,7 +218,7 @@
       "volume": 100
     },
     "image": "assets/guests/G016.png",
-    "excludeFromCompletion": true
+    "excludeFromCompletion": false
   },
   {
     "id": "G015",
